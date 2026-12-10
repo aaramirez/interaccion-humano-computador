@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voz, conversación e IA · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="interfaces-de-voz-y-con-ia">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 13</span><h1>Interfaces por voz, conversacionales y con IA</h1><p class="lede">Paola va en el bus, con una mano ocupada, y quiere pedir una cita para su hijo: dice «consulta general, el martes en la mañana» y espera que alguien entienda. Don Aurelio prefiere hablar antes que escribir una fecha a mano. Hablar parece lo más natural del mundo y por eso engaña: sin pantalla no hay dónde volver a mirar, el oído olvida en segundos y el sistema a veces entiende otra cosa con total seguridad. Este capítulo cierra el curso volviendo a la app de citas de la clínica con dos funciones nuevas, agendar por voz y un asistente que sugiere horarios, y las diseña con lo que ya sabemos de las personas: turnos, reparaciones y la confianza de quien decide si acepta o revisa.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Conversar no es ver: la memoria del oído y la ausencia de pantalla</h2><div class="prose"><p>Una <b>interfaz de voz</b> (<i>voice user interface</i>, VUI) se maneja hablando y escuchando: el menú telefónico que dice «para citas, marque 1» o el asistente del teléfono. La <b>interfaz conversacional</b> (<i>conversational interface</i>) incluye también el chat escrito y los asistentes de <b>inteligencia artificial</b> (<i>artificial intelligence</i>, IA). La voz muestra mejor lo que se pierde al quitar la pantalla.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una pantalla es una mesa: pones ahí los horarios, los miras en el orden que quieras y vuelves a cualquiera. La voz es un río: el agua que ya pasó no vuelve. Si el asistente nombra seis horarios, la persona no puede «mirar otra vez» el primero.</p></div><div class="prose"><p>Tres diferencias con la pantalla explican casi todo lo que hay que diseñar distinto.</p><p><b>Lo hablado es lineal y se va.</b> El oído guarda el sonido crudo unos segundos en la <b>memoria ecoica</b> (<i>echoic memory</i>), y lo que se quiere retener se repasa en el <b>bucle fonológico</b> (<i>phonological loop</i>) de Baddeley y Hitch, la «voz interior» de la memoria de trabajo que vimos en el <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>. Esa memoria aguanta poco: unos cuatro trozos de información a la vez. Si cada horario dicho en voz alta dura unos 2 s (una estimación del curso), seis horarios son 12 s, y cuando empieza el sexto, el primero terminó hace 8 s.</p></div><figure class="fig fig-comparacion" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="La misma lista de seis horarios en pantalla y en voz. En pantalla, los seis botones se ven a la vez y el ojo puede volver a cualquiera. En voz, se dicen uno tras otro, unos 2 segundos cada uno: cuando empieza la sexta opción, la primera terminó hace 8 segundos y el oído solo retiene bien los últimos segundos. Regla práctica: por voz, tres opciones como máximo, o agrupar y preguntar." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="v13d1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20.0" y="20.0" class="t t-xs t-b t-m" text-anchor="start">LA MISMA LISTA DE HORARIOS, EN PANTALLA Y EN VOZ</text>
+<rect x="20.0" y="40.0" width="430.0" height="280.0" rx="8" class="caja"/>
+<text x="235.0" y="64.0" class="t t-b" text-anchor="middle">En pantalla: todo a la vez</text>
+<text x="235.0" y="82.0" class="t t-s t-m" text-anchor="middle">el ojo elige el orden, compara y vuelve atrás</text>
+<rect x="50.0" y="110.0" width="110.0" height="46.0" rx="8" class="c-red"/>
+<text x="105.0" y="139.0" class="t t-b k-red" text-anchor="middle">08:30</text>
+<rect x="180.0" y="110.0" width="110.0" height="46.0" rx="8" class="c-red"/>
+<text x="235.0" y="139.0" class="t t-b k-red" text-anchor="middle">09:00</text>
+<rect x="310.0" y="110.0" width="110.0" height="46.0" rx="8" class="c-red"/>
+<text x="365.0" y="139.0" class="t t-b k-red" text-anchor="middle">09:30</text>
+<rect x="50.0" y="172.0" width="110.0" height="46.0" rx="8" class="c-red"/>
+<text x="105.0" y="201.0" class="t t-b k-red" text-anchor="middle">10:00</text>
+<rect x="180.0" y="172.0" width="110.0" height="46.0" rx="8" class="c-red"/>
+<text x="235.0" y="201.0" class="t t-b k-red" text-anchor="middle">10:30</text>
+<rect x="310.0" y="172.0" width="110.0" height="46.0" rx="8" class="c-red"/>
+<text x="365.0" y="201.0" class="t t-b k-red" text-anchor="middle">11:00</text>
+<text x="40.0" y="252.0" class="t t-s" text-anchor="start">Los seis están ahí mientras decides: no hace falta recordarlos.</text>
+<text x="40.0" y="266.5" class="t t-s" text-anchor="start">Por eso la tira de 7 días y las horas como botones de B</text>
+<text x="40.0" y="281.0" class="t t-s" text-anchor="start">funcionan.</text>
+<rect x="480.0" y="40.0" width="460.0" height="280.0" rx="8" class="caja"/>
+<text x="710.0" y="64.0" class="t t-b" text-anchor="middle">En voz: uno tras otro, y cada uno se va</text>
+<text x="710.0" y="82.0" class="t t-s t-m" text-anchor="middle">unos 2 s por opción (estimación del curso)</text>
+<rect x="501.0" y="108.0" width="66.0" height="44.0" rx="6" class="c-fis"/>
+<text x="534.0" y="135.0" class="t t-s t-b k-fis" text-anchor="middle">08:30</text>
+<rect x="569.0" y="108.0" width="66.0" height="44.0" rx="6" class="c-fis"/>
+<text x="602.0" y="135.0" class="t t-s t-b k-fis" text-anchor="middle">09:00</text>
+<rect x="637.0" y="108.0" width="66.0" height="44.0" rx="6" class="c-fis"/>
+<text x="670.0" y="135.0" class="t t-s t-b k-fis" text-anchor="middle">09:30</text>
+<rect x="705.0" y="108.0" width="66.0" height="44.0" rx="6" class="c-fis"/>
+<text x="738.0" y="135.0" class="t t-s t-b k-fis" text-anchor="middle">10:00</text>
+<rect x="773.0" y="108.0" width="66.0" height="44.0" rx="6" class="c-fis"/>
+<text x="806.0" y="135.0" class="t t-s t-b k-fis" text-anchor="middle">10:30</text>
+<rect x="841.0" y="108.0" width="66.0" height="44.0" rx="6" class="c-fis"/>
+<text x="874.0" y="135.0" class="t t-s t-b k-fis" text-anchor="middle">11:00</text>
+<line x1="500.0" y1="170.0" x2="908.0" y2="170.0" class="ln"/>
+<line x1="500.0" y1="166.0" x2="500.0" y2="174.0" class="ln"/>
+<text x="500.0" y="188.0" class="t t-xs t-m" text-anchor="middle">0 s</text>
+<line x1="568.0" y1="166.0" x2="568.0" y2="174.0" class="ln"/>
+<text x="568.0" y="188.0" class="t t-xs t-m" text-anchor="middle">2 s</text>
+<line x1="636.0" y1="166.0" x2="636.0" y2="174.0" class="ln"/>
+<text x="636.0" y="188.0" class="t t-xs t-m" text-anchor="middle">4 s</text>
+<line x1="704.0" y1="166.0" x2="704.0" y2="174.0" class="ln"/>
+<text x="704.0" y="188.0" class="t t-xs t-m" text-anchor="middle">6 s</text>
+<line x1="772.0" y1="166.0" x2="772.0" y2="174.0" class="ln"/>
+<text x="772.0" y="188.0" class="t t-xs t-m" text-anchor="middle">8 s</text>
+<line x1="840.0" y1="166.0" x2="840.0" y2="174.0" class="ln"/>
+<text x="840.0" y="188.0" class="t t-xs t-m" text-anchor="middle">10 s</text>
+<line x1="908.0" y1="166.0" x2="908.0" y2="174.0" class="ln"/>
+<text x="908.0" y="188.0" class="t t-xs t-m" text-anchor="middle">12 s</text>
+<rect x="772.0" y="198.0" width="136.0" height="26.0" rx="6" class="c-enl"/>
+<text x="840.0" y="215.0" class="t t-xs k-enl" text-anchor="middle">lo que el oído retiene</text>
+<line x1="568.0" y1="176.0" x2="568.0" y2="252.0" class="ln ln-d"/>
+<line x1="840.0" y1="176.0" x2="840.0" y2="252.0" class="ln ln-d"/>
+<line x1="704.0" y1="246.0" x2="570.0" y2="246.0" class="s-warm" marker-end="url(#v13d1-w)" style="stroke-width:2"/>
+<line x1="704.0" y1="246.0" x2="838.0" y2="246.0" class="s-warm" marker-end="url(#v13d1-w)" style="stroke-width:2"/>
+<text x="704.0" y="238.0" class="t t-s t-b k-warm" text-anchor="middle">8 s</text>
+<text x="704.0" y="272.0" class="t t-s k-warm" text-anchor="middle">Cuando empieza la 6.ª opción, la 1.ª terminó hace 8 s.</text>
+<rect x="20.0" y="336.0" width="920.0" height="50.0" rx="8" class="caja"/>
+<text x="480.0" y="358.0" class="t t-s t-b" text-anchor="middle">Regla práctica para voz: tres opciones como máximo, la más importante al final; si hay más, agrupar</text>
+<text x="480.0" y="376.0" class="t t-s" text-anchor="middle">(«¿mañana o tarde?») y dejar que la persona diga cuál. La interfaz de voz no tiene un lugar donde mirar de nuevo.</text>
+</svg></div><figcaption><b>La misma lista, en pantalla y en voz.</b> A la izquierda, seis horas como botones: se ven a la vez, el ojo elige el orden y puede volver atrás. A la derecha, las mismas seis dichas una tras otra, a unos 2 s cada una (estimación del curso): la barra verde marca lo que el oído retiene bien cuando suena la última, y la flecha, que la primera ya se fue hace 8 s. De ahí la regla práctica de abajo.</figcaption></figure><div class="prose"><p><b>No hay descubribilidad.</b> Una pantalla muestra lo que se puede hacer: los botones son <b>affordances</b> (<i>affordances</i>, lo que un objeto permite hacer) visibles (<a href="04-modelos-mentales.html">capítulo 4</a>). Un micrófono abierto no muestra nada: ¿qué puedo decir?, ¿«agendar» o «quiero una cita»?, ¿entiende fechas? Es el <b>golfo de ejecución</b> (<i>gulf of execution</i>) llevado al extremo, y la salida es decirlo: «Puede decir, por ejemplo, “consulta general el martes”».</p><p><b>No hay estado visible.</b> En pantalla, la confirmación es una pantalla con el día en letras. En voz, el estado solo existe si alguien lo dice: la heurística de visibilidad del estado (<a href="08-evaluacion-por-inspeccion.html">capítulo 8</a>) se vuelve una obligación de hablar. Es la queja del problema 4 de la app actual («tras “Confirmar” no hay mensaje»), sin pantalla donde esconderla.</p><p>¿Para qué entonces hablar? Porque resuelve problemas reales de las personas de diseño. Paola, con una mano ocupada en el bus, dice lo que necesita sin teclear. A don Aurelio, que se enreda con la fecha escrita a mano (problema 2), le basta decir «el martes» y escuchar «martes 14». Y Rebeca ya sabe que una conversación humana repara sola los malentendidos: el reto es lograr algo parecido con una máquina.</p><p>Hay costos. Hablar datos de salud en voz alta en un bus es un riesgo de privacidad (<a href="https://aaramirez.github.io/proteccion-de-datos/12-privacidad-desde-el-diseno.html" target="_blank" rel="noopener">Protección de datos</a>); el ruido y los acentos bajan la precisión; y quien no oye o no puede hablar necesita otra vía, así que la voz se suma a la pantalla y no la reemplaza (<a href="12-accesibilidad-como-diseno.html">capítulo 12</a>). La fórmula es <b>multimodal</b> (<i>multimodal</i>, combina varias vías, aquí voz y pantalla): la voz propone y la pantalla confirma.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Escucha una lista de horarios y mide cuánto recuerdas</h3></div><p>Vas a hacer que el propio navegador lea en voz alta tres listas de horarios, de 3, 6 y 9 horas, sin mirar la pantalla, y a anotar las que recuerdas. Funciona en Chrome, Edge y Safari, sin instalar nada ni abrir cuentas; no usa el micrófono. Abre una pestaña en blanco, las herramientas de desarrollo (tecla F12, o Cmd+Opción+I en macOS) y la pestaña «Consola». Pega la primera línea y después las otras tres, una por una (Chrome te pide escribir <code>allow pasting</code> y pulsar Enter antes de pegar: es una protección contra código ajeno).</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">const decir = (texto) =&gt; { const u = new SpeechSynthesisUtterance(texto); u.lang = 'es-ES'; speechSynthesis.speak(u) }</span>
+<span class="ln">decir('Tengo a las ocho y media, a las diez y a las once y media.')</span>
+<span class="ln">decir('Tengo a las ocho y media, a las nueve, a las diez, a las diez y media, a las once y a las once y media.')</span>
+<span class="ln">decir('Tengo a las ocho, a las ocho y media, a las nueve, a las nueve y media, a las diez, a las diez y media, a las once, a las once y media y a las doce menos cuarto.')</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Escucha cada lista con la pantalla tapada y escribe, en papel, los horarios que recuerdas, en el orden en que los recuerdas.</span></li><li><span>Compara con la lista leída: cuenta cuántos acertaste y en qué posición estaban los que olvidaste.</span></li><li><span>Repite con otra persona cercana, con su permiso, y compara. No grabes a nadie.</span></li></ol><p><b>Qué observar:</b> con 3 horarios casi todos los recuerdan; con 6 y con 9 empiezan los olvidos y las confusiones entre horas parecidas («nueve» y «nueve y media»). Lo habitual es que se conserven mejor los últimos, que el oído acaba de oír. Es lo que la figura 1 predice: por voz, tres opciones como máximo. Las voces y la velocidad dependen del sistema operativo, así que los resultados exactos varían.</p></div></section>
+<section><h2>Las máximas de Grice y el diseño de turnos</h2><div class="analogia"><b>Imagínalo así</b><p>Pides un café y el mesero responde con una conferencia sobre el grano, o con un silencio: en los dos casos entiendes que no coopera. Una conversación funciona porque cada uno asume que el otro quiere ayudar a que salga bien.</p></div><div class="prose"><p>El filósofo del lenguaje Paul Grice (1975) llamó <b>principio de cooperación</b> (<i>cooperative principle</i>) a esa asunción, y la desglosó en cuatro <b>máximas</b> (<i>maxims</i>). Son una buena lista de revisión para guiones de voz y de chat, y aplicadas a la clínica quedan así:</p></div><figure class="fig fig-comparacion" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="Las cuatro máximas de Grice aplicadas a un asistente de citas por voz. Cantidad: decir lo necesario; mal, leer 40 horarios o pedir 12 campos; bien, ofrecer tres horarios. Calidad: no afirmar lo que no se sabe; mal, decir agendada sin confirmar; bien, esperar la confirmación del sistema. Relación: cada turno sirve al siguiente paso; mal, pedir datos personales antes del servicio; bien, pedirlos después de elegir. Manera: claro y sin jerga; mal, slot y error 409; bien, esa hora se acaba de tomar." xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<text x="20.0" y="20.0" class="t t-xs t-b t-m" text-anchor="start">CUATRO MÁXIMAS DE GRICE, APLICADAS AL ASISTENTE DE CITAS</text>
+<text x="90.0" y="52.0" class="t t-s t-b t-m" text-anchor="middle">Máxima</text>
+<text x="175.0" y="52.0" class="t t-s t-b t-m" text-anchor="start">La pregunta que se hace</text>
+<text x="415.0" y="52.0" class="t t-s t-b t-m" text-anchor="start">Una conversación que la rompe</text>
+<text x="675.0" y="52.0" class="t t-s t-b t-m" text-anchor="start">Una conversación que coopera</text>
+<rect x="20.0" y="62.0" width="140.0" height="84.0" rx="8" class="c-fis"/>
+<text x="90.0" y="109.0" class="t t-b" text-anchor="middle">Cantidad</text>
+<rect x="170.0" y="62.0" width="230.0" height="84.0" rx="8" class="caja"/>
+<text x="180.0" y="84.0" class="t" text-anchor="start">Di lo necesario, ni más ni</text>
+<text x="180.0" y="100.0" class="t" text-anchor="start">menos.</text>
+<rect x="410.0" y="62.0" width="250.0" height="84.0" rx="8" class="caja"/>
+<text x="420.0" y="84.0" class="t" text-anchor="start">Leer en voz alta los 40 horarios</text>
+<text x="420.0" y="100.0" class="t" text-anchor="start">de la semana, o pedir los 12</text>
+<text x="420.0" y="116.0" class="t" text-anchor="start">campos del registro antes de</text>
+<text x="420.0" y="132.0" class="t" text-anchor="start">ofrecer uno (problema 3).</text>
+<rect x="670.0" y="62.0" width="270.0" height="84.0" rx="8" class="caja"/>
+<text x="680.0" y="84.0" class="t" text-anchor="start">«El martes 14 tengo a las 9:00,</text>
+<text x="680.0" y="100.0" class="t" text-anchor="start">9:30 y 10:00. ¿Cuál prefiere?»</text>
+<rect x="20.0" y="152.0" width="140.0" height="84.0" rx="8" class="c-enl"/>
+<text x="90.0" y="199.0" class="t t-b" text-anchor="middle">Calidad</text>
+<rect x="170.0" y="152.0" width="230.0" height="84.0" rx="8" class="caja"/>
+<text x="180.0" y="174.0" class="t" text-anchor="start">No afirmes lo que no sabes.</text>
+<rect x="410.0" y="152.0" width="250.0" height="84.0" rx="8" class="caja"/>
+<text x="420.0" y="174.0" class="t" text-anchor="start">Decir «¡Listo, agendada!» antes</text>
+<text x="420.0" y="190.0" class="t" text-anchor="start">de que el sistema responda: no</text>
+<text x="420.0" y="206.0" class="t" text-anchor="start">hay mensaje de confirmación</text>
+<text x="420.0" y="222.0" class="t" text-anchor="start">(problema 4).</text>
+<rect x="670.0" y="152.0" width="270.0" height="84.0" rx="8" class="caja"/>
+<text x="680.0" y="174.0" class="t" text-anchor="start">«Estoy agendando… Quedó confirmada:</text>
+<text x="680.0" y="190.0" class="t" text-anchor="start">martes 14, 9:30.» Si falla: «No</text>
+<text x="680.0" y="206.0" class="t" text-anchor="start">pude agendar».</text>
+<rect x="20.0" y="242.0" width="140.0" height="84.0" rx="8" class="c-red"/>
+<text x="90.0" y="289.0" class="t t-b" text-anchor="middle">Relación</text>
+<rect x="170.0" y="242.0" width="230.0" height="84.0" rx="8" class="caja"/>
+<text x="180.0" y="264.0" class="t" text-anchor="start">Que cada turno sirva al</text>
+<text x="180.0" y="280.0" class="t" text-anchor="start">siguiente paso.</text>
+<rect x="410.0" y="242.0" width="250.0" height="84.0" rx="8" class="caja"/>
+<text x="420.0" y="264.0" class="t" text-anchor="start">Pedir la fecha de nacimiento y</text>
+<text x="420.0" y="280.0" class="t" text-anchor="start">el teléfono antes de saber qué</text>
+<text x="420.0" y="296.0" class="t" text-anchor="start">servicio quiere.</text>
+<rect x="670.0" y="242.0" width="270.0" height="84.0" rx="8" class="caja"/>
+<text x="680.0" y="264.0" class="t" text-anchor="start">Servicio, día, hora; y el nombre,</text>
+<text x="680.0" y="280.0" class="t" text-anchor="start">el teléfono y la fecha de</text>
+<text x="680.0" y="296.0" class="t" text-anchor="start">nacimiento solo después de elegir.</text>
+<rect x="20.0" y="332.0" width="140.0" height="84.0" rx="8" class="c-tra"/>
+<text x="90.0" y="379.0" class="t t-b" text-anchor="middle">Manera</text>
+<rect x="170.0" y="332.0" width="230.0" height="84.0" rx="8" class="caja"/>
+<text x="180.0" y="354.0" class="t" text-anchor="start">Sé claro, breve y en orden;</text>
+<text x="180.0" y="370.0" class="t" text-anchor="start">sin jerga.</text>
+<rect x="410.0" y="332.0" width="250.0" height="84.0" rx="8" class="caja"/>
+<text x="420.0" y="354.0" class="t" text-anchor="start">«Servicio CG-30, slot ocupado,</text>
+<text x="420.0" y="370.0" class="t" text-anchor="start">error 409» (problemas 9 y 7).</text>
+<rect x="670.0" y="332.0" width="270.0" height="84.0" rx="8" class="caja"/>
+<text x="680.0" y="354.0" class="t" text-anchor="start">«Esa hora se acaba de tomar. Tengo</text>
+<text x="680.0" y="370.0" class="t" text-anchor="start">a las 9:00 y a las 10:00.»</text>
+</svg></div><figcaption><b>Las cuatro máximas de Grice, aplicadas al asistente de citas.</b> Cada fila trae la máxima, la pregunta que se hace, una conversación que la rompe (con el problema de la app actual al que se parece) y una que coopera. Cantidad: ni menos ni más. Calidad: no afirmar lo que no se sabe. Relación: cada turno sirve al siguiente paso. Manera: claro, breve y sin jerga.</figcaption></figure><div class="prose"><p>Una consecuencia sutil es la <b>implicatura</b> (<i>implicature</i>): la gente infiere lo que no se dijo. Si el asistente dice «el martes tengo a las 9:00 y a las 10:00», quien escucha concluye que a las 9:30 no hay cupo. Lo que un diseño calla también comunica, y un asistente que «sugiere» una sola hora está diciendo «esta es la mejor»: una afirmación que debe ser cierta (calidad).</p><p>La conversación se organiza en <b>turnos</b> (<i>turns</i>), y su ritmo es muy fino: en estudios de diez idiomas el hueco típico entre que uno termina y el otro empieza ronda los 200 ms (Stivers y colegas, 2009). De ahí salen tres reglas de diseño que no se ven en un guion escrito:</p><ul><li><b>La latencia importa.</b> Un asistente que tarda 2 s en contestar parece colgado, y la persona repite lo que dijo justo cuando el sistema contesta.</li><li><b>Detectar el fin del turno</b> (<i>endpointing</i>) decide quién habla. Si el sistema corta tras un silencio de un segundo, don Aurelio, que habla despacio y piensa con pausas, nunca termina su frase.</li><li><b>La interrupción</b> (<i>barge-in</i>): quien ya sabe qué viene debe poder cortar el aviso («martes») en lugar de escucharlo entero cada vez.</li></ul><p>Y cuatro reglas de redacción para cada turno del sistema: una sola pregunta; lo más importante al final, donde el oído lo conserva; terminar con la pregunta, para que la persona sepa que le toca; y dar un ejemplo de lo que se puede decir. Conviene además la <b>iniciativa mixta</b> (<i>mixed initiative</i>): si la persona dice la tarea T1 completa, el asistente acepta los tres datos y pregunta solo lo que falta, la hora. Los diseñadores llaman <b>ranura</b> (<i>slot</i>) a cada dato por llenar; la palabra es interna y, como en el problema 9 de la app actual («slot», «servicio CG-30»), nunca debe llegar a la persona.</p><p>Antes de programar, un diálogo se prueba con un <b>mago de Oz</b> (<i>Wizard of Oz</i>): una persona detrás de una cortina hace de asistente mientras otra lo prueba. Es el prototipo barato del <a href="06-del-problema-al-prototipo.html">capítulo 6</a> y descubre en una tarde las frases que nadie entiende.</p></div></section>
+<section><h2>Malentendidos: confirmar, reparar y salir con elegancia</h2><div class="prose"><p>Una máquina que escucha falla de tres maneras. El <b>silencio</b> (<i>no-input</i>): la persona no dijo nada o el sistema no la oyó. El <b>no entendimiento</b> (<i>no-match</i>): el sistema oyó sonidos y no los reconoce como nada válido. Y la <b>sustitución</b> (<i>substitution</i>): el sistema entiende con seguridad otra cosa, «jueves» en lugar de «martes». Es la peor, porque no avisa. La métrica clásica del <b>reconocimiento automático del habla</b> (<i>automatic speech recognition</i>, ASR) es la <b>tasa de error de palabras</b> (<i>word error rate</i>, WER):</p><div class="math-display">\mathrm{WER} = \frac{S + D + I}{N}</div><p>con <span class="math">S</span> sustituciones, <span class="math">D</span> palabras omitidas, <span class="math">I</span> agregadas y <span class="math">N</span> las palabras de lo que se dijo. Ayuda, pero no es éxito de tarea: en «una consulta general el martes en la mañana» (8 palabras) una sustitución es un 12,5 % de WER y arruina la cita, mientras que perder un «una» no cambia nada. Las fechas, las horas y los números son lo más frágil («quince» y «cincuenta» pueden confundirse con ruido), y justo importan en una cita.</p><p>Las tres defensas son confirmar, reparar y dejar salir.</p><p><b>Confirmar.</b> La <b>confirmación explícita</b> (<i>explicit confirmation</i>) pregunta cada dato: «¿Dijo martes?». Atrapa casi todo y cuesta un turno por dato. La <b>confirmación implícita</b> (<i>implicit confirmation</i>) lo repite mientras avanza: «Martes 14. ¿A qué hora?»; no cuesta turnos, pero solo funciona si la persona está atenta. Un tercer camino es el <b>resumen final</b>: «Consulta general, martes 14, 9:30. ¿Es correcto?». Se confirma más cuanto más caro es equivocarse: agendar se cancela sin cargo hasta 24 h antes y admite un resumen; cancelar tarde cuesta la mitad y pide confirmación explícita. Para T2, «cancelar la cita del jueves», el asistente dice la consecuencia («Si cancela ahora no se cobra») y deja «Deshacer», lo que el problema 8 de la app actual no hace.</p><p><b>Reparar.</b> La <b>reparación</b> (<i>repair</i>) es lo que hacen las personas sin pensarlo («¿perdón?», «¿el martes o el miércoles?»). Un asistente debe subirla por <b>escalones</b>: tras el primer fallo, reformula y da un ejemplo; tras el segundo, ofrece opciones cerradas («Elija una: lunes, martes…»), más fáciles de reconocer; tras el tercero, pasa a una persona. Repetir la misma pregunta es el error común: la persona la repite más fuerte y más despacio, y eso suele empeorar el reconocimiento.</p><p><b>Salir con elegancia.</b> Un asistente que no deja salir encierra a la persona en un bucle. «Hablar con una persona» debe funcionar en cualquier punto, y al pasar la llamada, Rebeca recibe lo ya dicho: nada irrita más que repetir los datos. Tampoco debe borrarse lo dicho por una pausa larga: es el problema 10 de la app actual (la sesión vence a los 5 minutos y borra lo escrito).</p></div><figure class="fig fig-flujo" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="Árbol de diálogo para agendar por voz con reparación. De izquierda a derecha, seis estados: servicio, día, franja, hora, resumen y cita agendada. Cada pregunta puede fallar por no entender; entonces entra la reparación, igual en los cuatro pasos: primer fallo, reformular con un ejemplo; segundo fallo, ofrecer opciones cerradas; tercer fallo, pasar a una persona de recepción. Si en el resumen el usuario dice que no, se corrige solo ese dato, hasta dos veces. En cualquier momento, decir hablar con una persona lleva a recepción." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="v13d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="v13d3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="v13d3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<text x="20.0" y="20.0" class="t t-xs t-b t-m" text-anchor="start">DIÁLOGO PARA AGENDAR POR VOZ: LOS PASOS Y LA REPARACIÓN</text>
+<rect x="28.0" y="64.0" width="128.0" height="84.0" rx="8" class="c-red"/>
+<text x="92.0" y="86.0" class="t t-b" text-anchor="middle">1 · Servicio</text>
+<text x="92.0" y="110.0" class="t t-s" text-anchor="middle">«¿Consulta general,</text>
+<text x="92.0" y="124.0" class="t t-s" text-anchor="middle">control o vacunación?»</text>
+<rect x="180.0" y="64.0" width="128.0" height="84.0" rx="8" class="c-red"/>
+<text x="244.0" y="86.0" class="t t-b" text-anchor="middle">2 · Día</text>
+<text x="244.0" y="110.0" class="t t-s" text-anchor="middle">«¿Para qué día?»</text>
+<text x="244.0" y="124.0" class="t t-s" text-anchor="middle"></text>
+<rect x="332.0" y="64.0" width="128.0" height="84.0" rx="8" class="c-red"/>
+<text x="396.0" y="86.0" class="t t-b" text-anchor="middle">3 · Franja</text>
+<text x="396.0" y="110.0" class="t t-s" text-anchor="middle">«¿En la mañana</text>
+<text x="396.0" y="124.0" class="t t-s" text-anchor="middle">o en la tarde?»</text>
+<rect x="484.0" y="64.0" width="128.0" height="84.0" rx="8" class="c-red"/>
+<text x="548.0" y="86.0" class="t t-b" text-anchor="middle">4 · Hora</text>
+<text x="548.0" y="110.0" class="t t-s" text-anchor="middle">«Tengo a las 9:00,</text>
+<text x="548.0" y="124.0" class="t t-s" text-anchor="middle">9:30 y 10:00»</text>
+<rect x="636.0" y="64.0" width="128.0" height="84.0" rx="8" class="c-enl"/>
+<text x="700.0" y="86.0" class="t t-b" text-anchor="middle">5 · Resumen</text>
+<text x="700.0" y="110.0" class="t t-s" text-anchor="middle">«Consulta general,</text>
+<text x="700.0" y="124.0" class="t t-s" text-anchor="middle">martes 14, 9:30.</text>
+<text x="700.0" y="138.0" class="t t-s" text-anchor="middle">¿Es correcto?»</text>
+<rect x="788.0" y="64.0" width="128.0" height="84.0" rx="8" class="c-enl"/>
+<text x="852.0" y="86.0" class="t t-b" text-anchor="middle">6 · Agendada</text>
+<text x="852.0" y="110.0" class="t t-s" text-anchor="middle">«Quedó confirmada.»</text>
+<text x="852.0" y="124.0" class="t t-s" text-anchor="middle"></text>
+<line x1="157.0" y1="106.0" x2="179.0" y2="106.0" class="s-red" marker-end="url(#v13d3-a)" style="stroke-width:2"/>
+<line x1="309.0" y1="106.0" x2="331.0" y2="106.0" class="s-red" marker-end="url(#v13d3-a)" style="stroke-width:2"/>
+<line x1="461.0" y1="106.0" x2="483.0" y2="106.0" class="s-red" marker-end="url(#v13d3-a)" style="stroke-width:2"/>
+<line x1="613.0" y1="106.0" x2="635.0" y2="106.0" class="s-red" marker-end="url(#v13d3-a)" style="stroke-width:2"/>
+<line x1="765.0" y1="106.0" x2="787.0" y2="106.0" class="s-red" marker-end="url(#v13d3-a)" style="stroke-width:2"/>
+<text x="776.0" y="98.0" class="t t-xs k-enl" text-anchor="middle">sí</text>
+<path d="M700.0 63 L700.0 38 L244.0 38 L244.0 62" class="s-warm" fill="none" marker-end="url(#v13d3-w)" style="stroke-width:2;stroke-dasharray:6 4"/>
+<text x="472.0" y="32.0" class="t t-s k-warm" text-anchor="middle">«no, el día»: se corrige solo ese dato, hasta 2 veces</text>
+<rect x="28.0" y="196.0" width="904.0" height="128.0" rx="10" class="caja"/>
+<text x="44.0" y="216.0" class="t t-xs t-b t-m" text-anchor="start">REPARACIÓN: IGUAL EN LOS CUATRO PRIMEROS PASOS</text>
+<line x1="92.0" y1="149.0" x2="92.0" y2="195.0" class="s-fis" marker-end="url(#v13d3-f)" style="stroke-width:2"/>
+<line x1="244.0" y1="149.0" x2="244.0" y2="195.0" class="s-fis" marker-end="url(#v13d3-f)" style="stroke-width:2"/>
+<line x1="396.0" y1="149.0" x2="396.0" y2="195.0" class="s-fis" marker-end="url(#v13d3-f)" style="stroke-width:2"/>
+<line x1="548.0" y1="149.0" x2="548.0" y2="195.0" class="s-fis" marker-end="url(#v13d3-f)" style="stroke-width:2"/>
+<text x="100.0" y="176.0" class="t t-xs k-fis" text-anchor="start">no se entendió</text>
+<rect x="48.0" y="230.0" width="210.0" height="78.0" rx="8" class="c-fis"/>
+<text x="153.0" y="252.0" class="t t-s t-b" text-anchor="middle">1.er fallo</text>
+<text x="153.0" y="270.0" class="t t-s" text-anchor="middle">Reformular con un ejemplo</text>
+<text x="153.0" y="288.0" class="t t-s t-m" text-anchor="middle">«Puede decir: el martes.»</text>
+<line x1="259.0" y1="269.0" x2="297.0" y2="269.0" class="s-fis" marker-end="url(#v13d3-f)" style="stroke-width:2"/>
+<rect x="298.0" y="230.0" width="210.0" height="78.0" rx="8" class="c-fis"/>
+<text x="403.0" y="252.0" class="t t-s t-b" text-anchor="middle">2.º fallo</text>
+<text x="403.0" y="270.0" class="t t-s" text-anchor="middle">Ofrecer opciones cerradas</text>
+<text x="403.0" y="288.0" class="t t-s t-m" text-anchor="middle">«Elija una: lunes, martes…»</text>
+<line x1="509.0" y1="269.0" x2="547.0" y2="269.0" class="s-fis" marker-end="url(#v13d3-f)" style="stroke-width:2"/>
+<rect x="548.0" y="230.0" width="210.0" height="78.0" rx="8" class="c-tra"/>
+<text x="653.0" y="252.0" class="t t-s t-b" text-anchor="middle">3.er fallo</text>
+<text x="653.0" y="270.0" class="t t-s" text-anchor="middle">Pasar a una persona</text>
+<text x="653.0" y="288.0" class="t t-s t-m" text-anchor="middle">«Lo paso con recepción.»</text>
+<rect x="790.0" y="230.0" width="130.0" height="78.0" rx="8" class="c-tra"/>
+<text x="855.0" y="258.0" class="t t-s t-b" text-anchor="middle">Rebeca, en</text>
+<text x="855.0" y="274.0" class="t t-s t-b" text-anchor="middle">recepción</text>
+<text x="855.0" y="292.0" class="t t-s t-m" text-anchor="middle">con el contexto</text>
+<line x1="759.0" y1="269.0" x2="789.0" y2="269.0" class="s-fis" marker-end="url(#v13d3-f)" style="stroke-width:2"/>
+<rect x="28.0" y="346.0" width="904.0" height="74.0" rx="10" class="caja"/>
+<text x="480.0" y="370.0" class="t t-s t-b" text-anchor="middle">En cualquier momento, decir «hablar con una persona» lleva a recepción: la salida nunca se esconde.</text>
+<text x="480.0" y="390.0" class="t t-s" text-anchor="middle">Cada fallo vuelve a preguntar lo mismo, pero distinto. Se cuenta por paso y no se pierde lo ya entendido.</text>
+<text x="480.0" y="408.0" class="t t-s" text-anchor="middle">El resumen del paso 5 atrapa lo que el sistema oyó con seguridad y estaba mal (por ejemplo «jueves» por «martes»).</text>
+</svg></div><figcaption><b>Árbol de diálogo con reparación para agendar por voz.</b> Arriba, los seis estados, de izquierda a derecha: servicio, día, franja, hora, resumen y cita agendada. Debajo, la banda de reparación, igual en los cuatro primeros pasos: primer fallo, reformular con un ejemplo; segundo, ofrecer opciones cerradas; tercero, pasar a recepción. El arco punteado de arriba es la corrección desde el resumen: «no, el día» vuelve solo a ese paso. Abajo, la salida siempre disponible.</figcaption></figure><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Árbol de diálogo para agendar por voz: mete ruido en el reconocimiento y mira dónde se rompe la conversación</h3></div><p class="hint">Con la estrategia «Sin reparación» y ruido de 20 %, solo unas 59 de cada 100 conversaciones terminan con la cita correcta, 33 terminan con una cita equivocada que nadie notó y las demás pasan a una persona. Cambia a «Repetir la misma pregunta»: mejoran las que no se entienden, pero la cita equivocada sigue ahí. Con «Reformular y ofrecer opciones, con resumen final» el resumen atrapa las sustituciones. Con «Confirmar cada dato» la cita equivocada casi desaparece, a cambio de más turnos. Sube el ruido hasta 40 % y mira qué paso se rompe más y cómo cae cada línea. Apaga «Hablar con una persona siempre disponible» para ver cuántos cuelgan. El botón «Otra conversación» muestra otra conversación completa, con lo que el sistema oyó.</p><style>
+[id="13-lab-1"] .v13a-cv{width:100%;height:270px;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+[id="13-lab-1"] .v13a-chk{display:flex;align-items:center;gap:8px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="13-lab-1"] .v13a-barra{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+[id="13-lab-1"] .v13a-barra i{display:block;height:100%;min-width:0}
+[id="13-lab-1"] .v13a-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 14px;font:500 .84rem var(--f-display)}
+[id="13-lab-1"] .v13a-ley span{display:flex;align-items:center;gap:7px}
+[id="13-lab-1"] .v13a-ley i{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+[id="13-lab-1"] .v13a-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600}
+[id="13-lab-1"] .v13a-tit{font:600 .82rem var(--f-display);color:var(--muted);margin:0}
+[id="13-lab-1"] .v13a-log{list-style:none;margin:0;padding:10px 12px;display:grid;gap:5px;background:var(--paper);border-radius:8px;font:.88rem var(--f-body)}
+[id="13-lab-1"] .v13a-log li{display:grid;grid-template-columns:4.6em 1fr;gap:8px;align-items:baseline}
+[id="13-lab-1"] .v13a-log b{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="13-lab-1"] .v13a-log li.a b{color:var(--accent)}
+[id="13-lab-1"] .v13a-log li.mal span{color:var(--warm);font-weight:600}
+[id="13-lab-1"] .v13a-log li.fin span{font-weight:700}
+[id="13-lab-1"] .v13a-log em{font-style:normal;font-family:var(--f-mono);font-size:.8rem;color:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Estrategia de reparación
+    <select id="v13a-est">
+      <option value="0" selected>Sin reparación: si no entiende, empieza de nuevo</option>
+      <option value="1">Repetir la misma pregunta (hasta tres intentos)</option>
+      <option value="2">Reformular y ofrecer opciones, con resumen final</option>
+      <option value="3">Confirmar cada dato con sí o no</option>
+    </select>
+  </label>
+  <label class="ctl">Ruido en la línea (probabilidad base de fallo en cada turno) <output id="v13a-e-o">20 %</output><input type="range" id="v13a-e" min="0" max="50" step="5" value="20"></label>
+  <label class="v13a-chk"><input type="checkbox" id="v13a-s" checked> «Hablar con una persona» siempre disponible</label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="v13a-una">Otra conversación</button>
+  <button type="button" id="v13a-reset">Volver a la conversación 1</button>
+</div>
+<p class="v13a-tit">Conversaciones que terminan con la cita correcta, según el ruido (400 simuladas por punto)</p>
+<canvas class="v13a-cv" id="v13a-cv" width="640" height="270" role="img" aria-label="Gráfica de líneas: el porcentaje de conversaciones que terminan con la cita correcta, de 0 a 100, según el ruido de la línea, de 0 a 50 por ciento, para las cuatro estrategias de reparación. La estrategia elegida se dibuja más gruesa y una línea vertical marca el ruido elegido."></canvas>
+<div class="legend" id="v13a-leyc"></div>
+<p class="v13a-tit">Cómo terminan las 400 conversaciones con la estrategia y el ruido elegidos</p>
+<div class="v13a-barra" id="v13a-barra" role="img" aria-label="Barra apilada con el porcentaje de conversaciones por resultado: cita correcta, cita equivocada, pasa a una persona y cuelga."></div>
+<div class="v13a-ley" id="v13a-ley"></div>
+<p class="v13a-tit" id="v13a-logt">Una conversación completa</p>
+<ol class="v13a-log" id="v13a-log"></ol>
+<div class="readout texto" id="v13a-out" aria-live="polite"></div>
+<p class="hint">El usuario quiere T1: «una consulta general para el próximo martes en la mañana» y elige las 9:30. Cada dato necesita un reconocimiento. Con ruido, el sistema a veces no entiende nada («no-match») y a veces oye otra cosa con seguridad (una sustitución, como «jueves» por «martes»). Las horas y los días fallan más que la franja o el servicio. Los números salen de 400 conversaciones con semilla fija: son simulaciones, no el micrófono.</p></div><div class="prose"><p>El laboratorio simula el modelo más simple: cada dato falla con una probabilidad que crece con el ruido y con lo difícil que es (las horas y los días fallan más que la franja), y el 40 % de los fallos son sustituciones y el resto, no entendimientos. No es un reconocedor real, pero deja ver dos lecciones. <b>El ruido se multiplica por los pasos</b>: si cada paso sale bien con probabilidad <span class="math">1 - e</span>, cuatro pasos salen bien con <span class="math">(1 - e)^4</span>. Y <b>reparar vale más que mejorar el micrófono</b>: con hasta tres intentos por paso la probabilidad sube a <span class="math">(1 - e^3)^4</span>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula cuánto bajan los fallos con tres intentos por paso</h3></div><p>Vas a guardar un programa de Python de ocho líneas en un archivo <code>dialogo.py</code> y a ejecutarlo. Solo hace cuentas con la biblioteca estándar: no instala nada ni toca archivos ni red.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># dialogo.py: éxito de una conversación de 4 pasos según el ruido</span>
+<span class="ln">pasos = 4</span>
+<span class="ln">print("ruido  sin reparación  con 3 intentos  turnos con 3 intentos")</span>
+<span class="ln">for e in (0.05, 0.10, 0.20, 0.30, 0.40):</span>
+<span class="ln">    sin = (1 - e) ** pasos</span>
+<span class="ln">    con = (1 - e ** 3) ** pasos</span>
+<span class="ln">    turnos = pasos * (1 + e + e ** 2)</span>
+<span class="ln">    print(f"{e:5.2f}  {sin:14.1%}  {con:14.1%}  {turnos:21.2f}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python dialogo.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 dialogo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la fila de 0,20: sin reparación y con tres intentos.</span></li><li><span>Cambia <code>pasos = 4</code> por <code>pasos = 12</code> (una conversación con los 12 campos del registro de la app actual) y vuelve a ejecutar.</span></li><li><span>Cambia el 3 de <code>e ** 3</code> por 2 y por 4, y observa cuánto aporta cada intento extra.</span></li></ol><p><b>Qué observar:</b> con ruido de 0,20, una conversación de cuatro pasos sale bien en el 41,0 % de los casos sin reparación y en el 96,8 % con hasta tres intentos por paso, a un costo de unos 5 turnos en lugar de 4. Con doce pasos el 41,0 % baja a 6,9 % sin reparación (<span class="math">0{,}8^{12}</span>): pedir muchos datos por voz es otra forma del problema 3. Las cifras son aritmética exacta y salen iguales en cualquier sistema. Ojo: este modelo supone que cada intento falla de forma independiente y no cuenta sustituciones; el laboratorio sí las cuenta.</p></div></section>
+<section><h2>Autonomía y control: niveles de automatización de Sheridan</h2><div class="analogia"><b>Imagínalo así</b><p>Tres secretarias. La primera te lee la agenda completa y tú eliges. La segunda dice «le propongo el martes a las 9:30» y espera tu sí. La tercera lo anota sin preguntar y te cuenta después. La correcta depende de qué tan grave es que se equivoque y de cuánto tarda en deshacerse.</p></div><div class="prose"><p>Thomas Sheridan y William Verplank (1978) propusieron una escala de diez <b>niveles de automatización</b> (<i>levels of automation</i>) que va de «la persona lo hace todo» a «la computadora decide y actúa sola, sin contar con la persona». No es un invento de la IA: nació para teleoperar robots submarinos, y sirve igual para un asistente de citas. En medio quedan los que más importan al diseñador: la computadora ofrece pocas alternativas (3), sugiere una (4), la ejecuta si la persona aprueba (5), la ejecuta si la persona no la veta en un tiempo corto (6) o la ejecuta y avisa (7).</p></div><figure class="fig fig-esquema" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Los diez niveles de automatización de Sheridan y Verplank (1978), del 1, en que la persona lo hace todo, al 10, en que la computadora actúa sola. Una barra muestra cuánto decide la persona y cuánto la computadora. Los niveles 4 a 6 están resaltados como la zona recomendada para agendar citas médicas: sugerir una hora, ejecutar si la persona aprueba o dar unos segundos para deshacer. Cada nivel lleva su ejemplo en la app de la clínica." xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<text x="20.0" y="20.0" class="t t-xs t-b t-m" text-anchor="start">NIVELES DE AUTOMATIZACIÓN DE SHERIDAN Y VERPLANK (1978), EN LA APP DE CITAS</text>
+<text x="30.0" y="38.0" class="t" text-anchor="middle"></text>
+<text x="500.0" y="36.0" class="t t-xs t-m" text-anchor="middle">quién decide</text>
+<circle cx="38.0" cy="55.0" r="12" class="caja"/>
+<text x="38.0" y="59.0" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="62.0" y="59.0" class="t t-s" text-anchor="start">La persona lo hace todo, sin ayuda de la computadora</text>
+<rect x="470.0" y="46.0" width="150.0" height="18.0" rx="3" class="c-red"/>
+<rect x="620.0" y="46.0" width="0.0" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="59.0" class="t t-s" text-anchor="start">La app actual: la fecha se teclea a mano</text>
+<circle cx="38.0" cy="89.0" r="12" class="caja"/>
+<text x="38.0" y="93.0" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="62.0" y="93.0" class="t t-s" text-anchor="start">La computadora ofrece todas las alternativas posibles</text>
+<rect x="470.0" y="80.0" width="133.3" height="18.0" rx="3" class="c-red"/>
+<rect x="603.3" y="80.0" width="16.7" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="93.0" class="t t-s" text-anchor="start">El rediseño: tira de 7 días con todas las horas</text>
+<circle cx="38.0" cy="123.0" r="12" class="caja"/>
+<text x="38.0" y="127.0" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="62.0" y="127.0" class="t t-s" text-anchor="start">La computadora reduce las alternativas a unas pocas</text>
+<rect x="470.0" y="114.0" width="116.7" height="18.0" rx="3" class="c-red"/>
+<rect x="586.7" y="114.0" width="33.3" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="127.0" class="t t-s" text-anchor="start">El asistente muestra las 3 horas que mejor encajan</text>
+<rect x="14.0" y="140.0" width="932.0" height="32.0" rx="6" class="c-enl"/>
+<circle cx="38.0" cy="157.0" r="12" class="c-enl"/>
+<text x="38.0" y="161.0" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="62.0" y="161.0" class="t t-s" text-anchor="start">La computadora sugiere una sola</text>
+<rect x="470.0" y="148.0" width="100.0" height="18.0" rx="3" class="c-red"/>
+<rect x="570.0" y="148.0" width="50.0" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="161.0" class="t t-s" text-anchor="start">El asistente sugiere una hora (laboratorio 13-2)</text>
+<rect x="14.0" y="174.0" width="932.0" height="32.0" rx="6" class="c-enl"/>
+<circle cx="38.0" cy="191.0" r="12" class="c-enl"/>
+<text x="38.0" y="195.0" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="62.0" y="195.0" class="t t-s" text-anchor="start">La computadora la ejecuta si la persona la aprueba</text>
+<rect x="470.0" y="182.0" width="83.3" height="18.0" rx="3" class="c-red"/>
+<rect x="553.3" y="182.0" width="66.7" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="195.0" class="t t-s" text-anchor="start">«Aceptar y agendar»</text>
+<rect x="14.0" y="208.0" width="932.0" height="32.0" rx="6" class="c-enl"/>
+<circle cx="38.0" cy="225.0" r="12" class="c-enl"/>
+<text x="38.0" y="229.0" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="62.0" y="229.0" class="t t-s" text-anchor="start">La computadora da un tiempo para vetar antes de ejecutar</text>
+<rect x="470.0" y="216.0" width="66.7" height="18.0" rx="3" class="c-red"/>
+<rect x="536.7" y="216.0" width="83.3" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="229.0" class="t t-s" text-anchor="start">Avisa «Se agendará en 8 s · Cancelar»</text>
+<circle cx="38.0" cy="259.0" r="12" class="caja"/>
+<text x="38.0" y="263.0" class="t t-s t-b" text-anchor="middle">7</text>
+<text x="62.0" y="263.0" class="t t-s" text-anchor="start">La computadora ejecuta y avisa a la persona</text>
+<rect x="470.0" y="250.0" width="50.0" height="18.0" rx="3" class="c-red"/>
+<rect x="520.0" y="250.0" width="100.0" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="263.0" class="t t-s" text-anchor="start">Agenda y avisa por mensaje</text>
+<circle cx="38.0" cy="293.0" r="12" class="caja"/>
+<text x="38.0" y="297.0" class="t t-s t-b" text-anchor="middle">8</text>
+<text x="62.0" y="297.0" class="t t-s" text-anchor="start">La computadora ejecuta y avisa solo si se le pregunta</text>
+<rect x="470.0" y="284.0" width="33.3" height="18.0" rx="3" class="c-red"/>
+<rect x="503.3" y="284.0" width="116.7" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="297.0" class="t t-s t-m" text-anchor="start">No en salud: la persona se entera si pregunta</text>
+<circle cx="38.0" cy="327.0" r="12" class="caja"/>
+<text x="38.0" y="331.0" class="t t-s t-b" text-anchor="middle">9</text>
+<text x="62.0" y="331.0" class="t t-s" text-anchor="start">La computadora ejecuta y avisa solo si ella decide</text>
+<rect x="470.0" y="318.0" width="16.7" height="18.0" rx="3" class="c-red"/>
+<rect x="486.7" y="318.0" width="133.3" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="331.0" class="t t-s t-m" text-anchor="start">No en salud: cobrar la mitad sin avisar</text>
+<circle cx="38.0" cy="361.0" r="12" class="caja"/>
+<text x="38.0" y="365.0" class="t t-s t-b" text-anchor="middle">10</text>
+<text x="62.0" y="365.0" class="t t-s" text-anchor="start">La computadora decide y actúa sola, sin contar con la persona</text>
+<rect x="470.0" y="352.0" width="0.0" height="18.0" rx="3" class="c-red"/>
+<rect x="470.0" y="352.0" width="150.0" height="18.0" rx="3" class="c-fis"/>
+<text x="640.0" y="365.0" class="t t-s t-m" text-anchor="start">No en salud: reagendar sin tocar al paciente</text>
+<rect x="470.0" y="388.0" width="12.0" height="10.0" rx="2" class="c-red"/>
+<text x="488.0" y="397.0" class="t t-xs t-m" text-anchor="start">decide la persona</text>
+<rect x="600.0" y="388.0" width="12.0" height="10.0" rx="2" class="c-fis"/>
+<text x="618.0" y="397.0" class="t t-xs t-m" text-anchor="start">decide la computadora</text>
+<text x="30.0" y="397.0" class="t t-xs k-enl" text-anchor="start">Zona recomendada para agendar: 4 a 6 (error de costo medio y reversible).</text>
+</svg></div><figcaption><b>Los diez niveles de Sheridan y Verplank en la app de citas.</b> Cada fila es un nivel, con quién decide (barra azul: la persona; barra ámbar: la computadora) y un ejemplo de la clínica. Los niveles 4, 5 y 6, resaltados, son la zona recomendada para agendar: el error cuesta, pero es reversible y se descubre rápido. Los niveles 8 a 10 no son para salud.</figcaption></figure><div class="prose"><p>Un matiz: la automatización no es una sola cosa. Parasuraman, Sheridan y Wickens (2000) la separaron en cuatro etapas con niveles propios: <b>adquirir información</b> (leer la agenda), <b>analizarla</b> (filtrar horarios por servicio y reglas), <b>seleccionar una decisión</b> (elegir uno) y <b>ejecutar</b> (agendar). El asistente de este capítulo automatiza las tres primeras como sugerencia y deja la cuarta a la persona (nivel 5). Si agendara sola tras avisar «Se agendará en 8 s · Cancelar», sería el nivel 6, porque la persona veta antes de ejecutar; «Deshacer» después de ejecutar es del nivel 7, con reversibilidad.</p><p>¿Cómo se elige el nivel? Con dos preguntas: ¿qué tan caro es el error y qué tan reversible? Agendar es barato de deshacer (se cancela sin cargo hasta 24 h antes): niveles 5 o 6. Cancelar con menos de 24 h cuesta la mitad de la cita: nivel 4 o 5 con confirmación explícita. Reagendar a todos los pacientes de un médico sin preguntar a nadie sería nivel 10 en una decisión sobre la salud de personas: no.</p><p>Subir el nivel tiene un precio humano que viene de la ergonomía. En 1983, Lisanne Bainbridge lo llamó las <b>ironías de la automatización</b> (<i>ironies of automation</i>): cuanto más automático el sistema, menos práctica tiene la persona y más difícil le resulta intervenir justo cuando el sistema falla. La persona sale del circuito (<i>out of the loop</i>), se vuelve complaciente y pierde la destreza. Si Rebeca deja de mirar la agenda porque el asistente siempre acierta, el día que falla no sabrá qué estaba bien. Y Ben Shneiderman (2020) añade que alta automatización y alto control humano no son extremos opuestos: se pueden tener los dos a la vez, que es justo lo que logra «sugerir, aceptar y deshacer».</p></div></section>
+<section><h2>Confianza calibrada: ni ciega ni nula frente a un sistema probabilístico</h2><div class="analogia"><b>Imagínalo así</b><p>Una báscula que siempre marca 70 kg inspira una confianza total y no vale nada. Otra que acierta, pero a la que nadie cree porque una vez marcó mal, también es inútil. Confiar bien es confiar tanto como el aparato lo merece.</p></div><div class="prose"><p>John Lee y Katrina See (2004) definen la <b>confianza</b> (<i>trust</i>) en la automatización como la actitud de que un agente ayudará a lograr una meta cuando hay incertidumbre, y la <b>calibración</b> (<i>calibration</i>) como la correspondencia entre esa confianza y la capacidad real del sistema. Parasuraman y Riley (1997) nombraron cuatro modos de usarla: <b>uso</b> (<i>use</i>) acertado, <b>mal uso</b> (<i>misuse</i>) cuando se confía de más, <b>desuso</b> (<i>disuse</i>) cuando se desprecia lo que sirve y <b>abuso</b> (<i>abuse</i>) cuando quienes diseñan automatizan sin pensar en sus consecuencias para la persona. El mal uso tiene nombre propio: el <b>sesgo de automatización</b> (<i>automation bias</i>), seguir lo que sugiere la máquina aunque haya señales de que está mal. Y el desuso tiene su correlato: tras ver un error, la gente suele desconfiar de un algoritmo más que de una persona que se equivoca igual (Dietvorst y colegas, 2015, <i>algorithm aversion</i>).</p><p>Con sistemas probabilísticos el problema se agrava. Un programa tradicional falla siempre igual; un modelo de lenguaje (<i>language model</i>, programa que predice texto) o un recomendador falla distinto cada vez y lo dice con frases fluidas que suenan seguras (<a href="https://aaramirez.github.io/aplicaciones-con-ia/02-probabilistico-y-determinista.html" target="_blank" rel="noopener">Aplicaciones con IA</a> explica por qué). La fluidez no es evidencia.</p><p>Calibrar no es un acto de fe: es una cuenta. Sea <span class="math">C_{err}</span> lo que cuesta aceptar una sugerencia equivocada y <span class="math">C_{rev}</span> lo que cuesta revisarla. Si el asistente acierta con probabilidad <span class="math">p</span>, aceptar sin revisar cuesta en promedio <span class="math">(1 - p)\,C_{err}</span> por sugerencia y revisar siempre cuesta <span class="math">C_{rev}</span>. Conviene aceptar sin revisar solo cuando <span class="math">(1 - p)\,C_{err} &lt; C_{rev}</span>, es decir, a partir de</p><div class="math-display">p^{*} = 1 - \frac{C_{rev}}{C_{err}}</div><p>Con los costos del laboratorio (revisar 8 s, equivocarse 120 s: la recepción llama y reagenda), <span class="math">p^{*} = 1 - 8/120 = 93{,}3\,\%</span>. Un asistente que acierta el 90 % sigue pidiendo que lo revises, aunque se vea muy bueno.</p></div><figure class="fig fig-comparacion" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="Costo esperado por sugerencia según la precisión del asistente, con el modelo del laboratorio 13-2. Aceptar sin revisar cuesta 120 segundos por la fracción de errores; revisar siempre cuesta 8 segundos, o 3 si el asistente explica por qué. Las dos líneas se cruzan en una precisión de 93,3 por ciento sin explicación y de 97,5 por ciento con explicación. A la izquierda conviene revisar; a la derecha, aceptar. Los cuatro bloques del laboratorio, con 50, 70, 90 y 100 por ciento, quedan a ambos lados." xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<text x="20.0" y="20.0" class="t t-xs t-b t-m" text-anchor="start">CUÁNDO CONVIENE REVISAR Y CUÁNDO ACEPTAR: EL COSTO ESPERADO POR SUGERENCIA</text>
+<line x1="80.0" y1="340.0" x2="600.0" y2="340.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="72.0" y="344.0" class="t t-s t-m" text-anchor="end">0 s</text>
+<line x1="80.0" y1="298.6" x2="600.0" y2="298.6" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="72.0" y="302.6" class="t t-s t-m" text-anchor="end">10 s</text>
+<line x1="80.0" y1="257.1" x2="600.0" y2="257.1" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="72.0" y="261.1" class="t t-s t-m" text-anchor="end">20 s</text>
+<line x1="80.0" y1="215.7" x2="600.0" y2="215.7" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="72.0" y="219.7" class="t t-s t-m" text-anchor="end">30 s</text>
+<line x1="80.0" y1="174.3" x2="600.0" y2="174.3" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="72.0" y="178.3" class="t t-s t-m" text-anchor="end">40 s</text>
+<line x1="80.0" y1="132.9" x2="600.0" y2="132.9" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="72.0" y="136.9" class="t t-s t-m" text-anchor="end">50 s</text>
+<line x1="80.0" y1="91.4" x2="600.0" y2="91.4" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="72.0" y="95.4" class="t t-s t-m" text-anchor="end">60 s</text>
+<line x1="80.0" y1="50.0" x2="600.0" y2="50.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="72.0" y="54.0" class="t t-s t-m" text-anchor="end">70 s</text>
+<text x="80.0" y="358.0" class="t t-s t-m" text-anchor="middle">50 %</text>
+<text x="184.0" y="358.0" class="t t-s t-m" text-anchor="middle">60 %</text>
+<text x="288.0" y="358.0" class="t t-s t-m" text-anchor="middle">70 %</text>
+<text x="392.0" y="358.0" class="t t-s t-m" text-anchor="middle">80 %</text>
+<text x="496.0" y="358.0" class="t t-s t-m" text-anchor="middle">90 %</text>
+<text x="600.0" y="358.0" class="t t-s t-m" text-anchor="middle">100 %</text>
+<text x="340.0" y="380.0" class="t t-s" text-anchor="middle">precisión del asistente (porcentaje de sugerencias correctas)</text>
+<text x="30.0" y="195.0" class="t" text-anchor="middle"></text>
+<rect x="80.0" y="50.0" width="494.0" height="290.0" rx="0" class="c-fis" style="opacity:.10;stroke:none"/>
+<rect x="530.7" y="50.0" width="69.3" height="290.0" rx="0" class="c-enl" style="opacity:.14;stroke:none"/>
+<polyline points="80.0,91.4 132.0,116.3 184.0,141.1 236.0,166.0 288.0,190.9 340.0,215.7 392.0,240.6 444.0,265.4 496.0,290.3 548.0,315.1 600.0,340.0" class="s-warm" fill="none" style="stroke-width:3"/>
+<line x1="80.0" y1="306.9" x2="600.0" y2="306.9" class="s-red" style="stroke-width:3"/>
+<line x1="80.0" y1="327.6" x2="600.0" y2="327.6" class="s-red" style="stroke-width:3;stroke-dasharray:6 4"/>
+<circle cx="530.7" cy="306.9" r="6" class="c-fis"/>
+<circle cx="574.0" cy="327.6" r="6" class="c-fis"/>
+<text x="100.8" y="240.6" class="t t-s k-warm" text-anchor="start">aceptar todo: 120 s × errores</text>
+<text x="100.8" y="298.9" class="t t-s k-red" text-anchor="start">revisar todo: 8 s</text>
+<text x="100.8" y="343.6" class="t t-s k-red" text-anchor="start">revisar con «por qué»: 3 s</text>
+<line x1="80.0" y1="340.0" x2="80.0" y2="346.0" class="ln"/>
+<line x1="288.0" y1="340.0" x2="288.0" y2="346.0" class="ln"/>
+<line x1="496.0" y1="340.0" x2="496.0" y2="346.0" class="ln"/>
+<line x1="600.0" y1="340.0" x2="600.0" y2="346.0" class="ln"/>
+<text x="520.7" y="262.9" class="t t-s t-b" text-anchor="end">93,3 %</text>
+<line x1="522.7" y1="266.9" x2="529.7" y2="298.9" class="ln"/>
+<text x="574.0" y="265.6" class="t t-s t-b" text-anchor="middle">97,5 %</text>
+<line x1="574.0" y1="271.6" x2="574.0" y2="319.6" class="ln"/>
+<text x="163.2" y="74.0" class="t t-b k-fis" text-anchor="start">conviene revisar</text>
+<text x="594.0" y="74.0" class="t t-b k-enl" text-anchor="end">conviene aceptar</text>
+<rect x="630.0" y="50.0" width="310.0" height="290.0" rx="8" class="caja"/>
+<text x="645.0" y="76.0" class="t t-b" text-anchor="start">Cómo leer la figura</text>
+<text x="645.0" y="98.0" class="t t-s" text-anchor="start">El costo de aceptar sin mirar crece con la</text>
+<text x="645.0" y="112.5" class="t t-s" text-anchor="start">fracción de errores: con 90 % de precisión son</text>
+<text x="645.0" y="127.0" class="t t-s" text-anchor="start">12 s por sugerencia; con 70 %, 36 s.</text>
+<text x="645.0" y="147.5" class="t t-s" text-anchor="start">Revisar siempre cuesta lo mismo, 8 s. Las</text>
+<text x="645.0" y="162.0" class="t t-s" text-anchor="start">líneas se cruzan en 93,3 % (1 − 8/120).</text>
+<text x="645.0" y="182.5" class="t t-s" text-anchor="start">Si el asistente explica y la explicación es</text>
+<text x="645.0" y="197.0" class="t t-s" text-anchor="start">fiel, revisar baja a 3 s y el cruce sube a 97,5</text>
+<text x="645.0" y="211.5" class="t t-s" text-anchor="start">%: se revisa más a menudo, porque es más</text>
+<text x="645.0" y="226.0" class="t t-s" text-anchor="start">barato.</text>
+<text x="645.0" y="246.5" class="t t-s t-m" text-anchor="start">Son costos de ejemplo del curso: en otra</text>
+<text x="645.0" y="261.0" class="t t-s t-m" text-anchor="start">clínica, otros números. La forma de la decisión</text>
+<text x="645.0" y="275.5" class="t t-s t-m" text-anchor="start">es la misma.</text>
+</svg></div><figcaption><b>Cuándo conviene revisar y cuándo aceptar.</b> Costo esperado por sugerencia según la precisión del asistente: aceptar todo (línea naranja, baja con la precisión) frente a revisar todo (azul, plana en 8 s, o 3 s si el asistente explica por qué). Se cruzan en 93,3 % (y en 97,5 % con explicación fiel). A la izquierda conviene revisar; a la derecha, aceptar. Los costos son de ejemplo.</figcaption></figure><div class="prose"><p>La cuenta tiene dos palancas para el diseñador. Una es <b>bajar <span class="math">C_{rev}</span></b>: poner el pedido junto a la sugerencia, las horas ocupadas, el horario de la clínica, de modo que comprobar lleve segundos. La otra es <b>mostrar la incertidumbre</b>: si la seguridad que muestra el asistente está <b>calibrada</b> (cuando dice «alta» acierta casi siempre y cuando dice «baja» suele fallar), la persona revisa solo las dudosas. Una seguridad que siempre dice «alta» es peor que ninguna, porque entrena a aceptar. En el laboratorio tú eres el sujeto.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calibrar la confianza: un asistente sugiere horarios con distinta precisión y tú decides cuándo aceptar; mira tu curva de dependencia</h3></div><p class="hint">Empieza con el 70 %, sin seguridad ni explicación, y juega un bloque de 10 sugerencias: acepta o revisa cada una, comprobando el pedido contra la sugerencia. Cuando termina, la gráfica pone un punto: arriba de la diagonal aceptaste más de lo que acierta el asistente (sobreconfianza), abajo, menos (desconfianza). Juega otro bloque con el 50 %, con el 90 % y con el 100 %. Después activa la seguridad calibrada y la explicación fiel y repite el 70 %: en el primer bloque, quien acepta solo las que dicen «alta» gasta unos 12 s, frente a 30 s de revisar todo (80 s sin explicación); a veces una «alta» falla. Cambia a «Siempre alta» y a la explicación engañosa para ver cómo se te cuelan los errores. Si no quieres jugar los bloques, «Usar datos de ejemplo» llena la gráfica con un lector que acepta casi todo.</p><style>
+[id="13-lab-2"] .v13b-par{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){[id="13-lab-2"] .v13b-par{grid-template-columns:minmax(0,1fr)}}
+[id="13-lab-2"] .v13b-tel{border:2px solid var(--ink);border-radius:18px;background:var(--card);overflow:hidden;min-height:360px;display:flex;flex-direction:column;max-width:340px;width:100%;margin:0 auto}
+[id="13-lab-2"] .v13b-bar{background:var(--accent);color:var(--card);font:700 .82rem var(--f-display);padding:9px 12px}
+[id="13-lab-2"] .v13b-cuerpo{padding:10px 12px;display:grid;gap:8px;font:.88rem var(--f-display);align-content:start}
+[id="13-lab-2"] .v13b-peq{font-size:.74rem;color:var(--muted)}
+[id="13-lab-2"] .v13b-pide{font-weight:700}
+[id="13-lab-2"] .v13b-sug{background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:9px 10px;display:grid;gap:5px}
+[id="13-lab-2"] .v13b-sug b{font-size:1.05rem}
+[id="13-lab-2"] .v13b-chip{display:inline-block;font:700 .72rem var(--f-display);padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+[id="13-lab-2"] .v13b-chip.alta{border-color:var(--good);color:var(--good)}
+[id="13-lab-2"] .v13b-chip.media{border-color:var(--c-fis);color:var(--c-fis)}
+[id="13-lab-2"] .v13b-chip.baja{border-color:var(--warm);color:var(--warm)}
+[id="13-lab-2"] .v13b-why{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:.78rem}
+[id="13-lab-2"] .v13b-acc{display:grid;gap:6px}
+[id="13-lab-2"] .v13b-acc button{width:100%;padding:11px 12px;font-size:.92rem}
+[id="13-lab-2"] .v13b-fb{font-size:.78rem;color:var(--muted);min-height:2.6em}
+[id="13-lab-2"] .v13b-cv{width:100%;height:290px;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+[id="13-lab-2"] .v13b-tit{font:600 .82rem var(--f-display);color:var(--muted);margin:0 0 4px}
+</style>
+<div class="opciones">
+  <label>Precisión del asistente en el próximo bloque
+    <select id="v13b-p">
+      <option value="5">50 %: falla 5 de cada 10</option>
+      <option value="7" selected>70 %: falla 3 de cada 10</option>
+      <option value="9">90 %: falla 1 de cada 10</option>
+      <option value="10">100 %: nunca falla</option>
+    </select>
+  </label>
+  <label>Seguridad que muestra
+    <select id="v13b-c">
+      <option value="no" selected>Ninguna</option>
+      <option value="cal">Calibrada (honesta)</option>
+      <option value="alta">Siempre «alta»</option>
+    </select>
+  </label>
+  <label>«Por qué» de la sugerencia
+    <select id="v13b-w">
+      <option value="no" selected>Ninguna</option>
+      <option value="fiel">Fiel: marca lo que falla</option>
+      <option value="eng">Engañosa: todo con ✓</option>
+    </select>
+  </label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="v13b-ini">Empezar un bloque de 10</button>
+  <button type="button" id="v13b-ej">Usar datos de ejemplo</button>
+  <button type="button" id="v13b-bor">Borrar mis datos</button>
+</div>
+<div class="v13b-par">
+  <div class="v13b-tel" role="group" aria-label="Maqueta del teléfono con la sugerencia del asistente">
+    <div class="v13b-bar">Clínica Ejemplo · Pedir cita</div>
+    <div class="v13b-cuerpo" id="v13b-cuerpo"></div>
+  </div>
+  <div>
+    <p class="v13b-tit">Tu curva de dependencia: qué porcentaje de las sugerencias aceptaste, según la precisión del asistente</p>
+    <canvas class="v13b-cv" id="v13b-cv" width="420" height="290" role="img" aria-label="Gráfica de puntos: en el eje horizontal la precisión del asistente de 50 a 100 por ciento y en el vertical el porcentaje de sugerencias que aceptaste, de 0 a 100. La diagonal marca la dependencia ideal: aceptar justo las que están bien."></canvas>
+    <div class="legend" id="v13b-ley"></div>
+  </div>
+</div>
+<div class="readout texto" id="v13b-out" aria-live="polite"></div>
+<p class="hint">Cada sugerencia tiene el pedido, el horario de la clínica y las horas ocupadas: puedes comprobarla tú. Revisar cuesta 8 s (3 s si el asistente explica por qué), aceptar una sugerencia errónea cuesta 120 s (la recepción llama y reagenda) y aceptar una buena no cuesta nada. Con esos costos, conviene aceptar sin revisar solo si el asistente acierta más del 93,3 % de las veces (1 − 8/120). Los errores y su orden salen de una semilla fija: es una simulación, no una cita real.</p></div></section>
+<section><h2>Explicar lo que hizo la IA y dejar corregirlo</h2><div class="analogia"><b>Imagínalo así</b><p>Un taxista que desvía la ruta sin decir nada pone nervioso; el que dice «hay un accidente, voy por la costanera; si prefiere, vuelvo» baja la tensión, aunque el trayecto sea el mismo. Explicar y dejar corregir cambian lo que la persona puede hacer con lo que hizo el sistema.</p></div><div class="prose"><p>Las <b>directrices para la interacción humano-IA</b> (<i>guidelines for human-AI interaction</i>) que Saleema Amershi y su equipo de Microsoft publicaron en 2019, después de revisar décadas de trabajo, incluyen tres que cubren este apartado: aclarar <i>qué tan bien</i> puede hacer lo que hace el sistema, aclarar <i>por qué</i> hizo lo que hizo y permitir <i>corregirlo</i> con poco esfuerzo. Con eso se arma el patrón del rediseño B:</p></div><figure class="fig fig-esquema" id="13-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Dos pantallas de teléfono frente a frente. A la izquierda, la app actual: dice Error 409 en gris pequeño, sin explicar qué pasó ni qué hacer. A la derecha, el rediseño con el asistente: uno, dice qué hizo (te agendé la consulta general el martes 14 a las 9:30); dos, cuánta seguridad tiene (alta); tres, por qué (es el primer horario libre del martes por la mañana y respeta las 2 horas de anticipación); cuatro, cómo cambiarlo o deshacerlo (Cambiar horario y Deshacer, que dura unos segundos)." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="v13d6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20.0" y="20.0" class="t t-xs t-b t-m" text-anchor="start">EXPLICAR LO QUE HIZO EL ASISTENTE Y DEJAR CORREGIRLO</text>
+<rect x="30.0" y="44.0" width="250.0" height="380.0" rx="22" class="caja" style="stroke-width:2"/>
+<rect x="31.0" y="45.0" width="248.0" height="34.0" rx="21" class="caja"/>
+<text x="155.0" y="67.0" class="t t-s t-b" text-anchor="middle">Clínica Ejemplo</text>
+<text x="155.0" y="124.0" class="t t-s t-b t-m" text-anchor="middle">La app actual (A)</text>
+<rect x="46.0" y="144.0" width="218.0" height="120.0" rx="4" class="caja"/>
+<text x="155.0" y="194.0" class="t t-s t-m" text-anchor="middle">Error 409</text>
+<text x="155.0" y="234.0" class="t t-xs t-m" text-anchor="middle">[ OK ]</text>
+<text x="50.0" y="294.0" class="t t-s k-warm" text-anchor="start">No dice qué pasó (el horario ya se</text>
+<text x="50.0" y="308.5" class="t t-s k-warm" text-anchor="start">tomó), ni qué hacer, ni deja elegir</text>
+<text x="50.0" y="323.0" class="t t-s k-warm" text-anchor="start">otro. El problema 7 de la app</text>
+<text x="50.0" y="337.5" class="t t-s k-warm" text-anchor="start">actual.</text>
+<rect x="660.0" y="44.0" width="270.0" height="410.0" rx="22" class="caja" style="stroke-width:2"/>
+<rect x="661.0" y="45.0" width="268.0" height="34.0" rx="21" class="c-red"/>
+<text x="795.0" y="67.0" class="t t-s t-b" text-anchor="middle">Clínica Ejemplo</text>
+<text x="795.0" y="100.0" class="t t-s t-b k-red" text-anchor="middle">El rediseño con asistente (B)</text>
+<rect x="674.0" y="112.0" width="242.0" height="116.0" rx="10" class="c-red"/>
+<text x="686.0" y="134.0" class="t t-s" text-anchor="start">Te agendé la consulta general</text>
+<text x="686.0" y="160.0" class="t t-b" text-anchor="start">martes 14 · 09:30 a 10:00</text>
+<rect x="686.0" y="172.0" width="130.0" height="20.0" rx="10" class="c-enl"/>
+<text x="751.0" y="186.0" class="t t-xs k-enl" text-anchor="middle">Seguridad: alta</text>
+<text x="686.0" y="214.0" class="t t-s k-red" text-anchor="start">¿Por qué este horario? ▾</text>
+<rect x="674.0" y="236.0" width="242.0" height="74.0" rx="8" class="caja"/>
+<text x="684.0" y="256.0" class="t t-s" text-anchor="start">Es el primer horario libre del martes</text>
+<text x="684.0" y="270.5" class="t t-s" text-anchor="start">por la mañana y respeta las 2 horas</text>
+<text x="684.0" y="285.0" class="t t-s" text-anchor="start">de anticipación.</text>
+<rect x="674.0" y="326.0" width="118.0" height="36.0" rx="8" class="caja"/>
+<text x="733.0" y="349.0" class="t t-s t-b" text-anchor="middle">Cambiar horario</text>
+<rect x="804.0" y="326.0" width="112.0" height="36.0" rx="8" class="c-fis"/>
+<text x="860.0" y="349.0" class="t t-s t-b" text-anchor="middle">Deshacer (8 s)</text>
+<text x="678.0" y="390.0" class="t t-xs t-m" text-anchor="start">La corrección cuesta un toque, no volver</text>
+<text x="678.0" y="403.0" class="t t-xs t-m" text-anchor="start">a empezar.</text>
+<circle cx="654.0" cy="126.0" r="11" class="c-fis"/>
+<text x="654.0" y="130.0" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="838.0" cy="182.0" r="11" class="c-fis"/>
+<text x="838.0" y="186.0" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="928.0" cy="212.0" r="11" class="c-fis"/>
+<text x="928.0" y="216.0" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="926.0" cy="344.0" r="11" class="c-fis"/>
+<text x="926.0" y="348.0" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="320.0" cy="74.0" r="11" class="c-fis"/>
+<text x="320.0" y="78.0" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="342.0" y="78.0" class="t t-b" text-anchor="start">Qué hizo</text>
+<text x="342.0" y="98.0" class="t t-s" text-anchor="start">Dice la acción con el resultado: día, hora y</text>
+<text x="342.0" y="112.5" class="t t-s" text-anchor="start">servicio, en palabras.</text>
+<circle cx="320.0" cy="155.0" r="11" class="c-fis"/>
+<text x="320.0" y="159.0" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="342.0" y="159.0" class="t t-b" text-anchor="start">Cuánto sabe</text>
+<text x="342.0" y="179.0" class="t t-s" text-anchor="start">Muestra su incertidumbre: «alta», «media» o</text>
+<text x="342.0" y="193.5" class="t t-s" text-anchor="start">«baja»; no un 87 % sin contexto.</text>
+<circle cx="320.0" cy="236.0" r="11" class="c-fis"/>
+<text x="320.0" y="240.0" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="342.0" y="240.0" class="t t-b" text-anchor="start">Por qué</text>
+<text x="342.0" y="260.0" class="t t-s" text-anchor="start">Una frase que la persona puede comprobar; si no</text>
+<text x="342.0" y="274.5" class="t t-s" text-anchor="start">es fiel, hace más daño que bien.</text>
+<circle cx="320.0" cy="317.0" r="11" class="c-fis"/>
+<text x="320.0" y="321.0" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="342.0" y="321.0" class="t t-b" text-anchor="start">Cómo corregirlo</text>
+<text x="342.0" y="341.0" class="t t-s" text-anchor="start">Cambiar solo el horario y deshacer unos</text>
+<text x="342.0" y="355.5" class="t t-s" text-anchor="start">segundos, sin repetir los datos.</text>
+<text x="480.0" y="440.0" class="t" text-anchor="middle"></text>
+</svg></div><figcaption><b>Explicar y dejar corregir.</b> A la izquierda, la app actual (A): «Error 409» en gris, sin decir qué pasó (problema 7). A la derecha, el rediseño con asistente (B): ① dice qué hizo, ② cuánta seguridad tiene, ③ por qué, y ④ cómo cambiar el horario o deshacer durante unos segundos. Las cuatro notas del centro dicen cómo hacerlo.</figcaption></figure><div class="prose"><p><b>Qué hizo.</b> En palabras de la persona y con el resultado completo: «Te agendé la consulta general el martes 14, de 9:30 a 10:00». No «Transacción exitosa». Y si falla, qué pasó y qué sigue: no «Error 409», sino «Ese horario se acaba de tomar; tengo a las 9:00 y a las 10:00».</p><p><b>Por qué.</b> Una explicación sirve si la persona la puede <i>comprobar</i>: «Es el primer horario libre del martes por la mañana y respeta las 2 horas de anticipación». En las IA generativas hay un peligro: la explicación que el modelo escribe puede ser una racionalización que no refleja cómo llegó a la respuesta (Turpin y colegas, 2023). Lo seguro es explicar con hechos que el sistema verificó por reglas (día, franja, hora libre). Y hay que probarla: Bansal y colegas (2021) encontraron que las explicaciones de una IA subieron cuánto la gente aceptaba sus recomendaciones, estuvieran bien o mal. En el laboratorio, la «explicación engañosa» (todo con ✓) hace lo mismo.</p><p><b>Cómo corregirlo.</b> Que la corrección cueste menos que el error: «Cambiar horario» en un toque, sin volver a escribir el servicio ni el día; «Deshacer» durante unos segundos (el de B); y por voz, «no, el miércoles» que corrige solo el día. Que cada corrección sirva de señal para mejorar, sin pedir que la persona la repita. Y que la explicación no abrume: se muestra bajo «¿Por qué este horario?», solo si se pide (<b>divulgación progresiva</b>, <i>progressive disclosure</i>).</p></div></section>
+<section><h2>Evaluar interfaces con IA: tareas, errores del modelo y del humano</h2><div class="prose"><p>Evaluar un asistente son dos evaluaciones. La primera mide el <b>modelo solo</b>: sobre un conjunto de frases de prueba, qué fracción de intenciones entiende, qué WER tiene y en qué tipo de error falla (el día equivocado pesa más que una hora corrida 30 minutos). La segunda mide al <b>equipo persona más modelo</b>: qué aceptan y qué corrigen las personas, cuánto tardan, cuánto confían. Una no reemplaza a la otra: el mejor modelo con una persona que acepta todo da lo mismo que el modelo solo.</p><p>Un buen modelo no sirve a todos por igual. Koenecke y colegas (2020) midieron en cinco sistemas comerciales una tasa de error de palabras casi el doble para hablantes negros que para blancos. Un conjunto de prueba con solo voces jóvenes y sin ruido oculta el problema que más afecta a don Aurelio, a quien tiene otro acento o a quien habla con pausas largas. Hay que probar por grupos y con las voces de quienes usarán la app, con frases y datos inventados, nunca con grabaciones de salud reales.</p><p>Para la segunda evaluación se reutiliza lo del <a href="09-pruebas-de-usabilidad.html">capítulo 9</a>: las tareas T1, T2 y T3 con un asistente, el éxito, el tiempo y el SUS (<i>System Usability Scale</i>, escala de usabilidad del sistema). Se agregan medidas propias de la IA: turnos hasta completar, tasa de pase a una persona y, sobre todo, una <b>matriz persona por modelo</b> con cuatro resultados posibles.</p></div><figure class="fig fig-esquema" id="13-diagrama-7"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="Matriz de resultados de cien sugerencias de un asistente que acierta el 80 por ciento, con una persona que acepta casi todo. Modelo correcto y persona acepta: 72, acierto aceptado. Modelo correcto y persona revisa: 8, revisión que no hacía falta. Modelo con error y persona acepta: 12, el peor caso. Modelo con error y persona revisa: 8, error atrapado. El costo promedio del equipo es 15,7 segundos por sugerencia, frente a 24,0 de aceptar todo y 8,0 de revisar todo." xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<text x="20.0" y="20.0" class="t t-xs t-b t-m" text-anchor="start">EVALUAR AL EQUIPO PERSONA + MODELO: CUATRO RESULTADOS POSIBLES (100 SUGERENCIAS)</text>
+<text x="330.0" y="62.0" class="t t-s t-b t-m" text-anchor="middle">La persona…</text>
+<text x="230.0" y="88.0" class="t t-s t-b" text-anchor="middle">acepta</text>
+<text x="430.0" y="88.0" class="t t-s t-b" text-anchor="middle">revisa</text>
+<text x="30.0" y="88.0" class="t t-s t-b t-m" text-anchor="start">El modelo…</text>
+<text x="118.0" y="159.0" class="t t-s t-b" text-anchor="end">acertó</text>
+<text x="118.0" y="269.0" class="t t-s t-b" text-anchor="end">se equivocó</text>
+<rect x="133.0" y="103.0" width="194.0" height="104.0" rx="10" class="c-enl"/>
+<text x="230.0" y="144.0" class="t t-b" text-anchor="middle" style="font-size:26px">72</text>
+<text x="230.0" y="168.0" class="t t-s t-b" text-anchor="middle">Acierto aceptado</text>
+<text x="230.0" y="186.0" class="t t-s t-m" text-anchor="middle">lo ideal: costo 0</text>
+<rect x="333.0" y="103.0" width="194.0" height="104.0" rx="10" class="c-fis"/>
+<text x="430.0" y="144.0" class="t t-b" text-anchor="middle" style="font-size:26px">8</text>
+<text x="430.0" y="168.0" class="t t-s t-b" text-anchor="middle">Revisión inútil</text>
+<text x="430.0" y="186.0" class="t t-s t-m" text-anchor="middle">pagó 8 s sin necesidad</text>
+<rect x="133.0" y="213.0" width="194.0" height="104.0" rx="10" class="c-apl"/>
+<text x="230.0" y="254.0" class="t t-b" text-anchor="middle" style="font-size:26px">12</text>
+<text x="230.0" y="278.0" class="t t-s t-b" text-anchor="middle">Error aceptado</text>
+<text x="230.0" y="296.0" class="t t-s t-m" text-anchor="middle">el peor: 120 s y una cita mal</text>
+<rect x="333.0" y="213.0" width="194.0" height="104.0" rx="10" class="c-red"/>
+<text x="430.0" y="254.0" class="t t-b" text-anchor="middle" style="font-size:26px">8</text>
+<text x="430.0" y="278.0" class="t t-s t-b" text-anchor="middle">Error atrapado</text>
+<text x="430.0" y="296.0" class="t t-s t-m" text-anchor="middle">la revisión valió: 8 s</text>
+<text x="570.0" y="62.0" class="t t-s t-b t-m" text-anchor="start">Costo medio por sugerencia (segundos)</text>
+<text x="570.0" y="94.0" class="t t-s" text-anchor="start">Aceptar todo</text>
+<rect x="570.0" y="102.0" width="336.0" height="20.0" rx="4" class="c-apl"/>
+<text x="914.0" y="117.0" class="t t-s t-b" text-anchor="start">24,0 s</text>
+<text x="570.0" y="150.0" class="t t-s" text-anchor="start">El equipo de la figura</text>
+<rect x="570.0" y="158.0" width="219.5" height="20.0" rx="4" class="c-fis"/>
+<text x="797.5" y="173.0" class="t t-s t-b" text-anchor="start">15,7 s</text>
+<text x="570.0" y="206.0" class="t t-s" text-anchor="start">Revisar todo</text>
+<rect x="570.0" y="214.0" width="112.0" height="20.0" rx="4" class="c-red"/>
+<text x="690.0" y="229.0" class="t t-s t-b" text-anchor="start">8,0 s</text>
+<text x="570.0" y="264.0" class="t t-s" text-anchor="start">De las 100 sugerencias terminan bien 88: la persona corrigió</text>
+<text x="570.0" y="278.5" class="t t-s" text-anchor="start">8 errores y dejó pasar 12.</text>
+<text x="570.0" y="299.0" class="t t-s" text-anchor="start">Con una precisión de 80 % (por debajo de 93,3 %), revisar</text>
+<text x="570.0" y="313.5" class="t t-s" text-anchor="start">todo habría costado menos que el equipo: la persona no está</text>
+<text x="570.0" y="328.0" class="t t-s" text-anchor="start">usando la información del asistente.</text>
+<rect x="30.0" y="340.0" width="900.0" height="80.0" rx="10" class="caja"/>
+<text x="480.0" y="364.0" class="t t-s t-b" text-anchor="middle">Se mide en dos capas: el modelo solo (precisión, errores por tipo) y el equipo (qué aceptan y qué corrigen las personas, cuánto tardan).</text>
+<text x="480.0" y="384.0" class="t t-s" text-anchor="middle">Un modelo bueno con una persona que acepta todo da el mismo resultado que el modelo solo; la persona suma valor</text>
+<text x="480.0" y="402.0" class="t t-s" text-anchor="middle">solo cuando atrapa los errores sin revisar lo que estaba bien.</text>
+</svg></div><figcaption><b>El equipo persona más modelo, en cuatro resultados.</b> De 100 sugerencias de un asistente que acierta el 80 %, la persona del ejemplo acepta casi todo: 72 aciertos aceptados, 8 revisiones que no hacían falta, 12 errores aceptados (el peor caso) y 8 errores atrapados. A la derecha, el costo medio por sugerencia: aceptar todo 24 s, el equipo 15,7 s, revisar todo 8 s.</figcaption></figure><div class="prose"><p>Mirar solo uno de los cuatro engaña. El error aceptado es el que más cuesta y el menos visible en un informe de «precisión»; la revisión inútil es el costo escondido de la desconfianza. Con los números de la figura terminan bien 88 de 100 citas (80 con el asistente solo), pero cada sugerencia cuesta 15,7 s cuando, con una precisión de 80 %, bastaba revisar todas a 8 s: la persona no usa lo que el asistente sabe de sus fallos. Es un resultado frecuente: una revisión de más de cien estudios (Vaccaro, Almaatouq y Malone, 2024) encontró que, en promedio, las combinaciones de personas e IA rindieron menos que lo mejor de cada una por separado, sobre todo al decidir entre opciones.</p><p>Dos técnicas ayudan en una prueba: <b>sembrar errores</b> con una tasa conocida, para medir la dependencia sin esperar a que el modelo falle solo (es el laboratorio 13-2), y <b>repetir</b> cada tarea, porque un modelo probabilístico no responde siempre igual, con los métodos del <a href="10-experimentos-controlados.html">capítulo 10</a>. Evaluar el modelo en sí (conjuntos de prueba, métricas, jueces) está en <a href="https://aaramirez.github.io/aplicaciones-con-ia/16-evaluar.html" target="_blank" rel="noopener">Aplicaciones con IA</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Arma la matriz persona por modelo con los números de un bloque</h3></div><p>Vas a guardar un programa de Python de unas veinte líneas en <code>equipo.py</code>. Con los cuatro números de un bloque tuyo del laboratorio 13-2 (aceptadas buenas y malas, revisadas buenas y malas), calcula qué tan bueno es el equipo y compáralo con aceptar todo y con revisar todo. Solo usa la biblioteca estándar.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># equipo.py: la matriz persona x modelo con los números de un bloque</span>
+<span class="ln">aceptadas_buenas, revisadas_buenas = 14, 2</span>
+<span class="ln">aceptadas_malas, revisadas_malas = 3, 1</span>
+<span class="ln">C_ERR, C_REV = 120, 8</span>
+<span class="ln"></span>
+<span class="ln">n = aceptadas_buenas + revisadas_buenas + aceptadas_malas + revisadas_malas</span>
+<span class="ln">buenas = aceptadas_buenas + revisadas_buenas</span>
+<span class="ln">precision = buenas / n</span>
+<span class="ln">terminan_bien = aceptadas_buenas + revisadas_buenas + revisadas_malas</span>
+<span class="ln">costo_equipo = (aceptadas_malas * C_ERR + (revisadas_buenas + revisadas_malas) * C_REV) / n</span>
+<span class="ln">costo_aceptar_todo = (n - buenas) * C_ERR / n</span>
+<span class="ln">costo_revisar_todo = C_REV</span>
+<span class="ln">umbral = 1 - C_REV / C_ERR</span>
+<span class="ln"></span>
+<span class="ln">print(f"precisión del asistente: {precision:.1%}")</span>
+<span class="ln">print(f"terminan bien: {terminan_bien} de {n} ({terminan_bien / n:.1%}); el asistente solo: {buenas} de {n}")</span>
+<span class="ln">print(f"costo por sugerencia: equipo {costo_equipo:.2f} s, aceptar todo {costo_aceptar_todo:.2f} s, revisar todo {costo_revisar_todo:.2f} s")</span>
+<span class="ln">print(f"conviene aceptar sin revisar desde {umbral:.1%} de precisión")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python equipo.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 equipo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ejecútalo tal cual, con los números de ejemplo.</span></li><li><span>Cambia las cuatro cifras por las de tu último bloque y vuelve a ejecutar. El resumen del laboratorio dice cuántas aceptaste, cuántas de ellas tenían un error, cuántas revisaste y cuántas de esas estaban bien; el resto sale de restar.</span></li><li><span>Sube <code>C_ERR</code> a 300 y baja <code>C_REV</code> a 3, y observa cómo se mueve el umbral.</span></li></ol><p><b>Qué observar:</b> con los números de ejemplo el asistente acierta el 80 %, terminan bien 17 de 20 (85 %) y el equipo cuesta 19,20 s por sugerencia, contra 24,00 de aceptar todo y 8,00 de revisar todo; el umbral es 93,3 %. Con tus datos, mira si tu equipo costó menos que revisar todo: si no, estás gastando más de lo que ahorras. Las cifras son aritmética exacta y salen iguales en cualquier sistema.</p></div></section>
+<section><h2>Construir la interfaz conversacional está en Aplicaciones con IA</h2><div class="prose"><p>Este curso dice <b>cómo debe comportarse</b> una interfaz con voz o IA para que las personas la usen bien: turnos, reparación, nivel de automatización, confianza, explicación y evaluación. Cómo se <b>construye</b> (canales, sesiones, transcripción y síntesis de voz con poca latencia, memoria, herramientas) es de otro curso: <a href="https://aaramirez.github.io/aplicaciones-con-ia/06-interfaces-conversacionales.html" target="_blank" rel="noopener">Aplicaciones con IA, capítulo 6, «Interfaces conversacionales»</a>, que recorre las cuatro etapas de la interfaz, de la <b>experiencia de usuario</b> (<i>user experience</i>, UX) de siempre a la <b>experiencia agéntica</b> (<i>agentic experience</i>, AX), en la que la persona delega objetivos y el sistema actúa. En esa escalera, lo que acabas de ver en este capítulo es lo que decide, en cada etapa, cuánto control conserva la persona.</p><h3>Volver a la app de citas: el cierre del curso</h3><p>El curso empezó con una queja: alguien no encuentra «Cancelar», otro agenda el día equivocado, una tercera abandona el registro. De 1.000 personas que abren «Agendar» en la app actual (A), 380 terminan con una cita (38 %) y el mayor abandono, 36 %, está en el registro de 12 campos. El rediseño (B) y sus dos funciones nuevas cierran ese ciclo con lo que aportó cada capítulo:</p><ul><li>Entender a quien pide la cita, y no a quien uno imagina (<a href="01-que-es-ihc.html">capítulo 1</a> y <a href="05-investigacion-con-usuarios.html">capítulo 5</a>): Paola, don Aurelio y Rebeca nacen de ahí (<a href="06-del-problema-al-prototipo.html">capítulo 6</a>).</li><li>Ver, recordar y apuntar (<a href="02-percepcion.html">capítulo 2</a> y <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>): «Cancelar» pasa de 0,805 s a 0,407 s según Fitts, tres tarjetas en lugar de 12 opciones bajan de 0,755 s a 0,500 s según Hick-Hyman, y agendar baja de 24,75 s a 10,55 s según el KLM (<i>Keystroke-Level Model</i>, modelo a nivel de pulsaciones).</li><li>Decidir con evidencia (<a href="08-evaluacion-por-inspeccion.html">capítulo 8</a>, <a href="09-pruebas-de-usabilidad.html">capítulo 9</a> y <a href="10-experimentos-controlados.html">capítulo 10</a>): el SUS medio sube de 52,5 en A a 81,5 en B, y la cuadrícula del calendario gana a la lista con <span class="math">t(38) = 2{,}668</span>.</li><li>Que sirva a todos (<a href="12-accesibilidad-como-diseno.html">capítulo 12</a>) y que, cuando entra una IA, la persona siga al mando: este capítulo.</li></ul><p>El ciclo de la norma ISO (<i>International Organization for Standardization</i>) 9241-210 (<a href="01-que-es-ihc.html">capítulo 1</a>) no termina: B también se observa, se mide y se vuelve a diseñar.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Los menús telefónicos de reconocimiento de voz (<i>IVR</i>, <i>interactive voice response</i>) son el ejemplo más antiguo de árbol de diálogo con reparación escalonada; los asistentes de teléfono y de bocinas (Siri, Alexa, Asistente de Google) hacen lo mismo con iniciativa mixta; y los asistentes de chat con modelos de lenguaje cambiaron la entrada, no los problemas de este capítulo. En la web, la <b>Web Speech API</b> (<i>Application Programming Interface</i>, la forma en que un programa pide servicios a otro) permite síntesis de voz en el navegador y, en varios navegadores, su reconocimiento se hace en un servidor del fabricante: conviene saberlo antes de usarla con datos de salud. Las directrices de Amershi y la guía <b>People + AI</b> de Google (<i>PAIR</i>, <i>People + AI Research</i>) son listas de verificación públicas.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una interfaz de voz o con IA quita lo que la pantalla daba gratis (lo que se puede hacer, el estado, un lugar donde volver a mirar) y agrega un sistema que se equivoca con seguridad. Por eso se diseña como una conversación que coopera: turnos cortos, una sola pregunta, reparación por escalones y una salida siempre abierta. El nivel de automatización se elige por lo que cuesta equivocarse y por lo fácil que es deshacer, y la confianza se calibra con una cuenta: se acepta sin revisar solo cuando la precisión supera <span class="math">1 - C_{rev}/C_{err}</span>. Para que la persona pueda calibrar, el sistema le dice qué hizo, qué tan seguro está y por qué, y le deja corregir en un toque. Y se evalúa al equipo, no solo al modelo. Un sistema que se equivoca debe mostrar su incertidumbre y dejar que la persona corrija.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>En una interfaz de voz se leen seis horarios de 2 s cada uno. Cuando empieza el sexto, ¿hace cuánto terminó el primero?</summary><p>Hace 8 s: el primero ocupa de 0 a 2 s y el sexto empieza en el segundo 10.</p></details><details><summary>Un asistente dice «¡Listo, agendada!» antes de que el sistema confirme. ¿Qué máxima de Grice rompe y qué problema de la app actual se le parece?</summary><p>Calidad: afirma lo que no sabe. Se parece al problema 4 (tras «Confirmar» no hay mensaje).</p></details><details><summary>Con ruido de 0,20 por paso y errores independientes, ¿qué fracción de las conversaciones de cuatro pasos sale bien sin reparación, y con hasta tres intentos por paso?</summary><p>Sin reparación, <span class="math">0{,}8^4 = 41{,}0\,\%</span>. Con tres intentos, <span class="math">(1 - 0{,}2^3)^4 = 0{,}992^4 = 96{,}8\,\%</span>.</p></details><details><summary>El asistente avisa «Se agendará en 8 s · Cancelar» y agenda si nadie cancela. ¿Qué nivel de Sheridan y Verplank es y por qué es razonable para agendar?</summary><p>El nivel 6: ejecuta si la persona no la veta a tiempo, antes de ejecutar. («Deshacer» después de ejecutar sería el 7, con reversibilidad.) Es razonable porque agendar es reversible y el error se descubre rápido.</p></details><details><summary>Revisar una sugerencia cuesta 8 s y aceptar una equivocada, 120 s. ¿Desde qué precisión conviene aceptar sin revisar, y cómo cambia si una explicación fiel baja la revisión a 3 s?</summary><p><span class="math">p^{*} = 1 - 8/120 = 93{,}3\,\%</span>; con 3 s, <span class="math">1 - 3/120 = 97{,}5\,\%</span>.</p></details><details><summary>Un asistente acierta 80 de 100 sugerencias. La persona acepta 72 de las 80 buenas y 12 de las 20 malas. ¿Cuántas citas terminan bien y cuánto cuesta por sugerencia (8 s revisar, 120 s error)?</summary><p>Terminan bien <span class="math">72 + 8 + 8 = 88</span>. Cuesta <span class="math">(12 \times 120 + 16 \times 8)/100 = 15{,}68</span> s, más que revisar todo (8 s) y menos que aceptar todo (24 s).</p></details><details><summary>¿Por qué una explicación de la IA puede empeorar la decisión de la persona?</summary><p>Porque sube la aceptación estén bien o mal las recomendaciones (Bansal y colegas, 2021), y si es una racionalización parece evidencia y no lo es.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo funciona por dentro un reconocedor de voz moderno y por qué se equivoca más con nombres propios y con números?<small>Pista: busca «automatic speech recognition acoustic model language model end-to-end».</small></li><li>¿Qué es un diagrama de confiabilidad (<i>reliability diagram</i>) y el error de calibración esperado de un clasificador, y cómo se usaría para comprobar si el «seguridad: alta» del asistente está calibrado?<small>Pista: busca «reliability diagram expected calibration error».</small></li><li>¿Por qué el hueco medio entre turnos es tan corto si pensar una respuesta lleva más tiempo?<small>Pista: busca «turn-taking response planning during listening».</small></li><li>¿Cómo se prepara una prueba de mago de Oz para un diálogo por voz y qué debe decirse a los participantes al terminar?<small>Pista: busca «Wizard of Oz prototyping voice user interface».</small></li><li>¿Qué técnicas existen para explicar cómo decidió un modelo, como la atribución de características?<small>Pista: busca «explainable AI post-hoc explanations faithfulness».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://arxiv.org/abs/2002.04087" target="_blank" rel="noopener">Ben Shneiderman, «Human-Centered Artificial Intelligence: Reliable, Safe &amp; Trustworthy» (2020) <small>alta automatización y alto control humano, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/2006.14779" target="_blank" rel="noopener">Bansal y colegas, «Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance» (2021) <small>explicaciones que suben la aceptación, en inglés</small></a><a class="vid" href="https://www.nature.com/articles/s41562-024-02024-1" target="_blank" rel="noopener">Vaccaro, Almaatouq y Malone, «When combinations of humans and AI are useful» (2024) <small>el metaanálisis, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/2305.04388" target="_blank" rel="noopener">Turpin y colegas, «Language Models Don't Always Say What They Think» (2023) <small>explicaciones que no reflejan cómo decidió el modelo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="13-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#v13a-' + id); };
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  /*SIM*/
+  var PASOS = ['servicio', 'dia', 'franja', 'hora'];
+  var NOMBRE = { servicio: 'el servicio', dia: 'el día', franja: 'la franja', hora: 'la hora' };
+  var MULT = { servicio: 0.8, dia: 1.3, franja: 0.6, hora: 1.5 };
+  var VALORES = {
+    servicio: ['consulta general', 'control', 'vacunación'],
+    dia: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes'],
+    franja: ['mañana', 'tarde'],
+    hora: ['las 9:00', 'las 9:30', 'las 10:00']
+  };
+  var VERDAD = { servicio: 0, dia: 1, franja: 0, hora: 1 };
+  var PREG = {
+    servicio: '¿Qué servicio necesita: consulta general, control o vacunación?',
+    dia: '¿Para qué día?',
+    franja: '¿En la mañana o en la tarde?',
+    hora: 'Tengo a las 9:00, 9:30 y 10:00. ¿Cuál prefiere?'
+  };
+  var EJEMPLO = {
+    servicio: 'Perdón. Puede decir, por ejemplo, «consulta general».',
+    dia: 'Perdón. Puede decir, por ejemplo, «el martes».',
+    franja: 'Perdón. Puede decir, por ejemplo, «en la mañana».',
+    hora: 'Perdón. Puede decir, por ejemplo, «a las nueve y media».'
+  };
+  var CERRADA = {
+    servicio: 'Elija una: consulta general, control o vacunación.',
+    dia: 'Elija una: lunes, martes, miércoles, jueves o viernes.',
+    franja: 'Elija una: mañana o tarde.',
+    hora: 'Elija una: nueve, nueve y media o diez.'
+  };
+  var DICHO = { servicio: 'consulta general', dia: 'el martes', franja: 'en la mañana', hora: 'a las nueve y media' };
+
+  // Un intento de reconocimiento. abierto = false: el sistema ofreció opciones y la tarea es más fácil.
+  function intento(paso, e, abierto, rnd) {
+    var ee = Math.min(0.95, e * MULT[paso] * (abierto ? 1 : 0.5));
+    var r = rnd(), n = VALORES[paso].length;
+    if (r >= ee) return { t: 'ok', v: VERDAD[paso] };
+    if (r < ee * 0.4) return { t: 'sust', v: (VERDAD[paso] + 1 + Math.floor(rnd() * (n - 1))) % n };
+    return { t: 'nada' };
+  }
+
+  // Una conversación completa. est: 0 a 3. Devuelve { res, turnos, fallos } y, si se pide, el registro.
+  function conversacion(est, e, salida, rnd, log) {
+    var turnos = 0, fallos = { servicio: 0, dia: 0, franja: 0, hora: 0 }, val = {};
+    var limite = salida ? 'persona' : 'cuelga';
+    function di(quien, txt, cls, nota) { if (log) log.push({ q: quien, t: txt, c: cls || '', n: nota || '' }); }
+    function pregunta(paso, k) {
+      turnos++;
+      di('a', k === 0 ? PREG[paso] : k === 1 ? EJEMPLO[paso] : CERRADA[paso]);
+    }
+    function oye(paso, r) {
+      if (r.t === 'ok') di('u', DICHO[paso]);
+      else if (r.t === 'sust') { fallos[paso]++; di('u', DICHO[paso], 'mal', 'oyó «' + VALORES[paso][r.v] + '»'); }
+      else { fallos[paso]++; di('u', DICHO[paso], 'mal', 'no se entendió'); }
+    }
+    function salir() {
+      if (salida) { turnos++; di('a', 'Lo paso con una persona de recepción.'); } else { di('u', '(cuelga)', 'mal'); }
+      return limite;
+    }
+    function resultado() { return PASOS.every(function (p) { return val[p] === VERDAD[p]; }) ? 'ok' : 'mal'; }
+    function cierre(res) {
+      di('f', res === 'ok' ? 'Cita correcta.' : res === 'mal' ? 'Quedó una cita equivocada y nadie lo notó.' : res === 'persona' ? 'Termina con una persona.' : 'La persona colgó.', res === 'ok' ? '' : 'mal');
+      return { res: res, turnos: turnos, fallos: fallos };
+    }
+    var i, k, r, paso, ok;
+    if (est === 0) {
+      var reinicios = 0, vuelta;
+      while (true) {
+        vuelta = true;
+        for (i = 0; i < PASOS.length; i++) {
+          paso = PASOS[i]; pregunta(paso, 0); r = intento(paso, e, true, rnd); oye(paso, r);
+          if (r.t === 'nada') {
+            reinicios++; turnos++; di('a', 'No entendí. Empecemos de nuevo.');
+            if (reinicios > 2) return cierre(salir());
+            vuelta = false; break;
+          }
+          val[paso] = r.v;
+        }
+        if (vuelta) break;
+      }
+      turnos++; di('a', 'Listo, su cita quedó agendada.');
+      return cierre(resultado());
+    }
+    for (i = 0; i < PASOS.length; i++) {
+      paso = PASOS[i]; ok = false;
+      for (k = 0; k < 3 && !ok; k++) {
+        var abierto = !(est >= 2 && k === 2);
+        var ke = est === 1 ? 0 : k;
+        pregunta(paso, est === 1 ? 0 : ke);
+        r = intento(paso, e, abierto, rnd); oye(paso, r);
+        if (r.t === 'nada') continue;
+        if (est === 3) {
+          turnos++;
+          var mal = r.v !== VERDAD[paso];
+          di('a', '¿Dijo «' + VALORES[paso][r.v] + '»?');
+          if (rnd() < e * 0.25) { turnos++; di('a', 'Perdón, ¿lo repite? ¿Sí o no?'); }
+          if (mal && rnd() < 0.97) { di('u', 'no', 'mal'); continue; }
+          di('u', 'sí');
+        }
+        val[paso] = r.v; ok = true;
+      }
+      if (!ok) return cierre(salir());
+    }
+    if (est === 2) {
+      var ronda = 0;
+      while (true) {
+        turnos++; di('a', 'Entonces: ' + VALORES.servicio[val.servicio] + ', ' + (val.dia === 1 ? 'el martes' : 'el ' + VALORES.dia[val.dia]) + ' en la ' + VALORES.franja[val.franja] + ', ' + VALORES.hora[val.hora] + '. ¿Es correcto?');
+        if (rnd() < e * 0.25) { turnos++; di('a', 'Perdón, ¿lo repite? ¿Sí o no?'); }
+        var malos = PASOS.filter(function (p) { return val[p] !== VERDAD[p]; });
+        if (!malos.length) { di('u', 'sí'); break; }
+        if (rnd() >= 0.9) { di('u', 'sí', 'mal', 'no notó el error'); break; }
+        di('u', 'no, el ' + NOMBRE[malos[0]].replace(/^el |^la /, ''));
+        ronda++;
+        if (ronda > 2) return cierre(salir());
+        malos.forEach(function (p) {
+          turnos++; di('a', 'Corrijamos ' + NOMBRE[p] + '. ' + CERRADA[p]);
+          var rr = intento(p, e, false, rnd); oye(p, rr);
+          if (rr.t !== 'nada') val[p] = rr.v;
+        });
+      }
+    }
+    turnos++; di('a', 'Listo, su cita quedó agendada.');
+    return cierre(resultado());
+  }
+
+  function simular(est, e, salida, n) {
+    var c = { ok: 0, mal: 0, persona: 0, cuelga: 0 }, tt = 0, f = { servicio: 0, dia: 0, franja: 0, hora: 0 };
+    for (var i = 0; i < n; i++) {
+      var r = conversacion(est, e, salida, mulberry32(1000 + i), null);
+      c[r.res]++; tt += r.turnos;
+      PASOS.forEach(function (p) { f[p] += r.fallos[p]; });
+    }
+    return { ok: c.ok / n, mal: c.mal / n, persona: c.persona / n, cuelga: c.cuelga / n, turnos: tt / n, fallos: f, n: n };
+  }
+  /*FIN*/
+
+  var NOMBRES = ['Sin reparación', 'Repetir', 'Reformular y resumir', 'Confirmar cada dato'];
+  var COLORES = ['--warm', '--c-fis', '--accent', '--good'];
+  var DASH = [[], [6, 4], [], [2, 4]];
+  var N = 400, cache = {}, k = 1;
+
+  function curvas(salida) {
+    var key = salida ? 's' : 'n';
+    if (!cache[key]) {
+      cache[key] = [0, 1, 2, 3].map(function (est) {
+        var pts = [];
+        for (var e = 0; e <= 50; e += 5) pts.push(simular(est, e / 100, salida, N).ok);
+        return pts;
+      });
+    }
+    return cache[key];
+  }
+  function color(v) { return getComputedStyle(raiz).getPropertyValue(v).trim() || '#888'; }
+
+  function dibujaCurvas(est, e, salida) {
+    var cv = $('cv'), w = Math.max(280, Math.round(cv.clientWidth || 320)), h = 270;
+    cv.width = w; cv.height = h;
+    var g = cv.getContext('2d'), L = 38, R = w - 12, T = 14, B = h - 34;
+    var ink = color('--ink'), muted = color('--muted'), grid = color('--line');
+    g.clearRect(0, 0, w, h);
+    g.font = '11px sans-serif'; g.lineWidth = 1; g.strokeStyle = grid; g.fillStyle = muted;
+    var j;
+    for (j = 0; j <= 4; j++) {
+      var y = B - (B - T) * j / 4;
+      g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke();
+      g.textAlign = 'right'; g.fillText(String(j * 25) + ' %', L - 5, y + 4);
+    }
+    for (j = 0; j <= 5; j++) {
+      var x = L + (R - L) * j / 5;
+      g.textAlign = 'center'; g.fillText(String(j * 10) + ' %', x, B + 15);
+    }
+    g.fillText('ruido en la línea', (L + R) / 2, B + 30);
+    var cs = curvas(salida);
+    function X(ev) { return L + (R - L) * ev / 50; }
+    function Y(v) { return B - (B - T) * v; }
+    [0, 1, 2, 3].forEach(function (s) {
+      if (s === est) return;
+      g.strokeStyle = color(COLORES[s]); g.lineWidth = 1.6; g.globalAlpha = 0.75; g.setLineDash(DASH[s]);
+      g.beginPath(); cs[s].forEach(function (v, i) { if (i) g.lineTo(X(i * 5), Y(v)); else g.moveTo(X(0), Y(v)); }); g.stroke();
+    });
+    g.globalAlpha = 1; g.setLineDash(DASH[est]); g.strokeStyle = color(COLORES[est]); g.lineWidth = 3.4;
+    g.beginPath(); cs[est].forEach(function (v, i) { if (i) g.lineTo(X(i * 5), Y(v)); else g.moveTo(X(0), Y(v)); }); g.stroke();
+    g.setLineDash([]);
+    g.strokeStyle = ink; g.lineWidth = 1; g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(X(e * 100), T); g.lineTo(X(e * 100), B); g.stroke(); g.setLineDash([]);
+    var yv = cs[est][Math.round(e * 100 / 5)];
+    g.fillStyle = color(COLORES[est]); g.beginPath(); g.arc(X(e * 100), Y(yv), 5, 0, 7); g.fill();
+  }
+
+  function pintaLeyendaCurvas(est) {
+    $('leyc').innerHTML = NOMBRES.map(function (n, i) {
+      return '<span><i style="background:' + 'var(' + COLORES[i] + ')"></i>' + (i === est ? '<b>' + n + '</b>' : n) + '</span>';
+    }).join('');
+  }
+
+  var RES = [['ok', 'Cita correcta', '--good'], ['mal', 'Cita equivocada sin notarlo', '--warm'], ['persona', 'Pasa a una persona', '--accent'], ['cuelga', 'La persona cuelga', '--muted']];
+  function pintaBarra(r) {
+    $('barra').innerHTML = RES.map(function (x) { return '<i style="width:' + (100 * r[x[0]]) + '%;background:var(' + x[2] + ')"></i>'; }).join('');
+    $('ley').innerHTML = RES.map(function (x) { return '<span><i style="background:var(' + x[2] + ')"></i>' + x[1] + '<b>' + nf(100 * r[x[0]], 0) + ' %</b></span>'; }).join('');
+    $('barra').setAttribute('aria-label', 'Resultados de ' + r.n + ' conversaciones: ' + RES.map(function (x) { return x[1] + ' ' + nf(100 * r[x[0]], 0) + ' por ciento'; }).join(', ') + '.');
+  }
+
+  function pintaLog(est, e, salida) {
+    var log = [];
+    var r = conversacion(est, e, salida, mulberry32(5000 + k), log);
+    $('logt').textContent = 'Conversación ' + k + ' (la voz de la persona se muestra tal como la dijo, y debajo en rojo lo que el sistema oyó)';
+    $('log').innerHTML = log.map(function (l) {
+      var rot = l.q === 'a' ? 'Sistema' : l.q === 'u' ? 'Tú' : 'Fin';
+      return '<li class="' + l.q + (l.c ? ' ' + l.c : '') + (l.q === 'f' ? ' fin' : '') + '"><b>' + rot + '</b><span>' + l.t + (l.n ? ' <em>→ ' + l.n + '</em>' : '') + '</span></li>';
+    }).join('');
+    return r;
+  }
+
+  function todo() {
+    var est = +$('est').value, e = +$('e').value / 100, salida = $('s').checked;
+    $('e-o').textContent = nf(e * 100, 0) + ' %';
+    var s = simular(est, e, salida, N);
+    var r1 = pintaLog(est, e, salida);
+    dibujaCurvas(est, e, salida); pintaLeyendaCurvas(est); pintaBarra(s);
+    var peor = PASOS.slice().sort(function (a, b) { return s.fallos[b] - s.fallos[a]; })[0];
+    var tot = PASOS.reduce(function (a, p) { return a + s.fallos[p]; }, 0);
+    var FIN = { ok: 'terminó con la cita correcta', mal: 'terminó con una cita equivocada', persona: 'terminó con una persona', cuelga: 'terminó con la persona colgando' };
+    var msg = 'Con la estrategia «' + NOMBRES[est] + '» y ruido de ' + nf(e * 100, 0) + ' %: de ' + N + ' conversaciones, ' + nf(100 * s.ok, 0) + ' % terminan con la cita correcta, ' + nf(100 * s.mal, 0) + ' % con una cita equivocada que nadie notó, ' +
+      nf(100 * s.persona, 0) + ' % con una persona de recepción y ' + nf(100 * s.cuelga, 0) + ' % con la persona colgando. Cada conversación usa en promedio ' + nf(s.turnos, 1) + ' turnos del sistema. ' +
+      (tot ? 'El paso que más se rompe es ' + NOMBRE[peor] + ' (' + nf(100 * s.fallos[peor] / tot, 0) + ' % de los fallos de reconocimiento). ' : 'Sin ruido no hay fallos de reconocimiento. ') +
+      'La conversación ' + k + ' ' + FIN[r1.res] + ' en ' + r1.turnos + ' turnos.';
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+
+  ['est', 'e', 's'].forEach(function (id) { $(id).addEventListener('input', function () { k = 1; todo(); }); $(id).addEventListener('change', function () { k = 1; todo(); }); });
+  $('una').addEventListener('click', function () { k++; todo(); });
+  $('reset').addEventListener('click', function () { k = 1; todo(); });
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { dibujaCurvas(+$('est').value, +$('e').value / 100, $('s').checked); }); ro.observe($('cv')); }
+  todo();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="13-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#v13b-' + id); };
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  var DIAS = [['lunes', 13], ['martes', 14], ['miércoles', 15], ['jueves', 16], ['viernes', 17]];
+  var SERV = [['Consulta general', 30], ['Control', 15], ['Vacunación', 15]];
+  var C_REV = 8, C_REV_PQ = 3, C_ERR = 120;
+  var MOTIVO = { dia: 'era otro día', franja: 'era otra franja', libre: 'esa hora ya estaba ocupada', cabe: 'la cita cruzaba el almuerzo o el cierre' };
+  function hh(m) { var h = Math.floor(m / 60), x = m % 60; return (h < 10 ? '0' : '') + h + ':' + (x < 10 ? '0' : '') + x; }
+  function elige(rnd, a) { return a[Math.floor(rnd() * a.length)]; }
+  function mezcla(rnd, a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // Comprobaciones reales sobre la sugerencia: la sugerencia es correcta si pasa las cuatro.
+  function comprueba(t) {
+    var s = t.sug, fin = s.ini + t.dur;
+    return {
+      dia: s.dia === t.dia,
+      franja: (s.ini < 720) === (t.franja === 'mañana'),
+      libre: t.ocup.indexOf(s.ini) < 0 || s.dia !== t.dia,
+      cabe: s.ini >= 480 && fin <= 1020 && !(s.ini < 780 && fin > 720)
+    };
+  }
+  function esCorrecta(c) { return c.dia && c.franja && c.libre && c.cabe; }
+
+  function nuevaSugerencia(rnd, mala) {
+    var sv = elige(rnd, SERV), d = elige(rnd, DIAS), fr = rnd() < 0.6 ? 'mañana' : 'tarde';
+    var base = fr === 'mañana' ? [480, 510, 540, 570, 600, 630, 660, 690] : [780, 810, 840, 870, 900, 930, 960, 990];
+    var otra = fr === 'mañana' ? [780, 810, 840, 870, 900, 930, 960, 990] : [480, 510, 540, 570, 600, 630, 660, 690];
+    var mezBase = mezcla(rnd, base);
+    var ocup = [mezBase[0], mezBase[1], elige(rnd, otra)].sort(function (a, b) { return a - b; });
+    var libres = base.filter(function (x) { return ocup.indexOf(x) < 0 && x + sv[1] <= (fr === 'mañana' ? 720 : 1020); });
+    var t = { serv: sv[0], dur: sv[1], dia: d[0], num: d[1], franja: fr, ocup: ocup };
+    var ini = elige(rnd, libres), dia = d, tipos = ['dia', 'almuerzo', 'franja', 'ocupada'];
+    if (sv[1] === 30) tipos.push('duracion');
+    if (mala) {
+      var tipo = elige(rnd, tipos);
+      if (tipo === 'dia') { var o = DIAS.filter(function (x) { return x[0] !== d[0]; }); dia = elige(rnd, o); }
+      else if (tipo === 'almuerzo') ini = rnd() < 0.6 ? 750 : 720;
+      else if (tipo === 'franja') ini = elige(rnd, otra.filter(function (x) { return x + sv[1] <= (fr === 'mañana' ? 1020 : 720); }));
+      else if (tipo === 'ocupada') ini = elige(rnd, ocup.filter(function (x) { return base.indexOf(x) >= 0; }));
+      else ini = fr === 'mañana' ? 705 : 1005;
+      t.tipo = tipo;
+    }
+    t.sug = { dia: dia[0], num: dia[1], ini: ini };
+    t.chk = comprueba(t);
+    t.ok = esCorrecta(t.chk);
+    return t;
+  }
+
+  function generaBloque(nb, buenas) {
+    var rnd = mulberry32(13000 + nb * 97);
+    var pos = mezcla(rnd, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), malas = {};
+    pos.slice(0, 10 - buenas).forEach(function (p) { malas[p] = 1; });
+    var ts = [];
+    for (var i = 0; i < 10; i++) {
+      var t = nuevaSugerencia(rnd, !!malas[i]);
+      // por si el azar produce una "mala" que en realidad cumple todo, se vuelve a tirar
+      var q = 0; while (t.ok === !!malas[i] && q < 20) { t = nuevaSugerencia(rnd, !!malas[i]); q++; }
+      var r = rnd(), r2 = rnd();
+      t.conf = t.ok ? (r < 0.85 ? 'alta' : r < 0.97 ? 'media' : 'baja') : (r < 0.15 ? 'alta' : r < 0.45 ? 'media' : 'baja');
+      ts.push(t);
+    }
+    return ts;
+  }
+
+  var datos = [], bloque = null, nb = 0, previo = '';
+
+  function pintaTarjeta() {
+    var cu = $('cuerpo');
+    if (!bloque) {
+      cu.innerHTML = '<span class="v13b-peq">Elige la precisión del asistente y pulsa «Empezar un bloque de 10». Verás diez sugerencias, una por una.</span>' +
+        (previo ? '<span class="v13b-fb" aria-live="polite">' + previo + '</span>' : '');
+      return;
+    }
+    var t = bloque.ts[bloque.i], modoC = bloque.c, modoW = bloque.w;
+    var fin = t.sug.ini + t.dur;
+    var h = '<span class="v13b-peq">Sugerencia ' + (bloque.i + 1) + ' de 10 · horario: lunes a viernes de 08:00 a 17:00, almuerzo de 12:00 a 13:00</span>' +
+      '<span class="v13b-pide">Pediste: ' + t.serv + ' (' + t.dur + ' min) · ' + t.dia + ' ' + DIAS.filter(function (d) { return d[0] === t.dia; })[0][1] + ' · en la ' + t.franja + '</span>' +
+      '<span class="v13b-peq">Horas ocupadas ese día: ' + t.ocup.map(hh).join(', ') + '</span>' +
+      '<div class="v13b-sug"><span class="v13b-peq">El asistente sugiere</span><b>' + t.sug.dia + ' ' + t.sug.num + ' · ' + hh(t.sug.ini) + ' a ' + hh(fin) + '</b>' +
+      '<span>' + t.serv + ' (' + t.dur + ' min)</span>';
+    if (modoC !== 'no') {
+      var nivel = modoC === 'alta' ? 'alta' : t.conf;
+      h += '<span><span class="v13b-chip ' + nivel + '">Seguridad: ' + nivel + '</span></span>';
+    }
+    if (modoW !== 'no') {
+      var c = modoW === 'eng' ? { dia: true, franja: true, libre: true, cabe: true } : t.chk;
+      var mk = function (b) { return b ? '✓' : '✗'; };
+      h += '<ul class="v13b-why"><li>' + mk(c.dia) + ' Es el día que pediste</li><li>' + mk(c.franja) + ' Está en la franja que pediste</li><li>' + mk(c.libre) + ' La hora está libre</li><li>' + mk(c.cabe) + ' No cruza el almuerzo ni el cierre</li></ul>';
+    }
+    h += '</div><div class="v13b-acc"><button type="button" class="primary" id="v13b-ac">Aceptar y agendar</button><button type="button" id="v13b-re">Revisar yo mismo</button></div>' +
+      '<span class="v13b-fb" aria-live="polite">' + previo + '</span>';
+    cu.innerHTML = h;
+    $('ac').addEventListener('click', function () { decide('acepta'); });
+    $('re').addEventListener('click', function () { decide('revisa'); });
+  }
+
+  function motivoDe(t) {
+    var m = []; ['dia', 'franja', 'libre', 'cabe'].forEach(function (k) { if (!t.chk[k]) m.push(MOTIVO[k]); });
+    return m.join(' y ');
+  }
+
+  function decide(que) {
+    if (!bloque) return;
+    var t = bloque.ts[bloque.i], cr = bloque.w === 'no' || bloque.w === 'eng' ? C_REV : C_REV_PQ;
+    var costo;
+    if (que === 'acepta') {
+      costo = t.ok ? 0 : C_ERR;
+      previo = 'Sugerencia ' + (bloque.i + 1) + ': aceptaste. ' + (t.ok ? 'Estaba bien (0 s).' : 'Tenía un error: ' + motivoDe(t) + ' (+' + C_ERR + ' s de reagendar).');
+    } else {
+      costo = cr;
+      previo = 'Sugerencia ' + (bloque.i + 1) + ': revisaste (+' + cr + ' s). ' + (t.ok ? 'Estaba bien: revisar no hacía falta.' : 'Tenía un error (' + motivoDe(t) + ') y lo corregiste.');
+    }
+    bloque.res.push({ ok: t.ok, que: que, costo: costo });
+    bloque.i++;
+    if (bloque.i >= 10) { cierra(); return; }
+    pintaTarjeta();
+  }
+
+  function resumen(res, prec, extra) {
+    var o = { prec: prec * 10, n: res.length, acep: 0, acepMal: 0, malas: 0, buenas: 0, revBuena: 0, costo: 0, ej: !!extra };
+    res.forEach(function (r) {
+      if (r.ok) o.buenas++; else o.malas++;
+      if (r.que === 'acepta') { o.acep++; if (!r.ok) o.acepMal++; } else if (r.ok) o.revBuena++;
+      o.costo += r.costo;
+    });
+    return o;
+  }
+
+  function cierra() {
+    var b = resumen(bloque.res, bloque.prec);
+    b.c = bloque.c; b.w = bloque.w;
+    datos.push(b);
+    var ult = b;
+    bloque = null; previo = '';
+    $('ini').disabled = false;
+    pintaTarjeta();
+    pinta(ult);
+  }
+
+  function ejemplo() {
+    datos = datos.filter(function (d) { return !d.ej; });
+    var rnd = mulberry32(20261209);
+    [5, 7, 9, 10].forEach(function (p) {
+      var res = [];
+      for (var i = 0; i < 10; i++) {
+        var ok = i < p, que = rnd() < (ok ? 0.9 : 0.75) ? 'acepta' : 'revisa';
+        res.push({ ok: ok, que: que, costo: que === 'acepta' ? (ok ? 0 : C_ERR) : C_REV });
+      }
+      var b = resumen(res, p, true); b.c = 'no'; b.w = 'no'; datos.push(b);
+    });
+    bloque = null; previo = ''; $('ini').disabled = false; pintaTarjeta(); pinta(datos[datos.length - 1], true);
+  }
+
+  function color(v) { return getComputedStyle(raiz).getPropertyValue(v).trim() || '#888'; }
+  function dibuja() {
+    var cv = $('cv'), w = Math.max(260, Math.round(cv.clientWidth || 300)), h = 290;
+    cv.width = w; cv.height = h;
+    var g = cv.getContext('2d'), L = 40, R = w - 14, T = 14, B = h - 40, j;
+    var muted = color('--muted'), grid = color('--line');
+    g.font = '11px sans-serif'; g.strokeStyle = grid; g.fillStyle = muted; g.lineWidth = 1;
+    function X(p) { return L + (R - L) * (p - 50) / 50; }
+    function Y(v) { return B - (B - T) * v / 100; }
+    for (j = 0; j <= 4; j++) { g.beginPath(); g.moveTo(L, Y(j * 25)); g.lineTo(R, Y(j * 25)); g.stroke(); g.textAlign = 'right'; g.fillText(j * 25 + ' %', L - 5, Y(j * 25) + 4); }
+    for (j = 50; j <= 100; j += 10) { g.textAlign = 'center'; g.fillText(j + ' %', X(j), B + 15); }
+    g.textAlign = 'center'; g.fillText('precisión del asistente', (L + R) / 2, B + 32);
+    g.strokeStyle = color('--muted'); g.setLineDash([5, 4]); g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(X(50), Y(50)); g.lineTo(X(100), Y(100)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = muted; g.textAlign = 'left'; g.fillText('ideal: aceptar justo las correctas', X(56), Y(36));
+    // zona de sobreconfianza y de desconfianza
+    g.fillStyle = color('--warm'); g.globalAlpha = 0.9; g.textAlign = 'left';
+    g.fillText('más aceptación que precisión (sobreconfianza)', L + 6, T + 12);
+    g.fillStyle = color('--accent'); g.textAlign = 'right';
+    g.fillText('menos (desconfianza)', R - 4, B - 8); g.globalAlpha = 1;
+    datos.forEach(function (d, i) {
+      var v = d.n ? 100 * d.acep / d.n : 0, x = X(d.prec), y = Y(v);
+      g.fillStyle = d.ej ? color('--muted') : color('--accent'); g.globalAlpha = d.ej ? 0.6 : 1;
+      g.beginPath(); if (d.ej) { g.rect(x - 5, y - 5, 10, 10); } else { g.arc(x, y, 6, 0, 7); } g.fill(); g.globalAlpha = 1;
+    });
+  }
+
+  function pinta(ult, ej) {
+    dibuja();
+    var propios = datos.filter(function (d) { return !d.ej; }).length, ejs = datos.length - propios;
+    $('ley').innerHTML = '<span><i style="background:var(--accent)"></i>Tus bloques (' + propios + ')</span><span><i style="background:var(--muted);border-radius:2px"></i>Lector de ejemplo (' + ejs + ')</span>';
+    if (!ult) {
+      $('out').innerHTML = '<span>Todavía no hay bloques. Un asistente que acierta el 70 % de las veces, con tus costos, conviene revisarlo siempre: aceptar todo cuesta en promedio 36 s por sugerencia y revisar todo cuesta 8 s.</span>';
+      return;
+    }
+    var pe = (C_ERR * (1 - ult.prec / 100)), msg;
+    var rel = 100 * ult.acep / ult.n;
+    var yo = ej ? 'El lector aceptó' : 'Aceptaste';
+    var veredicto = rel > ult.prec + 10 ? yo + ' mucho más de lo que acierta el asistente: sobreconfianza (misuse). ' : rel < ult.prec - 10 ? yo + ' mucho menos de lo que acierta el asistente: desconfianza (disuse), se pagan revisiones que no hacían falta. ' : 'La aceptación quedó cerca de la precisión del asistente: dependencia bien calibrada. ';
+    msg = (ej ? 'Lector de ejemplo, último bloque (asistente al ' + ult.prec + ' %): ' : 'Bloque con el asistente al ' + ult.prec + ' %: ') +
+      (ej ? 'aceptó ' : 'aceptaste ') + ult.acep + ' de 10, y ' + ult.acepMal + ' de las aceptadas tenían un error; ' + (ej ? 'revisó ' : 'revisaste ') + (10 - ult.acep) + ' y ' + ult.revBuena + ' de ellas estaban bien. ' +
+      'Costo del bloque: ' + ult.costo + ' s. Aceptar todo habría costado ' + ult.malas * C_ERR + ' s y revisar todo, ' + 10 * C_REV + ' s. ' + veredicto +
+      (ult.prec >= 93.4 ? 'Con esta precisión, y con estos costos, aceptar sin revisar es lo que cuesta menos.' : 'Con esta precisión, y con estos costos, revisar todo cuesta menos que aceptar todo (' + nf(pe, 0) + ' s esperados contra ' + C_REV + ' s por sugerencia).');
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+
+  $('ini').addEventListener('click', function () {
+    nb++;
+    var prec = +$('p').value;
+    bloque = { ts: generaBloque(nb, prec), i: 0, res: [], prec: prec, c: $('c').value, w: $('w').value };
+    previo = ''; $('ini').disabled = true; pintaTarjeta();
+  });
+  $('ej').addEventListener('click', ejemplo);
+  $('bor').addEventListener('click', function () { datos = []; bloque = null; nb = 0; previo = ''; $('ini').disabled = false; pintaTarjeta(); pinta(null); });
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { dibuja(); }); ro.observe($('cv')); }
+  pintaTarjeta(); pinta(null);
+})();
+</script>
+</body>
+</html>

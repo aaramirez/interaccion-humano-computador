@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué es IHC · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="que-es-ihc">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 13</span><h1>Qué es la interacción humano-computador</h1><p class="lede">Una persona no encuentra el botón para cancelar su cita, otra agenda el día equivocado y una tercera abandona a mitad de un formulario de doce campos. Ningún programador se equivocó: el código hace exactamente lo que dice. El fallo está en el encuentro entre una persona y una máquina, y ese encuentro se puede observar, predecir y medir. Este capítulo presenta el campo que lo estudia, cuenta de dónde viene, define con una norma qué es una interfaz «usable» y deja listo el proyecto que recorre el curso: rediseñar la app de citas de una clínica.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Una interfaz es una conversación entre dos sistemas muy distintos</h2><div class="prose"><p>Piensa en pedirle algo a alguien en un idioma que no domina, a través de un traductor que solo ve la mitad de lo que ocurre. Tú dices lo que quieres; el traductor lo convierte en una frase que la otra parte entienda; la otra parte responde, y el traductor lo convierte de vuelta. Si el traductor es bueno, la conversación fluye. Si es malo, te quedas sin saber si te entendieron.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una <b>interfaz</b> (<i>interface</i>) es ese traductor entre dos sistemas que no se parecen en nada. La persona percibe con ojos y oídos, recuerda poco a la vez, interpreta, supone y se equivoca; el computador calcula miles de millones de operaciones por segundo, no olvida nada y hace exactamente lo que se le programó, ni más ni menos. La interfaz es lo único que la persona ve y toca del computador; para ella, la interfaz <i>es</i> el sistema.</p></div><div class="prose"><p>La <b>interacción humano-computador</b> (IHC; <i>human-computer interaction</i>, HCI) es el campo que estudia, diseña y evalúa esa conversación. Nace en la intersección de la informática, la psicología cognitiva, el diseño y la ergonomía, y por eso este curso mezcla cosas que en una carrera suelen estar separadas: cómo funciona el ojo, cómo se mide un tiempo de reacción, cómo se entrevista a un paciente y cómo se decide con estadística entre dos pantallas.</p><p>La conversación tiene dos sentidos, y cada uno puede fallar:</p><ul><li><b>De la persona al computador</b>: las <i>acciones</i> (clic, toque, tecla, voz). Aquí está el <b>golfo de ejecución</b> (<i>gulf of execution</i>): la distancia entre lo que la persona quiere hacer y lo que la interfaz le deja hacer. «Quiero cancelar mi cita; ¿dónde se hace?»</li><li><b>Del computador a la persona</b>: las <i>respuestas</i> (pantalla, sonido, vibración). Aquí está el <b>golfo de evaluación</b> (<i>gulf of evaluation</i>): la distancia entre el estado real del sistema y lo que la persona entiende de él. «Toqué Confirmar y no pasó nada; ¿quedó agendada?»</li></ul><p>Los dos golfos son de Donald Norman y se estudian a fondo en el <a href="04-modelos-mentales.html">capítulo 4</a>. Por ahora basta quedarse con la imagen: el trabajo del diseñador de interacción es acortar esos dos golfos, sin cambiar a la persona, cambiando la interfaz.</p></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:760px" role="img" aria-label="Una interfaz es una conversación entre dos sistemas muy distintos. A la izquierda, la persona: ve y oye, reacciona en unos 250 milisegundos, recuerda poco a la vez, interpreta y se equivoca. A la derecha, el computador: hace miles de millones de operaciones por segundo, es literal y exacto. En el medio, la interfaz traduce en dos sentidos: las acciones de la persona (clics, toques, voz) van hacia el computador, y la pantalla, el sonido y la vibración vuelven hacia la persona. Debajo, los dos golfos de Norman: el de ejecución, cómo hacer que el sistema haga lo que quiero, y el de evaluación, qué pasó y si es lo que quería." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i011-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i011-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i011-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i011-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i011-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i011-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i011-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LA INTERFAZ TRADUCE ENTRE DOS SISTEMAS QUE NO HABLAN EL MISMO IDIOMA</text>
+<rect x="30" y="50" width="250" height="210" rx="6" class="c-enl"/>
+<text x="155" y="78" class="t t-b" text-anchor="middle">La persona</text>
+<text x="48" y="110" class="t t-s" text-anchor="start">Ve y oye; reacciona en ≈ 0,25 s</text>
+<text x="48" y="138" class="t t-s" text-anchor="start">Recuerda poco a la vez</text>
+<text x="48" y="166" class="t t-s" text-anchor="start">Interpreta, supone, se distrae</text>
+<text x="48" y="194" class="t t-s" text-anchor="start">Tiene una meta y un contexto</text>
+<text x="48" y="222" class="t t-s" text-anchor="start">Se equivoca, y es normal</text>
+<rect x="620" y="50" width="250" height="210" rx="6" class="c-red"/>
+<text x="745" y="78" class="t t-b" text-anchor="middle">El computador</text>
+<text x="638" y="110" class="t t-s" text-anchor="start">Miles de millones de operaciones por s</text>
+<text x="638" y="138" class="t t-s" text-anchor="start">Memoria exacta y enorme</text>
+<text x="638" y="166" class="t t-s" text-anchor="start">Literal: hace lo que se programó</text>
+<text x="638" y="194" class="t t-s" text-anchor="start">Tiene un estado interno oculto</text>
+<text x="638" y="222" class="t t-s" text-anchor="start">No adivina la intención</text>
+<rect x="335" y="50" width="230" height="210" rx="6" class="c-apl"/>
+<text x="450" y="78" class="t t-b" text-anchor="middle">La interfaz</text>
+<text x="450" y="100" class="t t-s t-m" text-anchor="middle">(lo único que la persona toca y ve)</text>
+<line x1="300" y1="150" x2="600" y2="150" class="ln s-enl" marker-end="url(#i011-enl)" style="stroke-width:2.5"/>
+<text x="450" y="140" class="t t-s t-b" text-anchor="middle">acciones</text>
+<text x="450" y="166" class="t t-s t-m" text-anchor="middle">clic, toque, tecla, voz</text>
+<line x1="600" y1="215" x2="300" y2="215" class="ln s-red" marker-end="url(#i011-red)" style="stroke-width:2.5"/>
+<text x="450" y="205" class="t t-s t-b" text-anchor="middle">respuestas</text>
+<text x="450" y="231" class="t t-s t-m" text-anchor="middle">pantalla, sonido, vibración</text>
+<text x="20" y="300" class="t t-xs t-b t-m" text-anchor="start">DOS DISTANCIAS QUE LA INTERFAZ PUEDE ACORTAR (LOS GOLFOS DE NORMAN, CAPÍTULO 4)</text>
+<rect x="30" y="316" width="420" height="92" rx="6" class="caja"/>
+<text x="240" y="342" class="t t-b" text-anchor="middle">Golfo de ejecución</text>
+<text x="48" y="366" class="t t-s" text-anchor="start">«Quiero cancelar la cita: ¿qué hago?»</text>
+<text x="48" y="386" class="t t-s t-m" text-anchor="start">De la intención de la persona a la acción posible.</text>
+<rect x="470" y="316" width="400" height="92" rx="6" class="caja"/>
+<text x="670" y="342" class="t t-b" text-anchor="middle">Golfo de evaluación</text>
+<text x="488" y="366" class="t t-s" text-anchor="start">«¿Quedó agendada? ¿Es el día que pedí?»</text>
+<text x="488" y="386" class="t t-s t-m" text-anchor="start">Del estado del sistema a lo que la persona entiende.</text>
+</svg></div><figcaption><b>La interfaz traduce entre dos sistemas que no hablan el mismo idioma.</b> A la izquierda, la persona (reacciona en unos 0,25 s, recuerda poco a la vez, se equivoca); a la derecha, el computador (rápido, literal, con un estado interno que la persona no ve). En el medio, la interfaz lleva las acciones hacia el computador y las respuestas hacia la persona. Abajo, los dos golfos de Norman: el de ejecución (cómo hago que haga lo que quiero) y el de evaluación (qué pasó).</figcaption></figure><div class="prose"><p>Un detalle que se olvida: quien construye el sistema lo conoce por dentro, y eso le hace invisible el problema. El equipo de desarrollo de la clínica sabe que «Cancelar» vive en el menú ⋮ de cada cita porque lo programó ahí; una paciente que nunca ha visto la pantalla no tiene cómo saberlo. A este fenómeno se le llama a veces la <b>maldición del conocimiento</b> (<i>curse of knowledge</i>): una vez que sabes algo, cuesta imaginar no saberlo. Es la razón de fondo por la que este curso insiste en observar personas reales en lugar de confiar en el criterio del equipo.</p></div></section>
+<section><h2>Historia: Memex, Sketchpad, la demostración de Engelbart, Xerox PARC y la interfaz gráfica</h2><div class="prose"><p>Hasta los años cuarenta, hablar con un computador era cuestión de cables, tarjetas perforadas y operadores. Lo que hoy damos por natural (apuntar, arrastrar, abrir una ventana) se inventó paso a paso, y cada paso fue una idea sobre cómo debía ser la conversación.</p><p><b>1945, Memex.</b> El ingeniero Vannevar Bush publicó en <i>The Atlantic</i> el ensayo «As We May Think». Imaginó el <i>memex</i>, un escritorio con microfilm donde una persona guardaba sus documentos y los unía con «senderos asociativos», porque la mente no archiva por orden alfabético sino por asociación. Nunca se construyó, pero es la semilla del hipertexto.</p><p><b>1963, Sketchpad.</b> Ivan Sutherland, en su tesis doctoral en el MIT (<i>Massachusetts Institute of Technology</i>), hizo que una persona dibujara directamente sobre la pantalla con un lápiz óptico: tomaba un círculo, lo movía, lo copiaba, lo escalaba. Sketchpad es el primer sistema de <b>manipulación directa</b> (<i>direct manipulation</i>, actuar sobre una representación visible del objeto en lugar de escribir una orden), expresión que Ben Shneiderman acuñaría en 1983.</p><p><b>1968, la demostración de Engelbart.</b> El 9 de diciembre de 1968, en la Fall Joint Computer Conference de San Francisco, Douglas Engelbart mostró durante unos 90 minutos un sistema llamado NLS (<i>oN-Line System</i>, «sistema en línea»): ratón, ventanas, texto con hipervínculos, edición compartida entre dos personas lejanas y videoconferencia. Se la conoce como «la madre de todas las demostraciones». Lo notable no es solo la tecnología: Engelbart quería <i>aumentar el intelecto humano</i>, es decir, que la interfaz fuera una herramienta de pensar.</p><p><b>1973 a 1981, Xerox PARC.</b> En el centro de investigación de Xerox en Palo Alto (PARC, <i>Palo Alto Research Center</i>), un equipo construyó el Alto (1973): pantalla de mapa de bits, ratón, ventanas superpuestas y una red local, con programas como el editor Bravo, que mostraba en pantalla lo que luego saldría impreso (WYSIWYG, <i>What You See Is What You Get</i>: «lo que ves es lo que obtienes»). En 1981, Xerox lanzó el Star, un producto comercial de oficina con <b>iconos</b>, carpetas y la metáfora del escritorio.</p><p><b>1984, la interfaz gráfica llega al público.</b> Apple lanzó el Macintosh y, un año después, Microsoft presentó Windows 1.0. Se consolidó el paradigma <b>WIMP</b> (<i>windows, icons, menus, pointer</i>: ventanas, iconos, menús y puntero) que domina el escritorio hasta hoy.</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:760px" role="img" aria-label="Línea de tiempo de la historia de la interfaz. 1945: Vannevar Bush describe el Memex. 1963: Ivan Sutherland presenta Sketchpad. 1968: Douglas Engelbart hace su demostración con ratón, ventanas e hipertexto. 1973: el Xerox Alto de Xerox PARC. 1981: el Xerox Star con iconos y escritorio. 1984: el Apple Macintosh lleva la interfaz gráfica al público. Debajo, tres hitos del campo: 1982 nace la conferencia CHI y el grupo SIGCHI, 1983 sale el libro de Card, Moran y Newell, y 1983 Shneiderman nombra la manipulación directa." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i012-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i012-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i012-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i012-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i012-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i012-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i012-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">SEIS HITOS HASTA LA INTERFAZ GRÁFICA, Y TRES DEL CAMPO</text>
+<line x1="40" y1="220" x2="920" y2="220" class="ln" style="stroke-width:3"/>
+<rect x="23" y="50" width="144" height="118" rx="6" class="c-fis"/>
+<text x="95" y="72" class="t t-b" text-anchor="middle">Memex</text>
+<text x="95" y="98" class="t t-s" text-anchor="middle">Bush imagina un escritorio</text>
+<text x="95" y="116" class="t t-s" text-anchor="middle">con microfilm y «senderos»</text>
+<text x="95" y="134" class="t t-s" text-anchor="middle">asociativos entre documentos</text>
+<line x1="95" y1="220" x2="95" y2="168" class="ln ln-d"/>
+<circle cx="95" cy="220" r="6" class="k-warm"/>
+<text x="95" y="242" class="t t-b" text-anchor="middle">1945</text>
+<rect x="178" y="250" width="144" height="118" rx="6" class="c-enl"/>
+<text x="250" y="272" class="t t-b" text-anchor="middle">Sketchpad</text>
+<text x="250" y="298" class="t t-s" text-anchor="middle">Sutherland dibuja en una</text>
+<text x="250" y="316" class="t t-s" text-anchor="middle">pantalla con lápiz óptico:</text>
+<text x="250" y="334" class="t t-s" text-anchor="middle">primera manipulación directa</text>
+<line x1="250" y1="220" x2="250" y2="250" class="ln ln-d"/>
+<circle cx="250" cy="220" r="6" class="k-warm"/>
+<text x="250" y="212" class="t t-b" text-anchor="middle">1963</text>
+<rect x="333" y="50" width="144" height="118" rx="6" class="c-red"/>
+<text x="405" y="72" class="t t-b" text-anchor="middle">La demostración</text>
+<text x="405" y="98" class="t t-s" text-anchor="middle">Engelbart muestra ratón,</text>
+<text x="405" y="116" class="t t-s" text-anchor="middle">ventanas, hipertexto y</text>
+<text x="405" y="134" class="t t-s" text-anchor="middle">trabajo en colaboración</text>
+<line x1="405" y1="220" x2="405" y2="168" class="ln ln-d"/>
+<circle cx="405" cy="220" r="6" class="k-warm"/>
+<text x="405" y="242" class="t t-b" text-anchor="middle">1968</text>
+<rect x="488" y="250" width="144" height="118" rx="6" class="c-tra"/>
+<text x="560" y="272" class="t t-b" text-anchor="middle">Xerox Alto</text>
+<text x="560" y="298" class="t t-s" text-anchor="middle">En PARC: pantalla de mapa</text>
+<text x="560" y="316" class="t t-s" text-anchor="middle">de bits, ratón, ventanas</text>
+<text x="560" y="334" class="t t-s" text-anchor="middle">y red local</text>
+<line x1="560" y1="220" x2="560" y2="250" class="ln ln-d"/>
+<circle cx="560" cy="220" r="6" class="k-warm"/>
+<text x="560" y="212" class="t t-b" text-anchor="middle">1973</text>
+<rect x="643" y="50" width="144" height="118" rx="6" class="c-apl"/>
+<text x="715" y="72" class="t t-b" text-anchor="middle">Xerox Star</text>
+<text x="715" y="98" class="t t-s" text-anchor="middle">Iconos, carpetas y la</text>
+<text x="715" y="116" class="t t-s" text-anchor="middle">metáfora del escritorio</text>
+<text x="715" y="134" class="t t-s" text-anchor="middle">en un producto de oficina</text>
+<line x1="715" y1="220" x2="715" y2="168" class="ln ln-d"/>
+<circle cx="715" cy="220" r="6" class="k-warm"/>
+<text x="715" y="242" class="t t-b" text-anchor="middle">1981</text>
+<rect x="798" y="250" width="144" height="118" rx="6" class="c-fis"/>
+<text x="870" y="272" class="t t-b" text-anchor="middle">Macintosh</text>
+<text x="870" y="298" class="t t-s" text-anchor="middle">La interfaz gráfica llega</text>
+<text x="870" y="316" class="t t-s" text-anchor="middle">al público general</text>
+<text x="870" y="334" class="t t-s" text-anchor="middle">con un ratón de un botón</text>
+<line x1="870" y1="220" x2="870" y2="250" class="ln ln-d"/>
+<circle cx="870" cy="220" r="6" class="k-warm"/>
+<text x="870" y="212" class="t t-b" text-anchor="middle">1984</text>
+<text x="20" y="400" class="t t-xs t-b t-m" text-anchor="start">EL CAMPO SE ORGANIZA</text>
+<text x="30" y="420" class="t t-s" text-anchor="start">1982  primera conferencia CHI; nace SIGCHI</text>
+<text x="330" y="420" class="t t-s" text-anchor="start">1983  Card, Moran y Newell: «The Psychology of HCI»</text>
+<text x="690" y="420" class="t t-s" text-anchor="start">1983  Shneiderman: «manipulación directa»</text>
+</svg></div><figcaption><b>Seis hitos hasta la interfaz gráfica, y tres del campo.</b> La línea del tiempo va de 1945 (Memex) a 1984 (Macintosh), con las tarjetas alternadas arriba y abajo. Debajo, tres hitos de la disciplina: la primera conferencia CHI y el nacimiento de SIGCHI (1982), el libro de Card, Moran y Newell (1983) y la manipulación directa de Shneiderman (1983).</figcaption></figure><div class="prose"><p>Mientras tanto, el campo mismo se organizaba. En 1982 se celebró la primera conferencia CHI (<i>Conference on Human Factors in Computing Systems</i>, conferencia sobre factores humanos en sistemas de cómputo) y se fundó SIGCHI (<i>Special Interest Group on Computer-Human Interaction</i>), el grupo de interés de la ACM (<i>Association for Computing Machinery</i>) sobre el tema. En 1983, Stuart Card, Thomas Moran y Allen Newell publicaron <i>The Psychology of Human-Computer Interaction</i>, el libro que trató a la persona como un sistema de procesamiento de información que se puede modelar (lo verás en el <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>). Desde entonces la historia sigue: la web (años noventa), el teléfono táctil (2007), los asistentes de voz y, ahora, las interfaces con inteligencia artificial del <a href="13-interfaces-de-voz-y-con-ia.html">capítulo 13</a>.</p></div></section>
+<section><h2>Del factor humano a la experiencia de usuario: las tres olas de la IHC</h2><div class="prose"><p>Los historiadores del campo describen su evolución como tres olas, una forma de ordenar las preguntas que cada época se hizo. El esquema que se cita con más frecuencia es el de la investigadora Susanne Bødker (2006). Es una simplificación, y las fechas son aproximadas: las olas no se reemplazan, se acumulan.</p><p>La <b>primera ola</b> (años setenta y ochenta) heredó de la ergonomía el <b>factor humano</b> (<i>human factors</i>) y de la psicología la ciencia cognitiva. Pregunta: ¿puede una persona operar este sistema sin error ni fatiga? El escenario es un puesto fijo (una persona, una máquina, una tarea), el método es el laboratorio y el producto son modelos y números: tiempos, errores, leyes. A esta ola pertenecen Fitts, Hick y el modelo de Card, Moran y Newell.</p><p>La <b>segunda ola</b> (años noventa) notó que casi nadie trabaja solo ni con una sola aplicación. Estudió equipos, oficinas y hospitales, con métodos de observación en el lugar y de <b>diseño participativo</b> (<i>participatory design</i>, donde los usuarios ayudan a diseñar). Pregunta: ¿cómo encaja el sistema en el trabajo real? Palabra clave: <b>contexto</b>.</p><p>La <b>tercera ola</b> (desde los años dos mil) salió de la oficina. El computador está en el bolsillo, en el hogar, en el bus, en la sala de espera. Pregunta: ¿qué significa este sistema para la persona, en su vida y su cultura? Importan la emoción, el placer, la confianza y la estética, además de la eficiencia. De aquí viene la expresión <b>experiencia de usuario</b> (<i>user experience</i>, UX), que Donald Norman cuenta haber propuesto en los años noventa, cuando trabajaba en Apple, porque «interfaz» y «usabilidad» le parecían términos demasiado estrechos.</p></div><figure class="fig fig-comparacion" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:760px" role="img" aria-label="Las tres olas de la interacción humano-computador, con fechas aproximadas. Primera ola, años setenta y ochenta: factores humanos y ciencia cognitiva; la pregunta es si la persona puede operar el sistema sin error ni fatiga; se mide en el laboratorio. Segunda ola, años noventa: trabajo en grupo y contexto; la pregunta es cómo encaja el sistema en el trabajo real; se observa en el lugar de trabajo. Tercera ola, desde los años dos mil: hogar, cultura y experiencia; la pregunta es qué significa el sistema para la persona; se estudia la vida cotidiana." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i013-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i013-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i013-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i013-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i013-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i013-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i013-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">TRES OLAS: DE «¿PUEDE OPERARLO?» A «¿QUÉ SIGNIFICA PARA ELLA?»</text>
+<rect x="30" y="50" width="270" height="330" rx="6" class="c-fis"/>
+<text x="165" y="80" class="t t-b" text-anchor="middle">Primera ola</text>
+<text x="165" y="100" class="t t-s t-m" text-anchor="middle">años 70 y 80</text>
+<text x="165" y="128" class="t t-s t-b" text-anchor="middle">Factor humano y cognición</text>
+<line x1="50" y1="142" x2="280" y2="142" class="ln"/>
+<text x="50" y="170" class="t t-s" text-anchor="start">Pregunta: ¿puede operarlo</text>
+<text x="50" y="194" class="t t-s" text-anchor="start">sin error ni fatiga?</text>
+<text x="50" y="218" class="t t-s" text-anchor="start">Una persona, una máquina, una tarea.</text>
+<text x="50" y="242" class="t t-s" text-anchor="start">Método: laboratorio, tiempos,</text>
+<text x="50" y="266" class="t t-s" text-anchor="start">modelos (Fitts, KLM).</text>
+<text x="50" y="290" class="t t-s" text-anchor="start">Palabra clave: usabilidad.</text>
+<text x="165" y="340" class="t t-s t-b" text-anchor="middle">«Escritorio de oficina»</text>
+<text x="165" y="360" class="t t-s t-m" text-anchor="middle">un puesto fijo</text>
+<line x1="302" y1="215" x2="318" y2="215" class="ln" marker-end="url(#i013-m)"/>
+<rect x="320" y="50" width="270" height="330" rx="6" class="c-enl"/>
+<text x="455" y="80" class="t t-b" text-anchor="middle">Segunda ola</text>
+<text x="455" y="100" class="t t-s t-m" text-anchor="middle">años 90</text>
+<text x="455" y="128" class="t t-s t-b" text-anchor="middle">Grupos, trabajo y contexto</text>
+<line x1="340" y1="142" x2="570" y2="142" class="ln"/>
+<text x="340" y="170" class="t t-s" text-anchor="start">Pregunta: ¿cómo encaja en</text>
+<text x="340" y="194" class="t t-s" text-anchor="start">el trabajo real de un equipo?</text>
+<text x="340" y="218" class="t t-s" text-anchor="start">Varias personas, varias aplicaciones.</text>
+<text x="340" y="242" class="t t-s" text-anchor="start">Método: observar en el lugar,</text>
+<text x="340" y="266" class="t t-s" text-anchor="start">diseño participativo.</text>
+<text x="340" y="290" class="t t-s" text-anchor="start">Palabra clave: contexto de uso.</text>
+<text x="455" y="340" class="t t-s t-b" text-anchor="middle">«La clínica entera»</text>
+<text x="455" y="360" class="t t-s t-m" text-anchor="middle">con sus turnos</text>
+<line x1="592" y1="215" x2="608" y2="215" class="ln" marker-end="url(#i013-m)"/>
+<rect x="610" y="50" width="270" height="330" rx="6" class="c-red"/>
+<text x="745" y="80" class="t t-b" text-anchor="middle">Tercera ola</text>
+<text x="745" y="100" class="t t-s t-m" text-anchor="middle">desde los años 2000</text>
+<text x="745" y="128" class="t t-s t-b" text-anchor="middle">Hogar, cultura y experiencia</text>
+<line x1="630" y1="142" x2="860" y2="142" class="ln"/>
+<text x="630" y="170" class="t t-s" text-anchor="start">Pregunta: ¿qué significa para</text>
+<text x="630" y="194" class="t t-s" text-anchor="start">la persona, en su vida?</text>
+<text x="630" y="218" class="t t-s" text-anchor="start">Teléfono, redes, ocio, salud.</text>
+<text x="630" y="242" class="t t-s" text-anchor="start">Método: etnografía, diarios,</text>
+<text x="630" y="266" class="t t-s" text-anchor="start">estudios de campo.</text>
+<text x="630" y="290" class="t t-s" text-anchor="start">Palabra clave: experiencia.</text>
+<text x="745" y="340" class="t t-s t-b" text-anchor="middle">«El bus, la sala de espera»</text>
+<text x="745" y="360" class="t t-s t-m" text-anchor="middle">con una mano ocupada</text>
+</svg></div><figcaption><b>Tres olas, tres preguntas.</b> Primera ola (años 70 y 80): factor humano y cognición, ¿puede operarlo sin error?, método de laboratorio. Segunda ola (años 90): grupos, trabajo y contexto, ¿cómo encaja en el trabajo real?, método de observación en el lugar. Tercera ola (desde los años 2000): hogar, cultura y experiencia, ¿qué significa para la persona?, método de estudios de campo. Las olas se acumulan: el curso usa las tres.</figcaption></figure><div class="prose"><p>Este curso cabe en las tres. El <a href="02-percepcion.html">capítulo 2</a> al <a href="04-modelos-mentales.html">4</a> son de primera ola: cómo percibe, recuerda y predice una persona. Los capítulos <a href="05-investigacion-con-usuarios.html">5</a> y <a href="06-del-problema-al-prototipo.html">6</a> son de segunda y tercera: observar el contexto, entender el recorrido y las emociones de quien pide una cita. Y los capítulos <a href="08-evaluacion-por-inspeccion.html">8</a> a <a href="10-experimentos-controlados.html">10</a> devuelven a la primera ola su rigor, para decidir con datos.</p></div></section>
+<section><h2>Usabilidad según ISO 9241-11: eficacia, eficiencia y satisfacción en un contexto de uso</h2><div class="prose"><p>«Esta app es fácil de usar» es una opinión; para convertirla en algo que se pueda comprobar hace falta una definición. La <b>usabilidad</b> (<i>usability</i>) está definida en la norma ISO 9241-11 (<i>Ergonomics of human-system interaction, Part 11: Usability</i>) de la Organización Internacional de Normalización (ISO, <i>International Organization for Standardization</i>): es el grado en que un sistema, producto o servicio puede ser usado por <b>usuarios específicos</b> para lograr <b>metas específicas</b> con <b>eficacia, eficiencia y satisfacción</b> en un <b>contexto de uso</b> específico. Cada palabra pesa:</p><ul><li><b>Eficacia</b> (<i>effectiveness</i>): ¿se logra la meta, de forma completa y exacta? Se mide con la proporción de personas que completan la tarea, o con los errores. Si de cinco personas tres consiguen agendar su cita, la eficacia es <span class="math">3/5 = 60\,\%</span>.</li><li><b>Eficiencia</b> (<i>efficiency</i>): ¿con cuántos recursos? Los recursos son tiempo, clics, esfuerzo mental. Quien agenda en 41 segundos es más eficiente que quien necesita 94, aunque ambos lo logren.</li><li><b>Satisfacción</b> (<i>satisfaction</i>): ¿cómo lo vive la persona? Incluye comodidad y actitud, y se pregunta con cuestionarios como el SUS (<i>System Usability Scale</i>, escala de usabilidad del sistema) del <a href="09-pruebas-de-usabilidad.html">capítulo 9</a>.</li><li><b>Contexto de uso</b> (<i>context of use</i>): quiénes son los usuarios, qué quieren lograr, en qué entorno y con qué equipo. La misma pantalla puede ser perfecta en un escritorio tranquilo y un desastre en un bus, con una mano y el sol en la pantalla.</li></ul><p>La definición tiene una consecuencia que desordena muchas discusiones de oficina: <b>la usabilidad no es una propiedad de la interfaz sola</b>, sino de la interfaz <i>para alguien, para algo, en algún lugar</i>. Una app de citas puede ser eficaz para Rebeca, la recepcionista, que la usa 40 veces al día y aprendió sus rarezas, e ineficaz para don Aurelio, que la usa una vez al mes. Por eso la norma habla de usuarios y metas <i>específicos</i>.</p></div><figure class="fig fig-comparacion" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 460" style="min-width:760px" role="img" aria-label="Usabilidad según ISO 9241-11: eficacia, eficiencia y satisfacción, dentro de un contexto de uso que comprende a los usuarios, sus metas, su entorno y su equipo. Con la tarea de agendar una consulta general, la app actual (A) logra eficacia de 3 de 5 participantes, 60 por ciento, una eficiencia de 94,3 segundos de media y una satisfacción SUS de 52,5. El rediseño (B) logra 5 de 5, 100 por ciento, 41,4 segundos y SUS 81,5. Son cifras de ejemplo del curso." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i014-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i014-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i014-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i014-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i014-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i014-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i014-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">USABILIDAD = EFICACIA + EFICIENCIA + SATISFACCIÓN, PARA ALGUIEN, EN UN LUGAR</text>
+<rect x="30" y="44" width="840" height="394" rx="10" class="caja" style="stroke-dasharray:6 4"/>
+<text x="450" y="68" class="t t-b" text-anchor="middle">Contexto de uso: usuarios, metas, tarea, entorno y equipo</text>
+<text x="450" y="88" class="t t-s t-m" text-anchor="middle">Paola en el bus con una mano; don Aurelio con lentes de lectura; la recepcionista con el mostrador lleno</text>
+<rect x="50" y="110" width="250" height="310" rx="6" class="c-enl"/>
+<text x="175" y="138" class="t t-b" text-anchor="middle">Eficacia</text>
+<text x="175" y="160" class="t t-s" text-anchor="middle">¿Logró la meta, completa y sin errores?</text>
+<line x1="66" y1="176" x2="284" y2="176" class="ln"/>
+<text x="175" y="198" class="t t-s t-m" text-anchor="middle">Cómo se mide: tasa de éxito</text>
+<text x="72" y="238" class="t t-s t-m" text-anchor="start">A, app actual</text>
+<text x="72" y="272" class="t t-b" text-anchor="start">3 de 5 = 60 %</text>
+<rect x="72" y="284" width="123.6" height="14" rx="3" class="k-warm"/>
+<text x="72" y="330" class="t t-s t-m" text-anchor="start">B, el rediseño</text>
+<text x="72" y="364" class="t t-b" text-anchor="start">5 de 5 = 100 %</text>
+<rect x="72" y="376" width="206.0" height="14" rx="3" class="k-enl"/>
+<rect x="320" y="110" width="250" height="310" rx="6" class="c-red"/>
+<text x="445" y="138" class="t t-b" text-anchor="middle">Eficiencia</text>
+<text x="445" y="160" class="t t-s" text-anchor="middle">¿Con cuántos recursos? (tiempo, esfuerzo)</text>
+<line x1="336" y1="176" x2="554" y2="176" class="ln"/>
+<text x="445" y="198" class="t t-s t-m" text-anchor="middle">Cómo se mide: tiempo medio en T1</text>
+<text x="342" y="238" class="t t-s t-m" text-anchor="start">A, app actual</text>
+<text x="342" y="272" class="t t-b" text-anchor="start">94,3 s</text>
+<rect x="342" y="284" width="149.42923076923077" height="14" rx="3" class="k-warm"/>
+<text x="342" y="330" class="t t-s t-m" text-anchor="start">B, el rediseño</text>
+<text x="342" y="364" class="t t-b" text-anchor="start">41,4 s</text>
+<rect x="342" y="376" width="65.60307692307693" height="14" rx="3" class="k-enl"/>
+<rect x="590" y="110" width="250" height="310" rx="6" class="c-apl"/>
+<text x="715" y="138" class="t t-b" text-anchor="middle">Satisfacción</text>
+<text x="715" y="160" class="t t-s" text-anchor="middle">¿Cómo la vivió? (comodidad, actitud)</text>
+<line x1="606" y1="176" x2="824" y2="176" class="ln"/>
+<text x="715" y="198" class="t t-s t-m" text-anchor="middle">Cómo se mide: SUS medio (0 a 100)</text>
+<text x="612" y="238" class="t t-s t-m" text-anchor="start">A, app actual</text>
+<text x="612" y="272" class="t t-b" text-anchor="start">52,5</text>
+<rect x="612" y="284" width="108.15" height="14" rx="3" class="k-warm"/>
+<text x="612" y="330" class="t t-s t-m" text-anchor="start">B, el rediseño</text>
+<text x="612" y="364" class="t t-b" text-anchor="start">81,5</text>
+<rect x="612" y="376" width="167.89" height="14" rx="3" class="k-enl"/>
+<text x="450" y="452" class="t t-s t-m" text-anchor="middle">Cifras de ejemplo del curso: la prueba completa se hace en el capítulo 9.</text>
+</svg></div><figcaption><b>Usabilidad = eficacia + eficiencia + satisfacción, para alguien y en algún lugar.</b> Un marco punteado lleva el contexto de uso (usuarios, metas, entorno, equipo). Dentro, tres columnas comparan la app actual (A) con el rediseño (B) en la tarea «agendar una consulta general»: eficacia 3 de 5 (60 %) frente a 5 de 5 (100 %), eficiencia de 94,3 s frente a 41,4 s, y satisfacción SUS de 52,5 frente a 81,5. Son cifras de ejemplo del curso que se miden en el capítulo 9.</figcaption></figure><div class="prose"><p>Jakob Nielsen, otra referencia del campo, desglosa la usabilidad en cinco atributos que conviene recordar porque se parecen a lo que un equipo discute: <b>facilidad de aprendizaje</b> (<i>learnability</i>), <b>eficiencia</b> (<i>efficiency</i>), <b>facilidad de recordar</b> (<i>memorability</i>), <b>errores</b> (<i>errors</i>) y <b>satisfacción</b> (<i>satisfaction</i>). Se parecen a las tres de la ISO: los errores caen del lado de la eficacia, la eficiencia y la satisfacción coinciden, y la facilidad de aprender y de recordar agregan lo que pasa con el tiempo y el uso repetido. Dos ideas conviene separar desde ya: <b>usabilidad</b> (que se pueda usar bien) no es <b>utilidad</b> (que haga algo que se necesite) ni <b>experiencia de usuario</b> (todo lo que la persona percibe, piensa y siente antes, durante y después). La usabilidad es una parte de la experiencia, la parte que se puede medir con más rigor.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula eficacia, eficiencia y satisfacción de dos versiones de una app</h3></div><p>Con Python (se descarga gratis de python.org) vas a calcular las tres medidas de la ISO 9241-11 sobre los datos de ejemplo de una prueba de cinco personas por versión. No instala nada: solo usa la biblioteca estándar. Guarda el programa en un archivo <code>usabilidad.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import statistics as st</span>
+<span class="ln"></span>
+<span class="ln"># tiempos en segundos de quienes completaron la tarea; None = no la completó</span>
+<span class="ln">datos = {</span>
+<span class="ln">    "A": {"tiempos": [88, 121, None, 74, None], "sus": [42.5, 55.0, 60.0, 47.5, 57.5]},</span>
+<span class="ln">    "B": {"tiempos": [38, 45, 33, 51, 40], "sus": [85.0, 77.5, 90.0, 72.5, 82.5]},</span>
+<span class="ln">}</span>
+<span class="ln">for v, d in datos.items():</span>
+<span class="ln">    hechos = [t for t in d["tiempos"] if t is not None]</span>
+<span class="ln">    eficacia = len(hechos) / len(d["tiempos"])</span>
+<span class="ln">    print(v, "eficacia:", f"{eficacia:.0%}", "| eficiencia (tiempo medio):", f"{st.mean(hechos):.1f} s",</span>
+<span class="ln">          "| satisfacción (SUS medio):", f"{st.mean(d['sus']):.1f}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python --version</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python usabilidad.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 --version</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 usabilidad.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara la salida con la figura 4: A debe dar 60 %, 94,3 s y 52,5; B, 100 %, 41,4 s y 81,5.</span></li><li><span>Cambia en A uno de los <code>None</code> por 150 y vuelve a correr el programa: ¿qué le pasa a la eficacia y qué le pasa al tiempo medio?</span></li><li><span>Agrega a B un sexto participante que no completa la tarea (<code>None</code>). ¿Sigue ganando B en las tres medidas?</span></li></ol><p><b>Qué observar:</b> el tiempo medio solo se calcula sobre quienes completaron la tarea, así que no se puede leer solo: la eficiencia sin la eficacia engaña. Si más personas fallan en A, el tiempo medio de A puede <i>bajar</i> (los que fallan no cuentan), y por eso las tres medidas se leen juntas.</p></div></section>
+<section><h2>El ciclo centrado en las personas (ISO 9241-210): entender, especificar, diseñar, evaluar</h2><div class="prose"><p>Si la usabilidad es lo que se quiere lograr, el <b>diseño centrado en las personas</b> (<i>human-centred design</i>, también «diseño centrado en el usuario») es cómo se llega: un proceso que parte de las personas y vuelve a ellas. Lo define la norma ISO 9241-210 (<i>Human-centred design for interactive systems</i>, 2010, revisada en 2019), que ordena el trabajo en un ciclo de cuatro actividades, precedidas por planificar el proceso:</p><ol class="steps"><li><span><b>Entender y especificar el contexto de uso.</b> ¿Quiénes son? ¿Qué quieren lograr? ¿Dónde y con qué? Se responde con entrevistas, observación y analítica (<a href="05-investigacion-con-usuarios.html">capítulo 5</a>).</span></li><li><span><b>Especificar los requisitos de las personas.</b> Traducir lo entendido en criterios que se puedan comprobar: «una persona con una mano debe poder agendar en menos de un minuto». Aquí nacen las personas de diseño y los escenarios (<a href="06-del-problema-al-prototipo.html">capítulo 6</a>).</span></li><li><span><b>Producir soluciones de diseño.</b> Bocetos, prototipos y, al final, código. Cuanto más barato el prototipo, más ideas se prueban (<a href="06-del-problema-al-prototipo.html">capítulos 6</a> y <a href="07-diseno-de-interaccion.html">7</a>).</span></li><li><span><b>Evaluar el diseño contra los requisitos.</b> Con expertos (<a href="08-evaluacion-por-inspeccion.html">capítulo 8</a>), con personas (<a href="09-pruebas-de-usabilidad.html">capítulo 9</a>) y con experimentos (<a href="10-experimentos-controlados.html">capítulo 10</a>).</span></li></ol><p>El nombre más importante del ciclo es <b>iterativo</b>: lo que se evalúa casi nunca cumple a la primera, y la evaluación manda de regreso a una de las actividades anteriores. La norma enumera seis principios, y conviene leerlos como una lista de lo que <i>no</i> se hace: no se diseña sobre suposiciones sino sobre un entendimiento explícito de usuarios, tareas y entornos; no se llama a los usuarios al final sino que participan todo el tiempo; no se evalúa solo con la opinión del equipo; no se diseña un solo punto de contacto sino toda la experiencia; no se trabaja con un único perfil profesional sino con equipos multidisciplinarios; y no se entrega sin iterar.</p></div><figure class="fig fig-flujo" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 470" style="min-width:760px" role="img" aria-label="Flujo del diseño centrado en las personas según ISO 9241-210. Se planifica el proceso y se entra al ciclo: uno, entender y especificar el contexto de uso (capítulo 5); dos, especificar los requisitos de las personas (capítulo 6); tres, producir soluciones de diseño (capítulos 6 y 7); cuatro, evaluar el diseño contra los requisitos (capítulos 8 a 10). Si el diseño no cumple, se vuelve a la actividad que corresponda; si cumple, se entrega y se sigue observando el uso real." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i015-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i015-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i015-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i015-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i015-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i015-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i015-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">EL CICLO SE REPITE HASTA QUE EL DISEÑO CUMPLE LO QUE LAS PERSONAS NECESITAN</text>
+<rect x="30" y="190" width="130" height="70" rx="6" class="caja"/>
+<text x="95" y="216" class="t t-b" text-anchor="middle">Planificar</text>
+<text x="95" y="236" class="t t-s t-m" text-anchor="middle">el proceso</text>
+<rect x="205" y="150" width="150" height="150" rx="6" class="c-fis"/>
+<text x="280" y="176" class="t t-b" text-anchor="middle">1</text>
+<text x="280" y="202" class="t t-s t-b" text-anchor="middle">Entender y</text>
+<text x="280" y="220" class="t t-s t-b" text-anchor="middle">especificar el</text>
+<text x="280" y="238" class="t t-s t-b" text-anchor="middle">contexto de uso</text>
+<text x="280" y="262" class="t t-xs" text-anchor="middle">Quiénes, para qué, dónde</text>
+<text x="280" y="282" class="t t-xs t-m" text-anchor="middle">Capítulo 5</text>
+<rect x="375" y="150" width="150" height="150" rx="6" class="c-enl"/>
+<text x="450" y="176" class="t t-b" text-anchor="middle">2</text>
+<text x="450" y="202" class="t t-s t-b" text-anchor="middle">Especificar los</text>
+<text x="450" y="220" class="t t-s t-b" text-anchor="middle">requisitos de</text>
+<text x="450" y="238" class="t t-s t-b" text-anchor="middle">las personas</text>
+<text x="450" y="262" class="t t-xs" text-anchor="middle">Qué deben lograr</text>
+<text x="450" y="282" class="t t-xs t-m" text-anchor="middle">Capítulo 6</text>
+<rect x="545" y="150" width="150" height="150" rx="6" class="c-red"/>
+<text x="620" y="176" class="t t-b" text-anchor="middle">3</text>
+<text x="620" y="202" class="t t-s t-b" text-anchor="middle">Producir</text>
+<text x="620" y="220" class="t t-s t-b" text-anchor="middle">soluciones</text>
+<text x="620" y="238" class="t t-s t-b" text-anchor="middle">de diseño</text>
+<text x="620" y="262" class="t t-xs" text-anchor="middle">Bocetos y prototipos</text>
+<text x="620" y="282" class="t t-xs t-m" text-anchor="middle">Capítulos 6 y 7</text>
+<rect x="715" y="150" width="150" height="150" rx="6" class="c-apl"/>
+<text x="790" y="176" class="t t-b" text-anchor="middle">4</text>
+<text x="790" y="202" class="t t-s t-b" text-anchor="middle">Evaluar contra</text>
+<text x="790" y="220" class="t t-s t-b" text-anchor="middle">los requisitos</text>
+<text x="790" y="262" class="t t-xs" text-anchor="middle">Con y sin usuarios</text>
+<text x="790" y="282" class="t t-xs t-m" text-anchor="middle">Capítulos 8 a 10</text>
+<line x1="160" y1="225" x2="203" y2="225" class="ln s-red" marker-end="url(#i015-red)"/>
+<line x1="355" y1="225" x2="373" y2="225" class="ln s-red" marker-end="url(#i015-red)"/>
+<line x1="525" y1="225" x2="543" y2="225" class="ln s-red" marker-end="url(#i015-red)"/>
+<line x1="695" y1="225" x2="713" y2="225" class="ln s-red" marker-end="url(#i015-red)"/>
+<path d="M790 300 L790 360 L280 360 L280 304" class="ln s-apl" fill="none" marker-end="url(#i015-apl)" style="stroke-width:2;stroke-dasharray:6 4"/>
+<text x="535" y="380" class="t t-s" text-anchor="middle">No cumple: volver a la actividad que falla (casi siempre a 1 o a 3)</text>
+<path d="M865 225 L900 225 L900 420 L865 420" class="ln s-enl" fill="none" marker-end="url(#i015-enl)" style="stroke-width:2"/>
+<rect x="740" y="400" width="125" height="40" rx="6" class="caja"/>
+<text x="802" y="425" class="t t-s t-b" text-anchor="middle">Cumple: se entrega</text>
+<text x="802" y="455" class="t t-xs t-m" text-anchor="middle">y se sigue midiendo el uso real</text>
+<text x="30" y="330" class="t t-s t-b" text-anchor="start">Seis principios de la norma:</text>
+<text x="30" y="350" class="t t-s" text-anchor="start">• usuarios, tareas y entornos explícitos</text>
+<text x="30" y="368" class="t t-s" text-anchor="start">• participación de los usuarios</text>
+<text x="30" y="386" class="t t-s" text-anchor="start">• evaluación centrada en ellos</text>
+<text x="30" y="410" class="t t-s" text-anchor="start">• proceso iterativo</text>
+<text x="30" y="428" class="t t-s" text-anchor="start">• toda la experiencia de usuario</text>
+<text x="30" y="446" class="t t-s" text-anchor="start">• equipos multidisciplinarios</text>
+</svg></div><figcaption><b>El ciclo de la ISO 9241-210.</b> Se planifica el proceso y se entra al ciclo: 1) entender y especificar el contexto de uso (capítulo 5), 2) especificar los requisitos de las personas (capítulo 6), 3) producir soluciones de diseño (capítulos 6 y 7), 4) evaluar contra los requisitos (capítulos 8 a 10). Si el diseño no cumple, la flecha punteada vuelve a la actividad que falla; si cumple, se entrega y se sigue midiendo el uso real. Abajo a la izquierda, los seis principios de la norma.</figcaption></figure><div class="prose"><p>Este ciclo es el esqueleto del curso: cada capítulo de las partes 2 y 3 es una de sus actividades. Y no es solo teoría de manual. Los equipos de producto lo practican con otros nombres (el doble diamante del <a href="06-del-problema-al-prototipo.html">capítulo 6</a>, los <i>sprints</i> de diseño, el ciclo construir-medir-aprender de las empresas de internet), pero el contenido es el mismo: observar, definir, probar, corregir.</p></div></section>
+<section><h2>El caso del curso: la app de citas médicas y sus quejas</h2><div class="prose"><p>Todo el curso gira alrededor de un proyecto. <b>Clínica Ejemplo</b> es un centro de salud con tres consultorios que atiende de lunes a viernes, de 08:00 a 17:00, con almuerzo de 12:00 a 13:00. Ofrece tres servicios: Consulta general (30 minutos, 25 USD), Control (15 minutos, 15 USD) y Vacunación (15 minutos, 10 USD). Se reserva con al menos 2 horas de anticipación, solo una cita por paciente por día, y se cancela sin cargo hasta 24 horas antes (después cobra la mitad). Tiene 3.200 pacientes activos y unas 900 citas al mes, la edad promedio de sus pacientes es de 41,6 años, y el personal son dos recepcionistas, tres médicos y la enfermera.</p><p>La clínica tiene una app para pedir citas, en la web (<code>www.clinica.ejemplo.com</code>) y en el teléfono. La llamaremos <b>A, la app actual</b>. Las quejas de los pacientes y de las recepcionistas son diez, y las vas a encontrar a lo largo del curso con este mismo número y esta misma redacción:</p><div class="tbl"><table><thead><tr><th>N.º</th><th>Problema de la app actual (A)</th></tr></thead><tbody><tr><td>1</td><td>«Cancelar» está escondido en el menú ⋮ de cada cita</td></tr><tr><td>2</td><td>La fecha se escribe a mano como dd/mm/aaaa y la confirmación la muestra abreviada, como «03/04» (¿3 de abril o 4 de marzo?): hay quien agenda el día equivocado</td></tr><tr><td>3</td><td>Un registro de 12 campos antes de ver los horarios: muchos abandonan</td></tr><tr><td>4</td><td>Tras «Confirmar» no hay mensaje: la persona no sabe si quedó agendada</td></tr><tr><td>5</td><td>Botones chicos y pegados (24 px) en el teléfono</td></tr><tr><td>6</td><td>Texto gris claro de 12 px sobre blanco</td></tr><tr><td>7</td><td>Si el horario ya se tomó, sale «Error 409»</td></tr><tr><td>8</td><td>«Cancelar» borra la cita al instante, sin confirmar ni deshacer</td></tr><tr><td>9</td><td>Jerga interna: «slot», «servicio CG-30»</td></tr><tr><td>10</td><td>La sesión vence a los 5 minutos y borra lo escrito</td></tr></tbody></table></div><p>Observa algo: ninguna de las diez es un <i>error de programación</i>. «Cancelar» funciona, la fecha se guarda, el registro se valida. Son errores de diseño de interacción, y se pueden entender: el problema 1 es de descubrimiento (golfo de ejecución), el 4 y el 7 son de comunicación (golfo de evaluación), el 5 es de motricidad (Fitts, <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>), el 6 es de percepción (<a href="02-percepcion.html">capítulo 2</a>) y el 10 es de memoria. Y se pueden medir. La analítica de la app muestra qué hacen quienes abren «Agendar» en un mes:</p></div><figure class="fig fig-comparacion" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="El caso del curso: la app de citas de Clínica Ejemplo. A la izquierda, la app actual (A), gris y apretada, con tres de sus diez problemas marcados: uno, Cancelar está escondido en el menú de tres puntos de cada cita; dos, la fecha se escribe a mano como dd/mm/aaaa y la confirmación la muestra abreviada, como 03/04; tres, un registro de 12 campos antes de ver horarios. El inicio de A muestra Mis citas y el menú Más (tres puntos), donde está Agendar. En el centro, el rediseño (B): botón grande Pedir cita, tres tarjetas de servicio y una tira de siete días, del jueves 9 al miércoles 15, con sábado y domingo cerrados. A la derecha, el embudo de A en un mes: de 1.000 personas que abren Agendar, 640 terminan el registro, 560 eligen servicio, 470 eligen fecha y hora, 410 confirman y 380 citas se crean, un 38 por ciento. El mayor abandono es el registro." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i016-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i016-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i016-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i016-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i016-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i016-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i016-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LA APP DE CITAS: LA ACTUAL (A), EL REDISEÑO (B) Y EL EMBUDO DE A</text>
+<rect x="40" y="44" width="230" height="440" rx="22" class="caja" style="stroke-width:3"/>
+<rect x="52" y="70" width="206" height="392" rx="6" class="caja" style="fill:#ececec;stroke:#bdbdbd"/>
+<text x="60" y="92" class="t t-s t-b" text-anchor="start" style="fill:#444">Clínica Ejemplo</text>
+<rect x="60" y="104" width="190" height="54" rx="3" class="caja" style="fill:#fff;stroke:#ccc"/>
+<text x="68" y="124" class="t t-xs" text-anchor="start" style="fill:#999">Control · jue 16/04 10:00</text>
+<text x="68" y="142" class="t t-xs" text-anchor="start" style="fill:#999">Dra. de turno</text>
+<text x="236" y="124" class="t t-b" text-anchor="middle" style="fill:#666">⋮</text>
+<circle cx="262" cy="114" r="11" class="k-apl"/>
+<text x="262" y="118" class="t t-s t-b" text-anchor="middle" style="fill:#fff">1</text>
+<rect x="60" y="172" width="148" height="20" rx="2" class="caja" style="fill:#d6d6d6;stroke:#bdbdbd"/>
+<text x="134" y="186" class="t t-xs" text-anchor="middle" style="fill:#555">Mis citas</text>
+<rect x="212" y="172" width="38" height="20" rx="2" class="caja" style="fill:#d6d6d6;stroke:#bdbdbd"/>
+<text x="231" y="186" class="t t-xs" text-anchor="middle" style="fill:#555">Más ⋮</text>
+<text x="60" y="214" class="t t-xs" text-anchor="start" style="fill:#999">Fecha (dd/mm/aaaa)</text>
+<rect x="60" y="220" width="190" height="20" rx="2" class="caja" style="fill:#fff;stroke:#ccc"/>
+<text x="66" y="234" class="t t-xs" text-anchor="start" style="fill:#777">03/04/2026</text>
+<circle cx="262" cy="230" r="11" class="k-apl"/>
+<text x="262" y="234" class="t t-s t-b" text-anchor="middle" style="fill:#fff">2</text>
+<text x="60" y="262" class="t t-xs" text-anchor="start" style="fill:#999">Confirmación: «Cita para el 03/04»</text>
+<text x="60" y="288" class="t t-xs t-b" text-anchor="start" style="fill:#666">Registro</text>
+<rect x="60" y="296" width="92" height="18" rx="2" class="caja" style="fill:#fff;stroke:#ccc"/>
+<rect x="156" y="296" width="92" height="18" rx="2" class="caja" style="fill:#fff;stroke:#ccc"/>
+<rect x="60" y="320" width="92" height="18" rx="2" class="caja" style="fill:#fff;stroke:#ccc"/>
+<rect x="156" y="320" width="92" height="18" rx="2" class="caja" style="fill:#fff;stroke:#ccc"/>
+<rect x="60" y="344" width="92" height="18" rx="2" class="caja" style="fill:#fff;stroke:#ccc"/>
+<rect x="156" y="344" width="92" height="18" rx="2" class="caja" style="fill:#fff;stroke:#ccc"/>
+<text x="60" y="378" class="t t-xs" text-anchor="start" style="fill:#999">… 12 campos antes de ver los horarios</text>
+<circle cx="262" cy="330" r="11" class="k-apl"/>
+<text x="262" y="334" class="t t-s t-b" text-anchor="middle" style="fill:#fff">3</text>
+<text x="155" y="508" class="t t-s t-b" text-anchor="middle">A: gris, apretada, 24 px</text>
+<rect x="300" y="44" width="230" height="440" rx="22" class="caja" style="stroke-width:3"/>
+<rect x="312" y="70" width="206" height="392" rx="6" class="caja"/>
+<text x="322" y="92" class="t t-s t-b" text-anchor="start">Clínica Ejemplo</text>
+<rect x="322" y="106" width="186" height="50" rx="8" class="c-red"/>
+<text x="415" y="137" class="t t-b" text-anchor="middle">Pedir cita</text>
+<rect x="322" y="168" width="186" height="42" rx="8" class="caja"/>
+<text x="332" y="188" class="t t-s t-b" text-anchor="start">Consulta general</text>
+<text x="332" y="204" class="t t-xs t-m" text-anchor="start">30 min · 25 USD</text>
+<rect x="322" y="218" width="186" height="42" rx="8" class="caja"/>
+<text x="332" y="238" class="t t-s t-b" text-anchor="start">Control</text>
+<text x="332" y="254" class="t t-xs t-m" text-anchor="start">15 min · 15 USD</text>
+<rect x="322" y="268" width="186" height="42" rx="8" class="caja"/>
+<text x="332" y="288" class="t t-s t-b" text-anchor="start">Vacunación</text>
+<text x="332" y="304" class="t t-xs t-m" text-anchor="start">15 min · 10 USD</text>
+<rect x="322" y="326" width="24" height="40" rx="4" class="caja"/>
+<text x="334" y="342" class="t t-xs" text-anchor="middle">jue</text>
+<text x="334" y="358" class="t t-xs t-b" text-anchor="middle">9</text>
+<rect x="349" y="326" width="24" height="40" rx="4" class="caja"/>
+<text x="361" y="342" class="t t-xs" text-anchor="middle">vie</text>
+<text x="361" y="358" class="t t-xs t-b" text-anchor="middle">10</text>
+<rect x="376" y="326" width="24" height="40" rx="4" class="caja" style="stroke-dasharray:3 2;opacity:.45"/>
+<text x="388" y="342" class="t t-xs" text-anchor="middle" style="opacity:.45">sáb</text>
+<text x="388" y="358" class="t t-xs t-b" text-anchor="middle" style="opacity:.45">11</text>
+<rect x="403" y="326" width="24" height="40" rx="4" class="caja" style="stroke-dasharray:3 2;opacity:.45"/>
+<text x="415" y="342" class="t t-xs" text-anchor="middle" style="opacity:.45">dom</text>
+<text x="415" y="358" class="t t-xs t-b" text-anchor="middle" style="opacity:.45">12</text>
+<rect x="430" y="326" width="24" height="40" rx="4" class="caja"/>
+<text x="442" y="342" class="t t-xs" text-anchor="middle">lun</text>
+<text x="442" y="358" class="t t-xs t-b" text-anchor="middle">13</text>
+<rect x="457" y="326" width="24" height="40" rx="4" class="c-enl"/>
+<text x="469" y="342" class="t t-xs" text-anchor="middle">mar</text>
+<text x="469" y="358" class="t t-xs t-b" text-anchor="middle">14</text>
+<rect x="484" y="326" width="24" height="40" rx="4" class="caja"/>
+<text x="496" y="342" class="t t-xs" text-anchor="middle">mié</text>
+<text x="496" y="358" class="t t-xs t-b" text-anchor="middle">15</text>
+<text x="322" y="374" class="t t-xs t-m" text-anchor="start" style="font-size:9px">sáb y dom: cerrado</text>
+<rect x="322" y="378" width="58" height="40" rx="6" class="c-red"/>
+<text x="351" y="402" class="t t-xs t-b" text-anchor="middle">08:30</text>
+<rect x="385" y="378" width="58" height="40" rx="6" class="c-red"/>
+<text x="414" y="402" class="t t-xs t-b" text-anchor="middle">09:30</text>
+<rect x="448" y="378" width="58" height="40" rx="6" class="c-red"/>
+<text x="477" y="402" class="t t-xs t-b" text-anchor="middle">10:00</text>
+<rect x="322" y="424" width="186" height="30" rx="8" class="c-red"/>
+<text x="415" y="444" class="t t-s t-b" text-anchor="middle">Confirmar cita</text>
+<text x="415" y="508" class="t t-s t-b" text-anchor="middle">B: botones de 48 px o más</text>
+<text x="570" y="60" class="t t-b" text-anchor="start">Embudo de A en un mes (agendar una cita)</text>
+<text x="570" y="94" class="t t-s" text-anchor="start">Abre «Agendar»</text>
+<rect x="570" y="102" width="320.0" height="22" rx="4" class="k-red"/>
+<text x="898.0" y="119" class="t t-s t-b" text-anchor="start">1.000</text>
+<text x="570" y="156" class="t t-s" text-anchor="start">Termina el registro</text>
+<rect x="570" y="164" width="204.8" height="22" rx="4" class="k-warm"/>
+<text x="782.8" y="181" class="t t-s t-b" text-anchor="start">640</text>
+<text x="570" y="218" class="t t-s" text-anchor="start">Elige servicio</text>
+<rect x="570" y="226" width="179.2" height="22" rx="4" class="k-red"/>
+<text x="757.2" y="243" class="t t-s t-b" text-anchor="start">560</text>
+<text x="570" y="280" class="t t-s" text-anchor="start">Elige fecha y hora</text>
+<rect x="570" y="288" width="150.4" height="22" rx="4" class="k-red"/>
+<text x="728.4" y="305" class="t t-s t-b" text-anchor="start">470</text>
+<text x="570" y="342" class="t t-s" text-anchor="start">Confirma</text>
+<rect x="570" y="350" width="131.2" height="22" rx="4" class="k-red"/>
+<text x="709.2" y="367" class="t t-s t-b" text-anchor="start">410</text>
+<text x="570" y="404" class="t t-s" text-anchor="start">Cita creada</text>
+<rect x="570" y="412" width="121.6" height="22" rx="4" class="k-red"/>
+<text x="699.6" y="429" class="t t-s t-b" text-anchor="start">380</text>
+<text x="570" y="470" class="t t-s" text-anchor="start">Conversión total: 38 %. El mayor abandono es el registro:</text>
+<text x="570" y="488" class="t t-s" text-anchor="start">se van 360 de cada 1.000 (36 %).</text>
+</svg></div><figcaption><b>La app de citas actual (A), el rediseño (B) y el embudo de A.</b> A la izquierda, la app actual con tres de sus diez problemas marcados (1: Cancelar escondido en ⋮; 2: la fecha escrita a mano y la confirmación abreviada «03/04»; 3: un registro de 12 campos). En el centro, el rediseño B: botón grande «Pedir cita», tres tarjetas de servicio, una tira de 7 días (jueves 9 a miércoles 15) y horas como botones. A la derecha, el embudo de A en un mes: de 1.000 personas que abren «Agendar», 640 terminan el registro, 560 eligen servicio, 470 eligen fecha y hora, 410 confirman y 380 citas se crean (38 %). El mayor abandono es el registro.</figcaption></figure><div class="prose"><p>De cada 1.000 personas que abren «Agendar», solo 380 terminan con una cita creada: <b>38 %</b>. El mayor abandono ocurre en el registro de 12 campos (se van 360 de cada 1.000), antes de que la persona haya visto un solo horario. Es una señal clara de <i>dónde</i> duele, pero no dice <i>por qué</i>: eso lo explican las personas, y es el trabajo del curso.</p><p>El curso construye <b>B, el rediseño</b>: un botón grande «Pedir cita» en el inicio, tres tarjetas de servicio, una tira de 7 días con el día escrito («martes 14», con sábado y domingo cerrados), las horas como botones, «Confirmar cita» y una pantalla de confirmación con el día en letras; «Cancelar» visible en cada cita, con «Deshacer» durante unos segundos; y un registro mínimo (nombre, teléfono y fecha de nacimiento) <b>después</b> de elegir el horario. Pero B no se inventa en una tarde: nace de entrevistas y observación. De ellas saldrán tres <b>personas de diseño</b> (artefactos de diseño, no pacientes reales; el <a href="06-del-problema-al-prototipo.html">capítulo 6</a> explica cómo se construyen):</p><ul><li><b>Paola</b>, 34 años, trabaja todo el día y pide citas para su hijo desde el teléfono, en el bus y con una mano.</li><li><b>Don Aurelio</b>, 71 años, jubilado, va a controles de presión cada mes; usa una tableta con la letra grande y lentes de lectura, y la fecha escrita a mano le cuesta.</li><li><b>Rebeca</b>, recepcionista de la clínica (resume a las dos recepcionistas), agenda por teléfono a quien no usa la app y recibe las quejas en el mostrador.</li></ul><p>Y tres <b>tareas</b> que se usan en todo el curso: <b>T1</b>, «agendar una consulta general para el próximo martes en la mañana»; <b>T2</b>, «cancelar la cita del jueves»; <b>T3</b>, «cambiar la cita a otro día».</p><p>Ahora hazlo tú. El laboratorio simula las dos versiones en un teléfono. Haz T1 en A y en B, y mira el registro de tus clics, teclas, errores y tiempo, comparados entre las dos y con la predicción de un modelo que verás en el capítulo 3.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Agenda una cita en dos versiones de la app y mira el registro de tus clics, tiempos y errores comparados</h3></div><p class="hint">Elige la versión A (la app actual), pulsa «Empezar la tarea» y agenda una consulta general para el próximo martes (hoy es jueves 9 de abril de 2026) en la mañana. Después haz lo mismo en la versión B. Fíjate dónde dudas, qué error te sale y cómo termina cada versión: A te devuelve al inicio sin decir nada, B te confirma con el día en letras. Algunos horarios de A están ocupados y solo lo sabrás al tocarlos.</p><style>
+[id="01-lab-1"] .ih1-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){[id="01-lab-1"] .ih1-grid{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-1"] .ih1-tarea{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:8px 12px;font:600 .9rem var(--f-display)}
+[id="01-lab-1"] .ih1-tel{position:relative;width:300px;max-width:100%;height:440px;border:6px solid var(--ink);border-radius:26px;background:#fff;overflow:hidden;margin:0 auto;color:#222;font:13px var(--f-display)}
+[id="01-lab-1"] .ih1-pan{height:100%;overflow:auto;padding:10px;box-sizing:border-box}
+[id="01-lab-1"] .ih1-vel{position:absolute;inset:0;background:rgba(255,255,255,.93);color:#333;display:grid;place-items:center;text-align:center;padding:20px;font:600 .9rem var(--f-display);z-index:2}
+[id="01-lab-1"] .ih1-vel[hidden]{display:none!important}
+[id="01-lab-1"] .ih1-tel h4{margin:0 0 6px;font:700 1rem var(--f-display)}
+[id="01-lab-1"] .ih1-tel button,[id="01-lab-1"] .ih1-tel select,[id="01-lab-1"] .ih1-tel input{font-family:var(--f-display);box-sizing:border-box}
+/* versión A: gris, apretada */
+[id="01-lab-1"] .ih1-A{background:#ececec;font-size:12px;color:#555}
+[id="01-lab-1"] .ih1-A h4{font-size:.85rem;color:#444}
+[id="01-lab-1"] .ih1-A .ih1-s{color:#999;font-size:11px}
+[id="01-lab-1"] .ih1-A button{height:24px;padding:0 8px;font-size:11px;background:#d6d6d6;border:1px solid #bdbdbd;color:#555;border-radius:2px;margin:1px;cursor:pointer}
+[id="01-lab-1"] .ih1-A input,[id="01-lab-1"] .ih1-A select{height:22px;width:100%;font-size:11px;border:1px solid #ccc;background:#fff;color:#777;padding:0 4px;margin:1px 0 4px;border-radius:2px}
+[id="01-lab-1"] .ih1-A .ih1-c{background:#fff;border:1px solid #ccc;padding:6px;margin:6px 0;position:relative;border-radius:3px}
+[id="01-lab-1"] .ih1-A .ih1-pt{position:absolute;right:4px;top:4px;width:20px;padding:0;background:none;border:0;color:#666;font-size:14px}
+[id="01-lab-1"] .ih1-A .ih1-men{position:absolute;right:4px;top:26px;background:#fff;border:1px solid #bbb;padding:4px 8px;z-index:1;font-size:11px;color:#666}
+[id="01-lab-1"] .ih1-A .ih1-hs{display:flex;flex-wrap:wrap;gap:1px}
+[id="01-lab-1"] .ih1-A .ih1-hs button{width:48px}
+[id="01-lab-1"] .ih1-A .ih1-sel{background:#999;color:#fff}
+[id="01-lab-1"] .ih1-A .ih1-err{color:#b33;font-size:11px;margin:4px 0}
+/* versión B: color de acento, botones grandes */
+[id="01-lab-1"] .ih1-B{background:var(--card);color:var(--ink);font-size:15px}
+[id="01-lab-1"] .ih1-B button{min-height:48px;width:100%;margin:4px 0;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+[id="01-lab-1"] .ih1-B button.ih1-p{background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="01-lab-1"] .ih1-B button.ih1-big{min-height:64px;font-size:1.1rem}
+[id="01-lab-1"] .ih1-B .ih1-tj{text-align:left;padding:8px 12px;line-height:1.3}
+[id="01-lab-1"] .ih1-B .ih1-tj small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+[id="01-lab-1"] .ih1-B .ih1-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:6px 0}
+[id="01-lab-1"] .ih1-B .ih1-dias button{margin:0;padding:0;font-size:12px;line-height:1.2;border-radius:8px}
+[id="01-lab-1"] .ih1-B .ih1-dias button b{display:block;font-size:15px}
+[id="01-lab-1"] .ih1-B .ih1-dias button[disabled]{opacity:.4;cursor:not-allowed}
+[id="01-lab-1"] .ih1-B .ih1-dias button.ih1-on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="01-lab-1"] .ih1-B .ih1-hs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+[id="01-lab-1"] .ih1-B .ih1-hs button{margin:0;font-size:14px}
+[id="01-lab-1"] .ih1-B .ih1-hs button[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+[id="01-lab-1"] .ih1-B .ih1-s{color:var(--muted);font-size:.85rem}
+[id="01-lab-1"] .ih1-B .ih1-c{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+[id="01-lab-1"] .ih1-B .ih1-ok{background:var(--good-soft);border:1px solid var(--good);border-radius:10px;padding:10px 12px;margin:8px 0}
+[id="01-lab-1"] .ih1-B .ih1-ok b{display:block;font-size:1.05rem}
+[id="01-lab-1"] .ih1-B label{display:block;font-size:.8rem;color:var(--muted);margin-top:6px}
+[id="01-lab-1"] .ih1-B input{width:100%;min-height:40px;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--paper);color:var(--ink)}
+/* resultados */
+[id="01-lab-1"] .ih1-tb{width:100%;border-collapse:collapse;font:500 .88rem var(--f-display)}
+[id="01-lab-1"] .ih1-tb th,[id="01-lab-1"] .ih1-tb td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right;font-variant-numeric:tabular-nums}
+[id="01-lab-1"] .ih1-tb th:first-child,[id="01-lab-1"] .ih1-tb td:first-child{text-align:left}
+[id="01-lab-1"] .ih1-tb td.ih1-m{color:var(--muted)}
+[id="01-lab-1"] .ih1-bar{height:14px;background:var(--paper);border-radius:4px;overflow:hidden;margin:2px 0 8px}
+[id="01-lab-1"] .ih1-bar i{display:block;height:100%;border-radius:4px}
+[id="01-lab-1"] .ih1-lab{font:600 .8rem var(--f-display);color:var(--muted)}
+[id="01-lab-1"] .ih1-log{margin:0;max-height:150px;overflow:auto;font:.8rem var(--f-mono);color:var(--muted);background:var(--paper);border-radius:8px;padding:6px 8px;list-style-position:inside}
+[id="01-lab-1"] .ih1-log li{margin:1px 0}
+</style>
+<div class="opciones">
+  <div class="btns" role="group" aria-label="Versión de la app">
+    <button type="button" id="ih1-vA" aria-pressed="true">Versión A: la app actual</button>
+    <button type="button" id="ih1-vB" aria-pressed="false">Versión B: el rediseño</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="primary" id="ih1-ini">Empezar la tarea</button>
+    <button type="button" id="ih1-rei">Borrar mis registros</button>
+  </div>
+</div>
+<div class="ih1-tarea" id="ih1-tarea">T1: agenda una consulta general para el próximo martes en la mañana. Hoy es jueves 9 de abril de 2026.</div>
+<div class="ih1-grid">
+  <div class="ih1-tel" id="ih1-tel" aria-label="Maqueta del teléfono con la app de citas">
+    <div class="ih1-pan" id="ih1-pan"></div>
+    <div class="ih1-vel" id="ih1-vel">Pulsa «Empezar la tarea» para que corra el cronómetro.</div>
+  </div>
+  <div>
+    <div class="ih1-lab">Tu registro, versión A frente a versión B (y la predicción del modelo KLM, Keystroke-Level Model)</div>
+    <table class="ih1-tb" id="ih1-tb">
+      <thead><tr><th></th><th>A</th><th>B</th><th class="ih1-m">KLM A / B (modelo de pulsaciones)</th></tr></thead>
+      <tbody id="ih1-tbody"></tbody>
+    </table>
+    <div class="ih1-lab" style="margin-top:10px">Tiempo de la tarea</div>
+    <div class="ih1-bar" aria-hidden="true"><i id="ih1-bA" style="background:var(--warm)"></i></div>
+    <div class="ih1-bar" aria-hidden="true"><i id="ih1-bB" style="background:var(--accent)"></i></div>
+    <div class="ih1-lab">Registro de eventos de la versión elegida</div>
+    <ol class="ih1-log" id="ih1-log"></ol>
+  </div>
+</div>
+<div class="readout texto" id="ih1-out" aria-live="polite"></div>
+<p class="hint">En la versión A el registro de 12 campos viene lleno para no cansarte; en la vida real hay que teclearlo. La predicción KLM (modelo de nivel de pulsaciones, <i>Keystroke-Level Model</i>) de A (24,75 s) y de B (10,55 s) no lo cuenta y supone que la persona ya sabe qué hacer. Cuenta como error cada mensaje de error, cada retroceso y una cita agendada que no es la pedida.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Los equipos de producto de cualquier empresa de tamaño mediano tienen investigadores de experiencia de usuario (<i>UX researchers</i>) y diseñadores de producto que trabajan este ciclo. Usan herramientas de prototipado en línea (Figma, Penpot) para el paso 3, plataformas de pruebas remotas (Maze, UserTesting, Lookback) y de grabación de sesiones y analítica de producto (Hotjar, Amplitude, Mixpanel o Google Analytics) para ver el embudo, y cuestionarios como el SUS como lenguaje común. Las normas ISO 9241 son el vocabulario que piden las licitaciones del sector público en muchos países, y la accesibilidad (capítulo 12) se exige por ley en cada vez más sitios.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El usuario no es como tú. Quien construye una interfaz la conoce por dentro y no puede ver lo que no sabe; quien la usa trae su propia cabeza, su propio apuro y su propio contexto. La interfaz es una conversación entre dos sistemas distintos, y la <b>usabilidad</b> se mide: eficacia, eficiencia y satisfacción <i>para alguien, en algún lugar</i>. Por eso el proceso es el ciclo de la norma, que entiende, especifica, diseña y evalúa, y vuelve a empezar. El usuario no es como tú: se diseña para personas que se observan, no para las que uno imagina.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué son el golfo de ejecución y el de evaluación, y a cuál pertenece el problema «Tras Confirmar no hay mensaje»?</summary><p>El de ejecución es la distancia entre lo que la persona quiere hacer y lo que la interfaz le permite; el de evaluación, entre el estado del sistema y lo que la persona entiende de él. Ese problema es de evaluación: el sistema sabe que la cita quedó, pero no se lo dice.</p></details><details><summary>Según la ISO 9241-11, ¿cuáles son las tres medidas de la usabilidad y de qué depende que una interfaz sea usable?</summary><p>Eficacia, eficiencia y satisfacción. Dependen de los usuarios, las metas y el contexto de uso específicos: no es una propiedad de la interfaz sola.</p></details><details><summary>En una prueba, 3 de 5 personas completan la tarea en 88, 121 y 74 s. ¿Cuál es la eficacia y cuál el tiempo medio, y por qué no basta el segundo?</summary><p>Eficacia <span class="math">3/5 = 60\,\%</span> y tiempo medio <span class="math">(88 + 121 + 74)/3 = 94{,}3</span> s. El tiempo solo cuenta a quienes terminaron: dos personas fracasaron y su tiempo no aparece, así que la eficiencia sola esconde el fallo.</p></details><details><summary>¿Qué ocurre después de «evaluar» en el ciclo de la ISO 9241-210 cuando el diseño no cumple?</summary><p>Se vuelve a la actividad que falla (entender el contexto, ajustar los requisitos o rediseñar) y se repite el ciclo: es iterativo.</p></details><details><summary>¿Por qué el embudo de la app actual no basta para saber qué arreglar?</summary><p>Dice dónde se van las personas (el registro: 360 de cada 1.000) pero no por qué. El porqué lo dan la observación y las entrevistas.</p></details><details><summary>¿En qué ola de la IHC situarías la pregunta «¿qué significa para una madre apurada pedir una cita desde el bus?»</summary><p>En la tercera: pregunta por el sentido de la tecnología en la vida cotidiana, no por la operación aislada de una máquina.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué fue exactamente el sistema NLS de Engelbart y por qué su ratón tenía ruedas en lugar de bola?<small>Pista: busca «Engelbart mouse 1964 patente X-Y position indicator».</small></li><li>¿Qué cambió en la ISO 9241-11 al revisarse en 2018 respecto de su versión de 1998?<small>Pista: busca «ISO 9241-11:2018 usability definition changes».</small></li><li>¿Qué interfaces superaron al paradigma WIMP (táctiles, de voz, de realidad aumentada) y qué problemas de usabilidad nuevos trajo cada una?<small>Pista: busca «post-WIMP interfaces».</small></li><li>¿Qué decía Xerox del Alto y del Star, y por qué el Star no tuvo éxito comercial?<small>Pista: busca «Xerox Star 1981 price failure».</small></li><li>¿Quién fue Vannevar Bush más allá del Memex y qué relación tuvo con la creación de la Fundación Nacional de Ciencias de Estados Unidos?<small>Pista: busca «Vannevar Bush Science the Endless Frontier».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/As_We_May_Think" target="_blank" rel="noopener">Wikipedia, «As We May Think» <small>el ensayo de Bush de 1945 y el Memex, con enlaces al original, en inglés</small></a><a class="vid" href="https://www.dougengelbart.org/content/view/209/448/" target="_blank" rel="noopener">Doug Engelbart Institute, «1968 Demo» <small>el video y el programa de la demostración, en inglés</small></a><a class="vid" href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-574.pdf" target="_blank" rel="noopener">Ivan Sutherland, «Sketchpad: A Man-Machine Graphical Communication System» <small>la tesis de 1963, publicada como informe técnico, en inglés</small></a><a class="vid" href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/" target="_blank" rel="noopener">Nielsen Norman Group, «Usability 101» <small>los cinco atributos de la usabilidad, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="01-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#ih1-' + id); };
+  var ver = 'A';
+  var est = { A: nuevo(), B: nuevo() };
+  var OPC = [['cg:1', 'CG-30 · Cons. 1'], ['cg:2', 'CG-30 · Cons. 2'], ['cg:3', 'CG-30 · Cons. 3'], ['ct:1', 'CT-15 · Cons. 1'], ['ct:2', 'CT-15 · Cons. 2'], ['ct:3', 'CT-15 · Cons. 3'], ['vc:1', 'VC-15 · Cons. 1'], ['vc:2', 'VC-15 · Cons. 2'], ['vc:3', 'VC-15 · Cons. 3'], ['cg:4', 'CG-30 · Cons. 1 (nuevo)'], ['ct:4', 'CT-15 · Cons. 1 (nuevo)'], ['vc:4', 'VC-15 · Cons. 1 (nuevo)']];
+  var SERV = { cg: 'Consulta general', ct: 'Control', vc: 'Vacunación' };
+  var MAN = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30'];
+  var TAR = ['13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
+  var DIAS = [['jue', 9, 'jueves'], ['vie', 10, 'viernes'], ['sáb', 11, 'sábado'], ['dom', 12, 'domingo'], ['lun', 13, 'lunes'], ['mar', 14, 'martes'], ['mié', 15, 'miércoles']];
+  var CAMPOS = ['Nombre', 'Apellido', 'Tipo de documento', 'Número de documento', 'Fecha de nacimiento', 'Sexo', 'Teléfono', 'Correo', 'Dirección', 'Ciudad', 'Aseguradora', 'Contacto de emergencia'];
+  var VALS = ['Ana', 'Ejemplo', 'CC', '0000000', '01/01/1990', 'F', '0000000000', 'ana@ejemplo.com', 'Calle 1', 'Ciudad', 'Ninguna', 'Mamá'];
+  function nuevo() { return { corre: false, listo: false, clics: 0, teclas: 0, err: 0, t0: 0, ms: 0, ev: [], ok: null, pant: 'home', serv: '', fechaTxt: '', fecha: '', dia: 0, hora: '', msg: '', menu: false, mas: false, opc: '', creada: '' }; }
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ocupados(dia) {
+    if (dia === 14) return ['08:00', '09:00', '10:30', '13:30', '15:00'];
+    return MAN.concat(TAR).filter(function (h, i) { return (i * 3 + dia) % 4 === 0; });
+  }
+  function reg(e, txt) { e.ev.push({ t: e.corre ? (performance.now() - e.t0) / 1000 : 0, x: txt }); }
+  function error(e, txt) { e.err++; e.msg = txt; reg(e, 'Error: ' + txt); }
+
+  /* ---------- pantallas ---------- */
+  function pantA(e) {
+    var h = '';
+    if (e.pant === 'home') {
+      h = '<h4>Clínica Ejemplo</h4><div class="ih1-s">Mis citas</div>' +
+        '<div class="ih1-c"><span class="ih1-s">Control · jue 16/04 · 10:00</span><br><span class="ih1-s">Dra. de turno</span>' +
+        '<button class="ih1-pt" data-a="menu" aria-label="Más opciones de la cita">⋮</button>' +
+        (e.menu ? '<div class="ih1-men">Ver detalle<br>Cancelar</div>' : '') + '</div>' +
+        (e.creada ? '<div class="ih1-c"><span class="ih1-s">' + esc(e.creada) + '</span></div>' : '') +
+        '<button data-a="mas" aria-label="Más opciones">⋮ Más</button>' +
+        (e.mas ? '<div><button data-a="agendar">Agendar</button></div>' : '');
+    } else if (e.pant === 'reg') {
+      h = '<h4>Registro</h4><div class="ih1-s">Complete los 12 campos</div>';
+      CAMPOS.forEach(function (c, i) { h += '<span class="ih1-s">' + c + '</span><input data-a="campo" value="' + VALS[i] + '" aria-label="' + c + '">'; });
+      h += '<button data-a="reg-ok">Continuar</button>';
+    } else if (e.pant === 'datos') {
+      h = '<h4>Datos de la cita</h4><span class="ih1-s">Servicio</span>' +
+        '<select data-a="abrir" id="ih1-sv" aria-label="Servicio (12 opciones)"><option value="">Seleccione…</option>' + OPC.map(function (o) { return '<option value="' + o[0] + '"' + (e.opc === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+        '<span class="ih1-s">Fecha (dd/mm/aaaa)</span><input data-a="campo" id="ih1-fe" placeholder="dd/mm/aaaa" maxlength="10" value="' + esc(e.fechaTxt) + '" aria-label="Fecha dd/mm/aaaa">' +
+        (e.msg ? '<div class="ih1-err">' + esc(e.msg) + '</div>' : '') +
+        '<button data-a="buscar">Buscar horarios</button> <button data-a="atras">Atrás</button>';
+    } else if (e.pant === 'horas') {
+      var oc = ocupados(e.dia);
+      h = '<h4>Horarios</h4><div class="ih1-s">' + esc(e.fechaTxt) + ' · ' + SERV[e.serv] + '</div><div class="ih1-hs">';
+      MAN.concat(TAR).forEach(function (x) { h += '<button data-a="hora" data-h="' + x + '" class="' + (e.hora === x ? 'ih1-sel' : '') + '">' + x + '</button>'; });
+      h += '</div>' + (e.msg ? '<div class="ih1-err">' + esc(e.msg) + '</div>' : '') + '<button data-a="siguiente">Siguiente</button> <button data-a="atras">Atrás</button>';
+    } else if (e.pant === 'conf') {
+      h = '<h4>Resumen</h4><div class="ih1-s">Servicio: ' + SERV[e.serv] + '</div><div class="ih1-s">Fecha: ' + e.fechaTxt.slice(0, 5) + '</div><div class="ih1-s">Hora: ' + e.hora + '</div>' +
+        '<button data-a="confirmar">Confirmar</button> <button data-a="atras">Atrás</button>';
+    }
+    return h;
+  }
+  function pantB(e) {
+    var h = '';
+    if (e.pant === 'home') {
+      h = '<h4>Clínica Ejemplo</h4><button class="ih1-p ih1-big" data-a="pedir">Pedir cita</button>' +
+        '<div class="ih1-s">Tu próxima cita</div><div class="ih1-c"><b>Control</b><br><span class="ih1-s">jueves 16 de abril · 10:00</span><button data-a="cancelar-demo">Cancelar cita</button></div>';
+    } else if (e.pant === 'serv') {
+      h = '<h4>¿Qué necesitas?</h4>';
+      [['cg', 'Consulta general', '30 min · 25 USD'], ['ct', 'Control', '15 min · 15 USD'], ['vc', 'Vacunación', '15 min · 10 USD']].forEach(function (s) {
+        h += '<button class="ih1-tj" data-a="svc" data-s="' + s[0] + '">' + s[1] + '<small>' + s[2] + '</small></button>';
+      });
+      h += '<button data-a="atras">Atrás</button>';
+    } else if (e.pant === 'dia') {
+      h = '<h4>' + SERV[e.serv] + ': ¿cuándo?</h4><div class="ih1-dias">';
+      DIAS.forEach(function (d) {
+        var cerrado = d[1] === 11 || d[1] === 12;
+        h += '<button data-a="dia" data-d="' + d[1] + '"' + (cerrado ? ' disabled' : '') + ' class="' + (e.dia === d[1] ? 'ih1-on' : '') + '" aria-label="' + d[2] + ' ' + d[1] + '">' + d[0] + '<b>' + d[1] + '</b></button>';
+      });
+      h += '</div>';
+      if (e.dia) {
+        var nd = DIAS.filter(function (d) { return d[1] === e.dia; })[0];
+        var oc = ocupados(e.dia);
+        h += '<div class="ih1-s">' + nd[2] + ' ' + nd[1] + ' de abril</div><div class="ih1-s">Mañana</div><div class="ih1-hs">';
+        MAN.forEach(function (x) { h += '<button data-a="hora" data-h="' + x + '"' + (oc.indexOf(x) >= 0 ? ' disabled' : '') + '>' + x + '</button>'; });
+        h += '</div><div class="ih1-s" style="margin-top:6px">Tarde</div><div class="ih1-hs">';
+        TAR.forEach(function (x) { h += '<button data-a="hora" data-h="' + x + '"' + (oc.indexOf(x) >= 0 ? ' disabled' : '') + '>' + x + '</button>'; });
+        h += '</div>';
+      }
+      h += '<button data-a="atras">Atrás</button>';
+    } else if (e.pant === 'conf') {
+      var d2 = DIAS.filter(function (d) { return d[1] === e.dia; })[0];
+      h = '<h4>Confirma tu cita</h4><div class="ih1-c"><b>' + SERV[e.serv] + '</b><br>' + d2[2] + ' ' + d2[1] + ' de abril · ' + e.hora + '</div>' +
+        '<label>Nombre</label><input value="Ana Ejemplo" aria-label="Nombre" data-a="campo"><label>Teléfono</label><input value="0000000000" aria-label="Teléfono" data-a="campo"><label>Fecha de nacimiento</label><input value="01/01/1990" aria-label="Fecha de nacimiento" data-a="campo">' +
+        '<button class="ih1-p" data-a="confirmar">Confirmar cita</button><button data-a="atras">Atrás</button>';
+    } else if (e.pant === 'fin') {
+      var d3 = DIAS.filter(function (d) { return d[1] === e.dia; })[0];
+      h = '<div class="ih1-ok"><b>¡Listo! Tu cita quedó agendada</b>' + SERV[e.serv] + '<br>' + d3[2] + ' ' + d3[1] + ' de abril, ' + e.hora + '</div>' +
+        '<button data-a="cancelar-demo">Cancelar cita</button>';
+    }
+    return h;
+  }
+  function dibujar() {
+    var e = est[ver], tel = $('pan');
+    tel.className = 'ih1-pan ih1-' + ver;
+    tel.innerHTML = ver === 'A' ? pantA(e) : pantB(e);
+    $('vel').hidden = e.corre || e.listo;
+    $('vel').textContent = 'Pulsa «Empezar la tarea» para que corra el cronómetro.';
+  }
+
+  /* ---------- acciones ---------- */
+  function terminar(e) {
+    e.ms = performance.now() - e.t0;
+    e.corre = false; e.listo = true;
+    var fe = ver === 'A' ? e.fechaTxt.trim() : (e.dia ? ('0' + e.dia).slice(-2) + '/04/2026' : '');
+    e.fecha = fe;
+    var man = e.hora && e.hora < '12:00';
+    e.ok = e.serv === 'cg' && fe === '14/04/2026' && !!man;
+    var motivo = [];
+    if (e.serv !== 'cg') motivo.push('servicio equivocado');
+    if (fe !== '14/04/2026') motivo.push('día equivocado (' + (fe || 'sin fecha') + ')');
+    if (!man) motivo.push('no es por la mañana');
+    e.motivo = motivo.join(', ');
+    if (!e.ok) e.err++;
+    reg(e, 'Confirma: ' + (SERV[e.serv] || '?') + ', ' + fe + ', ' + e.hora + (e.ok ? ' (correcta)' : ' (INCORRECTA: ' + e.motivo + ')'));
+    if (ver === 'A') { e.creada = (SERV[e.serv] || '') + ' · ' + fe.slice(0, 5) + ' · ' + e.hora; e.pant = 'home'; e.msg = ''; }
+    else e.pant = 'fin';
+  }
+  function accion(e, act, el) {
+    var a = ver === 'A';
+    if (act === 'mas') { reg(e, 'Abre el menú Más (⋮) del inicio'); e.mas = !e.mas; return true; }
+    if (act === 'menu') { reg(e, 'Abre el menú ⋮ (no es parte de la tarea)'); e.menu = !e.menu; return true; }
+    if (act === 'cancelar-demo') { reg(e, 'Toca «Cancelar cita» (no es parte de la tarea)'); return false; }
+    if (act === 'campo' || act === 'abrir') { reg(e, act === 'abrir' ? 'Abre la lista de servicios' : 'Toca un campo de texto'); return false; }
+    if (act === 'atras') { e.err++; reg(e, 'Retrocede (cuenta como error)'); e.msg = '';
+      var mapa = a ? { datos: 'reg', horas: 'datos', conf: 'horas', reg: 'home' } : { serv: 'home', dia: 'serv', conf: 'dia' };
+      e.pant = mapa[e.pant] || 'home'; return true; }
+    if (a) {
+      if (act === 'agendar') { reg(e, 'Toca «Agendar»'); e.pant = 'reg'; return true; }
+      if (act === 'reg-ok') { reg(e, 'Continúa el registro (12 campos)'); e.pant = 'datos'; return true; }
+      if (act === 'buscar') {
+        var fv = (raiz.querySelector('#ih1-fe') || { value: e.fechaTxt }).value.trim();
+        e.fechaTxt = fv; e.msg = '';
+        var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(fv);
+        if (!e.serv) { error(e, 'Seleccione un servicio'); return true; }
+        if (!m) { error(e, 'Formato de fecha inválido (use dd/mm/aaaa)'); return true; }
+        var d = +m[1], mo = +m[2], y = +m[3], dt = new Date(y, mo - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) { error(e, 'La fecha no existe'); return true; }
+        var hoy = new Date(2026, 3, 9), g = dt.getDay();
+        if (dt <= hoy) { error(e, 'La fecha debe ser posterior a hoy'); return true; }
+        if (g === 0 || g === 6) { error(e, 'Sin horarios para esa fecha'); return true; }
+        e.dia = (mo === 4 && y === 2026) ? d : (d + 3); reg(e, 'Busca horarios para ' + fv); e.pant = 'horas'; return true;
+      }
+      if (act === 'hora') {
+        var hh = el.getAttribute('data-h'); e.msg = '';
+        if (ocupados(e.dia).indexOf(hh) >= 0) { error(e, 'Error 409'); return true; }
+        e.hora = hh; reg(e, 'Elige ' + hh); return true;
+      }
+      if (act === 'siguiente') {
+        if (!e.hora) { error(e, 'Seleccione un horario'); return true; }
+        reg(e, 'Pasa al resumen'); e.pant = 'conf'; return true;
+      }
+      if (act === 'confirmar') { terminar(e); return true; }
+    } else {
+      if (act === 'pedir') { reg(e, 'Toca «Pedir cita»'); e.pant = 'serv'; return true; }
+      if (act === 'svc') { e.serv = el.getAttribute('data-s'); reg(e, 'Elige ' + SERV[e.serv]); e.pant = 'dia'; return true; }
+      if (act === 'dia') { e.dia = +el.getAttribute('data-d'); e.hora = ''; reg(e, 'Elige el día ' + e.dia); return true; }
+      if (act === 'hora') { e.hora = el.getAttribute('data-h'); reg(e, 'Elige ' + e.hora); e.pant = 'conf'; return true; }
+      if (act === 'confirmar') { terminar(e); return true; }
+    }
+    return false;
+  }
+  $('tel').addEventListener('click', function (ev) {
+    var e = est[ver];
+    if (!e.corre) { $('vel').hidden = false; $('vel').textContent = e.listo ? 'Esta versión ya terminó. Pulsa «Empezar la tarea» para repetirla.' : 'Pulsa «Empezar la tarea» para que corra el cronómetro.'; return; }
+    var b = ev.target.closest ? ev.target.closest('[data-a]') : null;
+    e.clics++;
+    if (!b) { reg(e, 'Clic en un lugar sin acción'); resultados(); return; }
+    var cambio = accion(e, b.getAttribute('data-a'), b);
+    if (cambio) dibujar();
+    resultados();
+  });
+  $('tel').addEventListener('change', function (ev) {
+    var e = est[ver];
+    if (ver !== 'A' || !e.corre || ev.target.id !== 'ih1-sv') return;
+    e.clics++; e.opc = ev.target.value; e.serv = e.opc.split(':')[0]; reg(e, 'Elige el servicio: ' + (SERV[e.serv] || 'ninguno')); resultados();
+  });
+  $('tel').addEventListener('keydown', function (ev) {
+    var e = est[ver];
+    if (ver !== 'A' || !e.corre || ev.target.id !== 'ih1-fe') return;
+    if (ev.key && (ev.key.length === 1 || ev.key === 'Backspace')) e.teclas++;
+  });
+  $('tel').addEventListener('input', function (ev) {
+    var e = est[ver];
+    if (ev.target.id === 'ih1-fe') e.fechaTxt = ev.target.value;
+  });
+  function cambiarVer(v) {
+    ver = v;
+    $('vA').setAttribute('aria-pressed', v === 'A'); $('vB').setAttribute('aria-pressed', v === 'B');
+    dibujar(); resultados();
+  }
+  $('vA').addEventListener('click', function () { cambiarVer('A'); });
+  $('vB').addEventListener('click', function () { cambiarVer('B'); });
+  $('ini').addEventListener('click', function () {
+    var e = est[ver] = nuevo(); e.corre = true; e.t0 = performance.now(); reg(e, 'Empieza la tarea');
+    dibujar(); resultados();
+  });
+  $('rei').addEventListener('click', function () { est = { A: nuevo(), B: nuevo() }; dibujar(); resultados(); });
+
+  /* ---------- resultados ---------- */
+  function celda(e, k) {
+    if (!e.listo && !e.corre && e.ev.length === 0) return '—';
+    if (k === 'ms') return e.listo ? nf(e.ms / 1000, 1) + ' s' : (e.corre ? '…' : '—');
+    if (k === 'ok') return e.listo ? (e.ok ? 'sí' : 'no') : (e.corre ? '…' : '—');
+    return String(e[k]);
+  }
+  function resultados() {
+    var A = est.A, B = est.B;
+    var filas = [['Clics', 'clics', '9 / 5'], ['Teclas', 'teclas', '10 / 0'], ['Errores', 'err', '—'], ['Tiempo', 'ms', '24,75 / 10,55 s'], ['¿Agendó lo pedido?', 'ok', '—']];
+    $('tbody').innerHTML = filas.map(function (f) {
+      return '<tr><td>' + f[0] + '</td><td>' + celda(A, f[1]) + '</td><td>' + celda(B, f[1]) + '</td><td class="ih1-m">' + f[2] + '</td></tr>';
+    }).join('');
+    var mx = Math.max(A.listo ? A.ms : 0, B.listo ? B.ms : 0, 1);
+    $('bA').style.width = A.listo ? Math.max(2, 100 * A.ms / mx) + '%' : '0%';
+    $('bB').style.width = B.listo ? Math.max(2, 100 * B.ms / mx) + '%' : '0%';
+    var e = est[ver];
+    $('log').innerHTML = e.ev.map(function (x) { return '<li>' + nf(x.t, 1) + ' s · ' + esc(x.x) + '</li>'; }).join('');
+    $('log').scrollTop = 1e6;
+    var msg;
+    if (A.listo && B.listo) {
+      var dif = A.ms - B.ms;
+      msg = 'A: ' + A.clics + ' clics, ' + A.teclas + ' teclas, ' + A.err + ' errores y ' + nf(A.ms / 1000, 1) + ' s' + (A.ok ? '' : ' (agendaste algo distinto de lo pedido)') + '. B: ' + B.clics + ' clics, ' + B.teclas + ' teclas, ' + B.err + ' errores y ' + nf(B.ms / 1000, 1) + ' s' + (B.ok ? '' : ' (agendaste algo distinto de lo pedido)') + '. ' +
+        (Math.abs(dif) < 500 ? 'Los dos tiempos son casi iguales (¿hiciste clic muy rápido?).' : dif > 0 ? 'B te tomó ' + nf(dif / 1000, 1) + ' s menos.' : 'Esta vez A te tomó ' + nf(-dif / 1000, 1) + ' s menos: probablemente ya conocías la tarea, y por eso las comparaciones serias reparten el orden entre los participantes.') +
+        ' Recuerda que A te devolvió al inicio sin mensaje: tu registro es lo único que te dice que quedó agendada.';
+    } else if (A.listo || B.listo) {
+      var u = A.listo ? A : B;
+      msg = 'Versión ' + (A.listo ? 'A' : 'B') + ': ' + u.clics + ' clics, ' + u.teclas + ' teclas, ' + u.err + ' errores y ' + nf(u.ms / 1000, 1) + ' s. Ahora haz la otra versión para compararlas. El modelo KLM del capítulo 3 predice 24,75 s para A y 10,55 s para B sin errores.';
+    } else if (e.corre) {
+      msg = 'La tarea de la versión ' + ver + ' está corriendo: llevas ' + e.clics + ' clics y ' + e.err + ' errores.';
+    } else {
+      msg = 'Elige una versión, pulsa «Empezar la tarea» y agenda la consulta general del martes por la mañana. Todavía no hay registros.';
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  dibujar(); resultados();
+})();
+</script>
+</body>
+</html>

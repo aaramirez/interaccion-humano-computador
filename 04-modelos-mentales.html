@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelos mentales · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="modelos-mentales">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 13</span><h1>Modelos mentales y los principios de Norman</h1><p class="lede">Una paciente toca «Confirmar», la pantalla no cambia y ella no sabe si su cita quedó agendada; otra busca «Cancelar» y no lo encuentra porque está dentro de un menú de tres puntos; un tercero lee «03/04» y agenda el 4 de marzo en vez del 3 de abril. Ninguno de los tres es torpe: cada uno tenía en la cabeza una idea de cómo funciona la app y la pantalla no la confirmó. Este capítulo explica esa idea (el modelo mental), el ciclo en que una persona actúa y evalúa (con sus dos golfos) y los principios de Don Norman que acortan esas distancias: lo que un objeto permite hacer y lo que lo indica (*affordances* y significantes), correspondencia, retroalimentación, metáforas y una forma distinta de mirar los errores.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Modelo conceptual, modelo de diseño y modelo mental</h2><div class="prose"><p>Nadie lee el manual de un termostato. Se mira el aparato, se gira la rueda hacia el número más alto cuando hace frío y se espera. Muchas personas piensan que así la casa se calienta más rápido: creen que el termostato es como la llave de un grifo, y que más grados abren más la válvula del calor. En realidad casi todos funcionan como un interruptor que enciende la caldera hasta alcanzar la temperatura pedida; poner 30 grados no calienta más rápido que poner 21, solo hace que la caldera se apague más tarde. El antropólogo Willett Kempton (1986) documentó las dos «teorías» de la gente sobre el termostato, y con ellas ilustró lo que Don Norman llamó <b>modelo mental</b> (<i>mental model</i>): la explicación, a veces correcta y a veces no, que la persona se hace de cómo funciona un sistema, y con la que predice qué pasará si hace algo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un viajero llega a una ciudad con un plano que se dibujó de memoria. Con ese plano decide por dónde ir. Si el plano está bien, llega rápido; si está mal en un punto, se pierde justo ahí, y no por torpeza: sigue sus instrucciones con total lógica. El modelo mental es el plano de memoria; la interfaz es la ciudad. Un buen diseño pone carteles donde el plano suele fallar.</p></div><div class="prose"><p>Norman distingue tres modelos, y todo el capítulo se apoya en esa distinción:</p><ul><li>El <b>modelo de diseño</b> (<i>design model</i>, o <i>conceptual model</i>) es la forma en que el equipo que construyó el sistema piensa que funciona: sus conceptos, sus reglas, sus estados.</li><li>El <b>modelo mental</b> del usuario es la forma en que la persona <i>cree</i> que funciona.</li><li>La <b>imagen del sistema</b> (<i>system image</i>) es todo lo que la persona ve y toca: pantallas, botones, etiquetas, mensajes, ayuda, el propio comportamiento.</li></ul><p>Lo decisivo es que el diseñador y el usuario <b>no se hablan</b>. El equipo transmite su modelo de diseño únicamente a través de la imagen del sistema, y la persona construye su modelo mental únicamente a partir de ella (y de lo que ya traía de otras apps y de la vida). Si la imagen no comunica el modelo de diseño, el modelo mental se arma con pistas parciales, y no coincide.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="Los tres modelos de Norman. Arriba a la izquierda, el modelo de diseño, lo que el equipo de desarrollo tiene en la cabeza: una cita es un registro de horario con un estado, y cancelar es borrar ese registro. Arriba a la derecha, el modelo mental de la persona: reservar es apartar mi lugar y cancelar es avisar que no voy. Abajo al centro, la imagen del sistema, lo único que ve la persona: pantallas, botones, mensajes. El diseño llega a la persona solo a través de la imagen del sistema; si esta no explica el modelo, la persona construye uno propio, y los dos modelos no coinciden." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="04-diagrama-1-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="04-diagrama-1-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start" >EL DISEÑO SOLO LLEGA A LA PERSONA POR LA IMAGEN DEL SISTEMA</text>
+<rect x="30.0" y="50.0" width="290.0" height="150.0" rx="10" class="c-tra" />
+<text x="175.0" y="74.0" class="t t-b" text-anchor="middle" >Modelo de diseño</text>
+<text x="175.0" y="94.0" class="t t-s t-m" text-anchor="middle" >en la cabeza del equipo</text>
+<text x="175.0" y="110.0" class="t t-s" text-anchor="middle" >«Una cita es un horario (slot)</text>
+<text x="175.0" y="126.0" class="t t-s" text-anchor="middle" >con un estado. Cancelar</text>
+<text x="175.0" y="142.0" class="t t-s" text-anchor="middle" >borra el registro.»</text>
+<rect x="640.0" y="50.0" width="290.0" height="150.0" rx="10" class="c-apl" />
+<text x="785.0" y="74.0" class="t t-b" text-anchor="middle" >Modelo mental</text>
+<text x="785.0" y="94.0" class="t t-s t-m" text-anchor="middle" >en la cabeza de la persona</text>
+<text x="785.0" y="110.0" class="t t-s" text-anchor="middle" >«Reservar es apartar mi</text>
+<text x="785.0" y="126.0" class="t t-s" text-anchor="middle" >lugar. Cancelar es avisar</text>
+<text x="785.0" y="142.0" class="t t-s" text-anchor="middle" >que no voy.»</text>
+<rect x="310.0" y="270.0" width="340.0" height="150.0" rx="10" class="d-sis" />
+<text x="480.0" y="294.0" class="t t-b" text-anchor="middle" >Imagen del sistema</text>
+<text x="480.0" y="314.0" class="t t-s t-m" text-anchor="middle" >lo que se ve y se toca</text>
+<text x="480.0" y="330.0" class="t t-s" text-anchor="middle" >pantallas, botones, el menú ⋮,</text>
+<text x="480.0" y="346.0" class="t t-s" text-anchor="middle" >«Error 409», el «03/04»</text>
+<text x="480.0" y="362.0" class="t t-s" text-anchor="middle" >de la confirmación</text>
+<path d="M175 202 V245 H300" class="s-warm" marker-end="url(#04-diagrama-1-m0)" style="fill:none;stroke-width:2"/>
+<text x="60.0" y="232.0" class="t t-s t-m" text-anchor="start" >se implementa</text>
+<path d="M660 345 H785 V204" class="s-warm" marker-end="url(#04-diagrama-1-m0)" style="fill:none;stroke-width:2"/>
+<text x="800.0" y="232.0" class="t t-s t-m" text-anchor="start" >se interpreta</text>
+<line x1="322.0" y1="125.0" x2="638.0" y2="125.0" class="ln ln-d" marker-end="url(#04-diagrama-1-m1)" marker-start="url(#04-diagrama-1-m1)" style="stroke-width:1.6"/>
+<text x="480.0" y="108.0" class="t t-s t-m" text-anchor="middle" >lo ideal: que coincidan</text>
+<text x="480.0" y="144.0" class="t t-s t-b k-warm" text-anchor="middle" >≠ en la app actual</text>
+<text x="20.0" y="436.0" class="t t-s t-m" text-anchor="start" >Norman 1988: el diseñador y la persona no se hablan; se entienden (o no) por lo que la imagen del sistema muestra.</text>
+</svg></div><figcaption><b>Los tres modelos.</b> El modelo de diseño (en la cabeza del equipo de desarrollo de la clínica) se implementa en una imagen del sistema (pantallas, menú ⋮, «Error 409», el «03/04» de la confirmación); la persona la interpreta y se arma su modelo mental. Lo ideal es que los dos modelos coincidan; en la app actual no lo hacen: para el equipo una cita es un registro de horario con un estado, para la paciente reservar es apartar su lugar.</figcaption></figure><div class="prose"><p>La clínica lo muestra con la palabra «cancelar». Para el equipo de desarrollo cancelar una cita es <b>borrar el registro</b> de la cita y liberar el horario. Para una paciente, cancelar es <b>avisar que no va</b>, y espera que a cambio ocurra algo cordial: una confirmación, un reembolso si pagó, quizás ofrecerle otro día. Hay además una regla de negocio que ninguno de los dos modelos recoge del todo: cancelar sin cargo hasta 24 horas antes y, después, cobra la mitad. Si la imagen del sistema no dice «esto es gratis si lo haces antes de mañana a las 9», cada persona llenará ese vacío con su propia idea, y las ideas se parecen poco. Los modelos mentales son, además, <b>incompletos, inestables y a veces supersticiosos</b>: la gente repite lo que una vez funcionó. No se corrigen discutiendo; se corrigen mostrando, en el momento justo, lo que el sistema hace. Cómo averiguar el modelo mental de las personas reales es tema de las entrevistas y observaciones del <a href="05-investigacion-con-usuarios.html">capítulo 5</a>.</p></div></section>
+<section><h2>El ciclo de acción de Norman: los golfos de ejecución y de evaluación</h2><div class="prose"><p>¿Cómo usa una persona una máquina, paso a paso? Norman (1986), siguiendo el trabajo con Edwin Hutchins y James Hollan (1985), propuso un ciclo de <b>siete etapas</b> que se repite cada vez que se hace algo. Se parte de una <b>meta</b> (<i>goal</i>): «agendar una consulta para el martes en la mañana». Del lado de la <b>ejecución</b>, la persona <b>planea</b> qué camino seguir, <b>especifica</b> la secuencia de acciones concretas y las <b>ejecuta</b> (toca, escribe, arrastra). El mundo, aquí la app, cambia de estado. Del lado de la <b>evaluación</b>, la persona <b>percibe</b> ese nuevo estado, lo <b>interpreta</b> («¿qué significa lo que veo?») y lo <b>compara</b> con la meta («¿es lo que quería?»). Si no, vuelve a empezar.</p></div><div class="analogia"><b>Imagínalo así</b><p>Cocinar siguiendo una receta con el horno encendido: se decide qué plato (la meta), se planea el orden de los pasos, se mide y se mezcla; luego se mira por el vidrio del horno, se interpreta el color del pastel y se compara con lo que esperaba. Si el horno no tiene vidrio ni luz, la mitad del ciclo se rompe: se hizo todo bien y no hay forma de saberlo.</p></div><div class="prose"><p>Entre la persona y el sistema hay dos distancias, que Norman llamó <b>golfos</b> (<i>gulfs</i>), y todo el diseño de interacción se puede leer como el trabajo de acortarlas:</p><ul><li>El <b>golfo de ejecución</b> (<i>gulf of execution</i>) es la distancia entre lo que la persona quiere hacer y las acciones que el sistema le ofrece. Se pregunta: «¿cómo hago que pase lo que quiero?». Es ancho cuando no se ve qué se puede hacer, cuando las acciones no se parecen a la intención o cuando hay que dar muchos pasos.</li><li>El <b>golfo de evaluación</b> (<i>gulf of evaluation</i>) es la distancia entre el estado del sistema y la capacidad de la persona de percibirlo e interpretarlo. Se pregunta: «¿qué pasó? ¿quedó como yo quería?». Es ancho cuando el sistema no muestra su estado, o lo muestra con un lenguaje que la persona no entiende.</li></ul></div><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:760px" role="img" aria-label="El ciclo de acción de Norman como flujo. Arriba, la meta: agendar para el martes en la mañana. A la izquierda bajan las tres etapas de ejecución: planear, especificar y ejecutar la acción. Abajo está el sistema, la app. A la derecha suben las tres etapas de evaluación: percibir el estado, interpretarlo y compararlo con la meta. El golfo de ejecución es la distancia entre lo que la persona quiere y lo que el sistema le deja hacer; en la app actual, Cancelar está escondido en el menú de tres puntos. El golfo de evaluación es la distancia entre lo que pasó y lo que la persona puede ver; en la app actual, tras Confirmar no hay mensaje." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="04-diagrama-2-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start" >SIETE ETAPAS, DOS GOLFOS</text>
+<rect x="380.0" y="40.0" width="200.0" height="58.0" rx="8" class="caja" />
+<text x="480.0" y="58.0" class="t t-b" text-anchor="middle" >1 · Meta</text>
+<text x="480.0" y="73.0" class="t t-s t-m" text-anchor="middle" >agendar para el martes</text>
+<text x="480.0" y="88.0" class="t t-s t-m" text-anchor="middle" >en la mañana</text>
+<rect x="24.0" y="112.0" width="226.0" height="270.0" rx="14" class="s-warm" style="fill:none;stroke-dasharray:6 5;stroke-width:1.6"/>
+<rect x="710.0" y="112.0" width="226.0" height="270.0" rx="14" class="s-warm" style="fill:none;stroke-dasharray:6 5;stroke-width:1.6"/>
+<rect x="40.0" y="130.0" width="194.0" height="66.0" rx="8" class="c-red" />
+<text x="137.0" y="159.0" class="t t-b" text-anchor="middle" >2 · Planear</text>
+<text x="137.0" y="175.0" class="t t-s t-m" text-anchor="middle" >qué camino seguir</text>
+<rect x="40.0" y="214.0" width="194.0" height="66.0" rx="8" class="c-red" />
+<text x="137.0" y="243.0" class="t t-b" text-anchor="middle" >3 · Especificar</text>
+<text x="137.0" y="259.0" class="t t-s t-m" text-anchor="middle" >qué secuencia de acciones</text>
+<rect x="40.0" y="298.0" width="194.0" height="66.0" rx="8" class="c-red" />
+<text x="137.0" y="327.0" class="t t-b" text-anchor="middle" >4 · Ejecutar</text>
+<text x="137.0" y="343.0" class="t t-s t-m" text-anchor="middle" >tocar, escribir, arrastrar</text>
+<rect x="726.0" y="130.0" width="194.0" height="66.0" rx="8" class="c-enl" />
+<text x="823.0" y="159.0" class="t t-b" text-anchor="middle" >7 · Comparar</text>
+<text x="823.0" y="175.0" class="t t-s t-m" text-anchor="middle" >¿es lo que quería?</text>
+<rect x="726.0" y="214.0" width="194.0" height="66.0" rx="8" class="c-enl" />
+<text x="823.0" y="243.0" class="t t-b" text-anchor="middle" >6 · Interpretar</text>
+<text x="823.0" y="259.0" class="t t-s t-m" text-anchor="middle" >¿qué significa lo que veo?</text>
+<rect x="726.0" y="298.0" width="194.0" height="66.0" rx="8" class="c-enl" />
+<text x="823.0" y="327.0" class="t t-b" text-anchor="middle" >5 · Percibir</text>
+<text x="823.0" y="343.0" class="t t-s t-m" text-anchor="middle" >el estado del sistema</text>
+<line x1="137.0" y1="196.0" x2="137.0" y2="214.0" class="s-warm" marker-end="url(#04-diagrama-2-m0)" style="stroke-width:2"/>
+<line x1="823.0" y1="214.0" x2="823.0" y2="196.0" class="s-warm" marker-end="url(#04-diagrama-2-m0)" style="stroke-width:2"/>
+<line x1="137.0" y1="280.0" x2="137.0" y2="298.0" class="s-warm" marker-end="url(#04-diagrama-2-m0)" style="stroke-width:2"/>
+<line x1="823.0" y1="298.0" x2="823.0" y2="280.0" class="s-warm" marker-end="url(#04-diagrama-2-m0)" style="stroke-width:2"/>
+<path d="M380 69 H137 V128" class="s-warm" marker-end="url(#04-diagrama-2-m0)" style="fill:none;stroke-width:2"/>
+<path d="M823 128 V69 H580" class="s-warm" marker-end="url(#04-diagrama-2-m0)" style="fill:none;stroke-width:2"/>
+<rect x="330.0" y="420.0" width="300.0" height="62.0" rx="8" class="d-sis" />
+<text x="480.0" y="447.0" class="t t-b" text-anchor="middle" >El mundo: la app de citas</text>
+<text x="480.0" y="463.0" class="t t-s t-m" text-anchor="middle" >cambia de estado con cada acción</text>
+<path d="M137 364 V451 H328" class="s-warm" marker-end="url(#04-diagrama-2-m0)" style="fill:none;stroke-width:2"/>
+<path d="M632 451 H823 V366" class="s-warm" marker-end="url(#04-diagrama-2-m0)" style="fill:none;stroke-width:2"/>
+<rect x="262.0" y="130.0" width="214.0" height="232.0" rx="8" class="caja" />
+<text x="369.0" y="152.0" class="t t-xs t-b k-warm" text-anchor="middle" >GOLFO DE EJECUCIÓN</text>
+<text x="369.0" y="176.0" class="t t-s t-b" text-anchor="middle" >¿Cómo hago que pase</text>
+<text x="369.0" y="191.0" class="t t-s t-b" text-anchor="middle" >lo que quiero?</text>
+<text x="369.0" y="222.0" class="t t-s" text-anchor="middle" >En A, «Cancelar» está</text>
+<text x="369.0" y="238.0" class="t t-s" text-anchor="middle" >dentro del menú ⋮ de</text>
+<text x="369.0" y="254.0" class="t t-s" text-anchor="middle" >cada cita: nada indica</text>
+<text x="369.0" y="270.0" class="t t-s" text-anchor="middle" >que ahí se cancela</text>
+<text x="369.0" y="286.0" class="t t-s" text-anchor="middle" >(problema 1).</text>
+<text x="369.0" y="322.0" class="t t-s t-m" text-anchor="middle" >Se acorta con significantes</text>
+<text x="369.0" y="337.0" class="t t-s t-m" text-anchor="middle" >y correspondencia.</text>
+<rect x="484.0" y="130.0" width="214.0" height="232.0" rx="8" class="caja" />
+<text x="591.0" y="152.0" class="t t-xs t-b k-warm" text-anchor="middle" >GOLFO DE EVALUACIÓN</text>
+<text x="591.0" y="176.0" class="t t-s t-b" text-anchor="middle" >¿Qué pasó? ¿Quedó</text>
+<text x="591.0" y="191.0" class="t t-s t-b" text-anchor="middle" >como yo quería?</text>
+<text x="591.0" y="222.0" class="t t-s" text-anchor="middle" >En A, tras «Confirmar»</text>
+<text x="591.0" y="238.0" class="t t-s" text-anchor="middle" >no hay ningún mensaje:</text>
+<text x="591.0" y="254.0" class="t t-s" text-anchor="middle" >la persona no sabe si</text>
+<text x="591.0" y="270.0" class="t t-s" text-anchor="middle" >la cita quedó agendada</text>
+<text x="591.0" y="286.0" class="t t-s" text-anchor="middle" >(problema 4).</text>
+<text x="591.0" y="322.0" class="t t-s t-m" text-anchor="middle" >Se acorta con</text>
+<text x="591.0" y="337.0" class="t t-s t-m" text-anchor="middle" >retroalimentación.</text>
+</svg></div><figcaption><b>El ciclo de acción de Norman.</b> La meta (arriba) baja por tres etapas de ejecución (planear, especificar, ejecutar) hasta el mundo, la app; y sube por tres de evaluación (percibir, interpretar, comparar) hasta la meta. Cada golfo tiene un ejemplo de la app actual: «Cancelar» escondido en el menú ⋮ ensancha el golfo de ejecución (problema 1); no mostrar nada tras «Confirmar» ensancha el de evaluación (problema 4).</figcaption></figure><div class="prose"><p>Los dos problemas de la clínica que abren el capítulo caen cada uno de un lado. «Cancelar» dentro del menú ⋮ de cada cita (problema 1) es un <b>golfo de ejecución</b>: la persona sabe qué quiere (cancelar) y no sabe qué acción lo hace. La falta de mensaje tras «Confirmar» (problema 4) es un <b>golfo de evaluación</b>: ejecutó bien y no puede saber qué pasó. La fecha de «03/04» en la confirmación es de evaluación también: el sistema mostró el estado, pero de una forma que admite dos interpretaciones. Es una buena práctica de diseño escribir en una hoja, para cada tarea, las siete etapas y marcar dónde está el golfo más ancho; eso ordena la conversación del equipo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira los dos golfos en una persona real, con su permiso</h3></div><p>Pídele a una persona cercana (un familiar, un colega) que use una app o un sitio que no conozca bien, por ejemplo el trámite de un servicio público o la compra de un boleto, mientras tú observas. No grabes ni anotes datos personales suyos, y no uses cuentas ni datos reales de salud; si prefieres, usa un sitio público con una tarea de lectura. Tú solo miras y anotas.</p><ol class="steps"><li><span>Dale una tarea concreta («reserva un boleto para el viernes») y pídele que piense en voz alta.</span></li><li><span>En una hoja con dos columnas, anota cada vez que dice o hace algo como «¿dónde se hace eso?» o «¿y ahora qué toco?» (golfo de ejecución) y cada vez que pregunta «¿ya quedó?» o «¿qué quiere decir esto?» (golfo de evaluación).</span></li><li><span>Cuenta cuántas marcas hay en cada columna y cuál fue el momento más largo.</span></li></ol><p><b>Qué observar:</b> casi siempre hay marcas en las dos columnas, aunque la persona termine la tarea. Si la mayoría cae en una, ya sabes de qué lado se está ensanchando el golfo. Si alguien culpa a la persona («no sabe usarlo») en vez de al diseño, ese es el reflejo que el último apartado del capítulo quiere corregir.</p></div></section>
+<section><h2><i>Affordances</i> y significantes: lo que se puede hacer y lo que lo indica</h2><div class="prose"><p>Una <b>affordance</b> (<i>affordance</i>, lo que un objeto permite hacer) es una relación entre una cosa y quien la usa: una silla ofrece «sentarse» a un adulto y no a un recién nacido. El término lo acuñó el psicólogo James Gibson (1979) para el entorno natural; Norman lo adoptó en 1988 para el diseño y reconoció después (1999, 2013) que se había malentendido: muchos diseñadores creyeron que significaba «lo que se ve que se puede hacer». Por eso Norman separó dos cosas:</p><ul><li>La <b>affordance</b> es la posibilidad de acción: un panel se puede empujar, un botón se puede tocar. Existe aunque nadie la vea.</li><li>El <b>significante</b> (<i>signifier</i>) es lo que le <b>dice</b> a la persona dónde y cómo actuar: una placa plana en una puerta que invita a empujar, una manija que invita a jalar, un botón con sombra y la palabra «Cancelar».</li></ul><p>Una puerta de vidrio sin marca tiene affordance de abrirse y ningún significante: la gente se golpea. La famosa «puerta de Norman» es la que tiene una manija (significante de «jalar») aunque se abre empujando, y por eso la persona la jala y no se abre; el significante <i>miente</i>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Affordance y significante con el botón Cancelar. A la izquierda, la app actual: la cita Control, martes 14 a las 09:30, tiene un menú de tres puntos; Cancelar existe, hay affordance, pero ningún indicio lo muestra, falta el significante. A la derecha, el rediseño: la misma cita con los botones Cambiar y Cancelar visibles; la acción existe y se ve. Debajo de cada tarjeta, el resultado de aplicar la ley de Fitts y la búsqueda: A necesita un clic más y tarda más en encontrarlo." xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start" >LA ACCIÓN EXISTE EN LAS DOS; SOLO UNA LA INDICA</text>
+<rect x="20.0" y="44.0" width="450.0" height="230.0" rx="10" class="d-inet" />
+<text x="40.0" y="70.0" class="t t-b" text-anchor="start" >A · la app actual</text>
+<rect x="40.0" y="86.0" width="410.0" height="70.0" rx="8" class="caja" />
+<text x="56.0" y="112.0" class="t t-s t-m" text-anchor="start" >Control · martes 14 · 09:30</text>
+<text x="56.0" y="134.0" class="t t-s t-m" text-anchor="start" >Consultorio 2</text>
+<circle cx="425.0" cy="121.0" r="15" class="caja" />
+<text x="425.0" y="128.0" class="t t-b" text-anchor="middle" >⋮</text>
+<line x1="425.0" y1="106.0" x2="425.0" y2="92.0" class="ln" style=""/>
+<text x="250.0" y="190.0" class="t t-s" text-anchor="middle" >Para cancelar: tocar ⋮, buscar la opción</text>
+<text x="250.0" y="208.0" class="t t-s" text-anchor="middle" >en el menú y recién ahí tocar «Cancelar».</text>
+<text x="250.0" y="238.0" class="t t-b k-warm" text-anchor="middle" >Affordance: sí  ·  Significante: no</text>
+<text x="250.0" y="258.0" class="t t-s t-m" text-anchor="middle" >(problema 1: «Cancelar» escondido)</text>
+<rect x="490.0" y="44.0" width="450.0" height="230.0" rx="10" class="d-oper" />
+<text x="510.0" y="70.0" class="t t-b" text-anchor="start" >B · el rediseño</text>
+<rect x="510.0" y="86.0" width="410.0" height="108.0" rx="8" class="caja" />
+<text x="526.0" y="112.0" class="t t-s t-b" text-anchor="start" >Control · martes 14, 09:30</text>
+<text x="526.0" y="132.0" class="t t-s t-m" text-anchor="start" >Consultorio 2</text>
+<rect x="526.0" y="148.0" width="168.0" height="36.0" rx="8" class="c-red" />
+<text x="610.0" y="171.0" class="t t-s t-b" text-anchor="middle" >Cambiar</text>
+<rect x="706.0" y="148.0" width="196.0" height="36.0" rx="8" class="c-fis" />
+<text x="804.0" y="171.0" class="t t-s t-b" text-anchor="middle" >Cancelar</text>
+<text x="720.0" y="218.0" class="t t-s" text-anchor="middle" >Para cancelar: tocar el botón «Cancelar».</text>
+<text x="720.0" y="238.0" class="t t-b k-enl" text-anchor="middle" >Affordance: sí  ·  Significante: sí</text>
+<text x="720.0" y="258.0" class="t t-s t-m" text-anchor="middle" >(el botón dice qué hace y se ve)</text>
+<rect x="20.0" y="292.0" width="920.0" height="90.0" rx="8" class="caja" />
+<text x="480.0" y="318.0" class="t t-s" text-anchor="middle" >Affordance: lo que el objeto permite hacer. Significante (signifier): lo que le dice a la persona dónde y cómo.</text>
+<text x="480.0" y="340.0" class="t t-s" text-anchor="middle" >Una puerta con una placa plana sugiere empujar; con una manija, jalar. Si la manija está en una puerta que se empuja, el significante miente.</text>
+<text x="480.0" y="362.0" class="t t-s t-m" text-anchor="middle" >Un botón escondido es una puerta sin manija: se puede abrir, pero nadie sabe por dónde.</text>
+</svg></div><figcaption><b>Affordance y significante con «Cancelar».</b> En la app actual (A), la acción existe (affordance) pero está en un menú ⋮ sin ningún indicio de que ahí se cancela; falta el significante. En el rediseño (B), el botón «Cancelar» está a la vista en cada cita y dice lo que hace; la acción existe y se ve.</figcaption></figure><div class="prose"><p>El problema 1 de la clínica es una puerta de vidrio: «Cancelar» <b>sí se puede</b>, pero nada lo indica. El rediseño pone dos botones visibles junto a cada cita, «Cambiar» y «Cancelar», con textos que son verbos, color distinto, tamaño de blanco generoso (el que la ley de Fitts del <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a> pide) y, además, el vínculo con el siguiente principio: que cada botón haga lo que su nombre promete. Ese es el principio central, y no es solo cosa de apariencia. Las pantallas planas de hoy no tienen volumen, sombra ni textura; una pantalla llena de texto en gris claro (problema 6) esconde qué es botón y qué es texto, y la decisión de qué significantes mostrar es una parte seria del diseño visual, no un adorno. Los significantes pueden ser también <b>convenciones</b> culturales que la persona ya trae: el subrayado azul es un enlace, el icono de la lupa es buscar, tres puntos son «más opciones». Una convención se aprende una vez y sirve en todas partes, y se rompe a un costo.</p></div></section>
+<section><h2>Correspondencia natural (<i>mapping</i>), restricciones y consistencia</h2><div class="prose"><p>La <b>correspondencia natural</b> (<i>natural mapping</i>, o <i>mapping</i>) es la relación entre los controles y sus efectos. Es natural cuando se parece a lo que controla, y por eso se aprende sin esfuerzo: el volante gira a la derecha y el auto gira a la derecha; el interruptor de arriba, en un tablero que repite el plano de la sala, enciende la luz de arriba. El ejemplo clásico de Norman es la cocina con cuatro hornillas en dos filas y cuatro perillas en una sola fila: ¿cuál perilla enciende cuál hornilla? Quien ya usó esa cocina lo sabe; quien no, adivina, se equivoca y quema algo. Cuando las perillas se acomodan como las hornillas, en dos filas y dos columnas, no hay nada que aprender.</p></div><figure class="fig fig-comparacion" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="La correspondencia natural con las hornillas de una cocina. A la izquierda, cuatro hornillas en dos filas y cuatro perillas en una sola fila: las líneas de colores que unen cada perilla con su hornilla se cruzan y hay que aprender o adivinar cuál es cuál. A la derecha, las cuatro perillas repiten la disposición de las hornillas en dos filas y dos columnas: cada perilla queda en el mismo lugar relativo que su hornilla y no hace falta aprender nada." xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start" >CORRESPONDENCIA ARBITRARIA</text>
+<text x="520.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start" >CORRESPONDENCIA NATURAL</text>
+<rect x="70.0" y="56.0" width="320.0" height="180.0" rx="12" class="caja" />
+<line x1="90.0" y1="308.0" x2="130.0" y2="226.0" class="ln" style="stroke-width:1.6;stroke-opacity:.8"/>
+<line x1="190.0" y1="308.0" x2="130.0" y2="126.0" class="ln" style="stroke-width:1.6;stroke-opacity:.8"/>
+<line x1="290.0" y1="308.0" x2="330.0" y2="226.0" class="ln" style="stroke-width:1.6;stroke-opacity:.8"/>
+<line x1="390.0" y1="308.0" x2="330.0" y2="126.0" class="ln" style="stroke-width:1.6;stroke-opacity:.8"/>
+<circle cx="130.0" cy="190.0" r="36" class="c-red" style="stroke-width:2"/>
+<circle cx="130.0" cy="90.0" r="36" class="c-enl" style="stroke-width:2"/>
+<circle cx="330.0" cy="190.0" r="36" class="c-tra" style="stroke-width:2"/>
+<circle cx="330.0" cy="90.0" r="36" class="c-fis" style="stroke-width:2"/>
+<text x="130.0" y="94.0" class="t t-s" text-anchor="middle" >atrás izq.</text>
+<text x="330.0" y="94.0" class="t t-s" text-anchor="middle" >atrás der.</text>
+<text x="130.0" y="194.0" class="t t-s" text-anchor="middle" >delante izq.</text>
+<text x="330.0" y="194.0" class="t t-s" text-anchor="middle" >delante der.</text>
+<circle cx="90.0" cy="330.0" r="22" class="c-red" style="stroke-width:2"/>
+<circle cx="190.0" cy="330.0" r="22" class="c-enl" style="stroke-width:2"/>
+<circle cx="290.0" cy="330.0" r="22" class="c-tra" style="stroke-width:2"/>
+<circle cx="390.0" cy="330.0" r="22" class="c-fis" style="stroke-width:2"/>
+<text x="90.0" y="372.0" class="t t-s t-m" text-anchor="middle" >perilla 1</text>
+<text x="190.0" y="372.0" class="t t-s t-m" text-anchor="middle" >perilla 2</text>
+<text x="290.0" y="372.0" class="t t-s t-m" text-anchor="middle" >perilla 3</text>
+<text x="390.0" y="372.0" class="t t-s t-m" text-anchor="middle" >perilla 4</text>
+<text x="230.0" y="402.0" class="t t-s t-b" text-anchor="middle" >¿Cuál perilla enciende cuál hornilla?</text>
+<rect x="550.0" y="56.0" width="300.0" height="180.0" rx="12" class="caja" />
+<circle cx="610.0" cy="190.0" r="36" class="c-red" style="stroke-width:2"/>
+<circle cx="610.0" cy="90.0" r="36" class="c-enl" style="stroke-width:2"/>
+<circle cx="790.0" cy="190.0" r="36" class="c-tra" style="stroke-width:2"/>
+<circle cx="790.0" cy="90.0" r="36" class="c-fis" style="stroke-width:2"/>
+<text x="610.0" y="94.0" class="t t-s" text-anchor="middle" >atrás izq.</text>
+<text x="790.0" y="94.0" class="t t-s" text-anchor="middle" >atrás der.</text>
+<text x="610.0" y="194.0" class="t t-s" text-anchor="middle" >delante izq.</text>
+<text x="790.0" y="194.0" class="t t-s" text-anchor="middle" >delante der.</text>
+<rect x="580.0" y="262.0" width="240.0" height="116.0" rx="10" class="d-inet" />
+<circle cx="640.0" cy="350.0" r="20" class="c-red" style="stroke-width:2"/>
+<circle cx="640.0" cy="290.0" r="20" class="c-enl" style="stroke-width:2"/>
+<circle cx="760.0" cy="350.0" r="20" class="c-tra" style="stroke-width:2"/>
+<circle cx="760.0" cy="290.0" r="20" class="c-fis" style="stroke-width:2"/>
+<text x="700.0" y="402.0" class="t t-s t-b" text-anchor="middle" >Las perillas repiten el plano: cada una queda donde su hornilla</text>
+</svg></div><figcaption><b>Correspondencia arbitraria y natural.</b> A la izquierda, cuatro perillas en fila para cuatro hornillas en dos filas: las líneas de colores se cruzan y la relación hay que aprenderla. A la derecha, las perillas repiten la disposición de las hornillas: la de atrás a la izquierda gobierna la hornilla de atrás a la izquierda, sin esfuerzo de memoria.</figcaption></figure><div class="prose"><p>En el software la correspondencia aparece en cada pantalla: el control deslizante que sube el volumen hacia la derecha, la lista de horas que se ordena de la más temprana a la más tarde, el calendario en filas de siete días con el lunes a la izquierda. Una buena correspondencia reduce el golfo de ejecución porque la acción <b>se parece a la intención</b>.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Las hornillas de la cocina: cambia la correspondencia entre perillas y fuegos y mide cuántas veces te equivocas</h3></div><p class="hint">Se marca una hornilla y tú giras la perilla que crees que la enciende. Prueba las cuatro disposiciones, ocho intentos cada una: la natural (2 × 2), la fila ordenada, la fila en otro orden sin pistas y la fila con un dibujo en cada perilla. Mira en cuál te equivocas más y cuándo. «Usar datos de ejemplo» carga tres rondas simuladas por disposición.</p><style>
+[id="04-lab-1"] .h41-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[id="04-lab-1"] .h41-est{font:600 .88rem var(--f-display);color:var(--muted)}
+[id="04-lab-1"] .h41-cocina{max-width:420px;width:100%;margin:0 auto;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:14px;display:grid;gap:14px;box-sizing:border-box}
+[id="04-lab-1"] .h41-hor{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-items:center;padding:12px;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+[id="04-lab-1"] .h41-h{width:84px;height:84px;border-radius:50%;border:4px solid var(--muted);background:var(--grid);display:grid;place-items:center;font:600 .68rem var(--f-display);color:var(--muted);text-align:center;box-sizing:border-box;transition:background .15s,border-color .15s}
+[id="04-lab-1"] .h41-h.obj{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);color:var(--ink)}
+[id="04-lab-1"] .h41-h.enc{background:var(--warm);border-color:var(--warm);color:var(--card)}
+[id="04-lab-1"] .h41-pe{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:12px;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+[id="04-lab-1"] .h41-pe.nat{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:10px;width:200px;margin:0 auto}
+[id="04-lab-1"] .h41-p{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);padding:0;display:grid;place-items:center;font:700 .8rem var(--f-display)}
+[id="04-lab-1"] .h41-ico{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px}
+[id="04-lab-1"] .h41-ico i{display:block;width:9px;height:9px;border-radius:50%;border:1px solid var(--muted)}
+[id="04-lab-1"] .h41-ico i.on{background:var(--ink);border-color:var(--ink)}
+[id="04-lab-1"] .h41-pts{display:flex;gap:5px;flex-wrap:wrap}
+[id="04-lab-1"] .h41-pts i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);display:block}
+[id="04-lab-1"] .h41-pts i.ok{background:var(--good);border-color:var(--good)}
+[id="04-lab-1"] .h41-pts i.no{background:var(--warm);border-color:var(--warm)}
+[id="04-lab-1"] .h41-tab{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:3px 10px;font:500 .84rem var(--f-mono);font-variant-numeric:tabular-nums;overflow-x:auto}
+[id="04-lab-1"] .h41-tab b{font:700 .76rem var(--f-display);color:var(--muted)}
+[id="04-lab-1"] .h41-tab .r{text-align:right}
+[id="04-lab-1"] .h41-bar{height:10px;border-radius:5px;background:var(--warm);min-width:2px}
+</style>
+<div class="opciones">
+  <label>Disposición de las perillas
+    <select id="h41-modo">
+      <option value="nat">Natural: las perillas repiten el plano de las hornillas</option>
+      <option value="ord" selected>En fila: delante izq., atrás izq., delante der., atrás der.</option>
+      <option value="mez">En fila, en otro orden, sin pistas</option>
+      <option value="ico">En fila, en otro orden, con un dibujo en cada perilla</option>
+    </select>
+  </label>
+</div>
+<div class="h41-fila">
+  <button type="button" class="primary" id="h41-ini">Empezar 8 intentos</button>
+  <button type="button" id="h41-ej">Usar datos de ejemplo</button>
+  <button type="button" id="h41-bor">Borrar mis datos</button>
+  <span class="h41-est" id="h41-est" aria-live="polite">Elige una disposición y pulsa «Empezar»: se marca una hornilla y tú giras la perilla que crees que la enciende.</span>
+</div>
+<div class="h41-cocina">
+  <div class="h41-hor" id="h41-hor" role="group" aria-label="Las cuatro hornillas"></div>
+  <div class="h41-pe" id="h41-pe" role="group" aria-label="Las cuatro perillas"></div>
+  <div class="h41-pts" id="h41-pts" aria-label="Aciertos y errores de la ronda"></div>
+</div>
+<div class="h41-tab" id="h41-tab"></div>
+<div class="readout texto" id="h41-out" aria-live="polite"></div>
+<p class="hint">Cada ronda son 8 hornillas marcadas al azar. Si la perilla no era la correcta, se enciende la hornilla que ella gobierna y se anota un error. El tiempo va de que se marca la hornilla a tu clic en la perilla. En las disposiciones en fila el mapa de perillas a hornillas es fijo y nadie lo dice: se aprende por ensayo y error, y por eso los errores se concentran al principio de la ronda. Hay que probar cada disposición con una ronda nueva; con «Usar datos de ejemplo» se simulan tres rondas por disposición.</p></div><div class="prose"><p>Junto a la correspondencia, Norman describe las <b>restricciones</b> (<i>constraints</i>), que reducen las acciones posibles para que la persona no se equivoque. Hay cuatro familias. Las <b>físicas</b>: un enchufe de tres patas entra de una sola forma. Las <b>semánticas</b>, que vienen del significado: el pasajero se sienta mirando hacia adelante. Las <b>culturales</b>, convenciones aprendidas: el rojo es «peligro». Y las <b>lógicas</b>: si hay cuatro huecos y tres tornillos, el cuarto va en el hueco que queda. Una restricción extrema es la <b>función forzosa</b> (<i>forcing function</i>): una acción que no se puede hacer hasta que se cumple otra, como el automóvil que no arranca sin pisar el freno o la cita que no se puede confirmar sin elegir una hora. En la app de la clínica, los botones de hora que ya están ocupados aparecen en gris y no se pueden tocar: la restricción evita el «Error 409» de A (problema 7), que se trata en el <a href="08-evaluacion-por-inspeccion.html">capítulo 8</a>.</p><p>La <b>consistencia</b> (<i>consistency</i>) es la tercera: que cosas iguales se vean y se comporten igual. Hay una consistencia <b>interna</b> (dentro de la app, «Cancelar» siempre en el mismo lugar y con el mismo color) y una <b>externa</b> (con las convenciones de las demás apps). Jakob Nielsen la resume en una ley práctica: las personas pasan la mayor parte de su tiempo en <i>otros</i> sitios, y esperan que el tuyo funcione como los que ya conocen. La consistencia es una forma de transferir el modelo mental: lo que se aprendió ahí sirve aquí. Y rompe cuando la costumbre lleva al desliz: el botón de la derecha que siempre era «Siguiente» y hoy es «Eliminar» es una trampa.</p></div></section>
+<section><h2>Retroalimentación: cada acción con su respuesta</h2><div class="prose"><p>La <b>retroalimentación</b> (<i>feedback</i>) es la información que el sistema devuelve sobre el resultado de una acción. Es el principio que cierra el ciclo de Norman del lado de la evaluación: sin ella, la persona ejecuta y no puede percibir. Y es de los más fáciles de violar, porque desde el punto de vista del programa «ya se hizo» y no hace falta decirlo. Pero la persona no ve el programa: ve la pantalla.</p><p>Los tiempos importan. Desde los estudios de Robert Miller (1968) y la síntesis de Stuart Card y sus colegas (1991), resumida por Jakob Nielsen, se habla de <b>tres límites</b> de tiempo de respuesta:</p><ul><li><b>0,1 s:</b> la respuesta se siente instantánea. La persona percibe que <i>ella</i> causó el cambio: el botón se hunde, el campo se pinta.</li><li><b>1 s:</b> el flujo del pensamiento sigue sin romperse, aunque se nota la espera. Hasta aquí no hace falta nada especial.</li><li><b>10 s:</b> es el límite de la atención. Pasado este tiempo, la persona se va a otra cosa: hay que mostrar el progreso («Agendando…») y dejar que haga otra.</li></ul></div><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="La retroalimentación y los tres límites de tiempo de respuesta, en una escala logarítmica de 0,01 a 100 segundos. Hasta 0,1 s la respuesta se siente instantánea y la persona percibe que ella la causó; hasta 1 s el hilo del pensamiento no se rompe aunque se note la espera; hasta 10 s la atención sigue en la tarea; más allá hay que mostrar progreso y dejar hacer otra cosa. La app actual no da ninguna señal tras Confirmar; el rediseño pinta el botón apretado de inmediato, muestra una confirmación con el día en letras y ofrece Deshacer unos segundos." xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start" >EL TIEMPO DE RESPUESTA DECIDE QUÉ SIENTE LA PERSONA</text>
+<rect x="80.0" y="120.0" width="200.0" height="56.0" rx="0" class="c-enl" />
+<text x="180.0" y="144.0" class="t t-s t-b" text-anchor="middle" >instantáneo</text>
+<text x="180.0" y="162.0" class="t t-s" text-anchor="middle" >la persona lo siente suyo</text>
+<rect x="280.0" y="120.0" width="200.0" height="56.0" rx="0" class="c-red" />
+<text x="380.0" y="144.0" class="t t-s t-b" text-anchor="middle" >sin romper el hilo</text>
+<text x="380.0" y="162.0" class="t t-s" text-anchor="middle" >se nota la espera</text>
+<rect x="480.0" y="120.0" width="200.0" height="56.0" rx="0" class="c-fis" />
+<text x="580.0" y="144.0" class="t t-s t-b" text-anchor="middle" >la atención se queda</text>
+<text x="580.0" y="162.0" class="t t-s" text-anchor="middle" >hace falta decir algo</text>
+<rect x="680.0" y="120.0" width="200.0" height="56.0" rx="0" class="d-sis" />
+<text x="780.0" y="144.0" class="t t-s t-b" text-anchor="middle" >se va a otra cosa</text>
+<text x="780.0" y="162.0" class="t t-s" text-anchor="middle" >hay que mostrar progreso</text>
+<line x1="80.0" y1="176.0" x2="80.0" y2="190.0" class="ln" style=""/>
+<text x="80.0" y="206.0" class="t t-s t-b" text-anchor="middle" >0,01 s</text>
+<line x1="280.0" y1="176.0" x2="280.0" y2="190.0" class="ln" style=""/>
+<text x="280.0" y="206.0" class="t t-s t-b" text-anchor="middle" >0,1 s</text>
+<line x1="480.0" y1="176.0" x2="480.0" y2="190.0" class="ln" style=""/>
+<text x="480.0" y="206.0" class="t t-s t-b" text-anchor="middle" >1 s</text>
+<line x1="680.0" y1="176.0" x2="680.0" y2="190.0" class="ln" style=""/>
+<text x="680.0" y="206.0" class="t t-s t-b" text-anchor="middle" >10 s</text>
+<line x1="880.0" y1="176.0" x2="880.0" y2="190.0" class="ln" style=""/>
+<text x="880.0" y="206.0" class="t t-s t-b" text-anchor="middle" >100 s</text>
+<text x="280.0" y="108.0" class="t t-s" text-anchor="middle" >0,1 s: se ve como una sola cosa</text>
+<text x="480.0" y="108.0" class="t t-s" text-anchor="middle" >1 s: el flujo del pensamiento</text>
+<text x="680.0" y="108.0" class="t t-s" text-anchor="middle" >10 s: el límite de la atención</text>
+<line x1="20.0" y1="232.0" x2="940.0" y2="232.0" class="vida" style=""/>
+<text x="20.0" y="256.0" class="t t-xs t-b t-m" text-anchor="start" >LA MISMA ACCIÓN, «CONFIRMAR», EN LAS DOS VERSIONES</text>
+<rect x="20.0" y="270.0" width="440.0" height="130.0" rx="10" class="d-inet" />
+<text x="40.0" y="296.0" class="t t-b" text-anchor="start" >A · la app actual</text>
+<text x="40.0" y="320.0" class="t t-s" text-anchor="start" >El botón no cambia, no aparece mensaje,</text>
+<text x="40.0" y="337.0" class="t t-s" text-anchor="start" >no hay pantalla nueva: ninguna señal.</text>
+<text x="40.0" y="354.0" class="t t-s" text-anchor="start" >La persona no sabe si quedó agendada</text>
+<text x="40.0" y="371.0" class="t t-s" text-anchor="start" >(problema 4) y vuelve a tocar.</text>
+<rect x="500.0" y="270.0" width="440.0" height="130.0" rx="10" class="d-oper" />
+<text x="520.0" y="296.0" class="t t-b" text-anchor="start" >B · el rediseño (objetivo de diseño)</text>
+<text x="520.0" y="320.0" class="t t-s" text-anchor="start" >&lt; 0,1 s: el botón se ve apretado.</text>
+<text x="520.0" y="337.0" class="t t-s" text-anchor="start" >≈ 1 s: «Cita confirmada: martes 14, 09:30».</text>
+<text x="520.0" y="354.0" class="t t-s" text-anchor="start" >Unos segundos de «Deshacer» a la vista.</text>
+<text x="520.0" y="371.0" class="t t-s" text-anchor="start" >Si tarda más: «Estamos agendando…».</text>
+</svg></div><figcaption><b>Los tres límites de tiempo de respuesta, en escala logarítmica.</b> Hasta 0,1 s es instantáneo; hasta 1 s no se rompe el hilo; hasta 10 s se mantiene la atención; más allá, se va. Abajo, «Confirmar» en las dos versiones: A no da ninguna señal; B pinta el botón en menos de 0,1 s, confirma con el día en letras en cerca de 1 s y deja «Deshacer» a la vista unos segundos (objetivo de diseño).</figcaption></figure><div class="prose"><p>El problema 4 de la clínica es el caso extremo: tras «Confirmar», <b>no pasa nada</b>. La paciente no sabe si la cita se agendó; toca de nuevo, llama por teléfono a la clínica y la recepcionista lo cuenta como una de las quejas del mostrador. Buena retroalimentación tiene tres cualidades. Es <b>inmediata</b> (el botón cambia de estado), <b>informativa</b> (dice qué pasó, con las palabras de la persona: «Cita confirmada: martes 14 a las 09:30», no «OK 200») y <b>proporcional</b>: una acción trivial pide una señal sutil, una que cuesta dinero pide una pantalla entera. El rediseño muestra esa pantalla de confirmación, con el día en letras, y ofrece «Deshacer» durante unos segundos, un tema del <a href="07-diseno-de-interaccion.html">capítulo 7</a>. Cuando algo falla, el mensaje debe decir qué pasó, por qué y qué se puede hacer, nunca solo «error».</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El estado oculto: un calendario sin retroalimentación y otro con ella; mira dónde crees que quedó tu cita</h3></div><p class="hint">Confirma seis citas en la versión A, que no responde nada, y otras seis en la B, que sí responde. Después de cada una, di dónde crees que quedó tu cita, y recién entonces se revela lo que pasó. Compara tus aciertos y tus dudas.</p><style>
+[id="04-lab-2"] .e42-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[id="04-lab-2"] .e42-est{font:600 .88rem var(--f-display);color:var(--muted)}
+[id="04-lab-2"] .e42-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+[id="04-lab-2"] .e42-tel{width:100%;max-width:300px;margin:0 auto;border:3px solid var(--ink);border-radius:22px;padding:12px;display:grid;gap:8px;min-height:330px;align-content:start;box-sizing:border-box;background:var(--card)}
+[id="04-lab-2"] .e42-tel.a{background:var(--paper);font-size:.74rem}
+[id="04-lab-2"] .e42-tel.a .e42-c{border:1px solid var(--line);color:var(--muted);padding:5px 7px;border-radius:3px;background:var(--card)}
+[id="04-lab-2"] .e42-tel.a button{padding:4px 8px;font-size:.72rem;border-radius:3px;background:var(--grid);color:var(--muted);border-color:var(--line)}
+[id="04-lab-2"] .e42-tel.b h4,[id="04-lab-2"] .e42-tel.a h4{margin:0;font:700 .9rem var(--f-display)}
+[id="04-lab-2"] .e42-tel.a h4{font-size:.78rem;color:var(--muted)}
+[id="04-lab-2"] .e42-tel.b .e42-c{border:1.5px solid var(--accent);background:var(--accent-soft);padding:10px;border-radius:10px;font:600 .88rem var(--f-display)}
+[id="04-lab-2"] .e42-tel.b button.e42-conf{background:var(--accent);color:var(--card);border-color:var(--accent);padding:12px;font-size:.95rem;width:100%}
+[id="04-lab-2"] .e42-ok{background:var(--good-soft);border:1.5px solid var(--good);border-radius:10px;padding:10px;font:600 .86rem var(--f-display)}
+[id="04-lab-2"] .e42-mal{background:var(--warm-soft);border:1.5px solid var(--warm);border-radius:10px;padding:10px;font:600 .86rem var(--f-display)}
+[id="04-lab-2"] .e42-q{display:grid;gap:6px;padding:10px;border:1px dashed var(--accent);border-radius:10px}
+[id="04-lab-2"] .e42-q b{font:700 .88rem var(--f-display)}
+[id="04-lab-2"] .e42-q div{display:flex;gap:6px;flex-wrap:wrap}
+[id="04-lab-2"] .e42-tab{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:3px 10px;font:500 .84rem var(--f-mono);font-variant-numeric:tabular-nums;overflow-x:auto}
+[id="04-lab-2"] .e42-tab b{font:700 .76rem var(--f-display);color:var(--muted)}
+[id="04-lab-2"] .e42-tab .r{text-align:right}
+@media (max-width:700px){[id="04-lab-2"] .e42-par{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="e42-fila">
+  <button type="button" id="e42-va" aria-pressed="true">Versión A · sin retroalimentación</button>
+  <button type="button" id="e42-vb" aria-pressed="false">Versión B · con retroalimentación</button>
+  <button type="button" id="e42-bor">Borrar mis respuestas</button>
+</div>
+<div class="e42-par">
+  <div class="e42-tel a" id="e42-tel" aria-label="Maqueta del teléfono con la pantalla de confirmar una cita">
+    <h4 id="e42-h"></h4>
+    <div id="e42-cu"></div>
+  </div>
+  <div>
+    <div class="e42-est" id="e42-est" aria-live="polite" style="margin-bottom:8px"></div>
+    <div id="e42-q"></div>
+  </div>
+</div>
+<div class="e42-tab" id="e42-tab"></div>
+<div class="readout texto" id="e42-out" aria-live="polite"></div>
+<p class="hint">Son seis citas por versión. En cada una el sistema acepta o rechaza la cita (4 de 6 se aceptan y 2 se rechazan porque el horario ya se tomó; el orden se sortea con una semilla fija). Después de tocar «Confirmar» dices dónde crees que quedó tu cita y recién entonces se revela lo que pasó de verdad. La versión A es la app actual: la pantalla vuelve a ser la misma, quede o no agendada (problema 4). La versión B responde con una confirmación con el día en letras o con un aviso claro del rechazo. Una cita que crees agendada y no lo está es una persona que llega a la clínica sin hora; una que crees perdida y sí está ocupa un cupo que otro paciente no podrá usar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mide cuánto espera tu atención con la pestaña Red de Chrome</h3></div><p>Vas a ralentizar adrede la conexión de una pestaña para ver cómo se siente una respuesta que tarda. Abre un sitio público que tenga un buscador, por ejemplo <code>https://es.wikipedia.org</code>, y las herramientas de desarrollo (tecla F12, o Cmd+Opción+I en macOS). No cambia nada fuera de esa pestaña ni envía datos.</p><ol class="steps"><li><span>En la pestaña «Red» (<i>Network</i>), abre el menú de «Limitación» (<i>Throttling</i>), que dice «Sin limitación», y elige una opción lenta (por ejemplo «3G» o «Slow 4G», según tu versión).</span></li><li><span>Escribe una búsqueda y pulsa Intro. Cuenta mentalmente los segundos hasta que aparece algo y apunta qué ves en el medio: ¿una barra, un círculo, la página en blanco?</span></li><li><span>Repite sin limitación y compara. Apunta en cada caso en cuál de los tres límites (0,1 s, 1 s, 10 s) cae lo que sentiste.</span></li></ol><p><b>Qué observar:</b> sin limitación la respuesta cae en el primer o segundo límite y no se nota; con la red lenta pasa a 3 o más segundos, y lo que decide si te desesperas no es el tiempo, sino si hubo <b>alguna señal</b> de que algo ocurría. Es el mismo principio que le falta a «Confirmar» en A. Cuando termines, vuelve a «Sin limitación».</p></div></section>
+<section><h2>Metáforas: el escritorio, la papelera y cuándo engañan</h2><div class="prose"><p>Una <b>metáfora de interfaz</b> (<i>interface metaphor</i>) usa el conocimiento que la persona ya tiene de algo familiar para explicar algo nuevo. La más célebre es el <b>escritorio</b>: con la estación Xerox Star (1981), y luego con Apple Lisa y Macintosh, los programas y archivos dejaron de ser comandos para ser <b>documentos, carpetas y una papelera</b> sobre un escritorio. Una persona que nunca había visto una computadora entendía de inmediato que lo que se arrastraba a la papelera se tiraba, y que una carpeta guardaba cosas. La metáfora <b>presta un modelo mental</b>: es la manera más rápida de que el modelo de la persona se parezca al de diseño.</p><p>Pero toda metáfora tiene sus límites, y es en ellos donde engaña. En las primeras Macintosh, la forma de <b>expulsar un disco</b> era arrastrarlo a la papelera; para muchos, eso parecía borrar el disco. Apple terminó cambiando el aspecto de la papelera por el de una flecha de expulsar mientras se arrastra un volumen: arregló el significante sin cambiar la metáfora. La papelera también engaña de otras formas: en la computadora se <b>recupera</b> lo que se tiró, cosa que no ocurre con la de la cocina, y se <b>vacía</b> con un comando que no tiene análogo físico. El icono de guardar sigue siendo un disquete aunque ya casi nadie ha visto uno: la metáfora sobrevivió a su objeto y se volvió convención. Cuando una metáfora se extiende más allá de lo razonable, aparece el diseño de «semejanza con lo físico» sin que sirva: libros con páginas que giran y calendarios de cuero cosido que ocupan pantalla sin aportar nada.</p><p>En la app de la clínica hay metáforas pequeñas. Las <b>tarjetas</b> de servicio del rediseño remiten a algo que se escoge de un mostrador; la <b>tira de siete días</b> es una versión del calendario de pared. El «carrito» de las compras, la «nube» donde se guardan los archivos y el «sobre» del correo funcionan mientras la persona no se pregunta qué hay dentro. Las preguntas que ayudan a decidir si una metáfora sirve son tres: ¿la mayoría de las personas la conoce?, ¿se aplica a toda la función o solo a una parte?, ¿qué pasa en el punto donde se rompe? Si la respuesta a la tercera es «engaña a alguien», hay que agregar un significante o una confirmación. Es el caso de «Cancelar» con icono de papelera: sugiere un borrado definitivo, y por eso el rediseño añade «Deshacer».</p></div></section>
+<section><h2>Errores: deslices y equivocaciones, y por qué no se culpa al usuario</h2><div class="prose"><p>Hasta aquí los principios previenen que la persona se confunda. ¿Y cuando se equivoca igual? El psicólogo James Reason (1990) y Norman (1981) distinguen, entre las equivocaciones humanas, dos familias que hay que separar porque se arreglan distinto. Se separan con una sola pregunta: <b>¿la intención era la correcta?</b></p><ul><li>Un <b>desliz</b> (<i>slip</i>) es hacer algo distinto de lo que se quería: la intención era correcta y la ejecución falló. Los hay de <b>captura</b> (un hábito frecuente se «apodera» de una acción parecida), de <b>descripción</b> (se actúa sobre un objeto parecido al correcto: tocar «Cancelar» y no «Cambiar» porque son botones chicos y pegados, problema 5), de <b>modo</b> (se actúa como si el sistema estuviera en otro estado) y <b>lapsos</b> de memoria (olvidar un paso, como no pulsar «Confirmar»).</li><li>Una <b>equivocación</b> (<i>mistake</i>) es tener un plan equivocado desde el principio: la ejecución salió como se quería, pero lo que se quería era incorrecto. Puede ser de <b>reglas</b> (se aplicó una regla buena a la situación equivocada, o una regla mala) o de <b>conocimiento</b> (el modelo mental está mal). Leer «03/04» como el 4 de marzo es una equivocación de reglas: la persona aplica el orden de su costumbre a una cifra ambigua.</li></ul></div><figure class="fig fig-flujo" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Cómo clasificar un error, como un flujo de decisión. Se parte de una persona que hizo algo distinto de lo que quería lograr. Primera pregunta: ¿la intención era la correcta? Si sí, es un desliz: la acción salió distinta de la intención, por ejemplo tocar Cancelar en lugar de Cambiar porque los botones son chicos y están pegados; se remedia con botones grandes y separados, confirmar y deshacer. Si no, es una equivocación: el plan estaba mal, por ejemplo leer 03/04 como 4 de marzo, o creer que Cancelar solo avisa; se remedia con modelos mentales mejores, significantes y mensajes claros. En ningún caso la causa es la torpeza de la persona." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="04-diagrama-6-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start" >DESLIZ O EQUIVOCACIÓN: UNA PREGUNTA LOS SEPARA</text>
+<rect x="300.0" y="40.0" width="360.0" height="56.0" rx="8" class="caja" />
+<text x="480.0" y="63.5" class="t t-b" text-anchor="middle" >La persona hizo algo distinto</text>
+<text x="480.0" y="80.5" class="t t-b" text-anchor="middle" >de lo que quería lograr</text>
+<line x1="480.0" y1="96.0" x2="480.0" y2="124.0" class="s-warm" marker-end="url(#04-diagrama-6-m0)" style="stroke-width:2"/>
+<rect x="300.0" y="126.0" width="360.0" height="56.0" rx="8" class="c-fis" />
+<text x="480.0" y="149.5" class="t t-b" text-anchor="middle" >¿La intención era la correcta?</text>
+<text x="480.0" y="166.5" class="t t-s t-m" text-anchor="middle" >(¿el plan servía para la meta?)</text>
+<path d="M300 154 H170 V210" class="s-warm" marker-end="url(#04-diagrama-6-m0)" style="fill:none;stroke-width:2"/>
+<path d="M660 154 H790 V210" class="s-warm" marker-end="url(#04-diagrama-6-m0)" style="fill:none;stroke-width:2"/>
+<text x="235.0" y="146.0" class="t t-b" text-anchor="middle" >sí</text>
+<text x="725.0" y="146.0" class="t t-b" text-anchor="middle" >no</text>
+<rect x="30.0" y="212.0" width="280.0" height="70.0" rx="10" class="c-red" />
+<text x="170.0" y="236.0" class="t t-b" text-anchor="middle" >DESLIZ (slip)</text>
+<text x="170.0" y="252.0" class="t t-s" text-anchor="middle" >la acción salió distinta</text>
+<text x="170.0" y="268.0" class="t t-s" text-anchor="middle" >de la intención</text>
+<rect x="650.0" y="212.0" width="280.0" height="70.0" rx="10" class="c-tra" />
+<text x="790.0" y="236.0" class="t t-b" text-anchor="middle" >EQUIVOCACIÓN (mistake)</text>
+<text x="790.0" y="252.0" class="t t-s" text-anchor="middle" >el plan estaba mal desde</text>
+<text x="790.0" y="268.0" class="t t-s" text-anchor="middle" >el principio</text>
+<line x1="170.0" y1="282.0" x2="170.0" y2="304.0" class="s-warm" marker-end="url(#04-diagrama-6-m0)" style="stroke-width:2"/>
+<line x1="790.0" y1="282.0" x2="790.0" y2="304.0" class="s-warm" marker-end="url(#04-diagrama-6-m0)" style="stroke-width:2"/>
+<rect x="30.0" y="306.0" width="280.0" height="110.0" rx="8" class="caja" />
+<text x="170.0" y="328.0" class="t t-xs t-b t-m" text-anchor="middle" >Ejemplo en la app actual</text>
+<text x="170.0" y="350.0" class="t t-s" text-anchor="middle" >Quería «Cambiar» y tocó</text>
+<text x="170.0" y="366.0" class="t t-s" text-anchor="middle" >«Cancelar»: botones de 24 px,</text>
+<text x="170.0" y="382.0" class="t t-s" text-anchor="middle" >pegados (problema 5);</text>
+<text x="170.0" y="398.0" class="t t-s" text-anchor="middle" >y se borra al instante.</text>
+<rect x="650.0" y="306.0" width="280.0" height="110.0" rx="8" class="caja" />
+<text x="790.0" y="328.0" class="t t-xs t-b t-m" text-anchor="middle" >Ejemplo en la app actual</text>
+<text x="790.0" y="350.0" class="t t-s" text-anchor="middle" >Leyó «03/04» como 4 de marzo</text>
+<text x="790.0" y="366.0" class="t t-s" text-anchor="middle" >y agendó el día equivocado</text>
+<text x="790.0" y="382.0" class="t t-s" text-anchor="middle" >(problema 2), con toda</text>
+<text x="790.0" y="398.0" class="t t-s" text-anchor="middle" >la lógica del mundo.</text>
+<rect x="330.0" y="212.0" width="290.0" height="204.0" rx="10" class="d-oper" />
+<text x="475.0" y="238.0" class="t t-xs t-b t-m" text-anchor="middle" >QUÉ SE ARREGLA</text>
+<text x="475.0" y="264.0" class="t t-s t-b" text-anchor="middle" >Desliz: el diseño de la acción.</text>
+<text x="475.0" y="280.0" class="t t-s" text-anchor="middle" >Botones grandes y separados,</text>
+<text x="475.0" y="296.0" class="t t-s" text-anchor="middle" >confirmar lo peligroso,</text>
+<text x="475.0" y="312.0" class="t t-s" text-anchor="middle" >deshacer lo hecho.</text>
+<text x="475.0" y="328.0" class="t t-s" text-anchor="middle" ></text>
+<text x="475.0" y="344.0" class="t t-s t-b" text-anchor="middle" >Equivocación: el modelo mental.</text>
+<text x="475.0" y="360.0" class="t t-s" text-anchor="middle" >Significantes, fecha en letras,</text>
+<text x="475.0" y="376.0" class="t t-s" text-anchor="middle" >mensajes que expliquen.</text>
+<text x="480.0" y="446.0" class="t t-b" text-anchor="middle" >En los dos casos la causa raíz es el diseño: la persona no es el error.</text>
+</svg></div><figcaption><b>Cómo clasificar un error.</b> Se parte de que la persona hizo algo distinto de lo que quería lograr y se pregunta: ¿la intención era la correcta? Si sí, es un desliz (botones de 24 px, pegados, y «Cancelar» que borra al instante); se arregla diseñando la acción: botones grandes y separados, confirmar lo peligroso y deshacer lo hecho. Si no, es una equivocación (leer «03/04» como el 4 de marzo, o creer que «Cancelar» solo avisa); se arregla el modelo mental: significantes, la fecha en letras, mensajes que expliquen.</figcaption></figure><div class="prose"><p>La distinción dirige la solución. Los deslices se previenen con <b>diseño de la acción</b>: separar y agrandar lo peligroso, pedir confirmación, permitir deshacer. Las equivocaciones, con <b>diseño del modelo</b>: significantes claros, retroalimentación, un lenguaje sin jerga. Y los dos, con algo más importante: dejar de buscar al culpable.</p><p>Cuando algo sale mal es frecuente que un informe diga «error humano» y termine ahí. Norman sostiene lo contrario: casi todo «error humano» es un <b>error de diseño</b>, porque el diseño asumió a una persona perfecta, atenta y descansada, que nunca se distrae. La práctica industrial que mejor lo recoge es la de los <b>cinco porqués</b> (<i>five whys</i>, preguntar «¿por qué?» hasta llegar a la causa de fondo): ante un error, preguntar «¿por qué?» una vez más cada vez que se llegue a una causa; si la causa final sigue siendo «la persona no se fijó», todavía no se llegó a la causa. En la clínica, la paciente que agendó el día equivocado no «no leyó bien»: la confirmación mostraba «03/04», y eso admite dos lecturas. El remedio no es un letrero que diga «lea con atención» sino mostrar «martes 14» (y a esto se le añade que la fecha ya no se escribe a mano, sino que se elige en la tira). Un buen sistema supone que las personas se equivocarán, y está hecho para que el error sea difícil de cometer, fácil de ver y fácil de deshacer: un tema que sigue en el <a href="07-diseno-de-interaccion.html">capítulo 7</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Las listas de comprobación de las <i>Human Interface Guidelines</i> de Apple y de Material Design, y las heurísticas de Nielsen (visibilidad del estado del sistema, correspondencia entre el sistema y el mundo real, consistencia, prevención de errores) son estos principios convertidos en revisión: el <a href="08-evaluacion-por-inspeccion.html">capítulo 8</a> los usa para inspeccionar la app de la clínica. En los dispositivos médicos y la aviación, el estudio de errores humanos dirige el diseño de pantallas, alarmas y listas de verificación. En las apps de hoy, los avisos breves que aparecen y se van solos con un «Deshacer» (<i>toasts</i>), los indicadores de progreso y las pantallas sin contenido que traen una instrucción en lugar de quedar en blanco (estados vacíos, <i>empty states</i>) son retroalimentación y significantes de uso diario. Y los asistentes conversacionales traen un golfo de ejecución nuevo: el de no saber qué se les puede pedir (el <a href="13-interfaces-de-voz-y-con-ia.html">capítulo 13</a>).</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cada persona usa un sistema con un <b>modelo mental</b> que se arma solo a partir de lo que la <b>imagen del sistema</b> le muestra, y el modelo de diseño no se transmite de otra forma. Al actuar recorre el ciclo de siete etapas y se topa con dos golfos: el de <b>ejecución</b> (¿qué hago?) y el de <b>evaluación</b> (¿qué pasó?). Se acortan con <b>significantes</b> que muestren qué se puede hacer, con <b>correspondencia natural</b> y <b>consistencia</b> que hagan que la acción se parezca a la intención, con <b>retroalimentación</b> inmediata e informativa, con metáforas cuyos límites se señalan, y con un diseño que da por hecho que las personas se equivocarán. Diseñar para acortar los dos golfos: que se vea qué se puede hacer y qué pasó al hacerlo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>Con tus palabras, ¿qué diferencia hay entre el modelo de diseño, el modelo mental y la imagen del sistema?</summary><p>El modelo de diseño es cómo funciona el sistema para el equipo; el modelo mental, cómo cree la persona que funciona; la imagen del sistema es lo que ve y toca. El diseño solo llega a la persona por la imagen del sistema.</p></details><details><summary>¿Cuáles son las siete etapas del ciclo de acción de Norman y de qué lado va cada una?</summary><p>Meta; planear, especificar y ejecutar (ejecución); percibir, interpretar y comparar (evaluación).</p></details><details><summary>«Cancelar» está en el menú ⋮ y tras «Confirmar» no se ve nada. ¿Qué golfo es cada caso?</summary><p>Lo primero es un golfo de ejecución (no se ve qué acción cancela); lo segundo, de evaluación (no se puede percibir el resultado).</p></details><details><summary>¿Qué es una affordance, qué es un significante y cuál falta en el «Cancelar» de A?</summary><p>La affordance es lo que el objeto permite hacer; el significante es lo que lo indica. En A la acción existe pero falta el significante.</p></details><details><summary>En una cocina con cuatro hornillas en dos filas, ¿por qué perillas en fila generan más errores que perillas en dos filas?</summary><p>Porque la correspondencia es arbitraria: la posición de la perilla no dice cuál hornilla gobierna y hay que aprenderlo; en dos filas, la perilla repite el plano.</p></details><details><summary>Una persona toca «Cancelar» por tocar «Cambiar», y otra agenda el 4 de marzo por leer «03/04». ¿Cuál es un desliz y cuál una equivocación?</summary><p>La primera es un desliz (intención correcta, ejecución equivocada); la segunda es una equivocación (el plan se basó en una lectura equivocada).</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>Kempton sostuvo que las dos teorías del termostato llevan a conductas distintas y a gastos distintos de energía. ¿Cómo lo comprobó con los hogares que estudió, y qué pasó con quienes creían en la teoría del grifo?<small>Pista: busca «Kempton 1986 Two theories of home heat control».</small></li><li>¿Qué es el «modelo mental compartido» de un equipo y por qué un equipo de desarrollo y uno de atención pueden tener modelos distintos de la misma app?<small>Pista: busca «shared mental models teams Cannon-Bowers».</small></li><li>¿Cuál es la clasificación de errores de Reason (basados en habilidad, reglas y conocimiento) y qué es un error latente?<small>Pista: busca «Reason Generic Error-Modelling System skill rule knowledge based latent error».</small></li><li>¿Qué son los modos de falla de interfaz en cabinas de aviones y por qué se llaman «mode errors»?<small>Pista: busca «mode error automation surprise cockpit Sarter Woods».</small></li><li>¿Qué es el esqueumorfismo en el diseño de interfaces y por qué iOS 7 lo abandonó?<small>Pista: busca «skeuomorphism iOS 7 flat design».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://jnd.org/" target="_blank" rel="noopener">Don Norman, sitio oficial (jnd.org) <small>artículos y notas del autor de <i>The Design of Everyday Things</i>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Seven_stages_of_action" target="_blank" rel="noopener">Wikipedia, «Seven stages of action» <small>el ciclo de acción con sus golfos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Affordance" target="_blank" rel="noopener">Wikipedia, «Affordance» <small>de Gibson a Norman y los significantes, en inglés</small></a><a class="vid" href="https://www.nngroup.com/articles/response-times-3-important-limits/" target="_blank" rel="noopener">Nielsen Norman Group, «Response Times: The 3 Important Limits» <small>los límites de 0,1, 1 y 10 segundos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="04-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#h41-' + id); };
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  // hornillas: 0 atrás izq., 1 atrás der., 2 delante izq., 3 delante der.
+  var HN = ['atrás izq.', 'atrás der.', 'delante izq.', 'delante der.'];
+  var MAPA = { nat: [0, 1, 2, 3], ord: [2, 0, 3, 1], mez: [1, 2, 0, 3], ico: [1, 2, 0, 3] };
+  var NOM = { nat: 'Natural (2 × 2)', ord: 'En fila ordenada', mez: 'En fila, sin pistas', ico: 'En fila, con dibujo' };
+  var MODOS = ['nat', 'ord', 'mez', 'ico'];
+  var datos = {}, rondas = 0, ejemplo = false, rnd = mulberry32(41);
+  MODOS.forEach(function (m) { datos[m] = { n: 0, e: 0, t: [], primeros: 0 }; });
+  var run = null; // ronda en curso
+  function armarHornillas() {
+    var h = $('hor'); h.innerHTML = '';
+    HN.forEach(function (n, i) { var d = document.createElement('div'); d.className = 'h41-h'; d.dataset.i = i; d.textContent = n; h.appendChild(d); });
+  }
+  function armarPerillas() {
+    var m = $('modo').value, p = $('pe'); p.innerHTML = ''; p.className = 'h41-pe' + (m === 'nat' ? ' nat' : '');
+    MAPA[m].forEach(function (hn, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'h41-p'; b.dataset.k = k; b.setAttribute('aria-label', 'Perilla ' + (k + 1));
+      if (m === 'ico') {
+        var ic = ''; for (var j = 0; j < 4; j++) ic += '<i class="' + (j === hn ? 'on' : '') + '"></i>';
+        b.innerHTML = '<span class="h41-ico">' + ic + '</span>';
+      } else if (m !== 'nat') b.textContent = String(k + 1);
+      p.appendChild(b);
+    });
+  }
+  function resumen(estado) {
+    var h = '<b>Disposición</b><b class="r">intentos</b><b class="r">errores</b><b class="r">tiempo medio</b>';
+    var alguno = false, peor = null, mejor = null;
+    MODOS.forEach(function (m) {
+      var d = datos[m]; if (!d.n) { h += '<span>' + NOM[m] + '</span><span class="r">0</span><span class="r">·</span><span class="r">·</span>'; return; }
+      alguno = true; var tm = d.t.reduce(function (s, v) { return s + v; }, 0) / d.t.length, pe = d.e / d.n * 100;
+      h += '<span>' + NOM[m] + '</span><span class="r">' + d.n + '</span><span class="r">' + d.e + ' (' + nf(pe, 0) + ' %)</span><span class="r">' + (d.t.length ? nf(tm, 2) + ' s' : '·') + '</span>';
+      if (!peor || pe > peor.pe) peor = { m: m, pe: pe }; if (!mejor || pe < mejor.pe) mejor = { m: m, pe: pe };
+    });
+    $('tab').innerHTML = h;
+    var msg = alguno ? (ejemplo ? 'Datos de ejemplo. ' : '') + 'La disposición con más errores fue «' + NOM[peor.m].toLowerCase() + '» (' + nf(peor.pe, 0) + ' %) y la de menos, «' + NOM[mejor.m].toLowerCase() + '» (' + nf(mejor.pe, 0) + ' %). ' +
+      (datos.nat.n && datos.ord.n ? 'La natural no necesita memoria: la posición de la perilla ya dice qué hornilla gobierna. En fila, quien acierta lo hace porque aprendió el mapa, y lo olvida en la siguiente cocina. ' : 'Prueba también otra disposición para comparar. ') +
+      (datos.ico.n && datos.mez.n ? 'El dibujo en la perilla (un significante) devuelve parte del acierto sin cambiar el mapa.' : '') : 'Todavía no hay datos: elige una disposición y pulsa «Empezar 8 intentos», o «Usar datos de ejemplo».';
+    $('out').innerHTML = '<span>' + (estado ? estado + ' ' : '') + msg + '</span>';
+  }
+  function nuevoObjetivo() {
+    if (!run) return;
+    Array.prototype.forEach.call($('hor').children, function (d) { d.className = 'h41-h'; });
+    if (run.i >= 8) { var m = run.m; run = null; $('est').textContent = 'Ronda terminada. Cambia de disposición y repite.'; resumen('Ronda completa.'); return; }
+    run.obj = Math.floor(rnd() * 4); run.t0 = performance.now(); run.espera = false;
+    $('hor').children[run.obj].classList.add('obj');
+    $('est').textContent = 'Intento ' + (run.i + 1) + ' de 8 · ' + NOM[run.m] + ' · busca la perilla de la hornilla marcada.';
+  }
+  function iniciar() {
+    ejemplo = false;
+    armarPerillas(); armarHornillas(); $('pts').innerHTML = '';
+    rnd = mulberry32(41 + (++rondas) * 7);
+    run = { m: $('modo').value, i: 0, obj: -1, t0: 0, espera: false };
+    nuevoObjetivo();
+  }
+  $('pe').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !run || run.espera) return;
+    var now = performance.now(), k = +b.dataset.k, hn = MAPA[run.m][k], ok = hn === run.obj, d = datos[run.m];
+    run.espera = true; d.n++; if (ok) d.t.push((now - run.t0) / 1000); else d.e++;
+    var hs = $('hor').children;
+    Array.prototype.forEach.call(hs, function (x) { x.classList.remove('obj'); }); hs[hn].classList.add('enc');
+    var pt = document.createElement('i'); pt.className = ok ? 'ok' : 'no'; pt.title = ok ? 'acierto' : 'error'; $('pts').appendChild(pt);
+    $('est').textContent = ok ? 'Acierto.' : 'Error: esa perilla enciende la hornilla ' + HN[hn] + '.';
+    run.i++; var r = run;
+    setTimeout(function () { if (run === r) nuevoObjetivo(); }, 900);
+    resumen();
+  });
+  $('modo').addEventListener('change', function () { run = null; armarPerillas(); armarHornillas(); $('pts').innerHTML = ''; $('est').textContent = 'Disposición: ' + NOM[$('modo').value] + '. Pulsa «Empezar 8 intentos».'; });
+  $('ini').addEventListener('click', iniciar);
+  $('ej').addEventListener('click', function () {
+    run = null; ejemplo = true; var r2 = mulberry32(4141);
+    var P = { nat: [0.03, 0.62], ord: [0.30, 1.05], mez: [0.45, 1.30], ico: [0.10, 0.85] };
+    MODOS.forEach(function (m) {
+      var d = { n: 24, e: 0, t: [], primeros: 0 };
+      for (var i = 0; i < 24; i++) { if (r2() < P[m][0]) d.e++; else d.t.push(Math.max(0.3, P[m][1] + (r2() - 0.5) * 0.4)); }
+      datos[m] = d;
+    });
+    armarPerillas(); armarHornillas(); $('est').textContent = 'Se cargaron tres rondas simuladas por disposición.'; resumen();
+  });
+  $('bor').addEventListener('click', function () { run = null; ejemplo = false; MODOS.forEach(function (m) { datos[m] = { n: 0, e: 0, t: [], primeros: 0 }; }); $('pts').innerHTML = ''; $('est').textContent = 'Datos borrados.'; resumen(); });
+  armarPerillas(); armarHornillas(); resumen();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="04-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#e42-' + id); };
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  var N = 6, SLOTS = ['martes 14, 09:00', 'martes 14, 09:30', 'martes 14, 10:00', 'martes 14, 10:30', 'martes 14, 11:00', 'martes 14, 11:30'];
+  function secuencia(sem) { var r = mulberry32(sem), a = [1, 1, 1, 1, 0, 0]; for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var V = { a: { seq: secuencia(4201), res: [], taps: 0 }, b: { seq: secuencia(4202), res: [], taps: 0 } };
+  var ver = 'a', paso = 'conf'; // conf | espera | resp | revel
+  function actual() { return V[ver]; }
+  function marcar() {
+    $('va').setAttribute('aria-pressed', ver === 'a'); $('vb').setAttribute('aria-pressed', ver === 'b');
+    $('tel').className = 'e42-tel ' + ver;
+  }
+  function pantalla() {
+    var v = actual(), i = v.res.length; marcar();
+    if (i >= N && paso !== 'revel' && paso !== 'resp' && paso !== 'espera') { $('h').textContent = ver === 'a' ? 'Mis citas' : 'Mis citas'; $('cu').innerHTML = '<div class="e42-c">Terminaste las seis citas de esta versión.</div>'; $('est').textContent = 'Cambia de versión o mira la tabla.'; $('q').innerHTML = ''; return; }
+    var slot = SLOTS[Math.min(i, N - 1)];
+    if (paso === 'conf') {
+      $('h').textContent = ver === 'a' ? 'Agendar · paso 4' : 'Revisa tu cita';
+      $('cu').innerHTML = (ver === 'a' ? '<div class="e42-c">Control · ' + slot + ' · Cons. 2</div><p style="margin:6px 0 0"><button type="button" id="e42-ok">Confirmar</button></p>'
+        : '<div class="e42-c">Control<br><span style="font-weight:500">' + slot + ' · Consultorio 2</span></div><p style="margin:6px 0 0"><button type="button" class="e42-conf" id="e42-ok">Confirmar cita</button></p>');
+      $('est').textContent = 'Cita ' + (i + 1) + ' de ' + N + ' en la versión ' + ver.toUpperCase() + '. Toca «Confirmar».'; $('q').innerHTML = '';
+    } else if (paso === 'espera') {
+      $('cu').innerHTML = '<div class="e42-c">…</div>'; $('est').textContent = 'Enviando…';
+    } else if (paso === 'resp' || paso === 'revel') {
+      var ok = v.seq[i]; // 1 aceptada
+      if (ver === 'a') { $('h').textContent = 'Agendar · paso 4'; $('cu').innerHTML = '<div class="e42-c">Control · ' + slot + ' · Cons. 2</div><p style="margin:6px 0 0"><button type="button" id="e42-ok">Confirmar</button></p>'; }
+      else {
+        $('h').textContent = ok ? 'Cita confirmada' : 'No se pudo agendar';
+        $('cu').innerHTML = ok ? '<div class="e42-ok">Cita confirmada: ' + slot.replace(', ', ' a las ') + '. Consultorio 2.</div>' : '<div class="e42-mal">Ese horario ya se tomó. Tu cita no quedó agendada: elige otro.</div>';
+      }
+      if (paso === 'resp') {
+        $('est').textContent = 'Cita ' + (i + 1) + ' de ' + N + '.';
+        $('q').innerHTML = '<div class="e42-q"><b>¿Dónde crees que quedó tu cita?</b><div><button type="button" data-r="si">Quedó agendada</button><button type="button" data-r="no">No quedó agendada</button><button type="button" data-r="ns">No lo sé</button></div></div>';
+      }
+    }
+  }
+  function tabla() {
+    var h = '<b>Versión</b><b class="r">aciertos</b><b class="r">«no lo sé»</b><b class="r">toques extra</b>', sums = {};
+    ['a', 'b'].forEach(function (k) {
+      var r = V[k].res, ac = 0, ns = 0, falsoSi = 0, falsoNo = 0;
+      r.forEach(function (x) { if (x.resp === 'ns') ns++; else if (x.resp === x.real) ac++; else if (x.resp === 'si') falsoSi++; else falsoNo++; });
+      sums[k] = { n: r.length, ac: ac, ns: ns, fs: falsoSi, fn: falsoNo };
+      h += '<span>' + k.toUpperCase() + (k === 'a' ? ' · sin respuesta' : ' · con respuesta') + '</span><span class="r">' + ac + ' de ' + r.length + '</span><span class="r">' + ns + '</span><span class="r">' + Math.max(V[k].taps - r.length, 0) + '</span>';
+    });
+    $('tab').innerHTML = h;
+    var m;
+    if (!sums.a.n && !sums.b.n) m = 'Todavía no hay respuestas. Toca «Confirmar» en la versión A y di dónde crees que quedó tu cita.';
+    else {
+      m = '';
+      if (sums.a.n) m += 'En A acertaste ' + sums.a.ac + ' de ' + sums.a.n + ' (dudaste ' + sums.a.ns + ' veces' + (sums.a.fs ? '; ' + sums.a.fs + ' veces creíste agendada una cita que no lo estaba: un paciente llega sin hora' : '') + (sums.a.fn ? '; ' + sums.a.fn + ' veces diste por perdida una cita que sí estaba: un cupo ocupado en vano' : '') + '). Con la pantalla idéntica en todos los casos, solo se acierta por suerte o por la costumbre de suponer que «sí». ';
+      if (sums.b.n) m += 'En B acertaste ' + sums.b.ac + ' de ' + sums.b.n + ': el mensaje cierra el ciclo de acción y el golfo de evaluación se acorta. ';
+      if (!(sums.a.n && sums.b.n)) m += 'Prueba la otra versión para comparar.';
+    }
+    $('out').innerHTML = '<span>' + m + '</span>';
+  }
+  function cambiar(k) { ver = k; paso = 'conf'; pantalla(); tabla(); }
+  $('va').addEventListener('click', function () { cambiar('a'); });
+  $('vb').addEventListener('click', function () { cambiar('b'); });
+  $('bor').addEventListener('click', function () { V.a.res = []; V.b.res = []; V.a.taps = V.b.taps = 0; paso = 'conf'; pantalla(); tabla(); });
+  $('cu').addEventListener('click', function (e) {
+    var b = e.target.closest('#e42-ok'); if (!b) return;
+    var v = actual(); if (v.res.length >= N) return;
+    v.taps++;
+    if (paso !== 'conf') return; // en A, tocar de nuevo no cambia nada
+    paso = 'espera'; pantalla();
+    var vv = ver, n0 = v.res.length;
+    setTimeout(function () { if (ver === vv && V[vv].res.length === n0 && paso === 'espera') { paso = 'resp'; pantalla(); } }, 700);
+  });
+  $('q').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-r]'); if (!b || paso !== 'resp') return;
+    var v = actual(), i = v.res.length, real = v.seq[i] ? 'si' : 'no';
+    v.res.push({ resp: b.dataset.r, real: real }); paso = 'revel';
+    $('q').innerHTML = '<div class="' + (b.dataset.r === real ? 'e42-ok' : 'e42-mal') + '">En el sistema la cita ' + (real === 'si' ? 'SÍ quedó agendada' : 'NO quedó agendada (el horario ya se había tomado)') + '. ' + (b.dataset.r === 'ns' ? 'Dijiste que no lo sabías.' : (b.dataset.r === real ? 'Acertaste.' : 'Te equivocaste.')) + '</div><p style="margin:8px 0 0"><button type="button" id="e42-sig">' + (v.res.length >= N ? 'Terminar' : 'Siguiente cita') + '</button></p>';
+    tabla();
+  });
+  $('q').addEventListener('click', function (e) { if (e.target.id === 'e42-sig') { paso = 'conf'; pantalla(); } });
+  pantalla(); tabla();
+})();
+</script>
+</body>
+</html>

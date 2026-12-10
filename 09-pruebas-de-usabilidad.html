@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pruebas de usabilidad · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="pruebas-de-usabilidad">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 13</span><h1>Pruebas de usabilidad con personas</h1><p class="lede">En la prueba de la app de citas de Clínica Ejemplo, tres de cinco participantes lograron agendar la consulta con la app actual, y los dos que no lo lograron no se quedaron en blanco: agendaron el día equivocado, convencidos de haberlo hecho bien. Con el rediseño, los cinco lo lograron en 41,4 segundos de media, contra 94,3 de quienes terminaron con la actual. Ninguna heurística lo habría dicho con esa claridad: había que sentar a diez personas frente a la pantalla, darles una tarea y callarse. Este capítulo explica cómo se planea esa prueba, qué se mide, cómo se calcula el SUS (un cuestionario de usabilidad que se explica más adelante) y por qué cinco personas bastan para unas cosas y no para otras.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Tareas realistas y un guion que no dirige</h2><div class="prose"><p>El <a href="08-evaluacion-por-inspeccion.html">capítulo 8</a> evaluó la app de citas sin usuarios: expertos con una lista de heurísticas. Es rápido y barato, pero los expertos no son los pacientes, y lo que a ellos les parece evidente puede no serlo para una persona con una sola mano libre en un autobús. Una <b>prueba de usabilidad</b> (<i>usability test</i>) hace lo contrario: se invita a personas parecidas a los usuarios reales, se les pide que cumplan tareas con la interfaz y se <b>observa</b> qué hacen, cuánto tardan, dónde se equivocan y qué dicen. No se les pregunta qué opinan del diseño: se mira lo que hacen con él.</p></div><div class="analogia"><b>Imagínalo así</b><p>Probar una receta no es preguntarle a un invitado si «le gustaría» el plato; es ponerle el plato delante y mirar si se lo come, si busca la sal, si deja la mitad. Una prueba de usabilidad es esa mesa. El anfitrión, el moderador, sirve, observa y, sobre todo, no explica el plato mientras la persona come.</p></div><div class="prose"><p>Todo depende de la <b>tarea</b> (<i>task</i>). Una tarea mala convierte la prueba en un examen de obediencia; una buena reproduce un motivo real y deja que la persona descubra el camino. La diferencia está en qué se le da al participante: un <b>escenario</b> (el porqué, en dos frases) y un <b>estado final</b> (cómo sabrá que terminó), nunca los nombres de los botones. Las tres tareas del curso están escritas así: T1, «agendar una consulta general para el próximo martes en la mañana»; T2, «cancelar la cita del jueves»; T3, «cambiar la cita a otro día». En la hoja que se le lee al participante, T1 dice: «Tu hijo tiene tos desde hace tres días. Consigue una consulta general para el próximo martes en la mañana. Cuando creas que ya quedó, dime “listo”».</p></div><figure class="fig fig-comparacion" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Dos maneras de escribir la tarea T1. A la izquierda, la tarea que dirige: «Pulsa Agendar, elige Consulta general y escribe la fecha 03/04», que nombra los botones, da la respuesta y mide solo si el participante sabe obedecer. A la derecha, la tarea que no dirige: «Tu hijo tiene tos desde hace tres días. Consigue una consulta general para el próximo martes en la mañana», con un motivo, sin nombrar botones y con un final claro. Abajo, las tres tareas del curso: T1 agendar una consulta general para el próximo martes en la mañana, T2 cancelar la cita del jueves, T3 cambiar la cita a otro día." xmlns="http://www.w3.org/2000/svg">
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">EL GUION NO DEBE DARLE AL PARTICIPANTE LO QUE SE QUIERE MEDIR</text>
+<rect x="24.0" y="44.0" width="440.0" height="190.0" rx="8" class="c-apl"/>
+<text x="244.0" y="68.0" class="t t-b k-apl" text-anchor="middle">Dirige: mide si sabe obedecer</text>
+<text x="244.0" y="100.0" class="t" text-anchor="middle">«Pulsa «Agendar», elige «Consulta general» y escribe</text>
+<text x="244.0" y="117.0" class="t" text-anchor="middle">la fecha 03/04.»</text>
+<text x="48.0" y="150.0" class="t t-s" text-anchor="start">✗  Nombra los botones de la pantalla</text>
+<text x="48.0" y="170.0" class="t t-s" text-anchor="start">✗  Da la respuesta (hasta la fecha)</text>
+<text x="48.0" y="190.0" class="t t-s" text-anchor="start">✗  No hay motivo ni final claro</text>
+<text x="48.0" y="210.0" class="t t-s" text-anchor="start">✗  El éxito no dice nada de la interfaz</text>
+<rect x="496.0" y="44.0" width="440.0" height="190.0" rx="8" class="c-enl"/>
+<text x="716.0" y="68.0" class="t t-b k-enl" text-anchor="middle">No dirige: mide si la app se entiende</text>
+<text x="716.0" y="100.0" class="t" text-anchor="middle">«Tu hijo tiene tos desde hace tres días. Consigue una</text>
+<text x="716.0" y="117.0" class="t" text-anchor="middle">consulta general para el próximo martes en la mañana.»</text>
+<text x="520.0" y="150.0" class="t t-s" text-anchor="start">✓  Tiene un motivo real (el escenario)</text>
+<text x="520.0" y="170.0" class="t t-s" text-anchor="start">✓  No nombra ninguna función</text>
+<text x="520.0" y="190.0" class="t t-s" text-anchor="start">✓  Un final claro: la cita existe</text>
+<text x="520.0" y="210.0" class="t t-s" text-anchor="start">✓  Se puede medir: éxito, tiempo, errores</text>
+<rect x="24.0" y="252.0" width="912.0" height="128.0" rx="8" class="caja"/>
+<text x="480.0" y="274.0" class="t t-xs t-b t-m" text-anchor="middle">LAS TRES TAREAS DEL CURSO, EN ESE ESTILO</text>
+<rect x="44.0" y="290.0" width="276.0" height="74.0" rx="6" class="caja"/>
+<text x="58.0" y="312.0" class="t t-b k-red" text-anchor="start">T1</text>
+<text x="182.0" y="334.0" class="t t-s" text-anchor="middle">Agendar una consulta general para el</text>
+<text x="182.0" y="349.0" class="t t-s" text-anchor="middle">próximo martes en la mañana</text>
+<rect x="344.0" y="290.0" width="276.0" height="74.0" rx="6" class="caja"/>
+<text x="358.0" y="312.0" class="t t-b k-red" text-anchor="start">T2</text>
+<text x="482.0" y="334.0" class="t t-s" text-anchor="middle">Cancelar la cita del jueves</text>
+<rect x="644.0" y="290.0" width="276.0" height="74.0" rx="6" class="caja"/>
+<text x="658.0" y="312.0" class="t t-b k-red" text-anchor="start">T3</text>
+<text x="782.0" y="334.0" class="t t-s" text-anchor="middle">Cambiar la cita a otro día</text>
+</svg></div><figcaption><b>El guion no debe darle al participante lo que se quiere medir.</b> A la izquierda, la versión que dirige («Pulsa “Agendar”, elige “Consulta general” y escribe 03/04»): nombra los botones y da la respuesta, así que el éxito no dice nada de la interfaz. A la derecha, la que no dirige: un motivo, ningún nombre de función y un final claro. Abajo, las tres tareas del curso en ese estilo.</figcaption></figure><div class="prose"><p>El resto del <b>guion</b> (<i>script</i>) es el texto que el moderador lee casi palabra por palabra para tratar igual a todos los participantes: la bienvenida («probamos la app, no a ti; si algo no se entiende, el problema es de la app»), el permiso para parar cuando quiera, las tareas en orden y el cierre. Un guion pide además tres decisiones que se toman <b>antes</b> de la primera sesión: qué es el éxito de cada tarea (¿la cita quedó en el martes por la mañana, o solo «quedó una cita»?), cuándo se da por rendida a una persona (por ejemplo, a los cinco minutos), y qué ayuda puede dar el moderador (ninguna, salvo repetir la tarea). Una <b>prueba piloto</b> (<i>pilot test</i>) con un colega descubre las tareas ambiguas antes de gastar a los participantes reales.</p></div><figure class="fig fig-flujo" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="La sesión de una prueba de usabilidad, de izquierda a derecha, de unos 50 minutos. Uno: bienvenida y consentimiento, 5 minutos. Dos: preguntas previas sobre el perfil del participante, 3 minutos. Tres: las tareas T1, T2 y T3, 30 minutos; T1 en silencio para cronometrar, T2 y T3 pensando en voz alta, y después de cada una de las tres tareas la pregunta SEQ. Cuatro: el cuestionario SUS, 5 minutos. Cinco: entrevista de cierre, 7 minutos. Debajo, tres papeles: el moderador conduce y no ayuda, el observador anota tiempos, errores y dudas, y el participante usa la app." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g092-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">UNA SESIÓN DE PRUEBA: UNOS 50 MINUTOS CON UNA PERSONA</text>
+<rect x="24.0" y="50.0" width="172.0" height="188.0" rx="8" class="c-fis"/>
+<text x="110.0" y="74.0" class="t t-b" text-anchor="middle">1 · Bienvenida</text>
+<text x="110.0" y="92.0" class="t t-s t-mono" text-anchor="middle">5 min</text>
+<text x="110.0" y="118.0" class="t t-s t-m" text-anchor="middle">Consentimiento</text>
+<text x="110.0" y="139.0" class="t t-s t-m" text-anchor="middle">«Se prueba la app, no a</text>
+<text x="110.0" y="154.0" class="t t-s t-m" text-anchor="middle">ti»</text>
+<text x="110.0" y="175.0" class="t t-s t-m" text-anchor="middle">Se puede parar cuando</text>
+<text x="110.0" y="190.0" class="t t-s t-m" text-anchor="middle">quieras</text>
+<line x1="197.0" y1="144.0" x2="211.0" y2="144.0" class="ln" marker-end="url(#g092-m)" style="stroke-width:2"/>
+<rect x="212.0" y="50.0" width="172.0" height="188.0" rx="8" class="c-fis"/>
+<text x="298.0" y="74.0" class="t t-b" text-anchor="middle">2 · Perfil</text>
+<text x="298.0" y="92.0" class="t t-s t-mono" text-anchor="middle">3 min</text>
+<text x="298.0" y="118.0" class="t t-s t-m" text-anchor="middle">Edad, uso del teléfono</text>
+<text x="298.0" y="139.0" class="t t-s t-m" text-anchor="middle">Cuántas veces pidió cita</text>
+<text x="298.0" y="160.0" class="t t-s t-m" text-anchor="middle">(sin datos de salud)</text>
+<line x1="385.0" y1="144.0" x2="399.0" y2="144.0" class="ln" marker-end="url(#g092-m)" style="stroke-width:2"/>
+<rect x="400.0" y="50.0" width="224.0" height="188.0" rx="8" class="c-tra"/>
+<text x="512.0" y="74.0" class="t t-b" text-anchor="middle">3 · Tareas</text>
+<text x="512.0" y="92.0" class="t t-s t-mono" text-anchor="middle">30 min</text>
+<line x1="625.0" y1="144.0" x2="639.0" y2="144.0" class="ln" marker-end="url(#g092-m)" style="stroke-width:2"/>
+<rect x="640.0" y="50.0" width="134.0" height="188.0" rx="8" class="c-red"/>
+<text x="707.0" y="74.0" class="t t-b" text-anchor="middle">4 · Cuestionario</text>
+<text x="707.0" y="92.0" class="t t-s t-mono" text-anchor="middle">5 min</text>
+<text x="707.0" y="118.0" class="t t-s t-m" text-anchor="middle">SUS: 10</text>
+<text x="707.0" y="133.0" class="t t-s t-m" text-anchor="middle">afirmaciones</text>
+<text x="707.0" y="154.0" class="t t-s t-m" text-anchor="middle">de 1 a 5</text>
+<line x1="775.0" y1="144.0" x2="789.0" y2="144.0" class="ln" marker-end="url(#g092-m)" style="stroke-width:2"/>
+<rect x="790.0" y="50.0" width="146.0" height="188.0" rx="8" class="c-enl"/>
+<text x="863.0" y="74.0" class="t t-b" text-anchor="middle">5 · Cierre</text>
+<text x="863.0" y="92.0" class="t t-s t-mono" text-anchor="middle">7 min</text>
+<text x="863.0" y="118.0" class="t t-s t-m" text-anchor="middle">¿Qué fue lo peor?</text>
+<text x="863.0" y="139.0" class="t t-s t-m" text-anchor="middle">¿Qué fue lo mejor?</text>
+<text x="863.0" y="160.0" class="t t-s t-m" text-anchor="middle">Gracias</text>
+<rect x="412.0" y="106.0" width="200.0" height="34.0" rx="6" class="caja"/>
+<text x="424.0" y="120.0" class="t t-s t-b" text-anchor="start">T1</text>
+<text x="424.0" y="134.0" class="t t-xs t-m" text-anchor="start">en silencio, con cronómetro</text>
+<text x="600.0" y="127.0" class="t t-xs t-b k-tra" text-anchor="end">SEQ</text>
+<rect x="412.0" y="150.0" width="200.0" height="34.0" rx="6" class="caja"/>
+<text x="424.0" y="164.0" class="t t-s t-b" text-anchor="start">T2</text>
+<text x="424.0" y="178.0" class="t t-xs t-m" text-anchor="start">pensando en voz alta</text>
+<text x="600.0" y="171.0" class="t t-xs t-b k-tra" text-anchor="end">SEQ</text>
+<rect x="412.0" y="194.0" width="200.0" height="34.0" rx="6" class="caja"/>
+<text x="424.0" y="208.0" class="t t-s t-b" text-anchor="start">T3</text>
+<text x="424.0" y="222.0" class="t t-xs t-m" text-anchor="start">pensando en voz alta</text>
+<text x="600.0" y="215.0" class="t t-xs t-b k-tra" text-anchor="end">SEQ</text>
+<rect x="24.0" y="262.0" width="912.0" height="132.0" rx="8" class="caja"/>
+<text x="480.0" y="284.0" class="t t-xs t-b t-m" text-anchor="middle">QUIÉN HACE QUÉ</text>
+<rect x="44.0" y="298.0" width="276.0" height="84.0" rx="8" class="d-oper"/>
+<text x="182.0" y="320.0" class="t t-b" text-anchor="middle">Moderador</text>
+<text x="182.0" y="344.0" class="t t-s" text-anchor="middle">Lee el guion, no ayuda, repite</text>
+<text x="182.0" y="362.0" class="t t-s t-m" text-anchor="middle">«¿qué esperabas que pasara?»</text>
+<rect x="344.0" y="298.0" width="276.0" height="84.0" rx="8" class="d-sis"/>
+<text x="482.0" y="320.0" class="t t-b" text-anchor="middle">Observador</text>
+<text x="482.0" y="344.0" class="t t-s" text-anchor="middle">Anota tiempos, errores y dudas</text>
+<text x="482.0" y="362.0" class="t t-s t-m" text-anchor="middle">con la hora de cada una</text>
+<rect x="644.0" y="298.0" width="276.0" height="84.0" rx="8" class="d-casa"/>
+<text x="782.0" y="320.0" class="t t-b" text-anchor="middle">Participante</text>
+<text x="782.0" y="344.0" class="t t-s" text-anchor="middle">Usa la app para cumplir la tarea</text>
+<text x="782.0" y="362.0" class="t t-s t-m" text-anchor="middle">como lo haría en su casa</text>
+</svg></div><figcaption><b>La sesión de prueba, de principio a fin.</b> Unos 50 minutos con cada persona: bienvenida y consentimiento (5 min), preguntas sobre el perfil (3), las tres tareas (30 min; T1 en silencio, para cronometrar, y T2 y T3 pensando en voz alta), cada una seguida de una pregunta de facilidad, la SEQ (se explica más adelante), el cuestionario SUS (5 min; se explica más adelante) y una entrevista de cierre (7). Abajo, los tres papeles: el moderador conduce y no ayuda, el observador anota la hora de cada duda y de cada error, y el participante usa la app como lo haría en su casa.</figcaption></figure><div class="prose"><p>Los participantes son personas <b>parecidas a los usuarios</b>, no los compañeros de al lado: para la clínica, pacientes con edades de unos 25 a 75 años y con distinta práctica con el teléfono, los que se parecen a las protopersonas del <a href="06-del-problema-al-prototipo.html">capítulo 6</a>: una madre que pide citas desde el bus (Paola) y un adulto mayor con letra grande (don Aurelio). Entran con consentimiento informado (<i>informed consent</i>, el permiso que da la persona tras saber en qué consiste la prueba; <a href="05-investigacion-con-usuarios.html">capítulo 5</a>), sin que se grabe su salud ni se guarde su nombre: en las notas son «el participante 3» o «una paciente de 58 años». Con datos de salud reales, la ley es tema de <a href="https://aaramirez.github.io/proteccion-de-datos/09-principios-de-la-proteccion-de-datos.html" target="_blank" rel="noopener">Protección de datos</a>; aquí la prueba usa una cuenta de ejemplo y citas ficticias.</p></div></section>
+<section><h2>Pensar en voz alta: qué revela y qué altera</h2><div class="prose"><p>La técnica más usada es <b>pensar en voz alta</b> (<i>think-aloud</i>): se le pide al participante que diga lo que piensa mientras trabaja («busco dónde se pide la cita… aquí dice “servicio CG-30”, un código interno de la consulta general, y no sé qué es»). Viene de la psicología cognitiva: Ericsson y Simon (1980) mostraron que, cuando se verbaliza lo que ya está en la memoria de trabajo, el relato refleja el proceso de la persona. Con pensar en voz alta el equipo ve no solo <b>que</b> alguien se equivocó, sino <b>por qué</b>: qué esperaba, qué entendió, qué le faltó.</p><p>Hay dos variantes. En la <b>concurrente</b> (<i>concurrent</i>) se habla mientras se hace la tarea. En la <b>retrospectiva</b> (<i>retrospective</i>) se hace la tarea en silencio y después se mira la grabación y se comenta qué se pensaba en cada momento. La concurrente es más natural y barata; la retrospectiva no interfiere con el tiempo, pero depende de la memoria y la gente tiende a justificar lo que hizo.</p><p>Lo que <b>altera</b> es el precio. Hablar mientras se trabaja suele hacer la tarea más lenta, y a veces mejor: quien explica en voz alta se detiene a mirar, y se equivoca menos. Por eso en la prueba de la clínica <b>T1 se hizo en silencio</b> (porque ahí se cronometra) y T2 y T3 se hicieron pensando en voz alta. Mezclar las dos condiciones en una misma medida de tiempo es un error clásico: los segundos dejan de ser comparables.</p><p>El moderador, además, no es un testigo mudo: sus frases pueden dirigir. Algunas reglas:</p><ul><li>Si el participante calla más de unos segundos, un recordatorio neutro: «¿qué estás pensando?».</li><li>Si dice «esto es raro», se devuelve su palabra, sin sugerir: «¿qué es lo raro?». No «¿te refieres a que el botón está escondido?».</li><li>Si pregunta «¿le doy aquí?», se responde con otra pregunta: «¿qué esperarías que pase?».</li><li>Nunca se defiende el diseño ni se dice «sí, eso lo arreglaremos». Cada gesto de aprobación o de molestia cambia lo que la persona hace después.</li></ul><p>Una sesión pide dos personas: quien modera y quien <b>observa</b> (<i>note-taker</i>) y anota con la hora cada duda, cada error y cada frase textual. Con una sola persona, la moderación gana y las notas pierden.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Video anotado de una sesión: marca los momentos de duda y compara con las marcas del moderador</h3></div><p class="hint">Mira la sesión del participante 2 con la app actual, en T1 (121 segundos, la más lenta de las tres que lograron la tarea). Mueve el deslizador o pulsa «Reproducir», lee el audio transcrito y la pantalla que va cambiando, y pulsa «Marcar duda» cuando creas que la persona duda o se confunde. Después muestra las marcas del moderador: cuenta cuántas coincidieron (a menos de 6 segundos), cuántas se te pasaron y cuántas marcaste de más.</p><style>
+[id="09-lab-2"] .g09b-top{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){[id="09-lab-2"] .g09b-top{grid-template-columns:minmax(0,1fr)}}
+[id="09-lab-2"] .g09b-ph{border:2px solid var(--ink);border-radius:18px;padding:10px;background:var(--paper);display:grid;gap:6px;max-width:220px;margin:0 auto;width:100%;min-height:210px;align-content:start}
+[id="09-lab-2"] .g09b-ph b{font:700 .66rem var(--f-display);color:var(--muted)}
+[id="09-lab-2"] .g09b-ph small{font:500 .64rem var(--f-display);color:var(--muted)}
+[id="09-lab-2"] .g09b-ph .bt{display:block;height:24px;line-height:24px;padding:0 6px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--muted);text-align:center;font:600 .68rem/24px var(--f-display)}
+[id="09-lab-2"] .g09b-ph .in{border:1px solid var(--line);background:var(--card);color:var(--muted);font:500 .64rem var(--f-display);padding:3px 4px}
+[id="09-lab-2"] .g09b-ph .er{color:var(--warm);font:600 .64rem var(--f-display)}
+[id="09-lab-2"] .g09b-ph .cur{display:inline-block;width:1px;height:9px;background:var(--ink);vertical-align:middle}
+[id="09-lab-2"] .g09b-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;touch-action:none}
+[id="09-lab-2"] .g09b-tr{background:var(--paper);border-radius:8px;padding:8px 10px;min-height:92px;display:grid;gap:4px;align-content:start}
+[id="09-lab-2"] .g09b-tr p{margin:0;font:500 .86rem/1.35 var(--f-body)}
+[id="09-lab-2"] .g09b-tr p time{font:600 .72rem var(--f-mono);color:var(--accent);margin-right:6px}
+[id="09-lab-2"] .g09b-tr p.ult{font-weight:600}
+</style>
+<div class="g09b-top">
+  <div id="g09b-mq" role="img" aria-label="Pantalla de la app actual en el momento de la sesión"></div>
+  <div style="display:grid;gap:10px">
+    <div class="g09b-tr" id="g09b-tr" aria-live="off"></div>
+    <label class="ctl">Tiempo de la sesión (s) <output id="g09b-t-o">0</output><input id="g09b-t" type="range" min="0" max="121" step="1" value="0"></label>
+  </div>
+</div>
+<canvas class="g09b-cv" id="g09b-cv" width="640" height="96" role="img" aria-label="Línea de tiempo de la sesión de 121 segundos con tus marcas de duda y, si las muestras, las del moderador"></canvas>
+<div class="btns">
+  <button type="button" id="g09b-play" class="primary">Reproducir</button>
+  <button type="button" id="g09b-vel" aria-pressed="false">Velocidad 4×</button>
+  <button type="button" id="g09b-mar">Marcar duda aquí</button>
+  <button type="button" id="g09b-del">Quitar mis marcas</button>
+  <button type="button" id="g09b-mod" aria-pressed="false">Mostrar las marcas del moderador</button>
+</div>
+<div class="readout texto" id="g09b-out" aria-live="polite"></div>
+<p class="hint">Es una sesión simulada del participante 2 con la app actual (A), en T1, que lo logró en 121 s. Una duda es un momento en que la persona se detiene, vuelve atrás, lee en voz alta o pregunta. Una de tus marcas coincide con una del moderador si están a 6 segundos o menos.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Observa a una persona usar una app y piensa en voz alta con ella</h3></div><p>Pide permiso a una persona cercana (familiar o colega) para mirar cómo hace una tarea real en una app que use poco, por ejemplo reservar una mesa o pagar un servicio en la web de un proveedor. No hace falta nada más que un teléfono o un navegador. <b>No grabes ni guardes datos personales</b>: ella decide qué pantalla muestra y puede parar cuando quiera. Anota a mano.</p><ol class="steps"><li><span>Escribe antes la tarea con motivo y final, como en el guion (sin nombrar botones).</span></li><li><span>Pídele que piense en voz alta y no la ayudes: si pregunta, responde «¿qué esperarías que pase?».</span></li><li><span>Con un reloj, anota la hora de cada duda, cada error y cada frase que te parezca reveladora.</span></li><li><span>Al terminar, pregúntale qué fue lo peor y qué fue lo mejor.</span></li></ol><p><b>Qué observar:</b> cuántas veces estuviste a punto de ayudar y cuántas de esas ayudas habrían tapado un problema real de la app. Compara cuántas dudas anotaste en los primeros dos minutos con las que anotaste después: al principio la persona suele hablar mucho y luego se concentra y calla; es la señal de que la voz alta se escapa justo cuando la tarea se complica.</p></div></section>
+<section><h2>Moderadas y no moderadas, presenciales y remotas</h2><div class="prose"><p>Una prueba se puede organizar en dos ejes. El primero es quién conduce. En una prueba <b>moderada</b> (<i>moderated</i>) una persona del equipo acompaña a cada participante: puede preguntar por qué, repetir la tarea y aclarar lo que no se entendió. En una prueba <b>no moderada</b> (<i>unmoderated</i>) el participante sigue las instrucciones por su cuenta, solo, y una herramienta registra lo que hace en pantalla, sus clics y sus tiempos; hay productos del mercado para esto, como UserTesting, Maze o Lookback, con distintos grados de grabación y encuesta. El segundo eje es dónde: <b>presencial</b> (<i>in person</i>), en un cuarto con la persona, o <b>remota</b> (<i>remote</i>), cada quien en su casa con una videollamada.</p><div class="tbl"><table><thead><tr><th></th><th>Moderada</th><th>No moderada</th></tr></thead><tbody><tr><td><b>Qué da</b></td><td>El porqué: se puede preguntar y profundizar</td><td>El cuánto: muchas personas, rápido y barato</td></tr><tr><td><b>Riesgo</b></td><td>Sesgo del moderador; pocas sesiones por día</td><td>Sin nadie que repare una tarea mal entendida</td></tr><tr><td><b>Sirve para</b></td><td>Descubrir problemas en un diseño que se está formando</td><td>Medir tiempos y éxito en un diseño ya estable</td></tr></tbody></table></div><p>Lo presencial muestra el cuerpo (el gesto de duda, el teléfono sostenido con una mano) y controla el equipo; lo remoto llega a quien no puede viajar y deja ver el entorno real, a costa de la conexión, del micrófono y de que el moderador no ve las manos. Para don Aurelio, que usa una tableta con la letra grande, una sesión remota en su propia tableta tiene un valor que un laboratorio no da: <b>es su tableta, con su configuración</b>.</p><p>La elección depende de la pregunta. «¿Dónde se pierde la gente?» se contesta mejor con una sesión moderada. «¿Cuántos de 200 pacientes logran cancelar una cita?» pide una prueba no moderada, o la analítica del <a href="05-investigacion-con-usuarios.html">capítulo 5</a>. Muchos equipos combinan las dos: primero cinco sesiones moderadas para encontrar problemas, luego una prueba no moderada más amplia para medirlos.</p></div></section>
+<section><h2>Métricas: tasa de éxito, tiempo en la tarea, errores</h2><div class="prose"><p>Las tres métricas de desempeño salen directo de la definición de usabilidad de la norma ISO (<i>International Organization for Standardization</i>) 9241-11 (<a href="01-que-es-ihc.html">capítulo 1</a>): la <b>eficacia</b> es si la persona lo logró, la <b>eficiencia</b> es cuánto le costó, y los <b>errores</b> dicen dónde se desvió. La <b>satisfacción</b> se mide con cuestionarios, la siguiente sección.</p><p>La <b>tasa de éxito</b> (<i>task success rate</i>) es la fracción de participantes que cumplieron la tarea según el criterio fijado antes. Se puede refinar con grados (completó solo, con ayuda, no completó), pero un binario claro es lo más legible. Fíjate en que «terminó» no es «lo logró»: en la app actual, dos participantes dieron «Confirmar» y creyeron haber terminado, pero habían agendado el día equivocado. Cuentan como fracaso.</p><p>El <b>tiempo en la tarea</b> (<i>time on task</i>) se mide desde que la persona empieza hasta que declara que terminó. Se calcula solo con quien <b>completó</b> la tarea (los demás se rindieron, o se interrumpieron, y su tiempo no mide nada) y se informa con cuidado: los tiempos tienen una cola larga a la derecha, y con pocos datos conviene mirar la mediana o la media geométrica, además de la media. Los <b>errores</b> (<i>errors</i>) son las desviaciones del camino, y conviene contarlos por tipo: aquí hubo un error de lectura de la fecha (problema 2) en T1 y un error de búsqueda de «Cancelar» (problema 1) en T2.</p><div class="tbl"><table><thead><tr><th></th><th>A, la app actual</th><th>B, el rediseño</th></tr></thead><tbody><tr><td>Éxito en T1</td><td>3 de 5 (60 %)</td><td>5 de 5 (100 %)</td></tr><tr><td>Tiempo en T1 (quienes completan)</td><td>88, 121 y 74 s; media 94,3 s</td><td>38, 45, 33, 51 y 40 s; media 41,4 s</td></tr><tr><td>Errores</td><td>2 agendaron el día equivocado (03/04 leído como 3 de abril y como 4 de marzo)</td><td>ninguno en T1</td></tr><tr><td>T2, cancelar la cita del jueves</td><td>2 no encontraron «Cancelar»</td><td>los cinco la encontraron</td></tr><tr><td>SUS</td><td>42,5; 55,0; 60,0; 47,5; 57,5. Media 52,5</td><td>85,0; 77,5; 90,0; 72,5; 82,5. Media 81,5</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Resultados de la prueba de la tarea T1 con cinco participantes por versión. Éxito: la app actual A, 3 de 5; el rediseño B, 5 de 5. Tiempos de quienes completaron: A 88, 121 y 74 segundos, media 94,3; B 38, 45, 33, 51 y 40 segundos, media 41,4. SUS por participante: A 42,5; 55,0; 60,0; 47,5 y 57,5, media 52,5; B 85,0; 77,5; 90,0; 72,5 y 82,5, media 81,5. El promedio de referencia del SUS es 68." xmlns="http://www.w3.org/2000/svg">
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">LA PRUEBA DE T1: CINCO PERSONAS POR VERSIÓN</text>
+<rect x="20.0" y="40.0" width="250.0" height="340.0" rx="8" class="caja"/>
+<text x="145.0" y="64.0" class="t t-b" text-anchor="middle">Éxito en T1</text>
+<text x="50.0" y="135.0" class="t t-b" text-anchor="middle">A</text>
+<rect x="72.0" y="114.0" width="32.0" height="32.0" rx="6" class="c-enl"/>
+<text x="88.0" y="135.0" class="t t-b" text-anchor="middle">✓</text>
+<rect x="110.0" y="114.0" width="32.0" height="32.0" rx="6" class="c-enl"/>
+<text x="126.0" y="135.0" class="t t-b" text-anchor="middle">✓</text>
+<rect x="148.0" y="114.0" width="32.0" height="32.0" rx="6" class="c-enl"/>
+<text x="164.0" y="135.0" class="t t-b" text-anchor="middle">✓</text>
+<rect x="186.0" y="114.0" width="32.0" height="32.0" rx="6" class="c-apl"/>
+<text x="202.0" y="135.0" class="t t-b" text-anchor="middle">✗</text>
+<rect x="224.0" y="114.0" width="32.0" height="32.0" rx="6" class="c-apl"/>
+<text x="240.0" y="135.0" class="t t-b" text-anchor="middle">✗</text>
+<text x="145.0" y="174.0" class="t t-s t-m" text-anchor="middle">3 de 5</text>
+<text x="50.0" y="255.0" class="t t-b" text-anchor="middle">B</text>
+<rect x="72.0" y="234.0" width="32.0" height="32.0" rx="6" class="c-enl"/>
+<text x="88.0" y="255.0" class="t t-b" text-anchor="middle">✓</text>
+<rect x="110.0" y="234.0" width="32.0" height="32.0" rx="6" class="c-enl"/>
+<text x="126.0" y="255.0" class="t t-b" text-anchor="middle">✓</text>
+<rect x="148.0" y="234.0" width="32.0" height="32.0" rx="6" class="c-enl"/>
+<text x="164.0" y="255.0" class="t t-b" text-anchor="middle">✓</text>
+<rect x="186.0" y="234.0" width="32.0" height="32.0" rx="6" class="c-enl"/>
+<text x="202.0" y="255.0" class="t t-b" text-anchor="middle">✓</text>
+<rect x="224.0" y="234.0" width="32.0" height="32.0" rx="6" class="c-enl"/>
+<text x="240.0" y="255.0" class="t t-b" text-anchor="middle">✓</text>
+<text x="145.0" y="294.0" class="t t-s t-m" text-anchor="middle">5 de 5</text>
+<text x="145.0" y="316.0" class="t t-s t-m" text-anchor="middle">Con 5 personas el intervalo de</text>
+<text x="145.0" y="331.0" class="t t-s t-m" text-anchor="middle">confianza del 95 %: A de 23 % a 88</text>
+<text x="145.0" y="346.0" class="t t-s t-m" text-anchor="middle">%; B de 51 % a 100 %</text>
+<rect x="290.0" y="40.0" width="330.0" height="340.0" rx="8" class="caja"/>
+<text x="455.0" y="64.0" class="t t-b" text-anchor="middle">Tiempo en T1 (s), quienes completan</text>
+<line x1="330.0" y1="100.0" x2="330.0" y2="330.0" class="vida"/>
+<text x="330.0" y="346.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="392.3" y1="100.0" x2="392.3" y2="330.0" class="vida"/>
+<text x="392.3" y="346.0" class="t t-s t-m" text-anchor="middle">30</text>
+<line x1="454.6" y1="100.0" x2="454.6" y2="330.0" class="vida"/>
+<text x="454.6" y="346.0" class="t t-s t-m" text-anchor="middle">60</text>
+<line x1="516.9" y1="100.0" x2="516.9" y2="330.0" class="vida"/>
+<text x="516.9" y="346.0" class="t t-s t-m" text-anchor="middle">90</text>
+<line x1="579.2" y1="100.0" x2="579.2" y2="330.0" class="vida"/>
+<text x="579.2" y="346.0" class="t t-s t-m" text-anchor="middle">120</text>
+<text x="310.0" y="174.0" class="t t-b" text-anchor="middle">A</text>
+<circle cx="512.8" cy="170.0" r="7" class="k-apl"/>
+<circle cx="581.3" cy="170.0" r="7" class="k-apl"/>
+<circle cx="483.7" cy="170.0" r="7" class="k-apl"/>
+<line x1="525.9" y1="146.0" x2="525.9" y2="194.0" class="ln" style="stroke-width:3"/>
+<text x="525.9" y="140.0" class="t t-s t-b" text-anchor="middle">media 94,3 s</text>
+<text x="310.0" y="274.0" class="t t-b" text-anchor="middle">B</text>
+<circle cx="408.9" cy="270.0" r="7" class="k-enl"/>
+<circle cx="423.5" cy="270.0" r="7" class="k-enl"/>
+<circle cx="398.5" cy="270.0" r="7" class="k-enl"/>
+<circle cx="435.9" cy="270.0" r="7" class="k-enl"/>
+<circle cx="413.1" cy="270.0" r="7" class="k-enl"/>
+<line x1="416.0" y1="246.0" x2="416.0" y2="294.0" class="ln" style="stroke-width:3"/>
+<text x="416.0" y="240.0" class="t t-s t-b" text-anchor="middle">media 41,4 s</text>
+<rect x="640.0" y="40.0" width="300.0" height="340.0" rx="8" class="caja"/>
+<text x="790.0" y="64.0" class="t t-b" text-anchor="middle">SUS por participante</text>
+<line x1="680.0" y1="100.0" x2="680.0" y2="330.0" class="vida"/>
+<text x="680.0" y="346.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="740.0" y1="100.0" x2="740.0" y2="330.0" class="vida"/>
+<text x="740.0" y="346.0" class="t t-s t-m" text-anchor="middle">25</text>
+<line x1="800.0" y1="100.0" x2="800.0" y2="330.0" class="vida"/>
+<text x="800.0" y="346.0" class="t t-s t-m" text-anchor="middle">50</text>
+<line x1="860.0" y1="100.0" x2="860.0" y2="330.0" class="vida"/>
+<text x="860.0" y="346.0" class="t t-s t-m" text-anchor="middle">75</text>
+<line x1="920.0" y1="100.0" x2="920.0" y2="330.0" class="vida"/>
+<text x="920.0" y="346.0" class="t t-s t-m" text-anchor="middle">100</text>
+<line x1="843.2" y1="94.0" x2="843.2" y2="330.0" class="ln" style="stroke-width:2"/>
+<text x="843.2" y="90.0" class="t t-s t-b t-m" text-anchor="middle">68</text>
+<text x="660.0" y="174.0" class="t t-b" text-anchor="middle">A</text>
+<circle cx="782.0" cy="170.0" r="7" class="k-apl"/>
+<circle cx="812.0" cy="170.0" r="7" class="k-apl"/>
+<circle cx="824.0" cy="170.0" r="7" class="k-apl"/>
+<circle cx="794.0" cy="170.0" r="7" class="k-apl"/>
+<circle cx="818.0" cy="170.0" r="7" class="k-apl"/>
+<line x1="806.0" y1="146.0" x2="806.0" y2="194.0" class="ln" style="stroke-width:3"/>
+<text x="806.0" y="140.0" class="t t-s t-b" text-anchor="middle">media 52,5</text>
+<text x="660.0" y="274.0" class="t t-b" text-anchor="middle">B</text>
+<circle cx="884.0" cy="270.0" r="7" class="k-enl"/>
+<circle cx="866.0" cy="270.0" r="7" class="k-enl"/>
+<circle cx="896.0" cy="270.0" r="7" class="k-enl"/>
+<circle cx="854.0" cy="270.0" r="7" class="k-enl"/>
+<circle cx="878.0" cy="270.0" r="7" class="k-enl"/>
+<line x1="875.6" y1="246.0" x2="875.6" y2="294.0" class="ln" style="stroke-width:3"/>
+<text x="875.6" y="240.0" class="t t-s t-b" text-anchor="middle">media 81,5</text>
+<text x="790.0" y="372.0" class="t t-xs t-m" text-anchor="middle">la línea es el promedio de referencia, 68</text>
+</svg></div><figcaption><b>La prueba de T1, cinco personas por versión.</b> Izquierda: éxito (3 de 5 frente a 5 de 5, con intervalos de confianza enormes con cinco personas). Centro: el tiempo de quienes completaron, un punto por persona y la media como una raya: 94,3 s en A y 41,4 s en B. Derecha: el SUS de cada participante y su media (52,5 y 81,5) frente al promedio de referencia, 68.</figcaption></figure><div class="prose"><p>Una cautela sobre los números pequeños. Con cinco personas, «3 de 5» no es el 60 %: es un valor entre aproximadamente el 23 % y el 88 % (intervalo de confianza del 95 %, calculado con el método de Wald ajustado). Y «5 de 5» no es el 100 %: es entre el 51 % y el 100 %. Las cifras de arriba son ejemplos del curso y se leen como <b>hallazgos</b>, no como pruebas de hipótesis: que A pierde dos de cada cinco por la fecha es una razón excelente para arreglar la fecha, no una cifra para publicar. Decidir si el rediseño es mejor «en general» es la pregunta del <a href="10-experimentos-controlados.html">capítulo 10</a>, con más participantes y una prueba estadística.</p></div></section>
+<section><h2>Cuestionarios: SUS, SEQ y NASA-TLX</h2><div class="prose"><p>Las métricas de desempeño dicen qué pasó; no dicen cómo se sintió la persona. Para eso hay <b>cuestionarios estandarizados</b>: baterías cortas, validadas por décadas de uso, con las que se pueden comparar resultados entre estudios. Inventar las preguntas propias en cada prueba es tentador, pero pierde esa comparabilidad.</p><p>El más usado es la <b>escala de usabilidad del sistema</b> (<i>System Usability Scale</i>, <b>SUS</b>), que John Brooke publicó en 1996 como un instrumento «rápido y sucio»: diez afirmaciones, cada una con cinco opciones de «totalmente en desacuerdo» (1) a «totalmente de acuerdo» (5), que se responde al final de la sesión, sobre el sistema completo. Las afirmaciones alternan: las impares son positivas («creo que me gustaría usar este sistema con frecuencia», «lo encontré fácil de usar») y las pares son negativas («lo encontré innecesariamente complejo», «necesitaría ayuda de una persona técnica»). La alternancia obliga a leer cada una y evita contestar siempre lo mismo.</p><p>El puntaje convierte las diez respuestas en un número entre 0 y 100. Cada ítem aporta de 0 a 4 puntos: los impares valen <span class="math">r - 1</span> y los pares valen <span class="math">5 - r</span>. Se suman las diez contribuciones (máximo 40) y se multiplica por 2,5:</p><div class="math-display">\text{SUS} = 2{,}5\left[\sum_{i\ \text{impar}} (r_i - 1) + \sum_{i\ \text{par}} (5 - r_i)\right]</div><p>Con las respuestas del participante 1 en la app actual, [3, 4, 3, 3, 2, 4, 3, 2, 3, 4], las contribuciones de los ítems 1 a 10 son 2, 1, 2, 2, 1, 1, 2, 3, 2, 1: suman 17 y por 2,5 dan <b>42,5</b>. Las del participante 1 en el rediseño, [4, 2, 5, 1, 4, 2, 4, 1, 4, 1], suman 34 y dan <b>85,0</b>.</p></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Cómo se calcula el SUS con las respuestas del participante 1. Cada ítem aporta de 0 a 4 puntos: los impares valen la respuesta menos 1 y los pares, 5 menos la respuesta. En la app actual A las contribuciones son 2, 1, 2, 2, 1, 1, 2, 3, 2, 1, suman 17 y por 2,5 dan 42,5. En el rediseño B son 3, 3, 4, 4, 3, 3, 3, 4, 3, 4, suman 34 y por 2,5 dan 85,0." xmlns="http://www.w3.org/2000/svg">
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">SUS: CADA ÍTEM APORTA DE 0 A 4, LA SUMA SE MULTIPLICA POR 2,5</text>
+<text x="260.0" y="52.0" class="t t-s t-b t-m" text-anchor="end">Ítem</text>
+<text x="420.0" y="52.0" class="t t-b" text-anchor="middle">A, la app actual</text>
+<text x="260.0" y="82.0" class="t t-s" text-anchor="end">1 Lo usaría con frecuencia (+)</text>
+<rect x="280.0" y="70.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="70.0" width="120.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="85.0" class="t t-s t-mono" text-anchor="start">r=3 → 2</text>
+<text x="260.0" y="112.0" class="t t-s" text-anchor="end">2 Innecesariamente compleja (−)</text>
+<rect x="280.0" y="100.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="100.0" width="60.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="115.0" class="t t-s t-mono" text-anchor="start">r=4 → 1</text>
+<text x="260.0" y="142.0" class="t t-s" text-anchor="end">3 Fácil de usar (+)</text>
+<rect x="280.0" y="130.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="130.0" width="120.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="145.0" class="t t-s t-mono" text-anchor="start">r=3 → 2</text>
+<text x="260.0" y="172.0" class="t t-s" text-anchor="end">4 Necesitaría ayuda técnica (−)</text>
+<rect x="280.0" y="160.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="160.0" width="120.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="175.0" class="t t-s t-mono" text-anchor="start">r=3 → 2</text>
+<text x="260.0" y="202.0" class="t t-s" text-anchor="end">5 Funciones bien integradas (+)</text>
+<rect x="280.0" y="190.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="190.0" width="60.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="205.0" class="t t-s t-mono" text-anchor="start">r=2 → 1</text>
+<text x="260.0" y="232.0" class="t t-s" text-anchor="end">6 Demasiada inconsistencia (−)</text>
+<rect x="280.0" y="220.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="220.0" width="60.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="235.0" class="t t-s t-mono" text-anchor="start">r=4 → 1</text>
+<text x="260.0" y="262.0" class="t t-s" text-anchor="end">7 Se aprende muy rápido (+)</text>
+<rect x="280.0" y="250.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="250.0" width="120.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="265.0" class="t t-s t-mono" text-anchor="start">r=3 → 2</text>
+<text x="260.0" y="292.0" class="t t-s" text-anchor="end">8 Muy engorrosa (−)</text>
+<rect x="280.0" y="280.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="280.0" width="180.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="295.0" class="t t-s t-mono" text-anchor="start">r=2 → 3</text>
+<text x="260.0" y="322.0" class="t t-s" text-anchor="end">9 Me sentí seguro (+)</text>
+<rect x="280.0" y="310.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="310.0" width="120.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="325.0" class="t t-s t-mono" text-anchor="start">r=3 → 2</text>
+<text x="260.0" y="352.0" class="t t-s" text-anchor="end">10 Aprender mucho antes de usarla (−)</text>
+<rect x="280.0" y="340.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="280.0" y="340.0" width="60.0" height="20.0" rx="3" class="c-apl"/>
+<text x="532.0" y="355.0" class="t t-s t-mono" text-anchor="start">r=4 → 1</text>
+<line x1="280.0" y1="62.0" x2="280.0" y2="368.0" class="ln"/>
+<text x="280.0" y="384.0" class="t t-s t-m" text-anchor="middle">0</text>
+<text x="340.0" y="384.0" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="400.0" y="384.0" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="460.0" y="384.0" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="520.0" y="384.0" class="t t-s t-m" text-anchor="middle">4</text>
+<text x="400.0" y="402.0" class="t t-s t-m" text-anchor="middle">puntos del ítem</text>
+<rect x="270.0" y="416.0" width="262.0" height="40.0" rx="6" class="caja"/>
+<text x="401.0" y="441.0" class="t t-b" text-anchor="middle">suma 17 × 2,5 = 42,5</text>
+<text x="780.0" y="52.0" class="t t-b" text-anchor="middle">B, el rediseño</text>
+<rect x="640.0" y="70.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="70.0" width="180.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="85.0" class="t t-s t-mono" text-anchor="start">r=4 → 3</text>
+<rect x="640.0" y="100.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="100.0" width="180.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="115.0" class="t t-s t-mono" text-anchor="start">r=2 → 3</text>
+<rect x="640.0" y="130.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="130.0" width="240.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="145.0" class="t t-s t-mono" text-anchor="start">r=5 → 4</text>
+<rect x="640.0" y="160.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="160.0" width="240.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="175.0" class="t t-s t-mono" text-anchor="start">r=1 → 4</text>
+<rect x="640.0" y="190.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="190.0" width="180.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="205.0" class="t t-s t-mono" text-anchor="start">r=4 → 3</text>
+<rect x="640.0" y="220.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="220.0" width="180.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="235.0" class="t t-s t-mono" text-anchor="start">r=2 → 3</text>
+<rect x="640.0" y="250.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="250.0" width="180.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="265.0" class="t t-s t-mono" text-anchor="start">r=4 → 3</text>
+<rect x="640.0" y="280.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="280.0" width="240.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="295.0" class="t t-s t-mono" text-anchor="start">r=1 → 4</text>
+<rect x="640.0" y="310.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="310.0" width="180.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="325.0" class="t t-s t-mono" text-anchor="start">r=4 → 3</text>
+<rect x="640.0" y="340.0" width="240.0" height="20.0" rx="3" class="caja"/>
+<rect x="640.0" y="340.0" width="240.0" height="20.0" rx="3" class="c-enl"/>
+<text x="892.0" y="355.0" class="t t-s t-mono" text-anchor="start">r=1 → 4</text>
+<line x1="640.0" y1="62.0" x2="640.0" y2="368.0" class="ln"/>
+<text x="640.0" y="384.0" class="t t-s t-m" text-anchor="middle">0</text>
+<text x="700.0" y="384.0" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="760.0" y="384.0" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="820.0" y="384.0" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="880.0" y="384.0" class="t t-s t-m" text-anchor="middle">4</text>
+<text x="760.0" y="402.0" class="t t-s t-m" text-anchor="middle">puntos del ítem</text>
+<rect x="630.0" y="416.0" width="262.0" height="40.0" rx="6" class="caja"/>
+<text x="761.0" y="441.0" class="t t-b" text-anchor="middle">suma 34 × 2,5 = 85,0</text>
+</svg></div><figcaption><b>Cómo se calcula el SUS.</b> Para el participante 1 de cada versión, lo que aporta cada ítem (de 0 a 4) y la suma por 2,5: 42,5 en la app actual (A) y 85,0 en el rediseño (B). Los ítems con (+) son afirmaciones positivas y los de (−), negativas: en estos la respuesta se invierte.</figcaption></figure><div class="prose"><p>Dos advertencias. El puntaje <b>no es un porcentaje</b> (un 70 no es «70 % de usabilidad»): es una escala sin unidad cuya interpretación viene de la comparación. Con unos 500 estudios, Sauro y Lewis encontraron que el promedio ronda los <b>68</b>; por debajo de 68 el sistema está por debajo de lo habitual, y de ahí la línea de la figura de la prueba. La app actual, con 52,5 de media, queda lejos del promedio; el rediseño, con 81,5, queda bien por encima. La segunda: el SUS mide <b>la impresión global</b>, no dice qué falló. Un 52,5 anuncia el problema y las observaciones del moderador dicen cuál es.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Responde el SUS sobre la app y mira cómo se puntúa de 0 a 100</h3></div><p class="hint">Elige la versión (A o B), mira su maqueta e imagina que acabas de agendar una consulta. Responde las diez afirmaciones: cada respuesta aporta de 0 a 4 puntos y el puntaje se actualiza en vivo sobre una escala de 0 a 100 con el promedio de referencia de 68. También puedes cargar las respuestas del participante 1 de cada versión (42,5 y 85,0) y comparar con las medias de la prueba (52,5 y 81,5).</p><style>
+[id="09-lab-1"] .g09a-top{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){[id="09-lab-1"] .g09a-top{grid-template-columns:minmax(0,1fr)}}
+[id="09-lab-1"] .g09a-ph{border:2px solid var(--ink);border-radius:18px;padding:10px;background:var(--card);display:grid;gap:7px;max-width:220px;margin:0 auto;width:100%}
+[id="09-lab-1"] .g09a-ph b{font:700 .78rem var(--f-display)}
+[id="09-lab-1"] .g09a-ph small{font:500 .7rem var(--f-display)}
+[id="09-lab-1"] .g09a-ph .g09a-bt{display:block;border-radius:5px;padding:0 6px;text-align:center;font:600 .72rem/1 var(--f-display)}
+[id="09-lab-1"] .g09a-ph.a{background:var(--paper)}
+[id="09-lab-1"] .g09a-ph.a b,[id="09-lab-1"] .g09a-ph.a small{color:var(--muted);font-size:.66rem}
+[id="09-lab-1"] .g09a-ph.a .g09a-bt{height:24px;line-height:24px;border:1px solid var(--line);color:var(--muted);background:var(--card);margin:0}
+[id="09-lab-1"] .g09a-ph.a .g09a-in{border:1px solid var(--line);color:var(--muted);font:500 .62rem var(--f-display);padding:2px 4px}
+[id="09-lab-1"] .g09a-ph.b .g09a-hd{background:var(--accent);color:var(--card);border-radius:8px;padding:6px 8px;font:700 .8rem var(--f-display)}
+[id="09-lab-1"] .g09a-ph.b .g09a-bt{height:44px;line-height:44px;background:var(--accent);color:var(--card);font-size:.9rem}
+[id="09-lab-1"] .g09a-ph.b .g09a-tj{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:6px 8px;font:600 .74rem var(--f-display)}
+[id="09-lab-1"] .g09a-ph.b .g09a-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+[id="09-lab-1"] .g09a-ph.b .g09a-dias span{border:1px solid var(--line);border-radius:6px;padding:4px 0;text-align:center;font:600 .6rem var(--f-display);background:var(--card)}
+[id="09-lab-1"] .g09a-ph.b .g09a-dias span.x{color:var(--muted);text-decoration:line-through;background:var(--paper)}
+[id="09-lab-1"] .g09a-tab{width:100%;border-collapse:collapse}
+[id="09-lab-1"] .g09a-tab td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+[id="09-lab-1"] .g09a-tab td.q{font:500 .84rem/1.3 var(--f-display);min-width:150px}
+[id="09-lab-1"] .g09a-tab td.r{white-space:nowrap}
+[id="09-lab-1"] .g09a-tab td.r label{display:inline-flex;flex-direction:column;align-items:center;font:600 .68rem var(--f-display);color:var(--muted);margin-right:7px;cursor:pointer}
+[id="09-lab-1"] .g09a-tab td.p{font:600 .8rem var(--f-mono);color:var(--accent);text-align:right;width:38px}
+[id="09-lab-1"] .g09a-esc{position:relative;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--paper);margin:26px 0 22px}
+[id="09-lab-1"] .g09a-esc i{position:absolute;top:0;bottom:0;left:0;background:var(--accent-soft);border-right:3px solid var(--accent);border-radius:5px 0 0 5px;transition:width .2s}
+[id="09-lab-1"] .g09a-esc em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--muted)}
+[id="09-lab-1"] .g09a-esc em span{position:absolute;top:-20px;left:0;transform:translateX(-50%);font:600 .68rem var(--f-display);color:var(--muted);white-space:nowrap}
+[id="09-lab-1"] .g09a-esc em.m span{top:34px}
+[id="09-lab-1"] .g09a-esc .tu{position:absolute;top:3px;font:700 .8rem var(--f-mono);color:var(--ink);transform:translateX(6px);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){[id="09-lab-1"] .g09a-esc i{transition:none}}
+</style>
+<div class="opciones">
+  <label>Versión de la app sobre la que respondes
+    <select id="g09a-ver"><option value="A" selected>A, la app actual</option><option value="B">B, el rediseño</option></select>
+  </label>
+</div>
+<div class="g09a-top">
+  <div id="g09a-mq" aria-label="Maqueta de la versión elegida"></div>
+  <div>
+    <table class="g09a-tab" id="g09a-tab"><caption class="hint" style="text-align:left">1 = totalmente en desacuerdo · 5 = totalmente de acuerdo. Cada ítem aporta de 0 a 4 puntos.</caption><tbody></tbody></table>
+  </div>
+</div>
+<div class="g09a-esc" id="g09a-esc" role="img" aria-label="Escala de 0 a 100 con tu puntaje, el promedio de referencia 68 y las medias de la prueba de A y de B">
+  <i id="g09a-fill" style="width:0%"></i>
+  <em style="left:68%"><span>68 promedio</span></em>
+  <em class="m" style="left:52.5%"><span>A: 52,5</span></em>
+  <em class="m" style="left:81.5%"><span>B: 81,5</span></em>
+  <b class="tu" id="g09a-tu"></b>
+</div>
+<div class="btns">
+  <button type="button" id="g09a-p1">Cargar las respuestas del participante 1</button>
+  <button type="button" id="g09a-lim">Borrar mis respuestas</button>
+</div>
+<div class="readout texto" id="g09a-out" aria-live="polite"></div>
+<p class="hint">El SUS no es un porcentaje: un 68 es el promedio de unos 500 estudios, no un «68 % de usabilidad». Las medias de la prueba del capítulo (cinco participantes por versión) son 52,5 para A y 81,5 para B.</p></div><div class="prose"><p>Dos cuestionarios más completan la caja de herramientas, ambos cortos y <b>por tarea</b>:</p><ul><li><b>SEQ</b> (<i>Single Ease Question</i>, pregunta única de facilidad; Sauro y Dumas, 2009): una sola pregunta tras cada tarea, «en general, esta tarea fue…», con siete opciones de «muy difícil» (1) a «muy fácil» (7). Es la forma más barata de saber qué tarea dolió más, y se compara con el tiempo y el éxito de esa tarea.</li><li><b>NASA-TLX</b> (<i>Task Load Index</i>, índice de carga de tarea; Hart y Staveland, 1988): mide la carga de trabajo percibida en seis dimensiones (demanda mental, física y temporal, rendimiento, esfuerzo y frustración), cada una de 0 a 100. Muchos equipos usan la versión sin ponderar («<i>raw</i> TLX»), el promedio simple. Es el instrumento para cuando importa el esfuerzo, como en la tarea con una sola mano o con la letra grande, y encaja con la carga cognitiva del <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>.</li></ul><p>Regla práctica: SEQ después de cada tarea, SUS al final de la sesión, NASA-TLX solo cuando el costo mental es la pregunta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula el SUS de cinco participantes con un programa de Python</h3></div><p>Vas a guardar tres archivos en una carpeta nueva: el programa <code>sus.py</code> y dos archivos CSV (<i>comma-separated values</i>, valores separados por comas) con las respuestas de los cinco participantes de A y de B (el participante 1 de cada una es el de este capítulo; las respuestas de los demás se construyeron para que den los puntajes de la prueba). Solo hace falta Python 3 (se descarga gratis de python.org); no usa red ni bibliotecas externas y no necesita entorno virtual.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import csv</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def sus(r):</span>
+<span class="ln">    return 2.5 * sum((x - 1) if i % 2 == 0 else (5 - x) for i, x in enumerate(r))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for ruta in sys.argv[1:]:</span>
+<span class="ln">    with open(ruta, newline="", encoding="utf-8") as f:</span>
+<span class="ln">        filas = list(csv.DictReader(f))</span>
+<span class="ln">    puntajes = [sus([int(fila["p" + str(i)]) for i in range(1, 11)]) for fila in filas]</span>
+<span class="ln">    media = sum(puntajes) / len(puntajes)</span>
+<span class="ln">    de = (sum((x - media) ** 2 for x in puntajes) / (len(puntajes) - 1)) ** 0.5</span>
+<span class="ln">    print(ruta, "puntajes:", puntajes, "media: %.1f" % media, "DE: %.1f" % de)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Guarda como <code>sus_a.csv</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">participante,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10</span>
+<span class="ln">1,3,4,3,3,2,4,3,2,3,4</span>
+<span class="ln">2,3,4,4,2,2,3,4,2,4,4</span>
+<span class="ln">3,4,4,3,2,3,3,4,1,4,4</span>
+<span class="ln">4,3,4,3,2,2,3,3,2,3,4</span>
+<span class="ln">5,4,3,4,4,3,3,4,2,3,3</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>y como <code>sus_b.csv</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">participante,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10</span>
+<span class="ln">1,4,2,5,1,4,2,4,1,4,1</span>
+<span class="ln">2,3,2,4,2,3,1,4,1,4,1</span>
+<span class="ln">3,5,2,5,1,4,2,4,1,5,1</span>
+<span class="ln">4,3,1,5,2,4,3,3,1,3,2</span>
+<span class="ln">5,4,2,5,1,4,2,4,1,3,1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python sus.py sus_a.csv sus_b.csv</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 sus.py sus_a.csv sus_b.csv</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia el 4 de la primera fila de <code>sus_a.csv</code> (el ítem 2 del participante 1) por un 2 y vuelve a correrlo: ¿cuánto sube su puntaje?</span></li><li><span>Agrega una fila con tus propias respuestas sobre una app que uses a diario.</span></li></ol><p><b>Qué observar:</b> la salida da las medias de este capítulo, 52,5 para A y 81,5 para B, con desviaciones estándar de 7,3 y 6,8. El paso 1 sube el puntaje de 42,5 a 47,5: un ítem negativo bajó de 4 a 2 y su contribución pasó de 1 a 3, dos puntos más por 2,5. Si respondes todo 3, el puntaje es 50: la mitad exacta, no «aprobado».</p></div></section>
+<section><h2>Cinco usuarios bastan, a veces: el modelo de Poisson de descubrimiento de problemas</h2><div class="prose"><p>¿Cuántas personas hay que sentar? Nielsen y Landauer (1993) revisaron once proyectos y vieron algo regular: cada participante nuevo encuentra, en gran parte, los mismos problemas que los anteriores, y cada vez descubre menos nuevos. Lo modelaron así. Si cada participante tiene una probabilidad <span class="math">\lambda</span> de toparse con un problema dado, la fracción de problemas descubiertos tras <span class="math">n</span> participantes es</p><div class="math-display">D(n) = 1 - (1 - \lambda)^n</div><p>Es la probabilidad de que un problema lo haya visto <b>al menos uno</b> de <span class="math">n</span> (uno menos la probabilidad de que nadie lo vea). Con el valor promedio que ellos encontraron, <span class="math">\lambda = 0{,}31</span>, <b>cinco usuarios descubren el 84,4 %</b> de los problemas, de ahí el famoso «cinco usuarios bastan» de Nielsen. La curva sube rápido y se aplana: 1 usuario, 31,0 %; 3, 67,1 %; 5, 84,4 %; 10, 97,6 %. Los primeros cinco rinden mucho; los siguientes, poco. De ahí el consejo práctico: en vez de una prueba de 15 personas, <b>tres rondas de 5</b>, arreglando entre una y otra.</p></div><figure class="fig fig-comparacion" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 410" style="min-width:760px" role="img" aria-label="Curva de descubrimiento de problemas, uno menos uno menos lambda a la n. Con lambda 0,31, cinco usuarios hallan el 84,4 por ciento de los problemas; con lambda 0,10, cinco usuarios hallan solo el 41,0 por ciento; con lambda 0,35 (el modelo del curso para evaluadores), cinco hallan el 88,4 por ciento. Eje horizontal: número de usuarios de 0 a 15. Una línea punteada marca el 85 por ciento." xmlns="http://www.w3.org/2000/svg">
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">CUÁNTOS PROBLEMAS APARECEN CON N USUARIOS: 1 − (1 − Λ)ⁿ</text>
+<line x1="90.0" y1="350.0" x2="90.0" y2="355.0" class="ln"/>
+<text x="90.0" y="372.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="273.3" y1="350.0" x2="273.3" y2="355.0" class="ln"/>
+<text x="273.3" y="372.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="456.7" y1="350.0" x2="456.7" y2="355.0" class="ln"/>
+<text x="456.7" y="372.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="640.0" y1="350.0" x2="640.0" y2="355.0" class="ln"/>
+<text x="640.0" y="372.0" class="t t-s t-m" text-anchor="middle">15</text>
+<line x1="85.0" y1="350.0" x2="640.0" y2="350.0" class="vida"/>
+<text x="80.0" y="354.0" class="t t-s t-m" text-anchor="end">0 %</text>
+<line x1="85.0" y1="277.5" x2="640.0" y2="277.5" class="vida"/>
+<text x="80.0" y="281.5" class="t t-s t-m" text-anchor="end">25 %</text>
+<line x1="85.0" y1="205.0" x2="640.0" y2="205.0" class="vida"/>
+<text x="80.0" y="209.0" class="t t-s t-m" text-anchor="end">50 %</text>
+<line x1="85.0" y1="132.5" x2="640.0" y2="132.5" class="vida"/>
+<text x="80.0" y="136.5" class="t t-s t-m" text-anchor="end">75 %</text>
+<line x1="85.0" y1="60.0" x2="640.0" y2="60.0" class="vida"/>
+<text x="80.0" y="64.0" class="t t-s t-m" text-anchor="end">100 %</text>
+<line x1="90.0" y1="350.0" x2="640.0" y2="350.0" class="ln"/>
+<line x1="90.0" y1="350.0" x2="90.0" y2="60.0" class="ln"/>
+<text x="365.0" y="394.0" class="t t-s t-m" text-anchor="middle">número de participantes en la prueba</text>
+<line x1="90.0" y1="103.5" x2="640.0" y2="103.5" class="ln ln-d"/>
+<text x="646.0" y="107.5" class="t t-s t-m" text-anchor="start">85 %</text>
+<path d="M90.0 350.0 L99.2 324.3 L108.3 300.9 L117.5 279.6 L126.7 260.1 L135.8 242.4 L145.0 226.2 L154.2 211.5 L163.3 198.1 L172.5 185.8 L181.7 174.7 L190.8 164.5 L200.0 155.3 L209.2 146.8 L218.3 139.1 L227.5 132.1 L236.7 125.7 L245.8 119.9 L255.0 114.6 L264.2 109.8 L273.3 105.4 L282.5 101.3 L291.7 97.7 L300.8 94.3 L310.0 91.3 L319.2 88.5 L328.3 86.0 L337.5 83.7 L346.7 81.6 L355.8 79.7 L365.0 77.9 L374.2 76.3 L383.3 74.9 L392.5 73.6 L401.7 72.4 L410.8 71.3 L420.0 70.3 L429.2 69.4 L438.3 68.5 L447.5 67.8 L456.7 67.1 L465.8 66.5 L475.0 65.9 L484.2 65.4 L493.3 64.9 L502.5 64.5 L511.7 64.1 L520.8 63.7 L530.0 63.4 L539.2 63.1 L548.3 62.8 L557.5 62.6 L566.7 62.3 L575.8 62.1 L585.0 61.9 L594.2 61.8 L603.3 61.6 L612.5 61.5 L621.7 61.3 L630.8 61.2 L640.0 61.1" class="s-red" style="fill:none;stroke-width:3"/>
+<circle cx="273.3" cy="105.4" r="6" class="k-red"/>
+<path d="M90.0 350.0 L99.2 342.5 L108.3 335.1 L117.5 328.0 L126.7 321.0 L135.8 314.2 L145.0 307.6 L154.2 301.2 L163.3 294.9 L172.5 288.8 L181.7 282.8 L190.8 277.1 L200.0 271.4 L209.2 265.9 L218.3 260.6 L227.5 255.3 L236.7 250.3 L245.8 245.3 L255.0 240.5 L264.2 235.8 L273.3 231.2 L282.5 226.8 L291.7 222.5 L300.8 218.2 L310.0 214.1 L319.2 210.1 L328.3 206.2 L337.5 202.4 L346.7 198.7 L355.8 195.1 L365.0 191.6 L374.2 188.2 L383.3 184.8 L392.5 181.6 L401.7 178.4 L410.8 175.4 L420.0 172.4 L429.2 169.4 L438.3 166.6 L447.5 163.8 L456.7 161.1 L465.8 158.5 L475.0 155.9 L484.2 153.4 L493.3 151.0 L502.5 148.6 L511.7 146.3 L520.8 144.1 L530.0 141.9 L539.2 139.8 L548.3 137.7 L557.5 135.7 L566.7 133.7 L575.8 131.8 L585.0 129.9 L594.2 128.1 L603.3 126.3 L612.5 124.6 L621.7 122.9 L630.8 121.3 L640.0 119.7" class="s-apl" style="fill:none;stroke-width:3"/>
+<circle cx="273.3" cy="231.2" r="6" class="k-apl"/>
+<text x="285.3" y="97.4" class="t t-s t-b k-red" text-anchor="start">5 usuarios: 84,4 %</text>
+<text x="285.3" y="249.2" class="t t-s t-b k-apl" text-anchor="start">5 usuarios: 41,0 %</text>
+<rect x="690.0" y="60.0" width="250.0" height="300.0" rx="8" class="caja"/>
+<text x="815.0" y="84.0" class="t t-b" text-anchor="middle">Problemas hallados</text>
+<text x="740.0" y="106.0" class="t t-s t-b t-m" text-anchor="middle">n</text>
+<text x="815.0" y="106.0" class="t t-s t-b k-red" text-anchor="middle">λ = 0,31</text>
+<text x="900.0" y="106.0" class="t t-s t-b k-apl" text-anchor="middle">λ = 0,10</text>
+<text x="740.0" y="132.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="815.0" y="132.0" class="t t-s t-mono" text-anchor="middle">31,0 %</text>
+<text x="900.0" y="132.0" class="t t-s t-mono" text-anchor="middle">10,0 %</text>
+<text x="740.0" y="162.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="815.0" y="162.0" class="t t-s t-mono" text-anchor="middle">52,4 %</text>
+<text x="900.0" y="162.0" class="t t-s t-mono" text-anchor="middle">19,0 %</text>
+<text x="740.0" y="192.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="815.0" y="192.0" class="t t-s t-mono" text-anchor="middle">67,1 %</text>
+<text x="900.0" y="192.0" class="t t-s t-mono" text-anchor="middle">27,1 %</text>
+<text x="740.0" y="222.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="815.0" y="222.0" class="t t-s t-mono" text-anchor="middle">84,4 %</text>
+<text x="900.0" y="222.0" class="t t-s t-mono" text-anchor="middle">41,0 %</text>
+<text x="740.0" y="252.0" class="t t-s t-mono" text-anchor="middle">8</text>
+<text x="815.0" y="252.0" class="t t-s t-mono" text-anchor="middle">94,9 %</text>
+<text x="900.0" y="252.0" class="t t-s t-mono" text-anchor="middle">57,0 %</text>
+<text x="740.0" y="282.0" class="t t-s t-mono" text-anchor="middle">10</text>
+<text x="815.0" y="282.0" class="t t-s t-mono" text-anchor="middle">97,6 %</text>
+<text x="900.0" y="282.0" class="t t-s t-mono" text-anchor="middle">65,1 %</text>
+<text x="740.0" y="312.0" class="t t-s t-mono" text-anchor="middle">15</text>
+<text x="815.0" y="312.0" class="t t-s t-mono" text-anchor="middle">99,6 %</text>
+<text x="900.0" y="312.0" class="t t-s t-mono" text-anchor="middle">79,4 %</text>
+<text x="815.0" y="346.0" class="t t-xs t-m" text-anchor="middle">λ es la probabilidad de que un</text>
+<text x="815.0" y="360.0" class="t t-xs t-m" text-anchor="middle">participante tope con un problema dado</text>
+</svg></div><figcaption><b>Problemas descubiertos con <span class="math">n</span> usuarios.</b> La curva de <span class="math">1 - (1 - \lambda)^n</span> con <span class="math">\lambda = 0{,}31</span> (azul) y con <span class="math">\lambda = 0{,}10</span> (rosa). Con cinco usuarios, la primera llega al 84,4 % y la segunda solo al 41,0 %. A la derecha, la tabla para 1, 2, 3, 5, 8, 10 y 15 usuarios.</figcaption></figure><div class="prose"><p>La frase «cinco bastan» tiene letra pequeña, y es la sección más mal citada del campo. El modelo supone que los problemas son <b>igual de probables</b> para todos los participantes y que <span class="math">\lambda</span> vale 0,31. Si los usuarios son muy distintos (Paola con una mano, don Aurelio con lentes), los problemas dejan de ser igual de probables y las muestras de cinco dejan de ser iguales: Faulkner (2003), con 60 participantes y cien muestras de cinco tomadas al azar, vio que en promedio cinco hallaban el 85 %, pero que según el grupo la cifra iba de casi el 100 % a solo el 55 %. Y si los problemas son más difíciles de ver (<span class="math">\lambda = 0{,}10</span>, un problema que le pasa a uno de cada diez), cinco usuarios hallan apenas el 41,0 %. Para una interfaz compleja o con muchos tipos de usuarios, se prueban cinco <b>por tipo de usuario</b>.</p><p>Además, «descubrir el 85 % de los problemas» <b>no</b> es «los arreglé»: es que quedan visibles. Y las pruebas con cinco personas sirven para encontrar problemas, no para medir tiempos ni éxito con precisión: lo que Nielsen mismo recomienda para medir cifras (unos 20 usuarios) es mucho más que cinco. Los dos usos son distintos: la <b>prueba formativa</b> (<i>formative</i>) busca problemas para corregirlos, y con cinco rondas pequeñas rinde; la <b>prueba sumativa</b> (<i>summative</i>) mide con precisión para decidir, y pide más personas.</p></div><div class="lab" id="09-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La curva 1 − (1 − p)ⁿ: mueve la probabilidad de detección y el número de usuarios</h3></div><p class="hint">Con p = 0,31 y n = 5 el laboratorio da 84,4 %; con p = 0,10, 41,0 %. Mueve p y n, mira cuántos usuarios hacen falta para llegar al 85 % o al 99 %, y pulsa «Simular una prueba»: reparte 20 problemas entre los participantes con una semilla fija y compara lo que se halló con lo que predice la fórmula.</p><style>
+[id="09-lab-3"] .g09c-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+</style>
+<div class="ctls">
+  <label class="ctl">Probabilidad de que un participante tope con un problema (p o λ) <output id="g09c-p-o">0,31</output><input id="g09c-p" type="range" min="0.05" max="0.6" step="0.01" value="0.31"></label>
+  <label class="ctl">Participantes en la prueba (n) <output id="g09c-n-o">5</output><input id="g09c-n" type="range" min="1" max="20" step="1" value="5"></label>
+</div>
+<div class="btns">
+  <button type="button" id="g09c-a">Nielsen y Landauer (0,31)</button>
+  <button type="button" id="g09c-b">Problemas difíciles de ver (0,10)</button>
+  <button type="button" id="g09c-sim" class="primary">Simular una prueba</button>
+</div>
+<canvas class="g09c-cv" id="g09c-cv" width="640" height="300" role="img" aria-label="Curva de problemas descubiertos según el número de participantes, con la curva punteada de referencia de lambda 0,10 y, si se simula, los puntos de una prueba simulada"></canvas>
+<div class="readout texto" id="g09c-out" aria-live="polite"></div>
+<p class="hint">La curva es 1 − (1 − p)ⁿ. La línea punteada es la de referencia con p = 0,10. Los puntos naranja son una prueba simulada con 20 problemas escondidos: cada participante encuentra cada problema con probabilidad p, con una semilla fija que cambia en cada pulsación.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Simula la curva de descubrimiento con Python</h3></div><p>Guarda este programa como <code>descubrir.py</code>. Simula 2.000 pruebas con 20 problemas escondidos en la app, y en cada prueba cada participante encuentra cada problema con probabilidad <span class="math">\lambda</span>. Calcula qué fracción se descubre con 1, 3, 5 y 10 participantes. Solo usa la biblioteca estándar.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">random.seed(9)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def descubrir(lam, n, problemas=20, pruebas=2000):</span>
+<span class="ln">    total = 0</span>
+<span class="ln">    for _ in range(pruebas):</span>
+<span class="ln">        hallados = set()</span>
+<span class="ln">        for _ in range(n):</span>
+<span class="ln">            for p in range(problemas):</span>
+<span class="ln">                if random.random() &lt; lam:</span>
+<span class="ln">                    hallados.add(p)</span>
+<span class="ln">        total += len(hallados) / problemas</span>
+<span class="ln">    return total / pruebas</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for lam in (0.31, 0.10):</span>
+<span class="ln">    print("lambda", lam, [round(100 * descubrir(lam, n), 1) for n in (1, 3, 5, 10)])</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python descubrir.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 descubrir.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara la salida con la fórmula: para <span class="math">\lambda = 0{,}31</span> y <span class="math">n = 5</span>, <span class="math">1 - 0{,}69^5 = 0{,}844</span>.</span></li><li><span>Cambia <code>lam</code> a 0.5 y a 0.05 y mira cómo cambia el número de usuarios que hace falta para pasar del 85 %.</span></li></ol><p><b>Qué observar:</b> la simulación da 31,0; 67,2; 84,3 y 97,6 % para <span class="math">\lambda = 0{,}31</span> (la fórmula: 31,0; 67,1; 84,4; 97,6) y unos 10, 27, 40 y 65 % para <span class="math">\lambda = 0{,}10</span> (la fórmula: 10,0; 27,1; 41,0; 65,1). Las diferencias de décimas son el azar de 2.000 pruebas. El modelo es lo que sale de una moneda por problema y por participante, y la realidad es más desigual.</p></div></section>
+<section><h2>Del hallazgo a la recomendación: un informe que se lea</h2><div class="prose"><p>Una prueba solo cambia el diseño si el informe lo lee quien decide. El camino es corto: observar, anotar cada hallazgo con su evidencia, <b>agrupar</b> los hallazgos por problema (cinco notas distintas pueden ser el mismo problema), asignar una <b>severidad</b> (se usa la escala de 0 a 4 de Nielsen del <a href="08-evaluacion-por-inspeccion.html">capítulo 8</a>, con el cuidado de juzgar frecuencia, impacto y persistencia), escribir una recomendación y armar el informe.</p></div><figure class="fig fig-flujo" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Del hallazgo a la recomendación. Arriba, el camino: observar la sesión, anotar el hallazgo, agrupar por problema, asignar la severidad, escribir la recomendación y armar el informe de una página. Abajo, un ejemplo con el problema 2 de la app: la fecha se escribe a mano como dd/mm/aaaa y la confirmación dice 03/04. Qué pasó: 2 de 5 participantes agendaron el día equivocado. Evidencia: los participantes 3 y 5 de A leyeron 03/04 uno como 3 de abril y otro como 4 de marzo; en B, 0 de 5. Severidad: catástrofe, 4 de 4. Recomendación: elegir el día en una tira de 7 días con el día escrito, y confirmar con el día en letras." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g096-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">DE LO QUE SE VIO A LO QUE SE HACE: EL INFORME DE UNA PÁGINA</text>
+<rect x="24.0" y="44.0" width="132.0" height="50.0" rx="8" class="c-red"/>
+<text x="90.0" y="74.0" class="t t-s t-b" text-anchor="middle">Observar</text>
+<line x1="157.0" y1="69.0" x2="177.0" y2="69.0" class="ln" marker-end="url(#g096-m)" style="stroke-width:2"/>
+<rect x="178.0" y="44.0" width="132.0" height="50.0" rx="8" class="c-red"/>
+<text x="244.0" y="74.0" class="t t-s t-b" text-anchor="middle">Anotar hallazgo</text>
+<line x1="311.0" y1="69.0" x2="331.0" y2="69.0" class="ln" marker-end="url(#g096-m)" style="stroke-width:2"/>
+<rect x="332.0" y="44.0" width="132.0" height="50.0" rx="8" class="c-red"/>
+<text x="398.0" y="74.0" class="t t-s t-b" text-anchor="middle">Agrupar por problema</text>
+<line x1="465.0" y1="69.0" x2="485.0" y2="69.0" class="ln" marker-end="url(#g096-m)" style="stroke-width:2"/>
+<rect x="486.0" y="44.0" width="132.0" height="50.0" rx="8" class="c-red"/>
+<text x="552.0" y="74.0" class="t t-s t-b" text-anchor="middle">Severidad</text>
+<line x1="619.0" y1="69.0" x2="639.0" y2="69.0" class="ln" marker-end="url(#g096-m)" style="stroke-width:2"/>
+<rect x="640.0" y="44.0" width="132.0" height="50.0" rx="8" class="c-red"/>
+<text x="706.0" y="74.0" class="t t-s t-b" text-anchor="middle">Recomendar</text>
+<line x1="773.0" y1="69.0" x2="793.0" y2="69.0" class="ln" marker-end="url(#g096-m)" style="stroke-width:2"/>
+<rect x="794.0" y="44.0" width="132.0" height="50.0" rx="8" class="c-enl"/>
+<text x="860.0" y="74.0" class="t t-s t-b" text-anchor="middle">Informe</text>
+<rect x="24.0" y="118.0" width="912.0" height="296.0" rx="8" class="caja"/>
+<text x="44.0" y="142.0" class="t t-xs t-b t-m" text-anchor="start">EJEMPLO: PROBLEMA 2, LA FECHA ESCRITA A MANO</text>
+<rect x="44.0" y="156.0" width="150.0" height="50.0" rx="6" class="c-apl"/>
+<text x="119.0" y="186.0" class="t t-s t-b" text-anchor="middle">Qué pasó</text>
+<rect x="206.0" y="156.0" width="710.0" height="50.0" rx="6" class="caja"/>
+<text x="224.0" y="178.0" class="t t-s" text-anchor="start">2 de 5 participantes agendaron el día equivocado en T1.</text>
+<rect x="44.0" y="218.0" width="150.0" height="50.0" rx="6" class="c-fis"/>
+<text x="119.0" y="248.0" class="t t-s t-b" text-anchor="middle">Evidencia</text>
+<rect x="206.0" y="218.0" width="710.0" height="50.0" rx="6" class="caja"/>
+<text x="224.0" y="240.0" class="t t-s" text-anchor="start">03/04 se leyó como 3 de abril y como 4 de marzo. En B, con «martes 14» escrito, 0 de 5 se</text>
+<text x="224.0" y="256.0" class="t t-s" text-anchor="start">equivocaron.</text>
+<rect x="44.0" y="280.0" width="150.0" height="50.0" rx="6" class="c-tra"/>
+<text x="119.0" y="310.0" class="t t-s t-b" text-anchor="middle">Severidad</text>
+<rect x="206.0" y="280.0" width="710.0" height="50.0" rx="6" class="caja"/>
+<text x="224.0" y="302.0" class="t t-s" text-anchor="start">Catástrofe (4 de 4): hay quien llega un día que no es y pierde la consulta.</text>
+<rect x="44.0" y="342.0" width="150.0" height="50.0" rx="6" class="c-enl"/>
+<text x="119.0" y="372.0" class="t t-s t-b" text-anchor="middle">Recomendación</text>
+<rect x="206.0" y="342.0" width="710.0" height="50.0" rx="6" class="caja"/>
+<text x="224.0" y="364.0" class="t t-s" text-anchor="start">Elegir el día en una tira de 7 días con el día en letras, y confirmar con «martes 14 de abril».</text>
+</svg></div><figcaption><b>De lo que se vio a lo que se hace.</b> Arriba, los seis pasos, del trabajo de observación al informe de una página. Abajo, un hallazgo completo con las cuatro partes de una buena entrada: qué pasó, la evidencia (con cuántos de cuántos), la severidad y una recomendación concreta. El ejemplo es el problema 2, la fecha escrita a mano.</figcaption></figure><div class="prose"><p>Un hallazgo bien escrito tiene cuatro partes. <b>Qué pasó</b>, en una frase sobre el comportamiento, no sobre la persona: «2 de 5 participantes agendaron el día equivocado», no «los usuarios no saben leer fechas». <b>Evidencia</b>: cuántos de cuántos, una cita textual y el momento. <b>Severidad</b>, con su razón. <b>Recomendación</b>, concreta y que se pueda hacer. Fíjate en la diferencia entre dos recomendaciones: «mejorar el formato de la fecha» no dice nada; «elegir el día en una tira de 7 días con el día escrito y confirmar con "martes 14 de abril"» se puede construir el lunes.</p><p>Cuatro cuidados para que el informe se lea:</p><ul><li><b>Primero lo importante.</b> Una página con los tres o cuatro problemas más graves y qué hacer, y el detalle en un anexo. El informe de 60 páginas se archiva.</li><li><b>También lo que funciona.</b> Lo que salió bien se conserva si se dice: B logró 5 de 5, y el equipo debe saber que la tira de 7 días no se toca.</li><li><b>Evidencia, no opiniones.</b> Un clip de 20 segundos de alguien perdido convence más que un párrafo, y es más justo con el participante si se muestra sin su nombre.</li><li><b>El hallazgo no es la solución.</b> Se describe el problema y se propone una salida, pero el equipo puede ver otra mejor. Dos informes de dos equipos distintos sobre la misma prueba rara vez coinciden en las recomendaciones: lo que sí debe coincidir es la lista de problemas observados.</li></ul></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Los equipos de producto hacen pruebas pequeñas y frecuentes: una mañana por semana, cinco personas por ronda, el informe en una página y los clips en un tablero compartido. Las pruebas remotas moderadas se hacen con una videollamada común; las no moderadas, con plataformas de pruebas (UserTesting, Maze, Lookback) o con un prototipo de Figma que registra clics. El SUS se aplica casi siempre al final, y la tendencia entre versiones importa más que un valor aislado: pasar de 52,5 a 81,5 es la historia; 81,5 solo es una cifra. Para saber <b>cuántos</b> pacientes logran agendar, la prueba cede el sitio a la analítica y a los experimentos del <a href="10-experimentos-controlados.html">capítulo 10</a>.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una prueba de usabilidad pone a personas parecidas a los usuarios frente a tareas realistas, con un guion que no dirige, y mira lo que <b>hacen</b>: si lo logran (éxito), cuánto les cuesta (tiempo de quienes completan) y dónde se desvían (errores), y cómo lo sienten (SUS al final, SEQ por tarea). Con cinco participantes por ronda se descubre en promedio el 84,4 % de los problemas si cada uno topa con un problema dado con probabilidad 0,31: sirven para corregir, no para medir con precisión. Lo que se informa son hallazgos con su evidencia, su severidad y una recomendación concreta. Lo que hacen las personas corrige lo que el equipo creía.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué falla en esta tarea: «Pulsa “Cancelar” en el menú ⋮ de la cita del jueves»?</summary><p>Nombra el botón y su ubicación, es decir, dirige. Lo que se quiere medir es si la persona <b>encuentra</b> cómo cancelar; la tarea correcta es «cancela la cita del jueves».</p></details><details><summary>Un participante respondió el SUS [4, 2, 5, 1, 4, 2, 4, 1, 4, 1]. ¿Cuál es su puntaje?</summary><p>Los ítems impares aportan <span class="math">r - 1</span>: 3, 4, 3, 3 y 3, que suman 16. Los pares aportan <span class="math">5 - r</span>: 3, 4, 3, 4 y 4, que suman 18. La suma es 34 y el SUS es <span class="math">34 \times 2{,}5 = 85{,}0</span>.</p></details><details><summary>¿Por qué el tiempo de A se calcula solo con 3 de los 5 participantes?</summary><p>Porque dos no completaron la tarea (agendaron el día equivocado): su tiempo no mide cuánto cuesta lograrla. Por eso se informa junto con la tasa de éxito, 3 de 5.</p></details><details><summary>Con <span class="math">\lambda = 0{,}31</span>, ¿cuántos usuarios hacen falta para encontrar por lo menos el 95 % de los problemas?</summary><p><span class="math">1 - 0{,}69^n \ge 0{,}95</span> da <span class="math">n \ge \ln 0{,}05 / \ln 0{,}69 \approx 8{,}1</span>, es decir, 9 usuarios (con 8, 94,9 %).</p></details><details><summary>¿Por qué mezclar tiempos de tareas con y sin pensar en voz alta en una misma media es un error?</summary><p>Hablar mientras se trabaja cambia el tiempo (suele alargarlo y reducir errores), así que las dos condiciones no son comparables.</p></details><details><summary>¿Cuántos usuarios hacen falta para descubrir el 95 % de los problemas que le ocurren a una de cada diez personas (<span class="math">\lambda = 0{,}10</span>)?</summary><p><span class="math">n \ge \ln 0{,}05 / \ln 0{,}9 \approx 28{,}4</span>: 29 usuarios. Cinco solo detectan el 41,0 % de esos problemas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se pondera el NASA-TLX completo (las 15 comparaciones por pares) y cuándo compensa frente a la versión sin ponderar?<small>Pista: busca «NASA-TLX weighting pairwise comparisons raw TLX».</small></li><li>¿Qué es el método de Wald ajustado y por qué se usa para intervalos de confianza de un porcentaje con pocos participantes?<small>Pista: busca «adjusted Wald interval task completion small sample Sauro Lewis».</small></li><li>¿Qué es el efecto del observador (efecto Hawthorne) en una prueba de usabilidad y cómo se reduce?<small>Pista: busca «Hawthorne effect usability testing».</small></li><li>¿Qué muestran los estudios CUE de Rolf Molich sobre cuánto coinciden equipos distintos al evaluar el mismo sitio?<small>Pista: busca «Molich CUE comparative usability evaluation».</small></li><li>¿Qué cuestionarios hay para medir la experiencia de usuario más allá del SUS, como el UEQ (<i>User Experience Questionnaire</i>) o el UMUX (<i>Usability Metric for User Experience</i>)?<small>Pista: busca «UEQ UMUX-LITE questionnaire».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.usability.gov/how-to-and-tools/methods/system-usability-scale.html" target="_blank" rel="noopener">Usability.gov, «System Usability Scale» <small>una guía breve para aplicar y puntuar el SUS, en inglés</small></a><a class="vid" href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/" target="_blank" rel="noopener">Nielsen, «Why You Only Need to Test with 5 Users» <small>el argumento del 84,4 % y el consejo de las rondas pequeñas, en inglés</small></a><a class="vid" href="https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/" target="_blank" rel="noopener">Nielsen, «Thinking Aloud: The #1 Usability Tool» <small>cómo se pide y se modera pensar en voz alta, en inglés</small></a><a class="vid" href="https://doi.org/10.3758/BF03195514" target="_blank" rel="noopener">Faulkner, «Beyond the five-user assumption» (2003) <small>el estudio con 60 participantes que mostró cuánto varían las muestras de cinco, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="09-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#g09b-' + id); };
+  var DUR = 121, TOL = 6;
+  var LINEAS = [
+    [3, '«A ver… tengo que pedir una consulta. ¿Dónde se pide aquí?»'],
+    [11, '«Hay un menú con tres puntos, a ver si está ahí… Sí, “Agendar”.»'],
+    [27, '«Servicio… hay un montón. “CG-30”, “CG-45”, “CT-15”. ¿Cuál es la consulta general?»'],
+    [44, '«Supongo que CG-30, por los 30 minutos.»'],
+    [52, '«Ahora la fecha. El próximo martes… déjame mirar el calendario del teléfono.»'],
+    [74, '«¿Día primero o mes primero? Pongo 04/14/2026… no, dice formato inválido.»'],
+    [88, '«Ah, es día, mes y año. 14/04/2026.»'],
+    [99, '«La hora… las nueve y media, que es en la mañana.»'],
+    [113, '«Confirmar… ¿y ahora? No sale nada. ¿Quedó agendada?»'],
+    [121, '«Bueno, creo que sí. Listo.»']
+  ];
+  var MOD = [
+    [6, '«Agendar» no está a la vista en el inicio: hay que abrir el menú ⋮.'],
+    [30, 'Jerga interna: «CG-30» (problema 9).'],
+    [78, 'La fecha escrita a mano con formato rígido (problema 2).'],
+    [115, 'Sin mensaje tras «Confirmar» (problema 4).']
+  ];
+  var estados = [
+    [0, 10, '<b>Citas · Clínica Ejemplo ⋮</b><small>Próximas citas</small><div class="in">Jueves 16 · Control</div><span class="bt">Mis datos</span><small>(¿dónde se pide una cita?)</small>'],
+    [10, 24, '<b>Menú ⋮</b><span class="bt">Mis datos</span><span class="bt">Agendar</span><span class="bt">Historial</span><span class="bt">Salir</span>'],
+    [24, 50, '<b>Agendar · servicio</b><div class="in">CG-30 · Consulta general<br>CG-45 · Consulta ext.<br>CT-15 · Control<br>VC-15 · Vacuna ▾ (12)</div>'],
+    [50, 71, '<b>Agendar · fecha</b><small>Fecha (dd/mm/aaaa)</small><div class="in">&nbsp;<span class="cur"></span></div><span class="bt">Continuar</span>'],
+    [71, 86, '<b>Agendar · fecha</b><small>Fecha (dd/mm/aaaa)</small><div class="in">04/14/2026</div><div class="er">Formato inválido</div><span class="bt">Continuar</span>'],
+    [86, 97, '<b>Agendar · fecha</b><small>Fecha (dd/mm/aaaa)</small><div class="in">14/04/2026</div><span class="bt">Continuar</span>'],
+    [97, 111, '<b>Agendar · hora</b><div class="in">09:00 · 09:30 · 10:00 ▾</div><span class="bt">Continuar</span>'],
+    [111, 122, '<b>Agendar · resumen</b><small>14/04 · 09:30 · CG-30</small><span class="bt">Confirmar</span><small>(sin mensaje después)</small>']
+  ];
+  var t = 0, mias = [], mostrar = false, corre = false, rapido = false, visible = true, ultimo = 0;
+  function nf(x, d) { var p = Number(x).toFixed(d).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return p.join(','); }
+  function pantalla() {
+    for (var i = 0; i < estados.length; i++) if (t >= estados[i][0] && t < estados[i][1]) { $('mq').innerHTML = '<div class="g09b-ph">' + estados[i][2] + '</div>'; return; }
+    $('mq').innerHTML = '<div class="g09b-ph">' + estados[estados.length - 1][2] + '</div>';
+  }
+  function transcripcion() {
+    var vis = LINEAS.filter(function (l) { return l[0] <= t; }).slice(-3);
+    var h = '';
+    if (!vis.length) h = '<p><i>La sesión empieza. Pulsa «Reproducir» o mueve el deslizador.</i></p>';
+    vis.forEach(function (l, i) { h += '<p' + (i === vis.length - 1 ? ' class="ult"' : '') + '><time>' + nf(l[0], 0) + ' s</time>' + l[1] + '</p>'; });
+    $('tr').innerHTML = h;
+  }
+  function dibujar() {
+    var cv = $('cv'), c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var cs = getComputedStyle(raiz);
+    var ink = cs.getPropertyValue('--ink') || '#000', muted = cs.getPropertyValue('--muted') || '#666', line = cs.getPropertyValue('--line') || '#ccc';
+    var acc = cs.getPropertyValue('--accent') || '#2a4fd6', warm = cs.getPropertyValue('--warm') || '#d4492f';
+    c.clearRect(0, 0, W, H);
+    var X0 = 20, X1 = W - 20, sx = function (s) { return X0 + (X1 - X0) * s / DUR; };
+    c.fillStyle = line; c.fillRect(X0, 44, X1 - X0, 8);
+    c.fillStyle = acc; c.fillRect(X0, 44, sx(t) - X0, 8);
+    c.font = '11px sans-serif'; c.textAlign = 'center'; c.fillStyle = muted;
+    for (var s = 0; s <= DUR; s += 30) { c.fillRect(sx(s) - .5, 52, 1, 5); c.fillText(s + ' s', sx(s), 70); }
+    c.fillStyle = acc;
+    mias.forEach(function (m) { c.beginPath(); c.moveTo(sx(m), 40); c.lineTo(sx(m) - 6, 26); c.lineTo(sx(m) + 6, 26); c.closePath(); c.fill(); });
+    c.fillStyle = muted; c.textAlign = 'left'; c.fillText('tus marcas', X0, 14);
+    if (mostrar) {
+      c.fillStyle = warm;
+      MOD.forEach(function (m) { c.beginPath(); c.moveTo(sx(m[0]), 56); c.lineTo(sx(m[0]) - 6, 70); c.lineTo(sx(m[0]) + 6, 70); c.closePath(); c.fill(); });
+      c.textAlign = 'right'; c.fillText('marcas del moderador', X1, 92);
+    }
+    c.fillStyle = ink; c.fillRect(sx(t) - 1.5, 36, 3, 24);
+  }
+  function lectura() {
+    var msg;
+    if (!mostrar) {
+      msg = 'Llevas ' + mias.length + (mias.length === 1 ? ' marca' : ' marcas') + ' de duda. Estás en el segundo ' + nf(t, 0) + ' de 121. Cuando termines, pulsa «Mostrar las marcas del moderador» para compararlas.';
+    } else {
+      var usadas = [], hit = 0, falt = [];
+      MOD.forEach(function (m) {
+        var j = -1, best = 1e9;
+        mias.forEach(function (x, k) { var d = Math.abs(x - m[0]); if (d <= TOL && d < best && usadas.indexOf(k) < 0) { best = d; j = k; } });
+        if (j >= 0) { usadas.push(j); hit++; } else falt.push(m);
+      });
+      var demas = mias.length - usadas.length;
+      msg = 'El moderador marcó ' + MOD.length + ' momentos. Coincidiste en ' + hit + ', se te pasaron ' + falt.length + ' y marcaste ' + demas + ' de más' + '.' +
+        (falt.length ? ' Se te pasó: ' + falt.map(function (m) { return 'segundo ' + m[0] + ' (' + m[1] + ')'; }).join(' · ') : ' No se te pasó ninguna.');
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  function render() { $('t').value = t; $('t-o').textContent = nf(t, 0); pantalla(); transcripcion(); dibujar(); lectura(); }
+  function ir(v) { t = Math.max(0, Math.min(DUR, Math.round(v))); render(); }
+  function paso(ts) {
+    if (!corre || !visible) return;
+    if (!ultimo) ultimo = ts;
+    var dt = (ts - ultimo) / 1000; ultimo = ts;
+    var nuevo = Math.min(DUR, t + dt * (rapido ? 4 : 1));
+    if (Math.floor(nuevo) !== Math.floor(t)) { t = nuevo; render(); } else t = nuevo;
+    if (t >= DUR) { corre = false; $('play').textContent = 'Reproducir'; render(); return; }
+    requestAnimationFrame(paso);
+  }
+  $('play').addEventListener('click', function () {
+    corre = !corre; $('play').textContent = corre ? 'Pausar' : 'Reproducir';
+    if (corre) { if (t >= DUR) t = 0; ultimo = 0; requestAnimationFrame(paso); }
+  });
+  $('vel').addEventListener('click', function () { rapido = !rapido; $('vel').setAttribute('aria-pressed', rapido); $('vel').textContent = rapido ? 'Velocidad 1×' : 'Velocidad 4×'; });
+  $('mar').addEventListener('click', function () { if (mias.indexOf(t) < 0) mias.push(Math.round(t)); render(); });
+  $('del').addEventListener('click', function () { mias = []; render(); });
+  $('mod').addEventListener('click', function () { mostrar = !mostrar; $('mod').setAttribute('aria-pressed', mostrar); $('mod').textContent = mostrar ? 'Ocultar las marcas del moderador' : 'Mostrar las marcas del moderador'; render(); });
+  $('t').addEventListener('input', function () { ir(+$('t').value); });
+  function desdeClic(e) {
+    var cv = $('cv'), r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * cv.width / r.width;
+    ir((x - 20) / (cv.width - 40) * DUR);
+  }
+  $('cv').addEventListener('click', desdeClic);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && corre) { ultimo = 0; requestAnimationFrame(paso); } }, { threshold: 0.05 }).observe(raiz);
+  render();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="09-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#g09a-' + id); };
+  function nf(x, d) { var p = Number(x).toFixed(d).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return p.join(','); }
+  var ITEMS = [
+    'Creo que me gustaría usar esta app con frecuencia.',
+    'Encontré la app innecesariamente compleja.',
+    'Me pareció que la app era fácil de usar.',
+    'Creo que necesitaría ayuda de una persona técnica para usarla.',
+    'Encontré que las funciones de la app estaban bien integradas.',
+    'Pensé que la app tenía demasiadas inconsistencias.',
+    'Imagino que la mayoría de las personas aprendería a usarla muy rápido.',
+    'Encontré la app muy engorrosa de usar.',
+    'Me sentí muy seguro al usar la app.',
+    'Necesité aprender muchas cosas antes de poder usar la app.'
+  ];
+  var P1 = { A: [3, 4, 3, 3, 2, 4, 3, 2, 3, 4], B: [4, 2, 5, 1, 4, 2, 4, 1, 4, 1] };
+  var resp = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  var tbody = raiz.querySelector('#g09a-tab tbody');
+  ITEMS.forEach(function (t, i) {
+    var tr = document.createElement('tr');
+    var h = '<td class="q">' + (i + 1) + '. ' + t + '</td><td class="r">';
+    for (var v = 1; v <= 5; v++) h += '<label>' + v + '<input type="radio" name="g09a-r' + i + '" value="' + v + '" aria-label="Ítem ' + (i + 1) + ', respuesta ' + v + '"></label>';
+    h += '</td><td class="p" id="g09a-c' + i + '">·</td>';
+    tr.innerHTML = h;
+    tbody.appendChild(tr);
+  });
+  function contrib(i, r) { return i % 2 === 0 ? r - 1 : 5 - r; }
+  function maqueta() {
+    var v = $('ver').value;
+    if (v === 'A') {
+      $('mq').innerHTML = '<div class="g09a-ph a"><b>Citas · Clínica Ejemplo ⋮</b><small>Servicio (12 opciones)</small><div class="g09a-in">CG-30 · CG-45 · CT-15 ▾</div><small>Fecha (dd/mm/aaaa)</small><div class="g09a-in">03/04/2026</div><span class="g09a-bt">Continuar</span><small>Confirmada: 03/04</small></div>';
+    } else {
+      $('mq').innerHTML = '<div class="g09a-ph b"><div class="g09a-hd">Clínica Ejemplo</div><span class="g09a-bt">Pedir cita</span><div class="g09a-tj">Consulta general · 30 min</div><div class="g09a-dias"><span>jue<br>9</span><span>vie<br>10</span><span class="x">sáb<br>11</span><span class="x">dom<br>12</span><span>lun<br>13</span><span>mar<br>14</span><span>mié<br>15</span></div><small>Cita confirmada: martes 14, 09:30</small></div>';
+    }
+  }
+  function actualizar() {
+    var resp_ok = 0, suma = 0;
+    resp.forEach(function (r, i) {
+      var c = $('c' + i);
+      if (r) { resp_ok++; var k = contrib(i, r); suma += k; c.textContent = '+' + k; } else c.textContent = '·';
+    });
+    var fill = $('fill'), tu = $('tu'), msg;
+    if (resp_ok < 10) {
+      fill.style.width = '0%'; tu.textContent = '';
+      msg = 'Respondiste ' + resp_ok + ' de 10 ítems; faltan ' + (10 - resp_ok) + '. Hasta ahora suman ' + suma + ' puntos de 40.';
+    } else {
+      var s = suma * 2.5;
+      fill.style.width = s + '%'; tu.style.left = s + '%'; tu.textContent = nf(s, 1);
+      var cmp = s > 68 ? 'por encima del promedio de referencia (68)' : (s < 68 ? 'por debajo del promedio de referencia (68)' : 'justo en el promedio de referencia (68)');
+      var ver = $('ver').value, media = ver === 'A' ? 52.5 : 81.5;
+      msg = 'Tu SUS es ' + nf(s, 1) + ': suma ' + suma + ' de 40 puntos, por 2,5. Queda ' + cmp + ' y ' + (s >= media ? 'a ' + nf(s - media, 1) + ' puntos por encima' : 'a ' + nf(media - s, 1) + ' puntos por debajo') + ' de la media de la prueba para la versión ' + ver + ' (' + nf(media, 1) + ').';
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  function poner(arr) {
+    resp = arr.slice();
+    resp.forEach(function (r, i) {
+      var rs = raiz.querySelectorAll('input[name="g09a-r' + i + '"]');
+      for (var k = 0; k < rs.length; k++) rs[k].checked = r ? (+rs[k].value === r) : false;
+    });
+    actualizar();
+  }
+  tbody.addEventListener('change', function (e) {
+    var t = e.target; if (!t || t.type !== 'radio') return;
+    resp[+t.name.replace('g09a-r', '')] = +t.value; actualizar();
+  });
+  $('ver').addEventListener('change', function () { maqueta(); actualizar(); });
+  $('p1').addEventListener('click', function () { poner(P1[$('ver').value]); });
+  $('lim').addEventListener('click', function () { poner([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); });
+  maqueta(); actualizar();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="09-lab-3"]');
+  var $ = function (id) { return raiz.querySelector('#g09c-' + id); };
+  function nf(x, d) { var p = Number(x).toFixed(d).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return p.join(','); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var NMAX = 20, PROB = 20, semilla = 20261209, sim = null;
+  function D(p, n) { return 1 - Math.pow(1 - p, n); }
+  function usuariosPara(p, q) { return Math.ceil(Math.log(1 - q) / Math.log(1 - p) - 1e-9); }
+  function simular(p) {
+    var rnd = mulberry32(semilla), vistos = [], pts = [];
+    for (var u = 0; u < NMAX; u++) {
+      for (var k = 0; k < PROB; k++) if (rnd() < p && vistos.indexOf(k) < 0) vistos.push(k);
+      pts.push(vistos.length / PROB);
+    }
+    return pts;
+  }
+  function dibujar() {
+    var p = +$('p').value, n = +$('n').value, cv = $('cv'), c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var cs = getComputedStyle(raiz);
+    var g = function (v, d) { return (cs.getPropertyValue(v) || d).trim(); };
+    var ink = g('--ink', '#000'), muted = g('--muted', '#666'), line = g('--line', '#ccc'), acc = g('--accent', '#2a4fd6'), warm = g('--warm', '#d4492f');
+    var X0 = 56, X1 = W - 20, Y0 = H - 40, Y1 = 20;
+    var sx = function (k) { return X0 + (X1 - X0) * k / NMAX; }, sy = function (v) { return Y0 - (Y0 - Y1) * v; };
+    c.clearRect(0, 0, W, H);
+    c.font = '12px sans-serif'; c.lineWidth = 1;
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { c.strokeStyle = line; c.beginPath(); c.moveTo(X0, sy(v)); c.lineTo(X1, sy(v)); c.stroke(); c.fillStyle = muted; c.textAlign = 'right'; c.fillText(Math.round(v * 100) + ' %', X0 - 6, sy(v) + 4); });
+    for (var k = 0; k <= NMAX; k += 5) { c.fillStyle = muted; c.textAlign = 'center'; c.fillText(k, sx(k), Y0 + 18); }
+    c.fillText('participantes', (X0 + X1) / 2, H - 6);
+    c.setLineDash([5, 4]); c.strokeStyle = muted; c.lineWidth = 2; c.beginPath();
+    for (k = 0; k <= NMAX; k += 0.25) { var yy = sy(D(0.10, k)); if (k === 0) c.moveTo(sx(k), yy); else c.lineTo(sx(k), yy); }
+    c.stroke(); c.setLineDash([]);
+    c.strokeStyle = acc; c.lineWidth = 3; c.beginPath();
+    for (k = 0; k <= NMAX; k += 0.25) { yy = sy(D(p, k)); if (k === 0) c.moveTo(sx(k), yy); else c.lineTo(sx(k), yy); }
+    c.stroke();
+    if (sim) { c.fillStyle = warm; for (var i = 0; i < n; i++) { c.beginPath(); c.arc(sx(i + 1), sy(sim[i]), 4.5, 0, 6.2832); c.fill(); } }
+    c.fillStyle = ink; c.beginPath(); c.arc(sx(n), sy(D(p, n)), 6, 0, 6.2832); c.fill();
+    c.textAlign = 'left'; c.fillStyle = ink; c.fillText(nf(100 * D(p, n), 1) + ' %', Math.min(sx(n) + 10, W - 70), sy(D(p, n)) + (D(p, n) > 0.85 ? 18 : -8));
+  }
+  function actualizar() {
+    var p = +$('p').value, n = +$('n').value;
+    $('p-o').textContent = nf(p, 2); $('n-o').textContent = n;
+    dibujar();
+    var d = D(p, n), msg = 'Con p = ' + nf(p, 2) + ' y ' + n + (n === 1 ? ' participante' : ' participantes') + ' se descubre el ' + nf(100 * d, 1) + ' % de los problemas. Para llegar al 85 % hacen falta ' + usuariosPara(p, 0.85) + ', al 95 %, ' + usuariosPara(p, 0.95) + ', y al 99 %, ' + usuariosPara(p, 0.99) + '.';
+    if (sim) msg += ' En la prueba simulada, con los primeros ' + n + ' se hallaron ' + Math.round(sim[n - 1] * PROB) + ' de ' + PROB + ' problemas (' + nf(100 * sim[n - 1], 0) + ' %); la fórmula predice ' + nf(100 * d, 1) + ' %: la diferencia es el azar de una sola prueba.';
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  $('p').addEventListener('input', function () { sim = null; actualizar(); });
+  $('n').addEventListener('input', actualizar);
+  $('a').addEventListener('click', function () { $('p').value = 0.31; $('n').value = 5; sim = null; actualizar(); });
+  $('b').addEventListener('click', function () { $('p').value = 0.10; $('n').value = 5; sim = null; actualizar(); });
+  $('sim').addEventListener('click', function () { semilla += 17; sim = simular(+$('p').value); actualizar(); });
+  actualizar();
+})();
+</script>
+</body>
+</html>

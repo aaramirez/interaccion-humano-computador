@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diseño de interacción · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="diseno-de-interaccion">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 13</span><h1>Diseño de interacción</h1><p class="lede">En la app actual de la clínica hay que dar tres toques para cancelar una cita, y el último está dentro de un menú de tres puntos; si se acierta, la cita desaparece sin avisar. En el rediseño bastan dos toques, el botón se ve y queda un «Deshacer» unos segundos. Entre una versión y otra no cambió ninguna función: cambió cómo se organiza lo que hay, qué estilo de interacción se eligió, qué pasa cuando alguien se equivoca, en qué orden se piden los datos y dónde cae el pulgar. Este capítulo recorre esas decisiones, una por una, con las cifras de la app.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Arquitectura de la información: organizar, etiquetar y navegar</h2><div class="prose"><p>Hasta aquí el curso explicó a la persona: cómo ve (<a href="02-percepcion.html">capítulo 2</a>), cuánto recuerda y en cuánto tiempo apunta o elige (<a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>) y cómo se imagina la máquina (<a href="04-modelos-mentales.html">capítulo 4</a>). Con la investigación (<a href="05-investigacion-con-usuarios.html">capítulo 5</a>) y los prototipos (<a href="06-del-problema-al-prototipo.html">capítulo 6</a>) en la mano, empieza el oficio de decidir cómo se comporta lo que se construye: el <b>diseño de interacción</b> (<i>interaction design</i>), el diseño de cómo una persona actúa sobre un sistema y de cómo el sistema responde.</p><p>La primera decisión es la más silenciosa: dónde vive cada cosa. La <b>arquitectura de la información</b> (<i>information architecture</i>) es el diseño de la estructura de un sistema para que la gente encuentre lo que busca y entienda dónde está. Rosenfeld, Morville y Arango la descomponen en cuatro sistemas que cooperan: de <b>organización</b> (cómo se agrupan los contenidos y las funciones), de <b>etiquetado</b> (cómo se llaman), de <b>navegación</b> (cómo se recorren) y de <b>búsqueda</b> (cómo se consultan).</p></div><div class="analogia"><b>Imagínalo así</b><p>Un supermercado tiene miles de productos y nadie los lee todos. Los agrupa en pasillos (organización), los rotula con carteles que dicen «Lácteos» y no «Sección 14-B» (etiquetado), pone un letrero grande en cada entrada de pasillo (navegación) y, si todo falla, tiene un empleado al que se le pregunta (búsqueda). Un supermercado con la leche en «Sección 14-B» funciona bien para quien ya sabe dónde está y fatal para quien llega por primera vez, que es casi siempre la persona que importa.</p></div><div class="prose"><p>La app de la clínica es pequeña, y eso permite ver las decisiones a simple vista. En la app actual (A) el inicio muestra solo dos cosas, Mis citas y un menú ⋮, y dentro del menú están Agendar, Mi cuenta y Ayuda. Para cancelar hay que entrar en Mis citas, tocar el menú ⋮ de la cita y elegir Cancelar: tres toques, el último escondido. En el rediseño (B) el inicio tiene un botón grande «Pedir cita», y en Mis citas cada cita muestra su «Cancelar» a la vista: dos toques. La estructura no cambió mucho; cambió <b>dónde está lo frecuente</b>. Es el problema 1 de la lista de la app actual.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Mapa del sitio de la app de citas antes y después. En la app actual (A), para cancelar hay que tocar Mis citas, el menú de tres puntos de la cita y Cancelar: tres toques, el último escondido en un menú, y Agendar está escondido en el menú de tres puntos del inicio y abre un registro de 12 campos. En el rediseño (B), el botón Pedir cita está en el inicio y Cancelar está visible en cada cita de Mis citas: dos toques." xmlns="http://www.w3.org/2000/svg"><defs><marker id="i071-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i071-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i071-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i071-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i071-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="i071-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i071-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LA MISMA APP, DOS ESTRUCTURAS: DÓNDE QUEDA «CANCELAR»</text>
+<rect x="20" y="40" width="450" height="380" rx="12" class="caja" />
+<text x="36" y="64" class="t t-b" text-anchor="start">A · la app actual</text>
+<rect x="500" y="40" width="440" height="380" rx="12" class="c-red" />
+<text x="516" y="64" class="t t-b" text-anchor="start">B · el rediseño</text>
+<rect x="205" y="80" width="100" height="32" rx="6" class="caja" />
+<text x="255.0" y="100.0" class="t t-s t-b" text-anchor="middle">Inicio</text>
+<line x1="255" y1="112" x2="78" y2="140" class="ln"/>
+<rect x="32" y="140" width="92" height="32" rx="6" class="caja" />
+<text x="78.0" y="160.0" class="t t-s t-b" text-anchor="middle">Menú ⋮</text>
+<line x1="255" y1="112" x2="182" y2="140" class="ln"/>
+<rect x="136" y="140" width="92" height="32" rx="6" class="caja" />
+<text x="182.0" y="160.0" class="t t-s t-b" text-anchor="middle">Mis citas</text>
+<text x="262" y="150" class="t t-xs t-m" text-anchor="start">El menú ⋮ guarda también</text>
+<text x="262" y="164" class="t t-xs t-m" text-anchor="start">Mi cuenta y Ayuda</text>
+<line x1="78" y1="172" x2="78" y2="190" class="ln"/>
+<rect x="32" y="190" width="92" height="30" rx="6" class="caja" />
+<text x="78.0" y="209.0" class="t t-xs t-b" text-anchor="middle">Agendar</text>
+<line x1="78" y1="220" x2="78" y2="244" class="ln"/>
+<rect x="32" y="244" width="92" height="46" rx="6" class="c-apl" />
+<text x="78.0" y="263.5" class="t t-xs t-b" text-anchor="middle">Registro:</text>
+<text x="78.0" y="278.5" class="t t-xs t-b" text-anchor="middle">12 campos</text>
+<line x1="182" y1="172" x2="182" y2="196" class="ln"/>
+<rect x="136" y="196" width="92" height="32" rx="6" class="caja" />
+<text x="182.0" y="216.0" class="t t-xs" text-anchor="middle">Cita del jueves</text>
+<line x1="182" y1="228" x2="182" y2="262" class="ln" marker-end="url(#i071-m)"/>
+<rect x="152" y="262" width="60" height="30" rx="6" class="c-fis" />
+<text x="182.0" y="281.0" class="t t-b" text-anchor="middle">⋮</text>
+<line x1="182" y1="292" x2="182" y2="326" class="ln" marker-end="url(#i071-m)"/>
+<rect x="122" y="326" width="120" height="34" rx="6" class="c-apl" />
+<text x="182.0" y="347.0" class="t t-s t-b" text-anchor="middle">Cancelar</text>
+<circle cx="222" cy="142" r="11" class="c-apl"/>
+<text x="222" y="146" class="t t-xs t-b" text-anchor="middle">1</text>
+<circle cx="222" cy="277" r="11" class="c-apl"/>
+<text x="222" y="281" class="t t-xs t-b" text-anchor="middle">2</text>
+<circle cx="257" cy="343" r="11" class="c-apl"/>
+<text x="257" y="347" class="t t-xs t-b" text-anchor="middle">3</text>
+<text x="284" y="330" class="t t-s t-m" text-anchor="start">Cancelar está en el menú</text>
+<text x="284" y="345" class="t t-s t-m" text-anchor="start">de tres puntos de cada cita</text>
+<rect x="685" y="80" width="100" height="32" rx="6" class="caja" />
+<text x="735.0" y="100.0" class="t t-s t-b" text-anchor="middle">Inicio</text>
+<line x1="735" y1="112" x2="558" y2="140" class="ln"/>
+<rect x="512" y="140" width="92" height="32" rx="6" class="c-enl" />
+<text x="558.0" y="160.0" class="t t-s t-b" text-anchor="middle">Pedir cita</text>
+<line x1="735" y1="112" x2="662" y2="140" class="ln"/>
+<rect x="616" y="140" width="92" height="32" rx="6" class="caja" />
+<text x="662.0" y="160.0" class="t t-s t-b" text-anchor="middle">Mis citas</text>
+<line x1="735" y1="112" x2="766" y2="140" class="ln"/>
+<rect x="720" y="140" width="92" height="32" rx="6" class="caja" />
+<text x="766.0" y="160.0" class="t t-s t-b" text-anchor="middle">Mis datos</text>
+<line x1="735" y1="112" x2="870" y2="140" class="ln"/>
+<rect x="824" y="140" width="92" height="32" rx="6" class="caja" />
+<text x="870.0" y="160.0" class="t t-s t-b" text-anchor="middle">Ayuda</text>
+<line x1="558" y1="172" x2="558" y2="196" class="ln"/>
+<rect x="512" y="196" width="92" height="46" rx="6" class="c-enl" />
+<text x="558.0" y="215.5" class="t t-xs t-b" text-anchor="middle">Servicio, día</text>
+<text x="558.0" y="230.5" class="t t-xs t-b" text-anchor="middle">y hora primero</text>
+<line x1="662" y1="172" x2="662" y2="196" class="ln"/>
+<rect x="616" y="196" width="92" height="32" rx="6" class="caja" />
+<text x="662.0" y="216.0" class="t t-xs" text-anchor="middle">Cita del jueves</text>
+<line x1="662" y1="228" x2="662" y2="262" class="ln" marker-end="url(#i071-m)"/>
+<rect x="602" y="262" width="120" height="34" rx="6" class="c-enl" />
+<text x="662.0" y="283.0" class="t t-s t-b" text-anchor="middle">Cancelar</text>
+<circle cx="702" cy="142" r="11" class="c-enl"/>
+<text x="702" y="146" class="t t-xs t-b" text-anchor="middle">1</text>
+<circle cx="737" cy="279" r="11" class="c-enl"/>
+<text x="737" y="283" class="t t-xs t-b" text-anchor="middle">2</text>
+<text x="752" y="262" class="t t-s t-m" text-anchor="start">«Cancelar» a la vista</text>
+<text x="752" y="277" class="t t-s t-m" text-anchor="start">en cada cita, con</text>
+<text x="752" y="292" class="t t-s t-m" text-anchor="start">«Deshacer» unos segundos</text>
+<text x="36" y="392" class="t t-s t-b" text-anchor="start">3 toques; el último, en un menú escondido (problema 1)</text>
+<text x="516" y="392" class="t t-s t-b" text-anchor="start">2 toques; el botón se ve sin buscarlo</text>
+<text x="20" y="448" class="t t-xs t-m" text-anchor="start">Los números marcan los toques desde el inicio; la anchura (cuántas opciones por nivel) y la profundidad (cuántos niveles) son las dos decisiones de una jerarquía.</text>
+</svg></div><figcaption><b>La misma app, dos estructuras.</b> A la izquierda, el mapa de la app actual: para cancelar se toca Mis citas (1), el menú de tres puntos de la cita (2) y Cancelar (3), y Agendar, escondido en el menú ⋮ del inicio, abre un registro de 12 campos. A la derecha, el rediseño: Pedir cita pide primero el servicio, el día y la hora, y Cancelar está a la vista en cada cita: dos toques.</figcaption></figure><div class="prose"><p>Tres ideas gobiernan una buena estructura.</p><p><b>Ancho frente a profundidad.</b> Una jerarquía puede tener muchas opciones por nivel (ancha) o pocas pero muchos niveles (profunda). Elegir entre <span class="math">n</span> opciones cuesta, según la ley de Hick-Hyman (<i>Hick–Hyman law</i>) del <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>, <span class="math">T = a + b\log_2(n + 1)</span>: con los parámetros del curso, 12 opciones en una lista (el menú de la app actual) cuestan 0,755 s y 3 tarjetas de servicio (B) cuestan 0,500 s. Pero cada nivel extra suma otra lectura y otro toque, y estudios como el de Larson y Czerwinski (1998) hallaron que las jerarquías muy profundas se recorren peor que las anchas: la regla práctica es <b>pocos niveles y un número manejable de opciones en cada uno</b>, más cerca de 5 a 9 que de 20.</p><p><b>El rastro de la información.</b> Cuando alguien busca algo y no sabe dónde está, se comporta como un animal que sigue un olor: elige el enlace cuyo texto más se parece a lo que busca. Pirolli y Card lo llamaron <b>rastro de la información</b> (<i>information scent</i>, la señal que una etiqueta da sobre lo que hay detrás). «Mis citas» tiene buen rastro para quien quiere cancelar; «Mi cuenta» tiene mal rastro, porque suena a datos personales; y un menú ⋮ no tiene ninguno: no dice qué hay dentro.</p><p><b>Etiquetas en el idioma de la gente.</b> Las etiquetas son la parte más sensible de una arquitectura, porque son la única que se lee. «Servicio CG-30» (código interno de la Consulta general), «slot» y «registro» son nombres del sistema, no de la persona (problema 9). «Pedir cita» y «Mis citas» salen de cómo hablan los pacientes en las entrevistas del capítulo 5, no del equipo de desarrollo. Una etiqueta debe ser <b>mutuamente excluyente</b> con sus vecinas (que dos etiquetas no parezcan lo mismo), <b>informativa</b> (que diga qué hay detrás) y <b>consistente</b> (el mismo nombre para lo mismo en toda la app).</p><p>La navegación completa el sistema: la <b>global</b> (la barra inferior de un teléfono) está en todas las pantallas, la <b>local</b> pertenece a una sección y la <b>contextual</b> vive dentro del contenido (el «Cancelar» dentro de la cita). En cualquier pantalla debe responder tres preguntas: ¿dónde estoy?, ¿qué hay aquí? y ¿adónde puedo ir?</p></div></section>
+<section><h2>Clasificación de tarjetas y prueba de árbol</h2><div class="prose"><p>¿Cómo se sabe cómo agrupa la gente las funciones? No se adivina: se les pide que las agrupen. En la <b>clasificación de tarjetas</b> (<i>card sorting</i>) cada participante recibe tarjetas, una por función o contenido, y las ordena en grupos que le parezcan naturales. Hay tres variantes. En la <b>abierta</b> (<i>open</i>) el participante crea los grupos y los nombra: sirve para descubrir cómo piensa. En la <b>cerrada</b> (<i>closed</i>) los grupos ya existen y se reparten las tarjetas: sirve para comprobar una estructura. La <b>híbrida</b> parte de grupos propuestos pero deja crear nuevos. Se hace con papel y una mesa, o a distancia con herramientas como OptimalSort.</p><p>Cuántos participantes: Nielsen, apoyado en un estudio de Tullis y Wood, recomienda unos 15: con 5, el resultado correlaciona 0,75 con el de una muestra enorme; con 15, 0,90, y después los rendimientos decrecen.</p><p>El resultado se resume en una <b>matriz de similitud</b> (<i>similarity matrix</i>): para cada pareja de tarjetas, qué porcentaje de participantes las puso en el mismo grupo. Una pareja con 90 % va junta; una con 25 % no; las intermedias son las interesantes, porque revelan etiquetas ambiguas. Un agrupamiento jerárquico (<i>hierarchical clustering</i>) convierte la matriz en un <b>dendrograma</b> (<i>dendrogram</i>), un árbol que muestra qué tarjetas se unen primero. Pero el resultado no es la arquitectura final: las tarjetas se ordenan sin contexto ni tareas, y sirven para descubrir <b>qué agrupa la gente</b>; luego el diseñador decide.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Clasificación de tarjetas abierta: agrupa las funciones de la app y compara con la de 30 usuarios</h3></div><p class="hint">Asigna cada una de las 16 funciones a un grupo y mira, en la matriz de similitud, cuántos de 30 usuarios simulados juntaron cada pareja. Tus parejas llevan un borde oscuro: si caen en celdas oscuras, coincides con la mayoría; si caen en celdas claras, agrupaste distinto. Prueba con el ejemplo y mueve «Historial de citas»: es la tarjeta más ambigua (algunos la juntan con las citas y otros con los resultados). Toca una celda para ver su porcentaje.</p><style>
+[id="07-lab-1"] .i71-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+[id="07-lab-1"] .i71-card{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 8px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--paper);font:600 .8rem var(--f-display);color:var(--ink)}
+[id="07-lab-1"] .i71-card b{font:700 .78rem var(--f-mono);color:var(--accent);min-width:1.4em}
+[id="07-lab-1"] .i71-card select{grid-column:1/-1;font-size:.8rem;padding:4px 6px}
+[id="07-lab-1"] .i71-cv{width:100%;max-width:480px;height:auto;margin:0 auto;display:block;border:1px solid var(--line);border-radius:6px;background:var(--paper);cursor:pointer}
+[id="07-lab-1"] .i71-leyenda{display:flex;flex-wrap:wrap;gap:10px 18px;font:500 .8rem var(--f-display);color:var(--muted);align-items:center}
+[id="07-lab-1"] .i71-leyenda i{display:inline-block;width:28px;height:12px;border-radius:3px;background:linear-gradient(90deg,var(--card),var(--accent));border:1px solid var(--line);vertical-align:middle;margin-right:4px}
+[id="07-lab-1"] .i71-leyenda u{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:2px;vertical-align:middle;margin-right:4px;text-decoration:none}
+</style>
+<p class="hint">Cada número es una función de la app de la clínica; hay cinco grupos posibles (clasificación abierta: tú decides qué va junto).</p>
+<div class="i71-grid" id="i71-grid"></div>
+<div class="btns">
+  <button type="button" id="i71-ej">Usar un ejemplo de grupos</button>
+  <button type="button" id="i71-borrar">Borrar mis grupos</button>
+</div>
+<canvas class="i71-cv" id="i71-cv" width="450" height="450" role="img" aria-label="Matriz de similitud de 16 funciones de la app: cada celda es más oscura cuanto más usuarios, de 30, juntaron esa pareja de tarjetas; las parejas que agrupaste tú llevan un borde marcado"></canvas>
+<div class="i71-leyenda"><span><i></i>0 % → 100 % de los 30 que la juntaron</span><span><u></u>pareja que tú juntaste</span><span>Toca una celda para ver su porcentaje.</span></div>
+<div class="readout texto" id="i71-out" aria-live="polite"></div></div><div class="prose"><p>La clasificación de tarjetas dice cómo agrupa la gente, no si la estructura permite <b>encontrar</b>. Eso lo mide la <b>prueba de árbol</b> (<i>tree testing</i>): al participante se le muestra solo el árbol de etiquetas, sin diseño visual, ni color, ni íconos, y se le pide una tarea («Cancela la cita del jueves»). Navega por los niveles, retrocede si se arrepiente y marca dónde cree que está la función. El registro guarda la ruta, si <b>acertó</b> (llegó a la rama correcta), si fue <b>directo</b> (sin retroceder) y cuánto tardó.</p></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Flujo de una prueba de árbol. Un participante recibe la tarea cancelar la cita del jueves. Ve solo el primer nivel del árbol de B, en texto y sin diseño: Pedir cita, Mis citas, Mis datos, Ayuda. Elige Mis citas, se abre el segundo nivel, puede volver atrás y al final marca dónde cree que está la función. El registro guarda la ruta, si fue directa o con retrocesos y si acertó. Ejemplo con 20 participantes: 14 aciertan, de ellos 11 directo." xmlns="http://www.w3.org/2000/svg"><defs><marker id="i072-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i072-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i072-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i072-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i072-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="i072-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i072-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker></defs>
+<rect x="50" y="36" width="200" height="50" rx="8" class="caja" />
+<text x="150" y="58" class="t t-b" text-anchor="middle">Participante</text>
+<text x="150" y="76" class="t t-xs t-m" text-anchor="middle">persona</text>
+<line x1="150" y1="86" x2="150" y2="500" class="vida"/>
+<rect x="350" y="36" width="200" height="50" rx="8" class="c-red" />
+<text x="450" y="58" class="t t-b" text-anchor="middle">Árbol de texto</text>
+<text x="450" y="76" class="t t-xs t-m" text-anchor="middle">solo etiquetas, sin diseño</text>
+<line x1="450" y1="86" x2="450" y2="500" class="vida"/>
+<rect x="670" y="36" width="200" height="50" rx="8" class="caja" />
+<text x="770" y="58" class="t t-b" text-anchor="middle">Registro</text>
+<text x="770" y="76" class="t t-xs t-m" text-anchor="middle">ruta y resultado</text>
+<line x1="770" y1="86" x2="770" y2="500" class="vida"/>
+<line x1="156" y1="130" x2="444" y2="130" class="ln s-enl" marker-end="url(#i072-enl)" style="stroke-width:2"/>
+<text x="300.0" y="121" class="t t-s" text-anchor="middle">①  Tarea: «Cancela la cita del jueves»</text>
+<line x1="444" y1="180" x2="156" y2="180" class="ln s-red" marker-end="url(#i072-red)" style="stroke-width:2"/>
+<text x="300.0" y="171" class="t t-s" text-anchor="middle">②  Nivel 1 de B: Pedir cita · Mis citas · Mis datos · Ayuda</text>
+<line x1="156" y1="230" x2="444" y2="230" class="ln s-enl" marker-end="url(#i072-enl)" style="stroke-width:2"/>
+<text x="300.0" y="221" class="t t-s" text-anchor="middle">③  Elige «Mis citas»</text>
+<line x1="444" y1="280" x2="156" y2="280" class="ln s-red" marker-end="url(#i072-red)" style="stroke-width:2"/>
+<text x="300.0" y="271" class="t t-s" text-anchor="middle">④  Nivel 2: Próximas · Pasadas · Recordatorios</text>
+<line x1="156" y1="330" x2="444" y2="330" class="ln s-enl" marker-end="url(#i072-enl)" style="stroke-width:2"/>
+<text x="300.0" y="321" class="t t-s" text-anchor="middle">⑤  Retrocede o sigue hasta marcar «Próximas»</text>
+<line x1="456" y1="400" x2="764" y2="400" class="ln s-warm" marker-end="url(#i072-warm)" style="stroke-width:2"/>
+<text x="610" y="391" class="t t-s" text-anchor="middle">⑥  Guarda ruta, retrocesos y éxito</text>
+<rect x="690" y="430" width="160" height="60" rx="8" class="c-enl" />
+<text x="770" y="453" class="t t-s t-b" text-anchor="middle">20 personas:</text>
+<text x="770" y="470" class="t t-s t-b" text-anchor="middle">14 aciertan, 11 directo</text>
+<rect x="30" y="430" width="300" height="100" rx="8" class="caja" />
+<text x="44" y="452" class="t t-s" text-anchor="start">Qué se mide:</text>
+<text x="44" y="468" class="t t-s" text-anchor="start">· éxito: llegó a la rama correcta</text>
+<text x="44" y="484" class="t t-s" text-anchor="start">· directo: sin volver atrás</text>
+<text x="44" y="500" class="t t-s" text-anchor="start">· primer clic: ¿fue al lugar bueno?</text>
+<rect x="400" y="430" width="260" height="100" rx="8" class="caja" />
+<text x="414" y="452" class="t t-s" text-anchor="start">Cuándo sirve:</text>
+<text x="414" y="468" class="t t-s" text-anchor="start">antes de dibujar pantallas, para</text>
+<text x="414" y="484" class="t t-s" text-anchor="start">saber si el nombre «Mis citas» se</text>
+<text x="414" y="500" class="t t-s" text-anchor="start">encuentra o si ayuda renombrarlo</text>
+</svg></div><figcaption><b>Una prueba de árbol.</b> El participante recibe la tarea (1), ve el primer nivel del árbol de B como texto (2), elige «Mis citas» (3), ve el segundo nivel (4) y sigue o retrocede hasta marcar su respuesta (5); el registro guarda la ruta, los retrocesos y el éxito (6). Ejemplo con 20 personas: 14 aciertan y 11 de ellas van directo.</figcaption></figure><div class="prose"><p>Un ejemplo con números ilustrativos (la prueba, como los demás datos del curso, es inventada). Dos árboles para la tarea «Cambiar la cita a otro día» (T3): en uno, la sección se llama «Agenda»; en el otro, «Mis citas». Con 20 participantes por árbol, aciertan 9 en el primero (45 %) y 14 en el segundo (70 %). Parece una victoria clara de «Mis citas», pero el intervalo de confianza de 95 % va de 26 % a 66 % para el primero y de 48 % a 86 % para el segundo, y <b>se solapan</b>. La prueba de árbol es muy buena para ver <i>dónde</i> se pierde la gente (qué rama se elige por error) y descartar etiquetas malas; para decidir entre dos estructuras hace falta una muestra mayor o un experimento (el <a href="10-experimentos-controlados.html">capítulo 10</a>).</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula la matriz de similitud de una clasificación de tarjetas con Python</h3></div><p>Vas a guardar un programa de unas 40 líneas en <code>tarjetas.py</code> y a ejecutarlo. Solo usa la biblioteca estándar de Python 3 (se descarga gratis de python.org): no necesita entorno virtual ni <code>pip</code>. Los datos son 5 participantes que agruparon 8 funciones; después cambia las clasificaciones por las tuyas.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from itertools import combinations</span>
+<span class="ln"></span>
+<span class="ln">tarjetas = ["Pedir cita", "Cambiar cita", "Cancelar cita", "Historial", "Resultados", "Vacunas", "Pagar", "Recibos"]</span>
+<span class="ln"></span>
+<span class="ln"># Cada participante agrupó las 8 tarjetas como quiso (datos inventados; cambia los tuyos aquí)</span>
+<span class="ln">clasificaciones = {</span>
+<span class="ln">    "participante 1": [["Pedir cita", "Cambiar cita", "Cancelar cita"], ["Historial", "Resultados", "Vacunas"], ["Pagar", "Recibos"]],</span>
+<span class="ln">    "participante 2": [["Pedir cita", "Cambiar cita", "Cancelar cita", "Historial"], ["Resultados", "Vacunas"], ["Pagar", "Recibos"]],</span>
+<span class="ln">    "participante 3": [["Pedir cita", "Cambiar cita", "Cancelar cita"], ["Historial", "Resultados", "Vacunas", "Recibos"], ["Pagar"]],</span>
+<span class="ln">    "participante 4": [["Pedir cita", "Cambiar cita"], ["Cancelar cita", "Historial"], ["Resultados", "Vacunas"], ["Pagar", "Recibos"]],</span>
+<span class="ln">    "participante 5": [["Pedir cita", "Cambiar cita", "Cancelar cita"], ["Historial", "Resultados", "Vacunas"], ["Pagar", "Recibos"]],</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">n = len(clasificaciones)</span>
+<span class="ln">juntas = {par: 0 for par in combinations(range(len(tarjetas)), 2)}</span>
+<span class="ln">for grupos in clasificaciones.values():</span>
+<span class="ln">    for grupo in grupos:</span>
+<span class="ln">        for a, b in combinations(sorted(tarjetas.index(t) for t in grupo), 2):</span>
+<span class="ln">            juntas[(a, b)] += 1</span>
+<span class="ln"></span>
+<span class="ln">print("Pareja de tarjetas".ljust(34), "juntaron", "porcentaje")</span>
+<span class="ln">for (a, b), c in sorted(juntas.items(), key=lambda kv: -kv[1]):</span>
+<span class="ln">    if c:</span>
+<span class="ln">        print(f"{tarjetas[a]} + {tarjetas[b]}".ljust(34), f"{c} de {n}".ljust(8), f"{100 * c / n:.0f} %")</span>
+<span class="ln"></span>
+<span class="ln"># Grupos candidatos: une las parejas que la mayoría juntó (más de la mitad de los participantes)</span>
+<span class="ln">padre = list(range(len(tarjetas)))</span>
+<span class="ln">def raiz(i):</span>
+<span class="ln">    while padre[i] != i:</span>
+<span class="ln">        i = padre[i]</span>
+<span class="ln">    return i</span>
+<span class="ln">for (a, b), c in juntas.items():</span>
+<span class="ln">    if c &gt; n / 2:</span>
+<span class="ln">        padre[raiz(a)] = raiz(b)</span>
+<span class="ln">grupos = {}</span>
+<span class="ln">for i, t in enumerate(tarjetas):</span>
+<span class="ln">    grupos.setdefault(raiz(i), []).append(t)</span>
+<span class="ln">print("\nGrupos candidatos (parejas juntadas por más de la mitad):")</span>
+<span class="ln">for g in grupos.values():</span>
+<span class="ln">    print(" -", ", ".join(g))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 40 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python --version</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python tarjetas.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 --version</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 tarjetas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ejecuta el programa y anota las dos parejas que los 5 participantes juntaron siempre.</span></li><li><span>Cambia las clasificaciones del participante 4 para que junte «Cancelar cita» con «Pagar» y vuelve a ejecutar: mira cómo cambian los porcentajes y los grupos candidatos.</span></li><li><span>Pide a cinco personas cercanas que agrupen las mismas 8 tarjetas en papel (sin guardar sus nombres) y escribe sus grupos.</span></li></ol><p><b>Qué observar:</b> «Pedir cita» y «Cambiar cita», y «Resultados» y «Vacunas», salen con 5 de 5 (100 %). «Historial» queda en 60 % con «Resultados» y con «Vacunas» y entre 20 y 40 % con las citas: es la tarjeta ambigua, la que justificaría una etiqueta más clara («Historial médico») o un segundo acceso. Con solo 5 participantes un solo cambio mueve un porcentaje 20 puntos: por eso se recomiendan unos 15.</p></div></section>
+<section><h2>Estilos de interacción: comandos, menús, formularios, manipulación directa</h2><div class="prose"><p>Una vez que se sabe qué hay y dónde, falta decidir <b>cómo</b> se actúa. Shneiderman clasificó las maneras de dialogar con un sistema en <b>estilos de interacción</b> (<i>interaction styles</i>), y cada uno da una respuesta distinta a la tarea T2, «cancelar la cita del jueves».</p><ol class="steps"><li><span><b>Comandos</b> (<i>command language</i>): la persona escribe una orden, <code>cancelar P-0042 jueves</code>. Exige recordar la sintaxis y el nombre, y por eso es difícil para el novato; a cambio, un experto es muy rápido y puede encadenar y automatizar órdenes. Es el estilo de la terminal, de las hojas de cálculo con fórmulas y de las paletas de comandos de los editores.</span></li><li><span><b>Menús</b> (<i>menu selection</i>): se elige entre opciones visibles. Es <b>reconocer en vez de recordar</b> (<a href="04-modelos-mentales.html">capítulo 4</a>): no hace falta saber nada de antemano. Mis citas, el menú ⋮, Cancelar: tres toques.</span></li><li><span><b>Formularios</b> (<i>form fill-in</i>): se rellenan campos que el sistema ordena y valida: «¿Qué cita?», «¿Seguro?», Enviar. Guían paso a paso y son buenos cuando hay mucho que preguntar y poco que decidir.</span></li><li><span><b>Manipulación directa</b> (<i>direct manipulation</i>): la persona actúa sobre una representación visible del objeto, con acciones físicas y reversibles. Deslizar la cita hacia un lado y ver que sale de la lista, con un aviso «Deshacer», es manipulación directa.</span></li></ol><p>La manipulación directa, descrita por Shneiderman en 1983, y analizada con más profundidad por Hutchins, Hollan y Norman en 1985, tiene cuatro rasgos: los objetos y sus acciones se ven continuamente; las acciones son físicas (arrastrar, tocar) en lugar de sintaxis; son <b>rápidas, incrementales y reversibles</b>, y el resultado se ve al instante. Es el estilo que acorta los dos golfos del ciclo de acción del capítulo 4: lo que se puede hacer se ve, y lo que pasó también.</p></div><figure class="fig fig-comparacion" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 424" style="min-width:760px" role="img" aria-label="Comparación de cuatro estilos de interacción con la misma tarea, cancelar la cita del jueves. Comando: se escribe cancelar P-0042 jueves; exige recordar, es muy rápido para un experto, el aprendizaje es difícil y el riesgo de error alto. Menú: Mis citas, menú, Cancelar; se reconoce en vez de recordar, aprendizaje fácil. Formulario: se rellenan campos, guía paso a paso. Manipulación directa: se desliza la cita hacia afuera y aparece Deshacer; acción visible, rápida y reversible." xmlns="http://www.w3.org/2000/svg"><defs><marker id="i073-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i073-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i073-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i073-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i073-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="i073-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i073-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker></defs>
+<rect x="20" y="40" width="920" height="34" rx="6" class="caja" />
+<text x="30" y="62" class="t t-s t-b" text-anchor="start">Estilo</text>
+<text x="180" y="62" class="t t-s t-b" text-anchor="start">En la app de la clínica</text>
+<text x="480" y="62" class="t t-s t-b" text-anchor="start">Memoria</text>
+<text x="590" y="62" class="t t-s t-b" text-anchor="start">Experto</text>
+<text x="700" y="62" class="t t-s t-b" text-anchor="start">Novato</text>
+<text x="810" y="62" class="t t-s t-b" text-anchor="start">Riesgo de error</text>
+<rect x="20" y="86" width="920" height="68" rx="8" class="c-apl" />
+<text x="30" y="124" class="t t-b" text-anchor="start">Comandos</text>
+<text x="180" y="124" class="t t-s t-mono" text-anchor="start">cancelar P-0042 jueves</text>
+<text x="480" y="126" class="t" text-anchor="start">●○○</text>
+<text x="590" y="126" class="t" text-anchor="start">●●●</text>
+<text x="700" y="126" class="t" text-anchor="start">○○○</text>
+<text x="810" y="126" class="t" text-anchor="start">●●●</text>
+<rect x="20" y="164" width="920" height="68" rx="8" class="c-red" />
+<text x="30" y="202" class="t t-b" text-anchor="start">Menús</text>
+<text x="180" y="202" class="t t-s" text-anchor="start">Mis citas &gt; menú de tres puntos &gt; Cancelar</text>
+<text x="480" y="204" class="t" text-anchor="start">●●●</text>
+<text x="590" y="204" class="t" text-anchor="start">●●○</text>
+<text x="700" y="204" class="t" text-anchor="start">●●●</text>
+<text x="810" y="204" class="t" text-anchor="start">●●○</text>
+<rect x="20" y="242" width="920" height="68" rx="8" class="c-fis" />
+<text x="30" y="280" class="t t-b" text-anchor="start">Formularios</text>
+<text x="180" y="280" class="t t-s" text-anchor="start">«¿Qué cita?» + «¿Seguro?» + Enviar</text>
+<text x="480" y="282" class="t" text-anchor="start">●●●</text>
+<text x="590" y="282" class="t" text-anchor="start">●○○</text>
+<text x="700" y="282" class="t" text-anchor="start">●●●</text>
+<text x="810" y="282" class="t" text-anchor="start">●●○</text>
+<rect x="20" y="320" width="920" height="68" rx="8" class="c-enl" />
+<text x="30" y="358" class="t t-b" text-anchor="start">Manipulación directa</text>
+<text x="180" y="358" class="t t-s" text-anchor="start">deslizar la cita; aparece «Deshacer»</text>
+<text x="480" y="360" class="t" text-anchor="start">●●●</text>
+<text x="590" y="360" class="t" text-anchor="start">●●●</text>
+<text x="700" y="360" class="t" text-anchor="start">●●●</text>
+<text x="810" y="360" class="t" text-anchor="start">●○○</text>
+<text x="20" y="408" class="t t-xs t-m" text-anchor="start">● = más. Memoria: cuánto hay que recordar (más puntos, menos esfuerzo). Riesgo: probabilidad de un desliz grave. Valoración cualitativa del curso, no medida.</text>
+</svg></div><figcaption><b>Cuatro estilos con la misma tarea.</b> Cancelar la cita del jueves con un comando, un menú, un formulario o manipulación directa, valorado en cuánto hay que recordar, la rapidez de un experto, la facilidad de un novato y el riesgo de un desliz grave. Es una valoración cualitativa del curso, no una medida.</figcaption></figure><div class="prose"><p>Ningún estilo gana siempre. Los <b>comandos</b> y los <b>atajos</b> de teclado ayudan a quien repite una tarea muchas veces (la recepcionista agenda decenas de citas al día: para ella un atajo vale más que un menú, y el modelo de pulsaciones (KLM, <i>Keystroke-Level Model</i>) del <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a> permite estimarlo); los <b>menús</b> y las tarjetas ayudan a quien llega sin saber (un paciente que usa la app una vez al mes); los <b>formularios</b> ordenan cuando hay datos que pedir; la <b>manipulación directa</b> brilla donde hay objetos visibles (un calendario) y flaquea donde no hay nada que tocar. Los buenos diseños <b>mezclan</b>: B usa tarjetas para elegir el servicio (menú), una tira de 7 días para el día (manipulación directa por selección) y un formulario corto para el registro. Esa mezcla es <b>flexibilidad y eficiencia de uso</b>, la séptima heurística de Nielsen del <a href="08-evaluacion-por-inspeccion.html">capítulo 8</a>: el novato usa el camino largo y visible, y el experto, el atajo.</p><p>Una quinta familia, el <b>lenguaje natural</b> (voz y texto libre), tiene sus propios problemas: el <a href="13-interfaces-de-voz-y-con-ia.html">capítulo 13</a> le dedica el diálogo completo.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Las paletas de comandos (Ctrl o Cmd más Mayús más P en editores como Visual Studio Code) son comandos con una capa de menú: se escribe poco y se <b>reconoce</b> el resultado. Las apps de correo del teléfono, como Mail de iOS y Gmail, tienen manipulación directa para archivar o borrar (se desliza el mensaje) con un «Deshacer» abajo; como el gesto no es evidente, casi siempre hay también un botón. Y las guías de plataforma (Material Design de Google, <i>Human Interface Guidelines</i> de Apple) dan componentes ya diseñados para cada estilo.</p></div></section>
+<section><h2>Prevenir errores y ayudar a recuperarse: confirmar, deshacer, mensajes útiles</h2><div class="prose"><p>El <a href="04-modelos-mentales.html">capítulo 4</a> distingue los <b>deslices</b> (<i>slips</i>: la intención era buena y la acción salió mal, como tocar la cita de al lado) de las <b>equivocaciones</b> (<i>mistakes</i>: la intención era errónea, como creer que «03/04» es el 4 de marzo). Los dos son humanos y predecibles, y el diseño de interacción les responde con cuatro defensas, de la más fuerte a la más débil.</p><ol class="steps"><li><span><b>Eliminar la condición del error.</b> Si el calendario no deja elegir un día pasado, no hay error posible; si la fecha se elige de una tira de días escritos («martes 14») en vez de teclearse como «dd/mm/aaaa», el problema 2 desaparece. Es la defensa mejor: no pide nada a la persona.</span></li><li><span><b>Restringir y dar valores por defecto.</b> Un horario ocupado no se ofrece; el servicio más pedido viene seleccionado.</span></li><li><span><b>Confirmar antes de actuar.</b> Un diálogo «¿Seguro que quieres cancelar?».</span></li><li><span><b>Permitir deshacer después de actuar.</b> El mensaje «Cita cancelada · Deshacer».</span></li></ol><p>Las dos últimas parecen equivalentes y no lo son. El diálogo de confirmación se apoya en un supuesto falso: que la persona lo <b>lee</b>. Quien cancela diez citas en una mañana, como la recepcionista, aprende a pulsar «Aceptar» antes de ver el texto: es <b>habituación</b>. Raskin lo dijo en <i>The Humane Interface</i>: el desliz ocurre cuando la persona no estaba atenta, que es justo cuando tampoco lee el diálogo. Además, cuesta a todos: el que acertó también paga el toque extra. <b>Deshacer</b> funciona al revés: no cuesta nada a quien acierta, el desliz se ve <b>después</b>, cuando es evidente (la cita desapareció de la lista), y la persona corrige en un toque. Es el principio de <b>control y libertad del usuario</b>, la tercera heurística de Nielsen.</p></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:760px" role="img" aria-label="Tres maneras de cancelar una cita en una línea de tiempo. A, la app actual: un toque en Cancelar y la cita desaparece sin avisar y sin volver atrás; si fue un desliz, se pierde. Confirmar: el toque abre un diálogo Seguro que quieres cancelar con Aceptar y Cancelar; como la persona lo ve siempre, termina aceptando sin leer. Deshacer: el toque cancela y aparece un aviso Cita cancelada con Deshacer durante unos segundos; si fue un desliz, se toca Deshacer y la cita vuelve; si no, se confirma sola." xmlns="http://www.w3.org/2000/svg"><defs><marker id="i074-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i074-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i074-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i074-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i074-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="i074-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i074-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">TRES FORMAS DE CANCELAR, EN EL TIEMPO</text>
+<line x1="180" y1="440" x2="920" y2="440" class="ln" marker-end="url(#i074-m)"/>
+<text x="180" y="466" class="t t-xs t-m" text-anchor="middle">toque en «Cancelar»</text>
+<text x="920" y="466" class="t t-xs t-m" text-anchor="end">tiempo</text>
+<line x1="180" y1="90" x2="180" y2="440" class="vida"/>
+<rect x="20" y="70" width="140" height="60" rx="8" class="c-apl" />
+<text x="90" y="106" class="t t-b" text-anchor="middle">A · actual</text>
+<rect x="20" y="200" width="140" height="60" rx="8" class="c-fis" />
+<text x="90" y="236" class="t t-b" text-anchor="middle">Confirmar</text>
+<rect x="20" y="340" width="140" height="60" rx="8" class="c-enl" />
+<text x="90" y="376" class="t t-b" text-anchor="middle">Deshacer</text>
+<rect x="200" y="76" width="160" height="48" rx="8" class="caja" />
+<text x="280" y="105" class="t t-s t-b" text-anchor="middle">la cita se borra</text>
+<line x1="360" y1="100" x2="400" y2="100" class="ln s-apl" marker-end="url(#i074-apl)" style="stroke-width:2"/>
+<rect x="404" y="76" width="240" height="48" rx="8" class="c-apl" />
+<text x="524" y="98" class="t t-s t-b" text-anchor="middle">sin aviso, sin vuelta atrás</text>
+<text x="524" y="114" class="t t-xs" text-anchor="middle">si fue un desliz, se perdió</text>
+<rect x="200" y="206" width="160" height="48" rx="8" class="caja" />
+<text x="280" y="228" class="t t-s t-b" text-anchor="middle">diálogo: «¿Seguro?»</text>
+<text x="280" y="244" class="t t-xs" text-anchor="middle">[Cancelar] [Aceptar]</text>
+<line x1="360" y1="230" x2="400" y2="230" class="ln s-warm" marker-end="url(#i074-warm)" style="stroke-width:2"/>
+<rect x="404" y="206" width="240" height="48" rx="8" class="caja" />
+<text x="524" y="228" class="t t-s" text-anchor="middle">se pulsa «Aceptar» por costumbre</text>
+<text x="524" y="244" class="t t-xs t-m" text-anchor="middle">sin leer (habituación)</text>
+<line x1="644" y1="230" x2="690" y2="230" class="ln s-warm" marker-end="url(#i074-warm)" style="stroke-width:2"/>
+<rect x="694" y="206" width="200" height="48" rx="8" class="c-fis" />
+<text x="794" y="228" class="t t-s t-b" text-anchor="middle">se borra; el desliz</text>
+<text x="794" y="244" class="t t-s t-b" text-anchor="middle">casi nunca se detecta</text>
+<rect x="200" y="346" width="160" height="48" rx="8" class="caja" />
+<text x="280" y="368" class="t t-s t-b" text-anchor="middle">la cita sale de la lista</text>
+<text x="280" y="384" class="t t-xs" text-anchor="middle">aviso «Deshacer»</text>
+<line x1="360" y1="370" x2="400" y2="370" class="ln s-enl" marker-end="url(#i074-enl)" style="stroke-width:2"/>
+<rect x="404" y="346" width="240" height="48" rx="8" class="c-enl" />
+<text x="524" y="368" class="t t-s t-b" text-anchor="middle">unos segundos para «Deshacer»</text>
+<text x="524" y="384" class="t t-xs" text-anchor="middle">el desliz se ve al instante</text>
+<path d="M 644 360 C 670 340, 700 320, 740 316" class="ln s-enl" fill="none" marker-end="url(#i074-enl)" style="stroke-width:2"/>
+<path d="M 644 382 C 670 398, 700 404, 740 404" class="ln s-enl" fill="none" marker-end="url(#i074-enl)" style="stroke-width:2"/>
+<rect x="744" y="296" width="180" height="40" rx="8" class="caja" />
+<text x="834" y="320" class="t t-s" text-anchor="middle">toca «Deshacer»: vuelve</text>
+<rect x="744" y="384" width="180" height="40" rx="8" class="caja" />
+<text x="834" y="408" class="t t-s" text-anchor="middle">pasa el tiempo: definitivo</text>
+</svg></div><figcaption><b>Tres formas de cancelar.</b> En la app actual, un toque borra la cita sin aviso y sin vuelta atrás (problema 8). Con confirmar, el toque abre un diálogo; por costumbre se acepta sin leer y el desliz casi nunca se detecta. Con deshacer, la cita sale de la lista, aparece el aviso y hay unos segundos para volver atrás; pasado el plazo, la cancelación es definitiva.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Deshacer frente a confirmar: cancela citas por error en dos versiones y cuenta las pérdidas</h3></div><p class="hint">A la izquierda cancelas citas de verdad con la versión que elijas; la tarea cambia en cada ronda y tocar otra cita es un desliz. A la derecha, 200 cancelaciones simuladas con una semilla fija. Con los valores por omisión (8 % de deslices, 70 % que acepta sin leer, 8 s de plazo, 4 s para notar el desliz) borrar al instante pierde las 20 citas equivocadas, confirmar pierde 14 y cuesta 300 s de tiempo extra a todos, y deshacer pierde 2. Mueve el hábito de aceptar a 0 % para ver cuándo confirmar funciona y súbelo para ver por qué deja de hacerlo; acorta el plazo de deshacer y mira cuándo deja de bastar.</p><style>
+[id="07-lab-2"] .i72-top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){[id="07-lab-2"] .i72-top{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-2"] .i72-tel{width:100%;max-width:300px;margin:0 auto;border:2px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;position:relative;min-height:400px;display:flex;flex-direction:column}
+[id="07-lab-2"] .i72-bar{background:var(--accent);color:var(--card);font:700 .82rem var(--f-display);padding:9px 12px}
+[id="07-lab-2"] .i72-body{padding:10px;display:grid;gap:8px;align-content:start;flex:1}
+[id="07-lab-2"] .i72-tarea{font:700 .82rem var(--f-display);color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:6px 8px}
+[id="07-lab-2"] .i72-cita{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper)}
+[id="07-lab-2"] .i72-cita b{font:700 .84rem var(--f-display)}
+[id="07-lab-2"] .i72-cita small{font:500 .76rem var(--f-display);color:var(--muted);grid-column:1}
+[id="07-lab-2"] .i72-cita button{grid-column:2;grid-row:1/3;padding:8px 10px;font-size:.8rem}
+[id="07-lab-2"] .i72-vacia{font:500 .8rem var(--f-display);color:var(--muted);text-align:center;padding:10px;border:1px dashed var(--line);border-radius:8px}
+[id="07-lab-2"] .i72-dlg{position:absolute;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+[id="07-lab-2"] .i72-dlg>div{background:var(--card);border-radius:12px;padding:14px;display:grid;gap:10px;width:100%;border:1px solid var(--line)}
+[id="07-lab-2"] .i72-dlg p{margin:0;font:600 .86rem var(--f-display)}
+[id="07-lab-2"] .i72-toast{position:absolute;left:10px;right:10px;bottom:10px;background:var(--ink);color:var(--card);border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 .8rem var(--f-display)}
+[id="07-lab-2"] .i72-toast button{background:transparent;color:var(--card);border-color:var(--card);padding:4px 10px}
+[id="07-lab-2"] .i72-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+[id="07-lab-2"] [hidden]{display:none!important}
+</style>
+<div class="opciones">
+  <label>Versión de «Cancelar»
+    <select id="i72-modo">
+      <option value="a">A · borra al instante (la app actual)</option>
+      <option value="c">Confirmar: «¿Seguro que quieres cancelar?»</option>
+      <option value="d" selected>Deshacer: avisa y deja volver atrás unos segundos</option>
+    </select>
+  </label>
+  <label class="ctl">Segundos para deshacer <output id="i72-vent-o">8</output><input id="i72-vent" type="range" min="2" max="12" step="1" value="8"></label>
+</div>
+<div class="i72-top">
+  <div>
+    <div class="i72-tel">
+      <div class="i72-bar">Mis citas · Clínica Ejemplo</div>
+      <div class="i72-body">
+        <div class="i72-tarea" id="i72-tarea"></div>
+        <div id="i72-lista"></div>
+      </div>
+      <div class="i72-dlg" id="i72-dlg" hidden>
+        <div><p id="i72-dlg-t"></p><div class="btns"><button type="button" id="i72-no">Volver</button><button type="button" class="primary" id="i72-si">Aceptar</button></div></div>
+      </div>
+      <div class="i72-toast" id="i72-toast" hidden><span id="i72-toast-t"></span><button type="button" id="i72-und">Deshacer</button></div>
+    </div>
+    <div class="btns" style="justify-content:center;margin-top:8px"><button type="button" id="i72-reset">Reponer las tres citas y reiniciar</button></div>
+  </div>
+  <div style="display:grid;gap:10px;min-width:0">
+    <div class="readout texto" id="i72-prac" aria-live="polite"></div>
+    <div class="ctls">
+      <label class="ctl">Deslices al cancelar <output id="i72-tasa-o">8 %</output><input id="i72-tasa" type="range" min="2" max="20" step="1" value="8"></label>
+      <label class="ctl">Aceptan sin leer el diálogo <output id="i72-hab-o">70 %</output><input id="i72-hab" type="range" min="0" max="100" step="5" value="70"></label>
+      <label class="ctl">Segundos que tardan en notar el desliz <output id="i72-tau-o">4</output><input id="i72-tau" type="range" min="1" max="10" step="1" value="4"></label>
+    </div>
+    <canvas class="i72-cv" id="i72-cv" width="520" height="260" role="img" aria-label="Barras de las citas perdidas por error en 200 cancelaciones simuladas con las tres versiones: borrar al instante, confirmar y deshacer"></canvas>
+  </div>
+</div>
+<div class="readout texto" id="i72-out" aria-live="polite"></div>
+<p class="hint">Con confirmar, quien lee el diálogo se salva; quien acepta por costumbre, no. Con deshacer basta con que la persona vea el desliz dentro del plazo.</p></div><div class="prose"><p>Eso no vuelve inútil toda confirmación. Sirve cuando <b>aporta información que la persona no tiene</b>, no cuando repite lo que acaba de hacer. En la clínica hay un caso: cancelar con <b>menos de 24 horas de anticipación</b> cuesta la mitad del servicio (12,50 USD de una Consulta general de 25 USD). Ahí un aviso («Faltan menos de 24 horas: se cobrará 12,50 USD. ¿Cancelar igual?») cambia la decisión y no se vuelve rutina, porque casi nunca aparece. La regla: <b>hacer reversible lo que se pueda y confirmar solo lo irreversible o lo que tiene un costo que la persona no conoce</b>.</p><p>Queda lo que dice el sistema cuando algo falla. En la app actual, si el horario ya se tomó, sale «Error 409» (problema 7): un número del protocolo HTTP (<i>Hypertext Transfer Protocol</i>, protocolo de transferencia de hipertexto) que significa «conflicto» y que a una persona no le dice nada. Un buen mensaje de error tiene tres partes: <b>qué pasó</b> en lenguaje de la persona, <b>por qué</b> (si ayuda) y <b>qué hacer</b>, y no culpa a quien lo recibe. Las guías de redacción de errores insisten en que sea visible, preciso y constructivo. El «Error 409» queda así: «Ese horario se acaba de ocupar. Estos siguen libres: 09:30, 10:00 y 10:30.», con los tres horarios como botones. El código puede ir en letra chica para el soporte técnico, pero no es el mensaje.</p><p>La contraparte del error es <b>confirmar el éxito</b> (problema 4: tras «Confirmar» no hay mensaje). B termina con una pantalla que dice «Tu cita quedó agendada: martes 14, 09:30», con el día en letras: retroalimentación, el segundo golfo del ciclo de acción.</p></div></section>
+<section><h2>Formularios que se llenan: orden, valores por defecto y validación en el momento</h2><div class="prose"><p>Casi todo lo que una app le pide a una persona es un formulario, y casi todo abandono ocurre en uno. En la app actual, un registro de <b>12 campos</b> aparece <i>antes</i> de ver un solo horario (problema 3): de 1.000 personas que abren «Agendar», 640 terminan el registro, y se pierden 360 (36 %), que es el mayor abandono de todo el trámite. B cambia el orden y la cantidad.</p></div><figure class="fig fig-flujo" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="Orden de los pasos al agendar. En la app actual (A): abrir Agendar, registro de 12 campos, elegir servicio, elegir fecha y hora, confirmar y cita creada. De 1.000 personas que abren Agendar, 640 terminan el registro, 560 eligen servicio, 470 fecha y hora, 410 confirman y 380 crean la cita; el registro pierde 360. En el rediseño (B): pedir cita, elegir servicio, elegir día y hora, registro mínimo de nombre, teléfono y fecha de nacimiento después de elegir el horario, y confirmación con el día en letras." xmlns="http://www.w3.org/2000/svg"><defs><marker id="i075-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i075-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i075-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i075-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i075-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="i075-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i075-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">EL MISMO TRÁMITE, EN OTRO ORDEN</text>
+<text x="20" y="60" class="t t-b" text-anchor="start">A · la app actual (de 1.000 que abren «Agendar», un mes)</text>
+<rect x="20" y="76" width="112" height="62" rx="8" class="c-red" />
+<text x="76" y="100" class="t t-s t-b" text-anchor="middle">Abre</text>
+<text x="76" y="116" class="t t-s" text-anchor="middle">«Agendar»</text>
+<text x="76" y="158" class="t t-b" text-anchor="middle">1.000</text>
+<line x1="134" y1="107" x2="174" y2="107" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<text x="154" y="98" class="t t-xs t-m" text-anchor="middle">64,0 %</text>
+<rect x="176" y="76" width="112" height="62" rx="8" class="c-apl" />
+<text x="232" y="100" class="t t-s t-b" text-anchor="middle">Registro</text>
+<text x="232" y="116" class="t t-s" text-anchor="middle">12 campos</text>
+<text x="232" y="158" class="t t-b" text-anchor="middle">640</text>
+<line x1="290" y1="107" x2="330" y2="107" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<text x="310" y="98" class="t t-xs t-m" text-anchor="middle">87,5 %</text>
+<rect x="332" y="76" width="112" height="62" rx="8" class="caja" />
+<text x="388" y="100" class="t t-s t-b" text-anchor="middle">Elige</text>
+<text x="388" y="116" class="t t-s" text-anchor="middle">servicio</text>
+<text x="388" y="158" class="t t-b" text-anchor="middle">560</text>
+<line x1="446" y1="107" x2="486" y2="107" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<text x="466" y="98" class="t t-xs t-m" text-anchor="middle">83,9 %</text>
+<rect x="488" y="76" width="112" height="62" rx="8" class="caja" />
+<text x="544" y="100" class="t t-s t-b" text-anchor="middle">Elige</text>
+<text x="544" y="116" class="t t-s" text-anchor="middle">fecha y hora</text>
+<text x="544" y="158" class="t t-b" text-anchor="middle">470</text>
+<line x1="602" y1="107" x2="642" y2="107" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<text x="622" y="98" class="t t-xs t-m" text-anchor="middle">87,2 %</text>
+<rect x="644" y="76" width="112" height="62" rx="8" class="caja" />
+<text x="700" y="100" class="t t-s t-b" text-anchor="middle">Confirma</text>
+<text x="700" y="158" class="t t-b" text-anchor="middle">410</text>
+<line x1="758" y1="107" x2="798" y2="107" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<text x="778" y="98" class="t t-xs t-m" text-anchor="middle">92,7 %</text>
+<rect x="800" y="76" width="112" height="62" rx="8" class="c-enl" />
+<text x="856" y="100" class="t t-s t-b" text-anchor="middle">Cita</text>
+<text x="856" y="116" class="t t-s" text-anchor="middle">creada</text>
+<text x="856" y="158" class="t t-b" text-anchor="middle">380</text>
+<text x="20" y="196" class="t t-s t-b" text-anchor="start">El registro pierde 360 de 1.000 (36 %): es el mayor abandono, y ocurre antes de que la persona vea un solo horario. Conversión total: 38 %.</text>
+<text x="20" y="246" class="t t-b" text-anchor="start">B · el rediseño (el registro se pide cuando ya hay algo que perder)</text>
+<rect x="20" y="262" width="160" height="62" rx="8" class="c-red" />
+<text x="100" y="286" class="t t-s t-b" text-anchor="middle">Pide cita</text>
+<text x="100" y="303" class="t t-xs" text-anchor="middle">botón grande</text>
+<line x1="182" y1="293" x2="206" y2="293" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<rect x="208" y="262" width="160" height="62" rx="8" class="c-enl" />
+<text x="288" y="286" class="t t-s t-b" text-anchor="middle">Elige</text>
+<text x="288" y="303" class="t t-xs" text-anchor="middle">servicio (3 tarjetas)</text>
+<line x1="370" y1="293" x2="394" y2="293" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<rect x="396" y="262" width="160" height="62" rx="8" class="c-enl" />
+<text x="476" y="286" class="t t-s t-b" text-anchor="middle">Elige</text>
+<text x="476" y="303" class="t t-xs" text-anchor="middle">día y hora</text>
+<line x1="558" y1="293" x2="582" y2="293" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<rect x="584" y="262" width="160" height="62" rx="8" class="c-fis" />
+<text x="664" y="286" class="t t-s t-b" text-anchor="middle">Registro mínimo</text>
+<text x="664" y="303" class="t t-xs" text-anchor="middle">3 campos</text>
+<line x1="746" y1="293" x2="770" y2="293" class="ln s-warm" marker-end="url(#i075-warm)" style="stroke-width:2"/>
+<rect x="772" y="262" width="160" height="62" rx="8" class="c-enl" />
+<text x="852" y="286" class="t t-s t-b" text-anchor="middle">Confirma</text>
+<text x="852" y="303" class="t t-xs" text-anchor="middle">con el día en letras</text>
+<text x="20" y="360" class="t t-s" text-anchor="start">Nombre, teléfono y fecha de nacimiento, y solo después de haber elegido el horario: quien llega aquí ya quiere la cita.</text>
+<text x="20" y="384" class="t t-s t-m" text-anchor="start">Es una hipótesis de diseño: el capítulo 10 enseña cómo se comprueba con una prueba A/B (38 % frente a 42 % necesita unos 2.354 visitantes por grupo).</text>
+<text x="20" y="408" class="t t-s t-m" text-anchor="start">Principio: lo que se puede pedir después, no se pide antes; lo que se puede deducir o recordar, no se pide.</text>
+</svg></div><figcaption><b>El mismo trámite en otro orden.</b> Arriba, la app actual con su embudo de un mes: de 1.000 que abren «Agendar», 640 terminan el registro de 12 campos, 560 eligen servicio, 470 eligen fecha y hora, 410 confirman y 380 crean la cita (38 %). Abajo, el rediseño: servicio, día y hora primero, y un registro mínimo de tres campos después de haber elegido el horario.</figcaption></figure><div class="prose"><p>Las reglas que sostienen ese rediseño son pocas y valen para casi cualquier formulario.</p><ul><li><b>Pedir solo lo necesario, y cuando se necesita.</b> Cada campo tiene un costo de abandono. El nombre, el teléfono y la fecha de nacimiento bastan para identificar a un paciente; el seguro y la dirección se piden cuando hacen falta (la <b>minimización</b> de datos: <a href="https://aaramirez.github.io/proteccion-de-datos/09-principios-de-la-proteccion-de-datos.html" target="_blank" rel="noopener">Protección de datos</a>). Y <b>después</b> de que la persona ya vio el valor: nadie quiere registrarse para ver un horario.</li><li><b>Orden según la tarea, no según la base de datos.</b> Primero lo que la persona quiere (el servicio) y al final lo que quiere el sistema (los datos de contacto), en <b>una sola columna</b>: los ojos bajan en línea recta (<a href="02-percepcion.html">capítulo 2</a>).</li><li><b>Etiquetas visibles, arriba del campo.</b> El texto de ayuda dentro del campo (<i>placeholder</i>) desaparece al escribir y obliga a recordar qué iba ahí.</li><li><b>El tipo de campo correcto.</b> Teléfono con teclado numérico; fecha con selector; y atributos de autocompletado para que el navegador llene lo que ya sabe (la implementación está en <a href="https://aaramirez.github.io/frontend/06-formularios.html" target="_blank" rel="noopener">Frontend, formularios</a>). Para una fecha <b>conocida</b> como la de nacimiento, el sistema de diseño del gobierno del Reino Unido recomienda tres campos (día, mes y año): el ojo no se pierde en un calendario de 80 años atrás.</li><li><b>Valores por defecto que ayudan.</b> El servicio más pedido puede venir marcado, y el primer día disponible también. Un valor por defecto es una decisión tomada en nombre de la persona, y por eso <b>debe favorecerla</b>.</li><li><b>Validar en el momento, pero con paciencia.</b> Avisar mientras la persona todavía escribe («correo no válido» a la tercera letra) molesta; esperar al final obliga a buscar. La práctica recomendada, de Wroblewski y otros, es validar <b>al salir del campo</b>, con un mensaje que diga cómo arreglarlo. Y <b>nunca borrar lo escrito</b>: la sesión que vence a los 5 minutos y borra todo (problema 10) es lo opuesto; el formulario debe guardar el borrador o avisar antes de vencer.</li></ul><p>Un último caso: la fecha. En la app actual se escribe a mano y la confirmación muestra «03/04», que se lee como 3 de abril o como 4 de marzo; dos de los cinco participantes de la prueba del <a href="09-pruebas-de-usabilidad.html">capítulo 9</a> agendaron el día equivocado. B la reemplaza por una <b>tira de 7 días con el día escrito</b> («martes 14»): no mejoró la validación, eliminó la posibilidad de equivocarse.</p></div></section>
+<section><h2>Pantallas táctiles: el dedo gordo, zonas de alcance y gestos</h2><div class="prose"><p>Un teléfono cambia las reglas del apuntado. El ratón tiene un puntero fino, preciso y que se ve; el dedo es grueso, <b>tapa</b> lo que va a tocar y no tiene un estado de «encima» (<i>hover</i>) para anticipar nada. La yema mide cerca de 10 mm de ancho, y un botón menor que eso no se puede tocar con precisión: es el <b>problema del dedo gordo</b> (<i>fat finger problem</i>). Parhi, Karlson y Bederson (2006), en un estudio del pulgar con una mano, recomendaron blancos de unos 9 a 10 mm. Por eso las guías fijan mínimos: <b>24 px de CSS</b> (<i>Cascading Style Sheets</i>, el lenguaje de estilo de la web) en las pautas WCAG (<i>Web Content Accessibility Guidelines</i>) 2.2, criterio 2.5.8, de nivel AA (las WCAG tienen tres niveles de conformidad, A, AA y AAA —la «triple A», la más exigente—, de menor a mayor exigencia); <b>44 px de CSS</b> en el criterio de nivel AAA y <b>44 pt</b> (puntos) en la guía de Apple; y <b>48 dp</b> (<i>density-independent pixels</i>, píxeles independientes de la densidad) en Material Design, con separación entre blancos. Los botones de la app actual son de 24 px y están pegados (problema 5): cumplen el mínimo legal y fallan lo que importa, que es tocar el que se quería.</p><p>La ley de Fitts (<i>Fitts's law</i>), <span class="math">MT = a + b\log_2\left(\frac{D}{W} + 1\right)</span>, sigue valiendo con el dedo: lo que cuesta es llegar a un blanco <b>chico y lejano</b>. Con los parámetros de ejemplo del curso, «Cancelar cita» en A (24 px a 600 px) tiene un índice de dificultad de 4,70 bits y 0,805 s; en B (96 px a 300 px), 2,04 bits y 0,407 s. El blanco cuatro veces mayor y la mitad de lejos cuesta la mitad de tiempo; con el dedo, además, el error baja más aún.</p><p>El segundo factor es <b>dónde cae el pulgar</b>. Hoober (2013) observó a 1.333 personas usando su teléfono en la calle y en paradas de bus: el 49 % usaba <b>una mano</b>, el 36 % lo sostenía con una y tocaba con el dedo de la otra, y el 15 % usaba dos manos. Paola, la protopersona que pide citas desde el bus, es del primer grupo. Con una mano, el pulgar pivota desde la esquina inferior: llega fácil a un arco abajo, se estira en el centro y apenas alcanza la esquina opuesta de arriba. Es la <b>zona del pulgar</b> (<i>thumb zone</i>), que se invierte para quien usa la izquierda.</p></div><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Zona del pulgar en un teléfono de 360 por 740 píxeles sostenido con la mano derecha. Tres zonas desde la esquina inferior derecha: fácil (a menos de 200 píxeles del pulgar, abajo a la derecha), alcanzable con estiramiento (hasta 330 píxeles) y difícil (arriba a la izquierda). En la app actual A, el botón Cancelar de 24 píxeles está arriba a la izquierda, en la zona difícil. En el rediseño B, los botones de 96 por 48 píxeles de Pedir cita y Confirmar cita están abajo, en la zona fácil, y Cancelar queda a 300 píxeles, en la zona que se estira. Modelo simplificado a partir de los mapas de Hoober." xmlns="http://www.w3.org/2000/svg"><defs><marker id="i076-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i076-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i076-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i076-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i076-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="i076-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i076-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker></defs>
+<rect x="60" y="50" width="223.2" height="458.8" rx="22" class="caja" />
+<clipPath id="i076-clip"><rect x="60" y="50" width="223.2" height="458.8" rx="22"/></clipPath>
+<g clip-path="url(#i076-clip)">
+<circle cx="269.2" cy="465.40000000000003" r="372.0" class="c-apl"/>
+<circle cx="269.2" cy="465.40000000000003" r="204.6" class="c-fis"/>
+<circle cx="269.2" cy="465.40000000000003" r="124.0" class="c-enl"/>
+</g>
+<rect x="60" y="50" width="223.2" height="458.8" rx="22" class="ln" fill="none"/>
+<text x="70" y="70" class="t t-xs t-b" text-anchor="start">difícil</text>
+<text x="139.2" y="365.40000000000003" class="t t-xs t-b" text-anchor="start">se estira</text>
+<text x="174.2" y="405.40000000000003" class="t t-xs t-b" text-anchor="start">fácil</text>
+<circle cx="269.2" cy="465.40000000000003" r="5" class="k-warm"/>
+<rect x="72" y="90" width="19.343999999999998" height="16" rx="3" class="c-apl" />
+<text x="97.344" y="102" class="t t-xs t-b" text-anchor="start">A: «Cancelar», 24 px</text>
+<rect x="100" y="438.8" width="150" height="30" rx="8" class="c-red" />
+<text x="175" y="457.8" class="t t-xs t-b" text-anchor="middle">B: «Pedir cita» 96 × 48</text>
+<text x="171.6" y="532.8" class="t t-xs t-m" text-anchor="middle">mano derecha, 360 × 740 px</text>
+<text x="400" y="70" class="t t-xs t-b t-m" text-anchor="start">CÓMO LEER EL MAPA</text>
+<rect x="400" y="96" width="34" height="34" rx="6" class="c-enl" />
+<text x="448" y="111" class="t t-b" text-anchor="start">Fácil</text>
+<text x="448" y="128" class="t t-s t-m" text-anchor="start">a menos de 200 px del pulgar: todo el borde inferior</text>
+<rect x="400" y="158" width="34" height="34" rx="6" class="c-fis" />
+<text x="448" y="173" class="t t-b" text-anchor="start">Se estira</text>
+<text x="448" y="190" class="t t-s t-m" text-anchor="start">de 200 a 330 px: el centro (aquí queda el «Cancelar» de B, a 300 px)</text>
+<rect x="400" y="220" width="34" height="34" rx="6" class="c-apl" />
+<text x="448" y="235" class="t t-b" text-anchor="start">Difícil</text>
+<text x="448" y="252" class="t t-s t-m" text-anchor="start">más de 330 px: la esquina de arriba, del lado de la otra mano</text>
+<rect x="400" y="296" width="520" height="150" rx="10" class="caja" />
+<text x="416" y="322" class="t t-s" text-anchor="start">Las tres reglas de colocación</text>
+<text x="416" y="342" class="t t-s" text-anchor="start">1. Lo frecuente y lo que confirma, abajo y al alcance del pulgar.</text>
+<text x="416" y="362" class="t t-s" text-anchor="start">2. Lo destructivo, al alcance pero separado de lo frecuente (y con «Deshacer»).</text>
+<text x="416" y="382" class="t t-s" text-anchor="start">3. Lo raro, arriba: llegar con esfuerzo protege de los toques sin querer.</text>
+<text x="416" y="402" class="t t-s" text-anchor="start">El mapa se invierte para zurdos: por eso el diseño no puede depender de un solo lado.</text>
+<text x="400" y="480" class="t t-xs t-m" text-anchor="start">Hoober (2013): 49 % usa una mano, 36 % sostiene con una y toca con el pulgar de la otra,</text>
+<text x="400" y="498" class="t t-xs t-m" text-anchor="start">15 % usa dos manos. Las distancias son un modelo simplificado del curso,</text>
+<text x="400" y="516" class="t t-xs t-m" text-anchor="start">no medidas de personas.</text>
+</svg></div><figcaption><b>La zona del pulgar, a mano derecha.</b> Un teléfono de 360 × 740 px con tres zonas desde la esquina inferior derecha: fácil (hasta 200 px), se estira (hasta 330 px) y difícil (la esquina de arriba, del lado de la otra mano). En A, «Cancelar» (24 px) queda arriba y a la izquierda; en B, «Pedir cita» y «Confirmar cita» (96 × 48 px) van abajo, en la zona fácil, y «Cancelar» queda a 300 px, en la zona «se estira». Es un modelo simplificado del curso a partir de los mapas de Hoober, no una medición.</figcaption></figure><div class="prose"><p>Tres reglas de colocación salen del mapa. Lo <b>frecuente y lo que confirma</b> va abajo, al alcance del pulgar (B pone «Pedir cita» y «Confirmar cita» en el borde inferior). Lo <b>destructivo</b> va al alcance pero <b>separado</b> de lo frecuente y con «Deshacer», para que un toque no accidental no cancele. Lo <b>raro</b> va arriba, donde llegar cuesta un poco: ese esfuerzo protege contra el toque sin querer.</p></div><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Zona del pulgar: mueve los botones en un teléfono simulado y mira el mapa de alcance</h3></div><p class="hint">Toca la pantalla para mover el botón elegido, cambia su tamaño y alterna entre mano derecha, izquierda y dos pulgares. Con el botón «Poner la app actual (A)» «Cancelar» queda arriba, a 600 px, con 24 px: zona difícil, 0,805 s. Con «Poner el rediseño (B)», a 300 px y con 96 px: 0,407 s. Prueba qué le pasa a un botón de 96 px en la esquina opuesta y qué le pasa a uno de 24 px al alcance del pulgar: el tamaño y el lugar importan los dos.</p><style>
+[id="07-lab-3"] .i73-top{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){[id="07-lab-3"] .i73-top{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-3"] .i73-cv{width:100%;max-width:290px;height:auto;display:block;margin:0 auto;border:2px solid var(--line);border-radius:20px;background:var(--card);cursor:crosshair;touch-action:none}
+[id="07-lab-3"] .i73-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 .78rem var(--f-display);color:var(--muted)}
+[id="07-lab-3"] .i73-leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:4px;border:1px solid var(--line)}
+</style>
+<div class="opciones">
+  <label>Mano que sostiene el teléfono
+    <select id="i73-mano"><option value="d" selected>Derecha (pulgar abajo a la derecha)</option><option value="i">Izquierda</option><option value="2">Dos pulgares</option></select>
+  </label>
+  <label>Botón que vas a mover
+    <select id="i73-bot"><option value="0">Pedir cita</option><option value="1">Confirmar cita</option><option value="2" selected>Cancelar</option></select>
+  </label>
+  <label class="ctl">Tamaño del botón (lado menor, px) <output id="i73-tam-o">24</output><input id="i73-tam" type="range" min="16" max="120" step="2" value="24"></label>
+</div>
+<div class="btns">
+  <button type="button" id="i73-pa">Poner la app actual (A)</button>
+  <button type="button" id="i73-pb">Poner el rediseño (B)</button>
+</div>
+<div class="i73-top">
+  <div>
+    <canvas class="i73-cv" id="i73-cv" width="270" height="555" role="img" aria-label="Teléfono de 360 por 740 píxeles con un mapa de alcance del pulgar: verde fácil, ámbar con estiramiento, rosa difícil; tres botones que se mueven tocando la pantalla"></canvas>
+    <div class="i73-leg" style="justify-content:center;margin-top:8px"><span><i style="background:rgba(22,132,90,.35)"></i>fácil</span><span><i style="background:rgba(230,160,30,.4)"></i>se estira</span><span><i style="background:rgba(212,73,47,.35)"></i>difícil</span></div>
+  </div>
+  <div style="display:grid;gap:10px;min-width:0">
+    <div class="readout texto" id="i73-out" aria-live="polite"></div>
+    <p class="hint">Toca o haz clic en la pantalla para mover el botón elegido (su centro va donde tocas). El punto rojo es la base del pulgar. Las zonas son un modelo simplificado a partir de los mapas de Hoober: fácil a menos de 200 px del pulgar, se estira hasta 330 px y más allá es difícil. El tiempo usa la ley de Fitts con los parámetros de ejemplo del curso (a = 0,10 s, b = 0,15 s/bit), solo para comparar posiciones, no para predecir un pulgar. Los mínimos: 24 px (WCAG 2.2, nivel AA), 44 px (nivel AAA y guía de Apple) y 48 px (Material Design).</p>
+  </div>
+</div></div><div class="prose"><p>Los <b>gestos</b> (deslizar, mantener pulsado, pellizcar) añaden dos problemas. El <b>descubrimiento</b>: un gesto no se ve, y Norman y Nielsen advirtieron en 2010 que muchas interfaces gestuales eran un retroceso porque falta el significante del <a href="04-modelos-mentales.html">capítulo 4</a>: nada indica que deslizar la cita la cancela. Y la <b>accesibilidad</b>: no todos pueden hacer un gesto de dos dedos o de arrastre, por lo que WCAG 2.2 pide una alternativa de un solo toque (criterios 2.5.1 y 2.5.7). La regla práctica: <b>un gesto es un atajo, nunca el único camino</b> (el <a href="12-accesibilidad-como-diseno.html">capítulo 12</a> lo retoma).</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mide los blancos táctiles de una app o un sitio con las herramientas de desarrollo</h3></div><p>Necesitas Chrome o Edge (en Firefox hay un equivalente, el «modo de diseño adaptable»). No hace falta instalar nada ni registrarse; vas a mirar un sitio público de uso común, como el de una tienda o el de tu banco, sin escribir ni enviar datos.</p><ol class="steps"><li><span>Abre el sitio, pulsa <code>F12</code> para abrir las herramientas de desarrollo y <code>Ctrl+Mayús+M</code> (<code>Cmd+Mayús+M</code> en macOS) para activar el modo de dispositivo; elige un teléfono de la lista, por ejemplo «iPhone SE» o «Pixel 7».</span></li><li><span>Abre el selector de elementos (la flecha en la esquina de las herramientas) y pasa el cursor sobre tres botones o enlaces del sitio: la etiqueta flotante muestra su ancho y su alto en píxeles de CSS.</span></li><li><span>Para cada uno, anota el tamaño y compáralo con 24 px de CSS (WCAG, nivel AA), 44 px de CSS (nivel AAA) o 44 pt (guía de Apple) y 48 dp (Material Design).</span></li><li><span>Mira la distancia entre dos botones vecinos: ¿hay al menos unos 8 px de espacio libre?</span></li></ol><p><b>Qué observar:</b> los enlaces dentro de un párrafo suelen medir menos de 24 px de alto y están exentos en WCAG; los botones, los íconos de barra y los menús deberían llegar a 44 o 48 px. Anota cuáles no, y en cuáles el dibujo es chico pero la zona que se toca es mayor (un buen diseño agranda el área táctil sin agrandar el ícono). Compara con el «Cancelar» de 24 px de la app actual.</p></div></section>
+<section><h2>Patrones oscuros: diseño que engaña y por qué es un problema de ética</h2><div class="prose"><p>Todo lo anterior supone que el diseñador quiere que la persona logre lo que vino a hacer. Un <b>patrón oscuro</b> (<i>dark pattern</i>, o <i>deceptive pattern</i>) es una decisión de diseño que <b>usa lo que se sabe de la percepción y la decisión humanas en contra de la persona</b>: la empuja, la apura o la confunde para que haga algo que le conviene al servicio y no a ella. El término lo propuso Harry Brignull en 2010, y hoy mantiene el catálogo <i>Deceptive Patterns</i>. Gray y colegas (2018) los clasificaron en cinco grandes estrategias (acoso, obstrucción, sigilo, interferencia con la interfaz y acción forzada), y Mathur y colegas (2019) rastrearon unos 11.000 sitios de compras y hallaron <b>1.818 casos</b> de 15 tipos; 183 sitios hacían prácticas francamente engañosas.</p><p>Algunos de los patrones más conocidos tienen su versión en una clínica:</p><ul><li><b>Cucaracha</b> (<i>roach motel</i>): entrar es fácil, salir es difícil. Una suscripción que se contrata con un clic y se cancela por teléfono en horario de oficina. Y una cita que se agenda en tres toques pero cuyo «Cancelar» está escondido.</li><li><b>«Confirmshaming»</b>: avergonzar a quien dice que no. El botón de rechazo dice «No, no me importa mi salud».</li><li><b>Opciones premarcadas</b>: la casilla «Quiero recibir ofertas de terceros» ya viene marcada. Los valores por defecto pesan: Johnson y Goldstein (2003) mostraron que donde ser donante de órganos es la opción por defecto, el consentimiento declarado es muy superior al de los países donde hay que marcarla.</li><li><b>Desvío</b> (<i>misdirection</i>): un «Aceptar todo» grande y colorido junto a un «Configurar» gris y chico.</li><li><b>Urgencia falsa</b> y <b>costos ocultos</b>: «Quedan 2 horarios» (que no es cierto) o un recargo que aparece en el último paso.</li></ul><p>Aquí aparece un problema real de la clínica. Cancelar con menos de 24 horas cuesta la mitad: <b>cada cancelación tardía es un ingreso</b>. Si el «Cancelar» de A está escondido, ¿es un descuido o es un patrón oscuro? No se sabe mirando la pantalla; se sabe mirando la <b>intención</b> y el <b>efecto</b>: ¿quién se beneficia del diseño?, ¿lo aprobaría la persona si lo supiera?, ¿el mismo equipo se sentiría cómodo explicándoselo a un paciente? El problema 1 de la app actual es un error de diseño que se detectó en las pruebas; sería una falta ética si se hubiera dejado a propósito al saber que cuesta dinero. La prueba práctica: si una decisión de diseño solo funciona mientras la persona <b>no se da cuenta</b>, se parece a un patrón oscuro.</p><p>Hay también consecuencias legales: la Ley de Servicios Digitales de la Unión Europea (2022) prohíbe a las plataformas en línea diseñar interfaces que engañen o manipulen. El consentimiento y el diseño que lo respeta están en <a href="https://aaramirez.github.io/proteccion-de-datos/12-privacidad-desde-el-diseno.html" target="_blank" rel="noopener">Protección de datos, privacidad desde el diseño</a>, y la discusión de fondo (a quién sirve el diseño), en <a href="https://aaramirez.github.io/etica-de-la-computacion/temario.html" target="_blank" rel="noopener">Ética y sociedad de la computación</a>. La regla de oficio para este curso: el diseño busca que la persona logre <b>su</b> meta, y la «conversión» es un medio, no un fin. Una cancelación fácil no es una venta perdida: es la prueba de que se puede confiar en la app.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cada decisión de este capítulo responde a una pregunta sobre la persona: ¿dónde espera encontrar lo que busca? (arquitectura y etiquetas), ¿qué tan seguido hace esto? (el estilo de interacción), ¿qué pasa cuando se equivoca? (deshacer antes que confirmar, mensajes con salida), ¿qué le pedimos y cuándo? (formularios cortos, después del valor), ¿dónde cae su dedo? (zonas y tamaños) y ¿a quién sirve el diseño? (ética). Las respuestas de la clínica caben en una línea: <b>hacer fácil lo frecuente, reversible lo peligroso y visible lo que pasó</b>.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuántos toques cuesta cancelar en la app actual y en el rediseño, y qué cambió?</summary><p>Tres en la app actual (Mis citas, el menú de tres puntos de la cita, Cancelar) y dos en el rediseño (Mis citas, Cancelar, a la vista). Cambió dónde está lo frecuente, no la función.</p></details><details><summary>¿Por qué un diálogo «¿Seguro?» protege mal de un desliz y «Deshacer» protege mejor?</summary><p>El desliz ocurre cuando no se presta atención, y entonces tampoco se lee el diálogo; además se acepta por costumbre y todos pagan el toque extra. Con «Deshacer» el desliz se nota después, cuando es evidente, y corregirlo no cuesta nada al que acertó.</p></details><details><summary>¿Cuándo sí conviene una confirmación?</summary><p>Cuando aporta información que la persona no tiene o la acción es irreversible; así, conviene avisar que cancelar con menos de 24 horas cuesta 12,50 USD.</p></details><details><summary>En una prueba de árbol, 14 de 20 acertaron y 11 fueron directos. ¿Qué porcentaje acertó y qué porcentaje de los que acertaron fue directo?</summary><p>70 % acertó; de esos 14, 11 fueron directos, es decir el 78,6 % (11 de 14).</p></details><details><summary>Un botón «Confirmar cita» de 24 px está en la esquina superior izquierda de un teléfono sostenido con la mano derecha. ¿Qué dos problemas tiene?</summary><p>Es chico (bajo los 44 px de CSS del nivel AAA, los 44 pt de Apple y los 48 dp de Material) y está en la zona difícil del pulgar. Se agranda a 48 px o más y se baja al borde inferior.</p></details><details><summary>¿Qué tienen en común el «Cancelar» escondido y la cancelación solo por teléfono?</summary><p>Son el patrón de la cucaracha: entrar es fácil, salir es difícil. Se distingue de un descuido por la intención y por a quién beneficia.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la «carga de búsqueda» de un menú y por qué los menús desplegables jerárquicos son difíciles de manejar con ratón?<small>Pista: busca «steering law Accot Zhai» y «hierarchical menus».</small></li><li>¿Cómo se calcula un dendrograma a partir de una matriz de similitud, y qué diferencia hay entre unión simple, completa y promedio?<small>Pista: busca «hierarchical clustering linkage average complete single».</small></li><li>¿Cómo se mide la prevalencia de un patrón oscuro en miles de sitios, y qué hace difícil contarlos de forma automática?<small>Pista: busca «Mathur Dark Patterns at Scale web crawl» y «Deceptive Patterns detection».</small></li><li>¿Qué dice el artículo 25 de la Ley de Servicios Digitales de la Unión Europea sobre el diseño de interfaces en línea?<small>Pista: busca «Digital Services Act article 25 online interface design and organisation».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.nngroup.com/articles/tree-testing/" target="_blank" rel="noopener">NN/g, «Tree Testing: Fast, Low-Cost Way to Improve Your IA» <small>la prueba de árbol con sus métricas, en inglés (IA es <i>information architecture</i>, arquitectura de la información; NN/g es la sigla de Nielsen Norman Group, una consultora de usabilidad)</small></a><a class="vid" href="https://www.nngroup.com/articles/confirmation-dialog/" target="_blank" rel="noopener">NN/g, «Confirmation Dialogs Can Prevent User Errors (If Not Overused)» <small>cuándo confirmar y por qué ofrecer deshacer, en inglés</small></a><a class="vid" href="https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php" target="_blank" rel="noopener">Hoober, «How Do Users Really Hold Mobile Devices?» <small>el estudio de 1.333 observaciones, en inglés</small></a><a class="vid" href="https://www.deceptive.design/" target="_blank" rel="noopener">Deceptive Patterns <small>el catálogo de Harry Brignull, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="07-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#i71-' + id); };
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var TARJ = ['Pedir cita', 'Cambiar cita', 'Cancelar cita', 'Mis citas próximas', 'Historial de citas', 'Recordatorios', 'Resultados de exámenes', 'Vacunas', 'Recetas', 'Pagar consulta', 'Ver recibos', 'Seguro médico', 'Mis datos', 'Cambiar contraseña', 'Contactar a la clínica', 'Horarios y ubicación'];
+  var N = TARJ.length;
+  // Grupo «oficial» de cada tarjeta y un segundo grupo plausible (las ambiguas)
+  var PRIM = [0, 0, 0, 0, 1, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4];
+  var ALT = [0, 0, 0, 0, 0, 3, 1, 1, 1, 2, 2, 3, 3, 3, 4, 0];
+  var ORDEN = [0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+  // 30 usuarios simulados con semilla: 72 % el grupo principal, 18 % el alternativo (si es distinto) y el resto al azar
+  var U = 30, co = [], i, j, u;
+  (function () {
+    var rnd = mulberry32(20261209), asig = [];
+    for (u = 0; u < U; u++) {
+      var a = [];
+      for (i = 0; i < N; i++) {
+        var r = rnd();
+        a.push(r < 0.72 ? PRIM[i] : (r < 0.90 && ALT[i] !== PRIM[i] ? ALT[i] : Math.floor(rnd() * 5)));
+      }
+      asig.push(a);
+    }
+    for (i = 0; i < N; i++) { co.push([]); for (j = 0; j < N; j++) { var c = 0; for (u = 0; u < U; u++) if (asig[u][i] === asig[u][j]) c++; co[i].push(c); } }
+  })();
+  var mia = new Array(N).fill(0); // 0 = sin grupo
+  var sel = null;                 // pareja elegida con un clic en la matriz
+  var grid = $('grid');
+  for (i = 0; i < N; i++) {
+    var d = document.createElement('div'); d.className = 'i71-card';
+    var op = '<option value="0">sin grupo</option>';
+    for (j = 1; j <= 5; j++) op += '<option value="' + j + '">Grupo ' + j + '</option>';
+    d.innerHTML = '<b>' + (i + 1) + '</b><span>' + TARJ[i] + '</span><select aria-label="Grupo de «' + TARJ[i] + '»" data-i="' + i + '">' + op + '</select>';
+    grid.appendChild(d);
+  }
+  function hex(v, def) { v = (v || '').trim(); var m = /^#([0-9a-f]{6})$/i.exec(v); if (!m) { m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(v); if (m) return [parseInt(m[1] + m[1], 16), parseInt(m[2] + m[2], 16), parseInt(m[3] + m[3], 16)]; return def; } var n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  var CS = 26, OX = 28, OY = 28;
+  function dibujar() {
+    var cv = $('cv'), g = cv.getContext('2d'), cs = getComputedStyle(raiz);
+    var acc = hex(cs.getPropertyValue('--accent'), [42, 79, 214]), bg = hex(cs.getPropertyValue('--card'), [255, 255, 255]);
+    var ink = cs.getPropertyValue('--ink').trim() || '#172036', mut = cs.getPropertyValue('--muted').trim() || '#56607a';
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.font = '600 12px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = mut;
+    var a, b;
+    for (a = 0; a < N; a++) {
+      g.fillText(String(ORDEN[a] + 1), OX + a * CS + CS / 2, OY - 14);
+      g.fillText(String(ORDEN[a] + 1), OX - 14, OY + a * CS + CS / 2);
+    }
+    for (a = 0; a < N; a++) for (b = 0; b < N; b++) {
+      var x = OX + b * CS, y = OY + a * CS, i1 = ORDEN[a], j1 = ORDEN[b];
+      if (i1 === j1) { g.fillStyle = 'rgba(128,128,128,.25)'; g.fillRect(x, y, CS - 1, CS - 1); continue; }
+      var t = co[i1][j1] / U;
+      g.fillStyle = 'rgb(' + Math.round(bg[0] + (acc[0] - bg[0]) * t) + ',' + Math.round(bg[1] + (acc[1] - bg[1]) * t) + ',' + Math.round(bg[2] + (acc[2] - bg[2]) * t) + ')';
+      g.fillRect(x, y, CS - 1, CS - 1);
+      if (mia[i1] > 0 && mia[i1] === mia[j1]) { g.strokeStyle = ink; g.lineWidth = 2.5; g.strokeRect(x + 1.5, y + 1.5, CS - 4, CS - 4); }
+    }
+    if (sel) {
+      var pa = ORDEN.indexOf(sel[0]), pb = ORDEN.indexOf(sel[1]);
+      g.strokeStyle = '#d4492f'; g.lineWidth = 3; g.strokeRect(OX + pb * CS - 1, OY + pa * CS - 1, CS + 1, CS + 1);
+    }
+  }
+  function par(i1, j1) { return TARJ[i1] + ' y ' + TARJ[j1] + ' (' + (i1 + 1) + ' y ' + (j1 + 1) + ')'; }
+  function leer() {
+    var asignadas = 0, grupos = {}, k;
+    for (k = 0; k < N; k++) if (mia[k] > 0) { asignadas++; grupos[mia[k]] = 1; }
+    var ng = Object.keys(grupos).length;
+    var msg;
+    if (asignadas < 2) {
+      msg = 'Todavía no hay grupos. Asigna al menos dos tarjetas, o pulsa «Usar un ejemplo de grupos». Los 30 usuarios simulados juntaron más veces las funciones de citas entre sí (una pareja como Pedir cita y Cancelar cita la juntan ' + nf(100 * co[0][2] / U) + ' %), y dudaron con Historial de citas (' + nf(100 * co[4][3] / U) + ' % con Mis citas próximas frente a ' + nf(100 * co[4][6] / U) + ' % con Resultados de exámenes).';
+    } else {
+      var juntas = 0, sumJ = 0, fuertes = 0, peorJ = null, mejorS = null, todos = 0, sumTodos = 0;
+      for (var p = 0; p < N; p++) for (var q = p + 1; q < N; q++) {
+        var c = co[p][q] / U, jun = mia[p] > 0 && mia[p] === mia[q];
+        if (jun) { juntas++; sumJ += c; if (c >= 0.5) fuertes++; if (!peorJ || c < peorJ.c) peorJ = { p: p, q: q, c: c }; }
+        else if (!mejorS || c > mejorS.c) mejorS = { p: p, q: q, c: c };
+        todos++; sumTodos += jun ? c : 1 - c;
+      }
+      msg = 'Agrupaste ' + asignadas + ' de ' + N + ' tarjetas en ' + ng + (ng === 1 ? ' grupo' : ' grupos') + ', con ' + juntas + (juntas === 1 ? ' pareja' : ' parejas') + ' juntas. ';
+      if (juntas) msg += 'De esas parejas, ' + fuertes + ' (' + nf(100 * fuertes / juntas) + ' %) también las juntó la mayoría de los usuarios, y en promedio las juntaron ' + nf(100 * sumJ / juntas) + ' % de ellos. Tu pareja menos respaldada: ' + par(peorJ.p, peorJ.q) + ', ' + nf(100 * peorJ.c) + ' %. ';
+      msg += 'Una pareja que los usuarios juntan mucho y tú separaste: ' + (mejorS ? par(mejorS.p, mejorS.q) + ', ' + nf(100 * mejorS.c) + ' %' : 'ninguna') + '. ';
+      msg += 'Acuerdo global con los 30 (juntar lo que ellos juntan y separar lo que separan, sobre las ' + todos + ' parejas): ' + nf(100 * sumTodos / todos, 1) + ' %.';
+    }
+    if (sel) msg += ' Pareja que tocaste: ' + par(sel[0], sel[1]) + ': ' + co[sel[0]][sel[1]] + ' de 30 usuarios (' + nf(100 * co[sel[0]][sel[1]] / U) + ' %) las juntaron.';
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  function todo() { dibujar(); leer(); }
+  grid.addEventListener('change', function (e) {
+    var s = e.target.closest('select'); if (!s) return;
+    mia[+s.getAttribute('data-i')] = +s.value; todo();
+  });
+  function poner(arr) { mia = arr.slice(); var ss = grid.querySelectorAll('select'); for (var k = 0; k < N; k++) ss[k].value = String(mia[k]); todo(); }
+  $('ej').addEventListener('click', function () { poner([1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5]); });
+  $('borrar').addEventListener('click', function () { sel = null; poner(new Array(N).fill(0)); });
+  $('cv').addEventListener('click', function (e) {
+    var cv = $('cv'), r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * cv.width / r.width, y = (e.clientY - r.top) * cv.height / r.height;
+    var b = Math.floor((x - OX) / CS), a = Math.floor((y - OY) / CS);
+    if (a >= 0 && a < N && b >= 0 && b < N && a !== b) { sel = [ORDEN[a], ORDEN[b]]; todo(); }
+  });
+  todo();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="07-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#i72-' + id); };
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var CITAS = [{ id: 0, n: 'Consulta general', d: 'martes 14 · 09:00' }, { id: 1, n: 'Control', d: 'jueves 16 · 10:30' }, { id: 2, n: 'Vacunación', d: 'viernes 17 · 15:00' }];
+  var DIAS = ['martes', 'jueves', 'viernes'];
+  var vivas, objetivo, rondas, errores, rescatadas, perdidas, hechas, pendiente = null, temporizador = null, restante = 0;
+  var rnd = mulberry32(7);
+  function nueva() { objetivo = Math.floor(rnd() * 3); }
+  function reiniciar() {
+    clearInterval(temporizador); temporizador = null; pendiente = null;
+    vivas = [0, 1, 2]; rondas = 0; errores = 0; rescatadas = 0; perdidas = 0; hechas = 0; rnd = mulberry32(7); nueva();
+    $('dlg').hidden = true; $('toast').hidden = true; pintar(); practica();
+  }
+  function pintar() {
+    $('tarea').textContent = pendiente ? 'Cancelada. Si fue un desliz, puedes deshacer.' : (vivas.indexOf(objetivo) < 0 ? 'No quedan citas: pulsa «Reponer»' : 'Tarea: cancela la cita del ' + DIAS[objetivo]);
+    var h = '';
+    CITAS.forEach(function (c) {
+      if (vivas.indexOf(c.id) < 0) return;
+      h += '<div class="i72-cita"><b>' + c.n + '</b><button type="button" data-id="' + c.id + '" aria-label="Cancelar la cita de ' + c.n + ' del ' + DIAS[c.id] + '">Cancelar</button><small>' + c.d + '</small></div>';
+    });
+    $('lista').innerHTML = h || '<div class="i72-vacia">No hay citas.</div>';
+  }
+  function cerrar(definitivo) {
+    clearInterval(temporizador); temporizador = null; $('toast').hidden = true;
+    if (pendiente && definitivo && pendiente.error) perdidas++;
+    pendiente = null; practica();
+  }
+  function ejecutar(id) {
+    var modo = $('modo').value;
+    var error = id !== objetivo;
+    hechas++; if (error) errores++;
+    vivas = vivas.filter(function (v) { return v !== id; });
+    if (modo === 'a') { if (error) perdidas++; pintar(); nuevaRonda(); }
+    else if (modo === 'c') { if (error) perdidas++; pintar(); nuevaRonda(); }
+    else {
+      if (pendiente) cerrar(true);
+      pendiente = { id: id, error: error }; restante = +$('vent').value;
+      $('toast-t').textContent = 'Cita cancelada · ' + restante + ' s';
+      $('toast').hidden = false; pintar();
+      temporizador = setInterval(function () {
+        restante--;
+        if (restante <= 0) { cerrar(true); nuevaRonda(); }
+        else $('toast-t').textContent = 'Cita cancelada · ' + restante + ' s';
+      }, 1000);
+    }
+    practica();
+  }
+  function nuevaRonda() { rondas++; var vi = vivas.slice(); if (vi.length) objetivo = vi[Math.floor(rnd() * vi.length)]; pintar(); practica(); }
+  $('lista').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var id = +b.getAttribute('data-id'), c = CITAS[id], modo = $('modo').value;
+    if (modo === 'c') {
+      $('dlg-t').textContent = '¿Seguro que quieres cancelar la cita de ' + c.n + ' del ' + DIAS[id] + '?';
+      $('dlg').hidden = false; $('dlg').setAttribute('data-id', id);
+    } else ejecutar(id);
+  });
+  $('si').addEventListener('click', function () { var id = +$('dlg').getAttribute('data-id'); $('dlg').hidden = true; ejecutar(id); });
+  $('no').addEventListener('click', function () { $('dlg').hidden = true; });
+  $('und').addEventListener('click', function () {
+    if (!pendiente) return;
+    if (pendiente.error) rescatadas++;
+    vivas.push(pendiente.id); vivas.sort();
+    clearInterval(temporizador); temporizador = null; pendiente = null; $('toast').hidden = true;
+    pintar(); practica();
+  });
+  $('reset').addEventListener('click', reiniciar);
+  $('modo').addEventListener('change', function () { reiniciar(); simular(); });
+  $('vent').addEventListener('input', function () { $('vent-o').textContent = $('vent').value; simular(); });
+  function practica() {
+    var m = $('modo').value;
+    var t = 'Llevas ' + hechas + (hechas === 1 ? ' cancelación' : ' cancelaciones') + ' en esta versión (' + (m === 'a' ? 'borra al instante' : m === 'c' ? 'con diálogo de confirmación' : 'con aviso y deshacer') + '), ' + errores + (errores === 1 ? ' desliz' : ' deslices') + '. ';
+    t += 'Citas perdidas por error: ' + perdidas + (m === 'd' ? ', y recuperaste ' + rescatadas + ' con «Deshacer»' : '') + '. ';
+    if (!hechas) t += 'Pulsa «Cancelar» para probar; toca una cita que no era la de la tarea para provocar un desliz.';
+    $('prac').innerHTML = '<span>' + t + '</span>';
+  }
+  // Simulación: 200 cancelaciones con una semilla fija; cada una tiene tres números al azar que no cambian al mover los controles.
+  var NC = 200, R = [], k;
+  (function () { var r = mulberry32(20261209); for (k = 0; k < NC; k++) R.push([r(), r(), r()]); })();
+  function simular() {
+    var tasa = +$('tasa').value / 100, hab = +$('hab').value / 100, tau = +$('tau').value, vent = +$('vent').value;
+    $('tasa-o').textContent = $('tasa').value + ' %'; $('hab-o').textContent = $('hab').value + ' %'; $('tau-o').textContent = $('tau').value;
+    var desl = 0, pa = 0, pc = 0, pd = 0;
+    for (k = 0; k < NC; k++) {
+      if (R[k][0] >= tasa) continue;
+      desl++; pa++;
+      if (R[k][1] < hab) pc++;
+      var tardanza = -tau * Math.log(1 - R[k][2]);
+      if (tardanza > vent) pd++;
+    }
+    var extra = Math.round(NC * 1.5);
+    var cv = $('cv'), g = cv.getContext('2d'), cs = getComputedStyle(raiz);
+    var ink = cs.getPropertyValue('--ink').trim() || '#172036', mut = cs.getPropertyValue('--muted').trim() || '#56607a';
+    var acc = cs.getPropertyValue('--accent').trim() || '#2a4fd6', wa = cs.getPropertyValue('--warm').trim() || '#d4492f', bu = cs.getPropertyValue('--good').trim() || '#16845a';
+    g.clearRect(0, 0, cv.width, cv.height);
+    var datos = [['A: borra', pa, wa], ['Confirmar', pc, '#c08a1a'], ['Deshacer', pd, bu]];
+    var mx = Math.max(1, desl), base = 215, alto = 170;
+    g.font = '600 13px sans-serif'; g.textAlign = 'center';
+    datos.forEach(function (d, i) {
+      var x = 50 + i * 160, h = alto * d[1] / mx;
+      g.fillStyle = d[2]; g.fillRect(x, base - h, 90, Math.max(h, 1));
+      g.fillStyle = ink; g.fillText(String(d[1]), x + 45, base - h - 6);
+      g.fillStyle = mut; g.fillText(d[0], x + 45, base + 20);
+    });
+    g.strokeStyle = mut; g.beginPath(); g.moveTo(30, base); g.lineTo(510, base); g.stroke();
+    g.fillStyle = mut; g.font = '12px sans-serif'; g.textAlign = 'left'; g.fillText('citas perdidas por error, de ' + desl + ' deslices en ' + NC + ' cancelaciones', 30, 16);
+    g.fillText('tiempo extra de confirmar: ' + extra + ' s en total (1,5 s por cancelación, también las acertadas)', 30, 250);
+    var msg = 'De ' + NC + ' cancelaciones, ' + desl + ' son deslices. Borrar al instante pierde las ' + pa + '. Confirmar pierde ' + pc + ' (las de quienes aceptan sin leer) y cuesta ' + extra + ' s de tiempo extra a todos, también a los que no se equivocaron. Deshacer pierde ' + pd + ' (los que tardan más de ' + vent + ' s en notarlo) y no cuesta nada a quien acierta.';
+    if (pd > pc) msg += ' Con estos valores deshacer pierde más que confirmar: alarga el plazo o baja el tiempo en notar el desliz.';
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  ['tasa', 'hab', 'tau'].forEach(function (id) { $(id).addEventListener('input', simular); });
+  reiniciar(); simular();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="07-lab-3"]');
+  var $ = function (id) { return raiz.querySelector('#i73-' + id); };
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  var PW = 360, PH = 740, S = 0.75; // píxeles de CSS del teléfono y escala del lienzo
+  var NOM = ['Pedir cita', 'Confirmar cita', 'Cancelar'];
+  var COL = ['#2a4fd6', '#16845a', '#d4492f'];
+  // posición del centro (px de CSS) y tamaño del lado menor de cada botón
+  var B = [{ x: 150, y: 100, s: 24 }, { x: 250, y: 100, s: 24 }, { x: 60, y: 119, s: 24 }];
+  function pivotes() { var m = $('mano').value; return m === 'd' ? [[340, 650]] : m === 'i' ? [[20, 650]] : [[340, 650], [20, 650]]; }
+  function dist(x, y) { var d = 1e9; pivotes().forEach(function (p) { d = Math.min(d, Math.hypot(x - p[0], y - p[1])); }); return d; }
+  function zona(d) { return d <= 200 ? 0 : d <= 330 ? 1 : 2; }
+  var ZN = ['fácil', 'se estira', 'difícil'];
+  function ancho(b) { return Math.round(b.s * 2.2); }
+  function dibujar() {
+    var cv = $('cv'), g = cv.getContext('2d'), im = g.createImageData(cv.width, cv.height), x, y, i = 0;
+    for (y = 0; y < cv.height; y++) for (x = 0; x < cv.width; x++) {
+      var z = zona(dist(x / S, y / S));
+      im.data[i++] = z === 0 ? 22 : z === 1 ? 230 : 212; im.data[i++] = z === 0 ? 132 : z === 1 ? 160 : 73; im.data[i++] = z === 0 ? 90 : z === 1 ? 30 : 47; im.data[i++] = 90;
+    }
+    g.putImageData(im, 0, 0);
+    pivotes().forEach(function (p) { g.fillStyle = '#d4492f'; g.beginPath(); g.arc(p[0] * S, p[1] * S, 5, 0, 6.2832); g.fill(); });
+    var sel = +$('bot').value;
+    B.forEach(function (b, k) {
+      var w = ancho(b) * S, h = b.s * S;
+      g.fillStyle = COL[k]; g.globalAlpha = 0.92; g.fillRect(b.x * S - w / 2, b.y * S - h / 2, w, h); g.globalAlpha = 1;
+      if (k === sel) { g.strokeStyle = '#000'; g.lineWidth = 2; g.strokeRect(b.x * S - w / 2 - 1, b.y * S - h / 2 - 1, w + 2, h + 2); }
+      g.fillStyle = '#fff'; g.font = '600 ' + Math.max(9, Math.min(12, h * 0.55)) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(NOM[k].split(' ')[0], b.x * S, b.y * S + 0.5, Math.max(w - 2, 10));
+    });
+  }
+  function leer() {
+    var k = +$('bot').value, b = B[k], d = dist(b.x, b.y), z = zona(d), id = Math.log(d / b.s + 1) / Math.LN2, mt = 0.10 + 0.15 * id;
+    var minimo = b.s >= 48 ? 'cumple los tres mínimos (24, 44 y 48 px)' : b.s >= 44 ? 'cumple 24 y 44 px, pero no los 48 px de Material' : b.s >= 24 ? 'cumple solo el mínimo de 24 px (WCAG AA); no llega a los 44 px' : 'no llega ni a los 24 px del mínimo de WCAG 2.2';
+    var msg = '«' + NOM[k] + '»: ' + b.s + ' px de lado menor, a ' + nf(d) + ' px del pulgar, en la zona «' + ZN[z] + '». ' + 'ID = ' + nf(id, 2) + ' bits y tiempo estimado ' + nf(mt, 3) + ' s con la ley de Fitts. Tamaño: ' + minimo + '. ';
+    var partes = B.map(function (c, j) { return NOM[j] + ' (' + ZN[zona(dist(c.x, c.y))] + ', ' + c.s + ' px)'; });
+    msg += 'Los tres botones: ' + partes.join('; ') + '. ';
+    var peor = B.filter(function (c) { return zona(dist(c.x, c.y)) === 2; }).length, chicos = B.filter(function (c) { return c.s < 44; }).length;
+    msg += peor ? peor + (peor === 1 ? ' botón está' : ' botones están') + ' en la zona difícil' : 'Ningún botón está en la zona difícil';
+    msg += ' y ' + chicos + (chicos === 1 ? ' mide' : ' miden') + ' menos de 44 px.';
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  function todo() { dibujar(); leer(); }
+  function mover(e) {
+    var cv = $('cv'), r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+    var x = (t.clientX - r.left) / r.width * PW, y = (t.clientY - r.top) / r.height * PH, b = B[+$('bot').value];
+    b.x = Math.max(0, Math.min(PW, Math.round(x))); b.y = Math.max(0, Math.min(PH, Math.round(y))); todo();
+  }
+  $('cv').addEventListener('click', mover);
+  $('mano').addEventListener('change', todo);
+  $('bot').addEventListener('change', function () { $('tam').value = B[+$('bot').value].s; $('tam-o').textContent = $('tam').value; todo(); });
+  $('tam').addEventListener('input', function () { B[+$('bot').value].s = +$('tam').value; $('tam-o').textContent = $('tam').value; todo(); });
+  function preset(p) { B = p.map(function (q) { return { x: q[0], y: q[1], s: q[2] }; }); $('tam').value = B[+$('bot').value].s; $('tam-o').textContent = $('tam').value; todo(); }
+  $('pa').addEventListener('click', function () { preset([[150, 100, 24], [250, 100, 24], [60, 119, 24]]); });
+  $('pb').addEventListener('click', function () { preset([[200, 560, 64], [190, 670, 56], [180, 396, 96]]); });
+  $('tam').value = 24;
+  todo();
+})();
+</script>
+</body>
+</html>

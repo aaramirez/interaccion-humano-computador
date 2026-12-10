@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Percepción · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="percepcion">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 13</span><h1>Percepción: lo que el ojo ve y lo que el cerebro completa</h1><p class="lede">Una persona mira la pantalla de su cita durante varios segundos y no ve el botón «Cancelar cita» que está ahí, en gris claro, a la derecha. No está distraída ni es torpe: su ojo solo ve con nitidez un punto del tamaño de una moneda, el color le dice menos de lo que el diseñador cree, el cerebro agrupa lo que está cerca antes de leer una palabra, y lo que no está en el foco de la atención, aunque cambie, no se ve. Este capítulo recorre ese camino, de la luz que entra al ojo a lo que la persona decide mirar, con las reglas que un diseñador puede usar a favor.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>El ojo: fóvea, periferia y movimientos sacádicos</h2><div class="prose"><p>Imagina que te dan una linterna con un haz muy angosto y te piden leer una página en una habitación a oscuras. Solo ves lo que el haz ilumina; para ver el resto, mueves la linterna. El ojo funciona así, aunque nadie lo note: tiene un «haz» de visión nítida muy pequeño y una enorme zona de visión borrosa a su alrededor, y la sensación de ver «toda la pantalla a la vez» la fabrica el cerebro moviendo ese haz sin parar.</p></div><div class="analogia"><b>Imagínalo así</b><p>El ojo es una cámara con un solo punto de enfoque muy fino rodeado de una imagen desenfocada. La sensación de que todo se ve nítido es una ilusión que el cerebro arma a base de ráfagas: mueve la mirada, junta las imágenes y rellena lo que no miró con lo que supone que hay.</p></div><div class="prose"><p>La luz entra por la pupila y se enfoca en la <b>retina</b> (<i>retina</i>), la capa de células sensibles del fondo del ojo. En el centro de la retina está la <b>fóvea</b> (<i>fovea</i>), un pequeño hoyo con una densidad enorme de células que captan el color, los <b>conos</b> (<i>cones</i>): se calculan casi 200.000 por milímetro cuadrado en el centro (Curcio y otros, 1990). Allí, y solo allí, la agudeza es máxima. Cubre unos 2° de <b>ángulo visual</b> (<i>visual angle</i>, el tamaño aparente de algo según el ángulo que ocupa en el ojo): el ancho de tu pulgar con el brazo estirado. A 50 cm de una pantalla de escritorio típica, 2° son unos 66 píxeles. Fuera de ahí, la retina tiene sobre todo <b>bastones</b> (<i>rods</i>), que sirven con poca luz y para detectar movimiento, pero ven con poco detalle: la <b>agudeza</b> (<i>acuity</i>) cae a la mitad a unos 2,5° del centro, a un tercio a 5° y a una quinta parte a 10° (valores aproximados, que varían con la tarea; Anstis, 1974). Unos 15° hacia la sien está además el <b>punto ciego</b> (<i>blind spot</i>), donde el nervio óptico sale del ojo y no hay células sensibles; no se nota porque el cerebro lo rellena.</p><p>Para mirar algo nítido hay que llevar la fóvea hasta allí. El ojo lo hace con saltos balísticos llamados <b>movimientos sacádicos</b> o <b>sacadas</b> (<i>saccades</i>), de unos 30 a 50 ms, separados por <b>fijaciones</b> (<i>fixations</i>) de 200 a 300 ms en las que la mirada se queda quieta y captura la imagen. Son tres o cuatro por segundo. Durante el salto, el cerebro suprime casi toda la información visual (<b>supresión sacádica</b>, <i>saccadic suppression</i>): por eso no ves un borrón cuando cambias la mirada, y por eso no sabes que lo hiciste.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="El ojo. A la izquierda, una pantalla con la mirada fija en el botón Pedir cita: la fóvea cubre unos 2 grados, unos 66 píxeles a 50 centímetros; a 5 grados, unos 165 píxeles, la agudeza ya es un tercio; a 10 grados, unos 330 píxeles, donde está un texto gris pequeño, es la quinta parte. A la derecha, la curva de agudeza relativa frente a la excentricidad: 100 por ciento en el centro, 50 por ciento a 2,5 grados, 33 por ciento a 5, 20 por ciento a 10 y 11 por ciento a 20. Abajo, una secuencia de tres fijaciones de unos 250 milisegundos separadas por saltos, las sacadas, de unos 40." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i021-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i021-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i021-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i021-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i021-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i021-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i021-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">SE VE BIEN EN UN PUNTO Y MUY POCO FUERA DE ÉL</text>
+<rect x="30" y="44" width="420" height="290" rx="8" class="caja"/>
+<circle cx="140" cy="150" r="82.5" class="c-enl" style="fill-opacity:.22"/>
+<circle cx="140" cy="150" r="41.25" class="c-fis" style="fill-opacity:.22"/>
+<circle cx="140" cy="150" r="16.5" class="c-red" style="fill-opacity:.35"/>
+<rect x="100" y="137" width="80" height="26" rx="6" class="c-apl"/>
+<text x="140" y="154" class="t t-s t-b" text-anchor="middle">Pedir cita</text>
+<text x="140" y="132" class="t t-xs t-m" text-anchor="middle">mirada fija</text>
+<text x="202" y="112" class="t t-xs t-m" text-anchor="start">5° ≈ 165 px</text>
+<text x="240" y="270" class="t t-xs" text-anchor="middle">círculo rojo: fóvea (2° ≈ 66 px) · anillo naranja: 2,5° · anillo verde: 5°</text>
+<rect x="299" y="158" width="112" height="14" rx="2" class="caja" style="fill:#ececec;stroke:#ccc"/>
+<text x="305" y="169" class="t t-xs" text-anchor="start" style="fill:#999">Cancelar cita</text>
+<text x="305" y="190" class="t t-xs t-m" text-anchor="start">a 10° ≈ 330 px</text>
+<line x1="180" y1="154" x2="299" y2="165" class="ln ln-d" marker-end="url(#i021-m)"/>
+<text x="240" y="300" class="t t-xs t-m" text-anchor="middle">Escala 1:2. Distancia al ojo: 50 cm (1° ≈ 33 px).</text>
+<text x="520" y="52" class="t t-b" text-anchor="start">Agudeza relativa según la distancia al centro</text>
+<line x1="520" y1="300" x2="860" y2="300" class="ln"/>
+<line x1="520" y1="300" x2="520" y2="80" class="ln"/>
+<path d="M520.0 80.0 L524.2 100.0 L528.5 116.7 L532.8 130.8 L537.0 142.9 L541.2 153.3 L545.5 162.5 L549.8 170.6 L554.0 177.8 L558.2 184.2 L562.5 190.0 L566.8 195.2 L571.0 200.0 L575.2 204.3 L579.5 208.3 L583.8 212.0 L588.0 215.4 L592.2 218.5 L596.5 221.4 L600.8 224.1 L605.0 226.7 L609.2 229.0 L613.5 231.2 L617.8 233.3 L622.0 235.3 L626.2 237.1 L630.5 238.9 L634.8 240.5 L639.0 242.1 L643.2 243.6 L647.5 245.0 L651.8 246.3 L656.0 247.6 L660.2 248.8 L664.5 250.0 L668.8 251.1 L673.0 252.2 L677.2 253.2 L681.5 254.2 L685.8 255.1 L690.0 256.0 L694.2 256.9 L698.5 257.7 L702.8 258.5 L707.0 259.3 L711.2 260.0 L715.5 260.7 L719.8 261.4 L724.0 262.1 L728.2 262.7 L732.5 263.3 L736.8 263.9 L741.0 264.5 L745.2 265.1 L749.5 265.6 L753.8 266.2 L758.0 266.7 L762.2 267.2 L766.5 267.6 L770.8 268.1 L775.0 268.6 L779.2 269.0 L783.5 269.4 L787.8 269.9 L792.0 270.3 L796.2 270.7 L800.5 271.1 L804.8 271.4 L809.0 271.8 L813.2 272.2 L817.5 272.5 L821.8 272.8 L826.0 273.2 L830.2 273.5 L834.5 273.8 L838.8 274.1 L843.0 274.4 L847.2 274.7 L851.5 275.0 L855.8 275.3 L860.0 275.6" class="s-red" fill="none" style="stroke-width:3"/>
+<line x1="520" y1="300" x2="520" y2="305" class="ln"/>
+<text x="520" y="318" class="t t-s t-m" text-anchor="middle">0°</text>
+<line x1="605" y1="300" x2="605" y2="305" class="ln"/>
+<text x="605" y="318" class="t t-s t-m" text-anchor="middle">5°</text>
+<line x1="690" y1="300" x2="690" y2="305" class="ln"/>
+<text x="690" y="318" class="t t-s t-m" text-anchor="middle">10°</text>
+<line x1="775" y1="300" x2="775" y2="305" class="ln"/>
+<text x="775" y="318" class="t t-s t-m" text-anchor="middle">15°</text>
+<line x1="860" y1="300" x2="860" y2="305" class="ln"/>
+<text x="860" y="318" class="t t-s t-m" text-anchor="middle">20°</text>
+<text x="690" y="336" class="t t-s t-m" text-anchor="middle">excentricidad (grados desde el punto de mirada)</text>
+<circle cx="520" cy="80" r="5" class="k-warm"/>
+<text x="530" y="72" class="t t-s t-b" text-anchor="start">100 %</text>
+<circle cx="562.5" cy="190" r="5" class="k-warm"/>
+<text x="572.5" y="180" class="t t-s t-b" text-anchor="start">50 %</text>
+<circle cx="605" cy="226.667" r="5" class="k-warm"/>
+<text x="615" y="216.667" class="t t-s t-b" text-anchor="start">33 %</text>
+<circle cx="690" cy="256" r="5" class="k-warm"/>
+<text x="700" y="246" class="t t-s t-b" text-anchor="start">20 %</text>
+<circle cx="860" cy="275.556" r="5" class="k-warm"/>
+<text x="850" y="265.556" class="t t-s t-b" text-anchor="end">11 %</text>
+<text x="690" y="356" class="t t-xs t-m" text-anchor="middle">valores aproximados (Anstis, 1974); varían con la tarea</text>
+<text x="30" y="372" class="t t-xs t-b t-m" text-anchor="start">UNA LECTURA DE PANTALLA: FIJAR, SALTAR, FIJAR</text>
+<rect x="30" y="388" width="125" height="30" rx="4" class="c-red"/>
+<text x="92" y="408" class="t t-xs t-b" text-anchor="middle">fijación ≈ 250 ms</text>
+<rect x="155" y="388" width="20" height="30" rx="3" class="c-fis"/>
+<text x="165" y="440" class="t t-xs t-m" text-anchor="middle">sacada ≈ 40 ms</text>
+<rect x="175" y="388" width="125" height="30" rx="4" class="c-red"/>
+<text x="237" y="408" class="t t-xs t-b" text-anchor="middle">fijación ≈ 250 ms</text>
+<rect x="300" y="388" width="20" height="30" rx="3" class="c-fis"/>
+<text x="310" y="440" class="t t-xs t-m" text-anchor="middle">sacada ≈ 40 ms</text>
+<rect x="320" y="388" width="125" height="30" rx="4" class="c-red"/>
+<text x="382" y="408" class="t t-xs t-b" text-anchor="middle">fijación ≈ 250 ms</text>
+<text x="520" y="400" class="t t-s" text-anchor="start">Se ven 3 o 4 fijaciones por segundo; durante el salto casi no</text>
+<text x="520" y="418" class="t t-s" text-anchor="start">se ve nada (supresión sacádica), y la persona no lo nota.</text>
+</svg></div><figcaption><b>Se ve bien en un punto y muy poco fuera de él.</b> A la izquierda, una pantalla con la mirada fija en «Pedir cita»: la fóvea cubre unos 2° (66 px a 50 cm), a 5° (165 px) la agudeza es un tercio y a 10° (330 px), donde está un texto gris pequeño, es la quinta parte. A la derecha, la curva de agudeza relativa frente a la excentricidad. Abajo, tres fijaciones de unos 250 ms separadas por sacadas de unos 40 ms.</figcaption></figure><div class="prose"><p>Las consecuencias para el diseño son directas. Primero: <b>lo que importa debe estar donde la persona ya está mirando o debe llamar su atención con un cambio visible desde la periferia</b> (tamaño, color, movimiento). Si «Cancelar cita» es un enlace gris de 12 px a 10° del botón que la persona acaba de tocar, su ojo lo ve a una quinta parte de la agudeza: sabe que ahí hay <i>algo</i>, pero no que es un botón y menos qué dice. Segundo: la mirada se planea. Los estudios con rastreadores oculares (<i>eye tracking</i>) muestran que, en páginas con mucho texto, las personas suelen hacer un recorrido en forma de F (Nielsen, 2006): dos barridos horizontales arriba y uno vertical por la izquierda. Es una tendencia, no una ley, y se rompe cuando la persona tiene una meta clara. Tercero: el ojo no ve todo a la vez, así que cuanto más lejos esté la respuesta del lugar de la acción, menos probable es que se vea.</p><p>Todo esto es una parte de un camino más largo. La luz pasa por etapas, algunas en paralelo y otras una a una, y cada etapa puede perder a la persona:</p></div><figure class="fig fig-flujo" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:760px" role="img" aria-label="Flujo de la percepción visual, de la luz al reconocimiento. Uno, la retina capta la luz con conos y bastones, y decide si el contraste y el tamaño bastan. Dos, canales de oponencia: luminancia, rojo-verde y azul-amarillo. Tres, rasgos preatentivos en paralelo en toda la escena: color, orientación, tamaño y movimiento. Cuatro, agrupación por las leyes de la Gestalt. Cinco, atención focal, un objeto a la vez, guiada por la meta de la persona. Seis, reconocimiento y memoria. Una flecha de la meta de la persona vuelve a la atención." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i022-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i022-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i022-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i022-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i022-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i022-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i022-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">DE LA LUZ AL RECONOCIMIENTO: PRIMERO EN PARALELO, DESPUÉS UNO A UNO</text>
+<rect x="20" y="60" width="130" height="130" rx="6" class="c-fis"/>
+<text x="85" y="86" class="t t-b" text-anchor="middle">1  Retina</text>
+<text x="85" y="112" class="t t-xs" text-anchor="middle">conos y bastones</text>
+<text x="85" y="128" class="t t-xs" text-anchor="middle">contraste y tamaño</text>
+<line x1="34" y1="142" x2="136" y2="142" class="ln"/>
+<text x="85" y="166" class="t t-xs t-b" text-anchor="middle">decide si hay señal</text>
+<line x1="152" y1="125" x2="172" y2="125" class="ln s-red" marker-end="url(#i022-red)" style="stroke-width:2"/>
+<rect x="174" y="60" width="130" height="130" rx="6" class="c-enl"/>
+<text x="239" y="86" class="t t-b" text-anchor="middle">2  Canales</text>
+<text x="239" y="112" class="t t-xs" text-anchor="middle">luminancia, rojo-verde,</text>
+<text x="239" y="128" class="t t-xs" text-anchor="middle">azul-amarillo</text>
+<line x1="188" y1="142" x2="290" y2="142" class="ln"/>
+<text x="239" y="166" class="t t-xs t-b" text-anchor="middle">¿se distingue sin color?</text>
+<line x1="306" y1="125" x2="326" y2="125" class="ln s-red" marker-end="url(#i022-red)" style="stroke-width:2"/>
+<rect x="328" y="60" width="130" height="130" rx="6" class="c-red"/>
+<text x="393" y="86" class="t t-b" text-anchor="middle">3  Rasgos</text>
+<text x="393" y="112" class="t t-xs" text-anchor="middle">color, orientación,</text>
+<text x="393" y="128" class="t t-xs" text-anchor="middle">tamaño, movimiento</text>
+<line x1="342" y1="142" x2="444" y2="142" class="ln"/>
+<text x="393" y="166" class="t t-xs t-b" text-anchor="middle">en paralelo, &lt; 250 ms</text>
+<line x1="460" y1="125" x2="480" y2="125" class="ln s-red" marker-end="url(#i022-red)" style="stroke-width:2"/>
+<rect x="482" y="60" width="130" height="130" rx="6" class="c-tra"/>
+<text x="547" y="86" class="t t-b" text-anchor="middle">4  Grupos</text>
+<text x="547" y="112" class="t t-xs" text-anchor="middle">proximidad, semejanza,</text>
+<text x="547" y="128" class="t t-xs" text-anchor="middle">región común, cierre</text>
+<line x1="496" y1="142" x2="598" y2="142" class="ln"/>
+<text x="547" y="166" class="t t-xs t-b" text-anchor="middle">antes de pensar</text>
+<line x1="614" y1="125" x2="634" y2="125" class="ln s-red" marker-end="url(#i022-red)" style="stroke-width:2"/>
+<rect x="636" y="60" width="130" height="130" rx="6" class="c-apl"/>
+<text x="701" y="86" class="t t-b" text-anchor="middle">5  Atención</text>
+<text x="701" y="112" class="t t-xs" text-anchor="middle">un objeto a la vez</text>
+<text x="701" y="128" class="t t-xs" text-anchor="middle">(búsqueda serial)</text>
+<line x1="650" y1="142" x2="752" y2="142" class="ln"/>
+<text x="701" y="166" class="t t-xs t-b" text-anchor="middle">guiada por la meta</text>
+<line x1="768" y1="125" x2="788" y2="125" class="ln s-red" marker-end="url(#i022-red)" style="stroke-width:2"/>
+<rect x="790" y="60" width="130" height="130" rx="6" class="c-fis"/>
+<text x="855" y="86" class="t t-b" text-anchor="middle">6  Reconocer</text>
+<text x="855" y="112" class="t t-xs" text-anchor="middle">memoria y modelo</text>
+<text x="855" y="128" class="t t-xs" text-anchor="middle">mental de la persona</text>
+<line x1="804" y1="142" x2="906" y2="142" class="ln"/>
+<text x="855" y="166" class="t t-xs t-b" text-anchor="middle">«esto es un botón»</text>
+<line x1="20" y1="214" x2="458" y2="214" class="ln s-enl" marker-end="url(#i022-enl)" style="stroke-width:3"/>
+<text x="20" y="234" class="t t-s t-b k-enl" text-anchor="start">En paralelo: toda la escena a la vez</text>
+<line x1="482" y1="214" x2="920" y2="214" class="ln s-apl" marker-end="url(#i022-apl)" style="stroke-width:3"/>
+<text x="482" y="234" class="t t-s t-b k-apl" text-anchor="start">Selección y significado (más lento)</text>
+<path d="M850 190 L850 258 L760 258 L760 194" class="ln s-warm" fill="none" marker-end="url(#i022-warm)" style="stroke-width:2;stroke-dasharray:6 4"/>
+<text x="560" y="272" class="t t-s t-m" text-anchor="start">la meta («busco Cancelar») guía la atención (de arriba abajo)</text>
+<text x="20" y="312" class="t t-xs t-b t-m" text-anchor="start">EN LA APP DE CITAS</text>
+<text x="20" y="334" class="t t-s t-b" text-anchor="start">Texto gris claro de 12 px:</text>
+<text x="20" y="350" class="t t-s t-m" text-anchor="start">pierde ya en la etapa 1</text>
+<text x="335" y="334" class="t t-s t-b" text-anchor="start">«Confirmada» y «Cancelada»</text>
+<text x="335" y="350" class="t t-s t-m" text-anchor="start">solo en verde y rojo: se pierde en 2</text>
+<text x="650" y="334" class="t t-s t-b" text-anchor="start">Un botón entre 30 iguales:</text>
+<text x="650" y="350" class="t t-s t-m" text-anchor="start">no salta en 3: se busca uno a uno</text>
+<text x="20" y="374" class="t t-s t-b" text-anchor="start">Etiqueta lejos de su campo:</text>
+<text x="20" y="390" class="t t-s t-m" text-anchor="start">no se agrupa en 4</text>
+<text x="335" y="374" class="t t-s t-b" text-anchor="start">Mensaje arriba, mirada abajo:</text>
+<text x="335" y="390" class="t t-s t-m" text-anchor="start">no llega a 5 (ceguera)</text>
+<text x="650" y="374" class="t t-s t-b" text-anchor="start">Un ícono sin texto:</text>
+<text x="650" y="390" class="t t-s t-m" text-anchor="start">se ve en 6, pero no se reconoce</text>
+<text x="20" y="428" class="t t-s t-b" text-anchor="start">El diseño decide qué sobrevive a cada etapa; la persona nunca decide ver peor.</text>
+</svg></div><figcaption><b>De la luz al reconocimiento.</b> 1) La retina capta la luz; 2) tres canales de oponencia comparan las señales; 3) los rasgos preatentivos (color, orientación, tamaño, movimiento) se procesan en paralelo en toda la escena; 4) los grupos se forman por las leyes de la Gestalt; 5) la atención selecciona un objeto a la vez, guiada por la meta de la persona; 6) se reconoce y se compara con la memoria. Abajo, qué falla en la app de citas en cada etapa.</figcaption></figure></section>
+<section><h2>El color: conos, oponencia y daltonismo</h2><div class="prose"><p>La retina tiene tres tipos de conos, cada uno sensible a un rango ancho de <b>longitudes de onda</b> (<i>wavelength</i>, en nanómetros, nm, millonésimas de milímetro): los <b>S</b> (<i>short</i>, cortas, pico cerca de 445 nm, azul), los <b>M</b> (<i>medium</i>, cerca de 540 nm, verde) y los <b>L</b> (<i>long</i>, cerca de 566 nm, amarillo-rojo). La sensación de un color es la proporción en que se excitan los tres; por eso basta mezclar tres luces en una pantalla para engañar al ojo (el capítulo de <a href="https://aaramirez.github.io/computacion-grafica/05-color-y-luz.html" target="_blank" rel="noopener">Computación gráfica</a> lo explica desde el lado de la máquina).</p><p>Pero el cerebro no usa las tres señales tal cual: las <b>compara</b>. Es la <b>teoría de los procesos oponentes</b> (<i>opponent-process theory</i>), propuesta por Ewald Hering en 1878 y formalizada por Hurvich y Jameson en 1957. Los conos alimentan tres canales: uno <b>acromático</b> de luminancia (L + M, la claridad, que lleva el detalle fino y el texto), uno <b>rojo contra verde</b> (L − M) y uno <b>azul contra amarillo</b> (S − (L + M)). Esto explica cosas que la mezcla de tres luces no: nadie ve un «verde rojizo» ni un «azul amarillento», porque cada canal está en un extremo o en el otro, y los colores quedan en pares opuestos.</p></div><figure class="fig fig-esquema" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:760px" role="img" aria-label="El color. A la izquierda, las curvas de sensibilidad esquemáticas de los conos S, M y L entre 400 y 700 nanómetros, con picos cerca de 445, 540 y 566 nanómetros. En el centro, la oponencia: el cerebro compara las señales y obtiene tres canales, luminancia (L más M), rojo contra verde (L menos M) y azul contra amarillo (S menos L más M). A la derecha, la simulación de daltonismo de rojo y verde: un verde y un rojo muy distintos para visión normal se acercan mucho en protanopia y deuteranopia, mientras un azul y un amarillo siguen distinguiéndose. Debajo, la regla: no usar solo el color; agregar un ícono o un texto." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i023-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i023-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i023-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i023-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i023-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i023-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i023-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">TRES CONOS, TRES CANALES Y UNA PÉRDIDA FRECUENTE: ROJO-VERDE</text>
+<text x="40" y="50" class="t t-b" text-anchor="start">Conos (esquemático)</text>
+<line x1="40" y1="230" x2="320" y2="230" class="ln"/>
+<line x1="40" y1="230" x2="40" y2="235" class="ln"/>
+<text x="40" y="268" class="t t-xs t-m" text-anchor="middle">400</text>
+<line x1="86.6667" y1="230" x2="86.6667" y2="235" class="ln"/>
+<text x="86.6667" y="268" class="t t-xs t-m" text-anchor="middle">450</text>
+<line x1="133.333" y1="230" x2="133.333" y2="235" class="ln"/>
+<text x="133.333" y="268" class="t t-xs t-m" text-anchor="middle">500</text>
+<line x1="180" y1="230" x2="180" y2="235" class="ln"/>
+<text x="180" y="268" class="t t-xs t-m" text-anchor="middle">550</text>
+<line x1="226.667" y1="230" x2="226.667" y2="235" class="ln"/>
+<text x="226.667" y="268" class="t t-xs t-m" text-anchor="middle">600</text>
+<line x1="273.333" y1="230" x2="273.333" y2="235" class="ln"/>
+<text x="273.333" y="268" class="t t-xs t-m" text-anchor="middle">650</text>
+<line x1="320" y1="230" x2="320" y2="235" class="ln"/>
+<text x="320" y="268" class="t t-xs t-m" text-anchor="middle">700 nm</text>
+<rect x="40" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(111,0,154);stroke:none"/>
+<rect x="43.7333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(110,0,165);stroke:none"/>
+<rect x="47.4667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(106,0,175);stroke:none"/>
+<rect x="51.2" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(101,0,186);stroke:none"/>
+<rect x="54.9333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(94,0,196);stroke:none"/>
+<rect x="58.6667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(106,0,255);stroke:none"/>
+<rect x="62.4" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(89,0,255);stroke:none"/>
+<rect x="66.1333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(70,0,255);stroke:none"/>
+<rect x="69.8667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(51,0,255);stroke:none"/>
+<rect x="73.6" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(29,0,255);stroke:none"/>
+<rect x="77.3333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,0,255);stroke:none"/>
+<rect x="81.0667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,34,255);stroke:none"/>
+<rect x="84.8" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,59,255);stroke:none"/>
+<rect x="88.5333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,81,255);stroke:none"/>
+<rect x="92.2667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,102,255);stroke:none"/>
+<rect x="96" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,123,255);stroke:none"/>
+<rect x="99.7333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,142,255);stroke:none"/>
+<rect x="103.467" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,160,255);stroke:none"/>
+<rect x="107.2" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,178,255);stroke:none"/>
+<rect x="110.933" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,196,255);stroke:none"/>
+<rect x="114.667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,213,255);stroke:none"/>
+<rect x="118.4" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,230,255);stroke:none"/>
+<rect x="122.133" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,247,255);stroke:none"/>
+<rect x="125.867" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,255,234);stroke:none"/>
+<rect x="129.6" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,255,192);stroke:none"/>
+<rect x="133.333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,255,146);stroke:none"/>
+<rect x="137.067" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,255,97);stroke:none"/>
+<rect x="140.8" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(0,255,40);stroke:none"/>
+<rect x="144.533" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(15,255,0);stroke:none"/>
+<rect x="148.267" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(36,255,0);stroke:none"/>
+<rect x="152" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(54,255,0);stroke:none"/>
+<rect x="155.733" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(70,255,0);stroke:none"/>
+<rect x="159.467" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(86,255,0);stroke:none"/>
+<rect x="163.2" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(101,255,0);stroke:none"/>
+<rect x="166.933" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(115,255,0);stroke:none"/>
+<rect x="170.667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(129,255,0);stroke:none"/>
+<rect x="174.4" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(143,255,0);stroke:none"/>
+<rect x="178.133" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(156,255,0);stroke:none"/>
+<rect x="181.867" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(169,255,0);stroke:none"/>
+<rect x="185.6" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(182,255,0);stroke:none"/>
+<rect x="189.333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(195,255,0);stroke:none"/>
+<rect x="193.067" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(207,255,0);stroke:none"/>
+<rect x="196.8" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(219,255,0);stroke:none"/>
+<rect x="200.533" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(231,255,0);stroke:none"/>
+<rect x="204.267" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(243,255,0);stroke:none"/>
+<rect x="208" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,255,0);stroke:none"/>
+<rect x="211.733" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,242,0);stroke:none"/>
+<rect x="215.467" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,230,0);stroke:none"/>
+<rect x="219.2" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,217,0);stroke:none"/>
+<rect x="222.933" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,203,0);stroke:none"/>
+<rect x="226.667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,190,0);stroke:none"/>
+<rect x="230.4" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,176,0);stroke:none"/>
+<rect x="234.133" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,162,0);stroke:none"/>
+<rect x="237.867" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,148,0);stroke:none"/>
+<rect x="241.6" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,134,0);stroke:none"/>
+<rect x="245.333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(255,119,0);stroke:none"/>
+<rect x="249.067" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(248,100,0);stroke:none"/>
+<rect x="252.8" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(241,82,0);stroke:none"/>
+<rect x="256.533" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(233,64,0);stroke:none"/>
+<rect x="260.267" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(226,46,0);stroke:none"/>
+<rect x="264" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(219,28,0);stroke:none"/>
+<rect x="267.733" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(211,7,0);stroke:none"/>
+<rect x="271.467" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(204,0,0);stroke:none"/>
+<rect x="275.2" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(196,0,0);stroke:none"/>
+<rect x="278.933" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(188,0,0);stroke:none"/>
+<rect x="282.667" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(181,0,0);stroke:none"/>
+<rect x="286.4" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(173,0,0);stroke:none"/>
+<rect x="290.133" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(165,0,0);stroke:none"/>
+<rect x="293.867" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(157,0,0);stroke:none"/>
+<rect x="297.6" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(149,0,0);stroke:none"/>
+<rect x="301.333" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(141,0,0);stroke:none"/>
+<rect x="305.067" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(132,0,0);stroke:none"/>
+<rect x="308.8" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(124,0,0);stroke:none"/>
+<rect x="312.533" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(115,0,0);stroke:none"/>
+<rect x="316.267" y="238" width="4.33333" height="14" rx="0" class="caja" style="fill:rgb(106,0,0);stroke:none"/>
+<path d="M40.0 196.9 L44.7 186.2 L49.3 173.5 L54.0 159.2 L58.7 144.1 L63.3 129.3 L68.0 115.9 L72.7 105.3 L77.3 98.4 L82.0 96.0 L86.7 98.4 L91.3 105.3 L96.0 115.9 L100.7 129.3 L105.3 144.1 L110.0 159.2 L114.7 173.5 L119.3 186.2 L124.0 196.9 L128.7 205.5 L133.3 212.1 L138.0 216.9 L142.7 220.3 L147.3 222.5 L152.0 224.0 L156.7 224.9 L161.3 225.4 L166.0 225.7 L170.7 225.8 L175.3 225.9 L180.0 226.0 L184.7 226.0 L189.3 226.0 L194.0 226.0 L198.7 226.0 L203.3 226.0 L208.0 226.0 L212.7 226.0 L217.3 226.0 L222.0 226.0 L226.7 226.0 L231.3 226.0 L236.0 226.0 L240.7 226.0 L245.3 226.0 L250.0 226.0 L254.7 226.0 L259.3 226.0 L264.0 226.0 L268.7 226.0 L273.3 226.0 L278.0 226.0 L282.7 226.0 L287.3 226.0 L292.0 226.0 L296.7 226.0 L301.3 226.0 L306.0 226.0 L310.7 226.0 L315.3 226.0 L320.0 226.0" class="s-red" fill="none" style="stroke-width:3"/>
+<text x="70" y="84" class="t t-b" text-anchor="middle">S</text>
+<path d="M40.0 225.7 L44.7 225.6 L49.3 225.3 L54.0 225.0 L58.7 224.6 L63.3 223.9 L68.0 223.0 L72.7 221.9 L77.3 220.3 L82.0 218.3 L86.7 215.7 L91.3 212.4 L96.0 208.4 L100.7 203.6 L105.3 197.9 L110.0 191.3 L114.7 183.8 L119.3 175.5 L124.0 166.5 L128.7 157.0 L133.3 147.2 L138.0 137.3 L142.7 127.9 L147.3 119.1 L152.0 111.3 L156.7 104.8 L161.3 100.0 L166.0 97.0 L170.7 96.0 L175.3 97.0 L180.0 100.0 L184.7 104.8 L189.3 111.3 L194.0 119.1 L198.7 127.9 L203.3 137.3 L208.0 147.2 L212.7 157.0 L217.3 166.5 L222.0 175.5 L226.7 183.8 L231.3 191.3 L236.0 197.9 L240.7 203.6 L245.3 208.4 L250.0 212.4 L254.7 215.7 L259.3 218.3 L264.0 220.3 L268.7 221.9 L273.3 223.0 L278.0 223.9 L282.7 224.6 L287.3 225.0 L292.0 225.3 L296.7 225.6 L301.3 225.7 L306.0 225.8 L310.7 225.9 L315.3 225.9 L320.0 226.0" class="s-enl" fill="none" style="stroke-width:3"/>
+<text x="156.667" y="98" class="t t-b" text-anchor="middle">M</text>
+<path d="M40.0 225.8 L44.7 225.7 L49.3 225.6 L54.0 225.4 L58.7 225.2 L63.3 224.8 L68.0 224.4 L72.7 223.7 L77.3 222.9 L82.0 221.9 L86.7 220.6 L91.3 218.9 L96.0 216.9 L100.7 214.3 L105.3 211.3 L110.0 207.6 L114.7 203.4 L119.3 198.4 L124.0 192.8 L128.7 186.5 L133.3 179.6 L138.0 172.0 L142.7 164.0 L147.3 155.7 L152.0 147.2 L156.7 138.6 L161.3 130.3 L166.0 122.4 L170.7 115.2 L175.3 108.9 L180.0 103.6 L184.7 99.7 L189.3 97.1 L194.0 96.0 L198.7 96.5 L203.3 98.5 L208.0 101.9 L212.7 106.6 L217.3 112.5 L222.0 119.4 L226.7 127.1 L231.3 135.2 L236.0 143.7 L240.7 152.3 L245.3 160.7 L250.0 168.9 L254.7 176.6 L259.3 183.8 L264.0 190.4 L268.7 196.3 L273.3 201.5 L278.0 206.0 L282.7 209.9 L287.3 213.2 L292.0 215.9 L296.7 218.2 L301.3 220.0 L306.0 221.4 L310.7 222.6 L315.3 223.5 L320.0 224.1" class="s-apl" fill="none" style="stroke-width:3"/>
+<text x="208.933" y="98" class="t t-b" text-anchor="middle">L</text>
+<text x="180" y="292" class="t t-s t-m" text-anchor="middle">longitud de onda</text>
+<text x="360" y="50" class="t t-b" text-anchor="start">Oponencia</text>
+<rect x="360" y="70" width="40" height="34" rx="6" class="c-apl"/>
+<text x="380" y="92" class="t t-b" text-anchor="middle">L</text>
+<rect x="360" y="120" width="40" height="34" rx="6" class="c-enl"/>
+<text x="380" y="142" class="t t-b" text-anchor="middle">M</text>
+<rect x="360" y="170" width="40" height="34" rx="6" class="c-red"/>
+<text x="380" y="192" class="t t-b" text-anchor="middle">S</text>
+<rect x="470" y="70" width="150" height="40" rx="6" class="caja"/>
+<text x="545" y="87" class="t t-s t-b" text-anchor="middle">luminancia</text>
+<text x="545" y="103" class="t t-xs t-m" text-anchor="middle">L + M</text>
+<rect x="470" y="125" width="150" height="40" rx="6" class="caja"/>
+<text x="545" y="142" class="t t-s t-b" text-anchor="middle">rojo ↔ verde</text>
+<text x="545" y="158" class="t t-xs t-m" text-anchor="middle">L − M</text>
+<rect x="470" y="180" width="150" height="40" rx="6" class="caja"/>
+<text x="545" y="197" class="t t-s t-b" text-anchor="middle">azul ↔ amarillo</text>
+<text x="545" y="213" class="t t-xs t-m" text-anchor="middle">S − (L + M)</text>
+<line x1="402" y1="87" x2="468" y2="90" class="ln" style="stroke-opacity:.35"/>
+<line x1="402" y1="87" x2="468" y2="145" class="ln" style="stroke-opacity:.35"/>
+<line x1="402" y1="87" x2="468" y2="200" class="ln" style="stroke-opacity:.35"/>
+<line x1="402" y1="137" x2="468" y2="90" class="ln" style="stroke-opacity:.35"/>
+<line x1="402" y1="137" x2="468" y2="145" class="ln" style="stroke-opacity:.35"/>
+<line x1="402" y1="137" x2="468" y2="200" class="ln" style="stroke-opacity:.35"/>
+<line x1="402" y1="187" x2="468" y2="90" class="ln" style="stroke-opacity:.35"/>
+<line x1="402" y1="187" x2="468" y2="145" class="ln" style="stroke-opacity:.35"/>
+<line x1="402" y1="187" x2="468" y2="200" class="ln" style="stroke-opacity:.35"/>
+<text x="360" y="250" class="t t-xs t-m" text-anchor="start">El canal de luminancia (L + M) lleva el detalle fino</text>
+<text x="360" y="266" class="t t-xs t-m" text-anchor="start">y el texto; los de color, la información de tono.</text>
+<text x="690" y="50" class="t t-b" text-anchor="start">Un verde y un rojo, vistos por…</text>
+<text x="728" y="78" class="t t-xs t-m" text-anchor="middle">visión normal</text>
+<text x="808" y="78" class="t t-xs t-m" text-anchor="middle">protanopia</text>
+<text x="888" y="78" class="t t-xs t-m" text-anchor="middle">deuteranopia</text>
+<text x="680" y="108" class="t t-xs t-b" text-anchor="start">Confirmada / Cancelada</text>
+<rect x="692" y="120" width="34" height="46" rx="4" class="caja" style="fill:rgb(26,152,80)"/>
+<rect x="728" y="120" width="34" height="46" rx="4" class="caja" style="fill:rgb(215,48,39)"/>
+<rect x="772" y="120" width="34" height="46" rx="4" class="caja" style="fill:rgb(152,138,74)"/>
+<rect x="808" y="120" width="34" height="46" rx="4" class="caja" style="fill:rgb(101,90,36)"/>
+<rect x="852" y="120" width="34" height="46" rx="4" class="caja" style="fill:rgb(138,129,85)"/>
+<rect x="888" y="120" width="34" height="46" rx="4" class="caja" style="fill:rgb(142,127,30)"/>
+<text x="680" y="208" class="t t-xs t-b" text-anchor="start">azul / amarillo (control)</text>
+<rect x="692" y="220" width="34" height="46" rx="4" class="caja" style="fill:rgb(26,107,196)"/>
+<rect x="728" y="220" width="34" height="46" rx="4" class="caja" style="fill:rgb(230,184,0)"/>
+<rect x="772" y="220" width="34" height="46" rx="4" class="caja" style="fill:rgb(59,115,199)"/>
+<rect x="808" y="220" width="34" height="46" rx="4" class="caja" style="fill:rgb(207,182,0)"/>
+<rect x="852" y="220" width="34" height="46" rx="4" class="caja" style="fill:rgb(14,100,194)"/>
+<rect x="888" y="220" width="34" height="46" rx="4" class="caja" style="fill:rgb(218,195,27)"/>
+<text x="680" y="306" class="t t-xs t-m" text-anchor="start">Un par con la misma luminancia se confunde:</text>
+<text x="680" y="322" class="t t-xs t-m" text-anchor="start">se arregla con otro tono, otra claridad</text>
+<text x="680" y="338" class="t t-xs t-m" text-anchor="start">y, sobre todo, con un ícono o un texto.</text>
+<rect x="30" y="400" width="900" height="80" rx="6" class="c-enl"/>
+<text x="480" y="428" class="t t-b" text-anchor="middle">Regla: el color nunca debe ser la única forma de decir algo</text>
+<text x="480" y="450" class="t t-s" text-anchor="middle">«Confirmada ✓» en verde y «Cancelada ✕» en rojo siguen leyéndose sin color.</text>
+<text x="480" y="468" class="t t-xs t-m" text-anchor="middle">Aprox. 8 % de los hombres y 0,5 % de las mujeres tienen una deficiencia rojo-verde (poblaciones de origen europeo).</text>
+</svg></div><figcaption><b>Tres conos, tres canales y una pérdida frecuente.</b> A la izquierda, curvas esquemáticas de los conos S, M y L entre 400 y 700 nm. En el centro, los tres canales de oponencia: luminancia (L + M), rojo contra verde (L − M) y azul contra amarillo (S − (L + M)). A la derecha, la simulación de daltonismo: el verde y el rojo de «Confirmada» y «Cancelada» se vuelven dos olivas casi iguales con protanopia o deuteranopia, mientras un azul y un amarillo siguen distinguiéndose. Abajo, la regla de diseño.</figcaption></figure><div class="prose"><p>El <b>daltonismo</b> (<i>color blindness</i>, más preciso: <i>color vision deficiency</i>, deficiencia de la visión del color) es la versión hereditaria más común de lo que ocurre cuando un tipo de cono falta o funciona distinto. En personas de origen europeo afecta a cerca del 8 % de los hombres y al 0,5 % de las mujeres (el gen está en el cromosoma X). Casi siempre es rojo-verde: la <b>protanopia</b> (<i>protanopia</i>, falta el cono L), la <b>deuteranopia</b> (falta el M) y sus versiones parciales, <b>protanomalía</b> y <b>deuteranomalía</b>, la más frecuente, que afecta a cerca del 5 % de los hombres. La deficiencia azul-amarillo (<b>tritanopia</b>) es muy rara. Para quien tiene una de estas deficiencias, el canal rojo-verde casi no entrega señal, y un rojo y un verde de la misma luminancia colapsan en un solo color. En la figura, calculado con el modelo de Machado, Oliveira y Fernandes (2009), el verde y el rojo de las etiquetas «Confirmada» y «Cancelada» pasan a luminancias casi idénticas (0,218 y 0,210) y a dos olivas casi iguales.</p><p>Esto importa porque el verde y el rojo son los colores que un equipo elige sin pensar para «bien» y «mal», y porque 1 de cada 12 hombres en la sala de espera no los distingue. La regla es simple y es una de las pocas absolutas del diseño: <b>el color nunca debe ser la única forma de transmitir algo</b>. Si la cita confirmada es verde y la cancelada es roja, agrega un ícono (✓ y ✕) o un texto («Confirmada»). También sirve para la visión normal con mala luz, con una pantalla barata o con el brillo bajo. (La implementación de esto con las pautas WCAG (<i>Web Content Accessibility Guidelines</i>, pautas de accesibilidad para el contenido web) y el contraste en código está en <a href="https://aaramirez.github.io/frontend/09-accesibilidad.html" target="_blank" rel="noopener">Frontend</a>; aquí solo importa el porqué perceptual.)</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira una página con ojos que no distinguen el rojo del verde</h3></div><p>Las herramientas de desarrollo de Chrome y de Edge (y las de Firefox) incluyen simuladores de deficiencias de la visión. No hay que instalar nada ni abrir cuentas, y solo cambian cómo se ve tu pantalla mientras la herramienta está abierta.</p><ol class="steps"><li><span>En <b>Chrome o Edge</b>, abre una página con gráficos de colores (por ejemplo, la de este curso) y las herramientas de desarrollo con F12. Pulsa Ctrl+Shift+P (Cmd+Shift+P en macOS), escribe «Rendering» y elige «Show Rendering». Baja hasta «Emulate vision deficiencies» y elige, una por una, Protanopia, Deuteranopia, Tritanopia y Achromatopsia. En <b>Firefox</b>: F12, pestaña «Accesibilidad», activa «Simular» y elige cada tipo.</span></li><li><span>Con deuteranopia, busca en la figura del color el par «verde / rojo»: ¿en qué se diferencian ahora?</span></li><li><span>Prueba el control: el par azul / amarillo, ¿se sigue distinguiendo?</span></li><li><span>Elige una página de tu trabajo que use verde y rojo para estados («en línea / caído», «aprobado / rechazado») y mira si el estado se entiende sin color.</span></li></ol><p><b>Qué observar:</b> con protanopia y deuteranopia el verde y el rojo de la figura se acercan a dos olivas casi iguales, y el azul y el amarillo siguen separados; con tritanopia sucede lo contrario con el azul y el amarillo. Una interfaz que depende solo del tono para decir «bien» o «mal» falla para cerca de 1 de cada 12 hombres. Las emulaciones son aproximadas: sirven para detectar el problema, no para medirlo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula el contraste de un texto y simula cómo se ve un verde y un rojo</h3></div><p>Con Python vas a calcular la <b>relación de contraste</b> (<i>contrast ratio</i>) que usan las pautas WCAG: <span class="math">(L_1 + 0{,}05)/(L_2 + 0{,}05)</span>, con <span class="math">L_1</span> y <span class="math">L_2</span> las luminancias relativas del color claro y del oscuro. El texto gris claro de 12 px de la app actual (<code>#999999</code> sobre blanco) es el problema 6 de la lista del curso. Guarda el programa como <code>contraste.py</code>. No instala nada: usa solo la biblioteca estándar.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def lin(c):</span>
+<span class="ln">    c = c / 255</span>
+<span class="ln">    return c / 12.92 if c &lt;= 0.04045 else ((c + 0.055) / 1.055) ** 2.4</span>
+<span class="ln"></span>
+<span class="ln">def codificar(x):</span>
+<span class="ln">    x = min(max(x, 0), 1)</span>
+<span class="ln">    return round(255 * (12.92 * x if x &lt;= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055))</span>
+<span class="ln"></span>
+<span class="ln">def rgb(h):</span>
+<span class="ln">    return [int(h[i:i + 2], 16) for i in (1, 3, 5)]</span>
+<span class="ln"></span>
+<span class="ln">def luminancia(t):</span>
+<span class="ln">    r, g, b = [lin(c) for c in t]</span>
+<span class="ln">    return 0.2126 * r + 0.7152 * g + 0.0722 * b</span>
+<span class="ln"></span>
+<span class="ln">def contraste(a, b):</span>
+<span class="ln">    la, lb = sorted([luminancia(rgb(a)), luminancia(rgb(b))], reverse=True)</span>
+<span class="ln">    return (la + 0.05) / (lb + 0.05)</span>
+<span class="ln"></span>
+<span class="ln">DEUTAN = [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]]</span>
+<span class="ln"></span>
+<span class="ln">def deuteranopia(h):</span>
+<span class="ln">    v = [lin(c) for c in rgb(h)]</span>
+<span class="ln">    return tuple(codificar(sum(DEUTAN[i][j] * v[j] for j in range(3))) for i in range(3))</span>
+<span class="ln"></span>
+<span class="ln">print("Contraste (WCAG: 4,5 o más para texto normal)")</span>
+<span class="ln">for nombre, fg, bg in [("A: texto gris 12 px", "#999999", "#ffffff"), ("B: texto gris oscuro", "#595959", "#ffffff"),</span>
+<span class="ln">                       ("B: texto blanco sobre el botón de acento", "#ffffff", "#2a4fd6")]:</span>
+<span class="ln">    print(f"  {nombre}: {contraste(fg, bg):.2f} a 1")</span>
+<span class="ln"></span>
+<span class="ln">print("Verde y rojo de la confirmación, vistos con deuteranopia")</span>
+<span class="ln">v, r = deuteranopia("#1a9850"), deuteranopia("#d73027")</span>
+<span class="ln">print("  verde -&gt;", v, "rojo -&gt;", r)</span>
+<span class="ln">print(f"  luminancia relativa: {luminancia(v):.3f} y {luminancia(r):.3f}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 34 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python contraste.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 contraste.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia <code>#999999</code> por <code>#767676</code> y por <code>#6b6b6b</code>: ¿cuál es el gris más claro que todavía llega a 4,5?</span></li><li><span>Prueba con otros pares de verde y rojo; busca uno cuya luminancia relativa difiera al menos en 0,15 después de la simulación.</span></li></ol><p><b>Qué observar:</b> el gris de A da 2,85 a 1, por debajo del 4,5 de las pautas WCAG para texto normal; el gris oscuro de B da 7,00 a 1 y el texto blanco sobre el azul de acento, 6,59 a 1. En la simulación de deuteranopia el verde pasa a (138, 129, 85) y el rojo a (142, 127, 30): luminancias de 0,218 y 0,210, casi la misma, así que la diferencia de claridad que podría salvar la distinción casi no existe. La simulación es una aproximación del modelo de Machado y otros (2009), no un diagnóstico.</p></div></section>
+<section><h2>Procesamiento preatentivo: lo que salta a la vista en menos de 250 ms</h2><div class="prose"><p>Pon un círculo naranja entre cien círculos azules. Lo ves de inmediato, sin buscar: «salta». Ahora pon el mismo círculo naranja entre cuadrados naranjas y círculos azules. De pronto hay que buscarlo, mirando de a uno. La diferencia entre las dos escenas es el centro de una de las ideas más útiles del diseño visual.</p><p>El <b>procesamiento preatentivo</b> (<i>preattentive processing</i>) es lo que el sistema visual hace con toda la escena a la vez, en paralelo y sin atención, en menos de unos 250 ms, el tiempo que tarda el ojo en empezar a moverse. Anne Treisman y Garry Gelade, en su <b>teoría de integración de rasgos</b> (<i>feature integration theory</i>, 1980), propusieron que el cerebro primero extrae <b>rasgos</b> (<i>features</i>) sueltos (color, orientación, tamaño, movimiento, curvatura) en mapas paralelos, y que unir varios rasgos en un objeto exige <b>atención</b>, un objeto a la vez. De ahí sale la prueba clásica: se mide cuánto tarda alguien en encontrar un blanco entre N elementos.</p><ul><li>Si el blanco se distingue por <b>un solo rasgo</b> (color o forma), el tiempo es casi independiente de N: la pendiente de la recta tiempo-contra-N es de unos pocos milisegundos por elemento. Es una <b>búsqueda paralela</b>.</li><li>Si el blanco se define por una <b>conjunción</b> de rasgos (naranja <i>y</i> redondo, entre distractores que comparten uno u otro), el tiempo crece con N: unos 25 ms por elemento en los estudios clásicos. Es una <b>búsqueda serial</b>.</li></ul></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 940 470" style="min-width:760px" role="img" aria-label="Procesamiento preatentivo. A la izquierda, tres pantallas de ejemplo con un blanco: un círculo naranja entre círculos azules, un cuadrado entre círculos, y un círculo naranja entre cuadrados naranjas y círculos azules. A la derecha, el tiempo de búsqueda frente al número de elementos: con un solo rasgo (color o forma) la línea es casi plana, unos 2 milisegundos por elemento; con la conjunción de dos rasgos sube unos 25 milisegundos por cada elemento. Valores ilustrativos de la literatura (Treisman y Gelade, 1980)." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i024-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i024-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i024-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i024-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i024-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i024-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i024-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">UN RASGO SALTA A LA VISTA; UNA COMBINACIÓN HAY QUE BUSCARLA</text>
+<rect x="30" y="50" width="320" height="116" rx="6" class="caja"/>
+<text x="40" y="66" class="t t-xs t-b" text-anchor="start">Color: se ve de inmediato</text>
+<circle cx="232" cy="136" r="7" class="k-red"/>
+<circle cx="82" cy="88" r="7" class="k-red"/>
+<circle cx="322" cy="160" r="7" class="k-red"/>
+<circle cx="232" cy="160" r="7" class="k-red"/>
+<circle cx="292" cy="136" r="7" class="k-red"/>
+<circle cx="142" cy="160" r="7" class="k-red"/>
+<circle cx="262" cy="112" r="7" class="k-red"/>
+<circle cx="112" cy="112" r="7" class="k-red"/>
+<circle cx="292" cy="160" r="7" class="k-red"/>
+<circle cx="262" cy="160" r="7" class="k-red"/>
+<circle cx="262" cy="136" r="7" class="k-red"/>
+<circle cx="232" cy="112" r="7" class="k-red"/>
+<circle cx="82" cy="136" r="7" class="k-red"/>
+<circle cx="262" cy="88" r="7" class="k-red"/>
+<circle cx="82" cy="160" r="7" class="k-red"/>
+<circle cx="202" cy="136" r="7" class="k-red"/>
+<circle cx="52" cy="88" r="7" class="k-red"/>
+<circle cx="52" cy="112" r="7" class="k-red"/>
+<circle cx="112" cy="88" r="7" class="k-red"/>
+<circle cx="232" cy="88" r="7" class="k-red"/>
+<circle cx="142" cy="136" r="7" class="k-red"/>
+<circle cx="172" cy="112" r="7" class="k-red"/>
+<circle cx="112" cy="160" r="7" class="k-red"/>
+<circle cx="292" cy="112" r="7" class="k-red"/>
+<circle cx="322" cy="88" r="7" class="k-red"/>
+<circle cx="142" cy="88" r="7" class="k-red"/>
+<circle cx="202" cy="88" r="7" class="k-red"/>
+<circle cx="292" cy="88" r="7" class="k-red"/>
+<circle cx="322" cy="112" r="7" class="k-red"/>
+<circle cx="52" cy="160" r="7" class="k-fis"/>
+<circle cx="52" cy="160" r="11" class="caja" style="fill:none;stroke-dasharray:2 2;stroke-width:1"/>
+<rect x="30" y="185" width="320" height="116" rx="6" class="caja"/>
+<text x="40" y="201" class="t t-xs t-b" text-anchor="start">Forma: se ve de inmediato</text>
+<circle cx="52" cy="271" r="7" class="k-red"/>
+<circle cx="52" cy="223" r="7" class="k-red"/>
+<circle cx="52" cy="247" r="7" class="k-red"/>
+<circle cx="52" cy="295" r="7" class="k-red"/>
+<circle cx="82" cy="271" r="7" class="k-red"/>
+<circle cx="142" cy="247" r="7" class="k-red"/>
+<circle cx="82" cy="223" r="7" class="k-red"/>
+<circle cx="232" cy="295" r="7" class="k-red"/>
+<circle cx="112" cy="247" r="7" class="k-red"/>
+<circle cx="262" cy="247" r="7" class="k-red"/>
+<circle cx="112" cy="271" r="7" class="k-red"/>
+<circle cx="262" cy="271" r="7" class="k-red"/>
+<circle cx="262" cy="295" r="7" class="k-red"/>
+<circle cx="202" cy="247" r="7" class="k-red"/>
+<circle cx="172" cy="295" r="7" class="k-red"/>
+<circle cx="172" cy="247" r="7" class="k-red"/>
+<circle cx="322" cy="295" r="7" class="k-red"/>
+<circle cx="142" cy="295" r="7" class="k-red"/>
+<circle cx="82" cy="295" r="7" class="k-red"/>
+<circle cx="172" cy="223" r="7" class="k-red"/>
+<circle cx="202" cy="223" r="7" class="k-red"/>
+<circle cx="292" cy="295" r="7" class="k-red"/>
+<circle cx="202" cy="271" r="7" class="k-red"/>
+<circle cx="142" cy="223" r="7" class="k-red"/>
+<circle cx="232" cy="223" r="7" class="k-red"/>
+<circle cx="82" cy="247" r="7" class="k-red"/>
+<circle cx="142" cy="271" r="7" class="k-red"/>
+<circle cx="292" cy="247" r="7" class="k-red"/>
+<circle cx="292" cy="271" r="7" class="k-red"/>
+<rect x="105" y="216" width="14" height="14" rx="1" class="k-red"/>
+<circle cx="112" cy="223" r="11" class="caja" style="fill:none;stroke-dasharray:2 2;stroke-width:1"/>
+<rect x="30" y="320" width="320" height="116" rx="6" class="caja"/>
+<text x="40" y="336" class="t t-xs t-b" text-anchor="start">Color + forma: hay que buscar</text>
+<rect x="75" y="375" width="14" height="14" rx="1" class="k-fis"/>
+<circle cx="142" cy="358" r="7" class="k-red"/>
+<circle cx="142" cy="406" r="7" class="k-red"/>
+<rect x="75" y="423" width="14" height="14" rx="1" class="k-fis"/>
+<rect x="315" y="423" width="14" height="14" rx="1" class="k-fis"/>
+<circle cx="232" cy="382" r="7" class="k-red"/>
+<rect x="255" y="375" width="14" height="14" rx="1" class="k-fis"/>
+<rect x="135" y="375" width="14" height="14" rx="1" class="k-fis"/>
+<circle cx="82" cy="358" r="7" class="k-red"/>
+<circle cx="202" cy="406" r="7" class="k-red"/>
+<circle cx="232" cy="430" r="7" class="k-red"/>
+<rect x="255" y="423" width="14" height="14" rx="1" class="k-fis"/>
+<rect x="225" y="351" width="14" height="14" rx="1" class="k-fis"/>
+<rect x="165" y="399" width="14" height="14" rx="1" class="k-fis"/>
+<circle cx="322" cy="358" r="7" class="k-red"/>
+<rect x="105" y="351" width="14" height="14" rx="1" class="k-fis"/>
+<rect x="315" y="375" width="14" height="14" rx="1" class="k-fis"/>
+<circle cx="52" cy="382" r="7" class="k-red"/>
+<circle cx="52" cy="430" r="7" class="k-red"/>
+<circle cx="262" cy="358" r="7" class="k-red"/>
+<rect x="45" y="351" width="14" height="14" rx="1" class="k-fis"/>
+<circle cx="322" cy="406" r="7" class="k-red"/>
+<rect x="45" y="399" width="14" height="14" rx="1" class="k-fis"/>
+<rect x="285" y="399" width="14" height="14" rx="1" class="k-fis"/>
+<rect x="195" y="375" width="14" height="14" rx="1" class="k-fis"/>
+<circle cx="112" cy="430" r="7" class="k-red"/>
+<rect x="165" y="351" width="14" height="14" rx="1" class="k-fis"/>
+<rect x="135" y="423" width="14" height="14" rx="1" class="k-fis"/>
+<circle cx="82" cy="406" r="7" class="k-red"/>
+<circle cx="202" cy="358" r="7" class="k-fis"/>
+<circle cx="202" cy="358" r="11" class="caja" style="fill:none;stroke-dasharray:2 2;stroke-width:1"/>
+<text x="450" y="52" class="t t-b" text-anchor="start">Tiempo de búsqueda frente al número de elementos</text>
+<line x1="450" y1="400" x2="890" y2="400" class="ln"/>
+<line x1="450" y1="400" x2="450" y2="100" class="ln"/>
+<line x1="445" y1="400" x2="450" y2="400" class="ln"/>
+<text x="442" y="404" class="t t-xs t-m" text-anchor="end">0</text>
+<line x1="445" y1="314.286" x2="450" y2="314.286" class="ln"/>
+<text x="442" y="318.286" class="t t-xs t-m" text-anchor="end">400</text>
+<line x1="445" y1="228.571" x2="450" y2="228.571" class="ln"/>
+<text x="442" y="232.571" class="t t-xs t-m" text-anchor="end">800</text>
+<line x1="445" y1="142.857" x2="450" y2="142.857" class="ln"/>
+<text x="442" y="146.857" class="t t-xs t-m" text-anchor="end">1200</text>
+<text x="414" y="250" class="t t-xs t-m" text-anchor="middle" transform="rotate(-90 414 250.0)">ms</text>
+<line x1="514.444" y1="400" x2="514.444" y2="405" class="ln"/>
+<text x="514.444" y="418" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="558.889" y1="400" x2="558.889" y2="405" class="ln"/>
+<text x="558.889" y="418" class="t t-s t-m" text-anchor="middle">8</text>
+<line x1="647.778" y1="400" x2="647.778" y2="405" class="ln"/>
+<text x="647.778" y="418" class="t t-s t-m" text-anchor="middle">16</text>
+<line x1="825.556" y1="400" x2="825.556" y2="405" class="ln"/>
+<text x="825.556" y="418" class="t t-s t-m" text-anchor="middle">32</text>
+<text x="670" y="438" class="t t-s t-m" text-anchor="middle">número de elementos en la pantalla</text>
+<path d="M514.4 301.9 L558.9 300.1 L647.8 296.7 L825.6 289.9" class="s-enl" fill="none" style="stroke-width:3"/>
+<circle cx="514.444" cy="301.857" r="4.5" class="k-enl"/>
+<circle cx="558.889" cy="300.143" r="4.5" class="k-enl"/>
+<circle cx="647.778" cy="296.714" r="4.5" class="k-enl"/>
+<circle cx="825.556" cy="289.857" r="4.5" class="k-enl"/>
+<path d="M514.4 271.4 L558.9 250.0 L647.8 207.1 L825.6 121.4" class="s-apl" fill="none" style="stroke-width:3"/>
+<circle cx="514.444" cy="271.429" r="4.5" class="k-apl"/>
+<circle cx="558.889" cy="250" r="4.5" class="k-apl"/>
+<circle cx="647.778" cy="207.143" r="4.5" class="k-apl"/>
+<circle cx="825.556" cy="121.429" r="4.5" class="k-apl"/>
+<text x="625.556" y="285.571" class="t t-s t-b k-enl" text-anchor="start">un rasgo (color o forma): ≈ 2 ms por elemento</text>
+<text x="581.111" y="219.286" class="t t-s t-b k-apl" text-anchor="end">conjunción de dos rasgos:</text>
+<text x="581.111" y="233.286" class="t t-s t-b k-apl" text-anchor="end">≈ 25 ms por elemento</text>
+<text x="450" y="460" class="t t-xs t-m" text-anchor="start">Valores ilustrativos, de la forma de los resultados de Treisman y Gelade (1980).</text>
+</svg></div><figcaption><b>Un rasgo salta a la vista; una combinación hay que buscarla.</b> A la izquierda, tres pantallas con 30 elementos: un círculo naranja entre azules (color), un cuadrado entre círculos (forma) y un círculo naranja entre cuadrados naranjas y círculos azules (conjunción). A la derecha, el tiempo de búsqueda frente al número de elementos: casi plano con un rasgo (≈ 2 ms por elemento) y creciente con la conjunción (≈ 25 ms por elemento). Valores ilustrativos, de la forma de los resultados de Treisman y Gelade.</figcaption></figure><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Busca el objetivo: cambia color, forma o ambos y mira cómo crece tu tiempo de búsqueda con el número de distractores</h3></div><p class="hint">Haz una serie de «Color» (el círculo naranja entre azules) y otra de «Color y forma». Cada serie tiene ocho pruebas con 4, 8, 16 y 32 elementos. La gráfica muestra tus tiempos y una recta por condición, y la lectura te dice cuántos milisegundos suma cada elemento extra. Si no quieres hacer las series, carga los datos de ejemplo.</p><style>
+[id="02-lab-1"] .ih21-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:crosshair;touch-action:manipulation}
+[id="02-lab-1"] .ih21-obj{font:600 .9rem var(--f-display);color:var(--ink);display:flex;align-items:center;gap:8px}
+[id="02-lab-1"] .ih21-obj i{display:inline-block;width:16px;height:16px}
+[id="02-lab-1"] .ih21-gr{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+</style>
+<div class="opciones">
+  <label>Qué buscar
+    <select id="ih21-cond">
+      <option value="color" selected>Color: un círculo naranja entre círculos azules</option>
+      <option value="forma">Forma: un cuadrado azul entre círculos azules</option>
+      <option value="conj">Color y forma: un círculo naranja entre cuadrados naranjas y círculos azules</option>
+    </select>
+  </label>
+  <div class="btns">
+    <button type="button" class="primary" id="ih21-ini">Empezar una serie (8 pruebas)</button>
+    <button type="button" id="ih21-ej">Usar datos de ejemplo</button>
+    <button type="button" id="ih21-bor">Borrar mis datos</button>
+  </div>
+</div>
+<div class="ih21-obj" id="ih21-obj" aria-live="polite"></div>
+<canvas class="ih21-cv" id="ih21-cv" width="640" height="300" role="img" aria-label="Pantalla de búsqueda visual: un objetivo entre varios elementos. Hay que hacer clic sobre él con el ratón o el dedo."></canvas>
+<canvas class="ih21-gr" id="ih21-gr" width="640" height="260" role="img" aria-label="Gráfica del tiempo de búsqueda en milisegundos frente al número de elementos, con una recta por condición"></canvas>
+<div class="legend" id="ih21-leg"><span><i style="background:var(--good)"></i>Color</span><span><i style="background:var(--accent)"></i>Forma</span><span><i style="background:var(--warm)"></i>Color y forma</span></div>
+<div class="readout texto" id="ih21-out" aria-live="polite"></div>
+<p class="hint">Cada serie muestra 4, 8, 16 y 32 elementos, dos veces cada cantidad, en orden mezclado. El cronómetro (<code>performance.now()</code>) arranca cuando aparece la pantalla y se detiene cuando haces clic sobre el objetivo; un clic en otro lugar cuenta como error y esa prueba no se registra. Con pocos datos las rectas son muy ruidosas: cada punto es una sola reacción tuya.</p></div><div class="prose"><p>Los <b>rasgos preatentivos</b> más estudiados son el tono, la claridad, la orientación, la longitud y el ancho, el tamaño, la curvatura, el encierro, el movimiento y el parpadeo, y las pistas de profundidad. Healey, Booth y Enns los han recopilado para la visualización de datos. Para el diseño de interfaces, tres reglas salen de aquí:</p><ol class="steps"><li><span><b>Lo que salta es relativo a lo que lo rodea.</b> Un botón rojo entre otros veinte botones rojos no salta; un botón de acento entre botones grises, sí. Por eso el rediseño B usa <b>un solo</b> botón de color de acento por pantalla, «Confirmar cita»: el acento dice «aquí».</span></li><li><span><b>Un rasgo, un significado.</b> Si cinco cosas son naranjas, ninguna se destaca; si el naranja es solo para lo urgente, lo urgente se ve. La suma de señales las anula.</span></li><li><span><b>No se puede depender de la conjunción para lo importante.</b> Un enlace que solo se distingue por ser un poco más gris <i>y</i> un poco más pequeño obliga a una búsqueda serial: la persona tiene que mirar todos los elementos.</span></li></ol></div></section>
+<section><h2>Las leyes de la Gestalt: proximidad, semejanza, cierre, continuidad y región común</h2><div class="prose"><p>El cerebro no suma píxeles: arma <b>objetos</b>. Max Wertheimer, Kurt Koffka y Wolfgang Köhler, fundadores de la escuela de la <b>Gestalt</b> («forma» o «configuración», en alemán), describieron en los años veinte los principios con que el ojo agrupa lo que ve antes de pensar en ello. El lema es que el todo es más que la suma de las partes. Los que más se usan en diseño de pantallas son cinco:</p><ul><li><b>Proximidad</b> (<i>proximity</i>): lo cercano se agrupa. Doce puntos en tres columnas separadas se ven como tres grupos. Es la herramienta más barata: más espacio entre grupos que dentro de ellos.</li><li><b>Semejanza</b> (<i>similarity</i>): lo parecido (color, forma, tamaño) se agrupa. Una fila de botones iguales se lee como «lo mismo». Y lo que rompe la semejanza llama la atención.</li><li><b>Cierre</b> (<i>closure</i>): el ojo completa los contornos que faltan. Un círculo con huecos se ve como círculo; por eso un ícono simple se reconoce aunque esté incompleto.</li><li><b>Continuidad</b> (<i>continuity</i>): el ojo sigue las líneas y curvas suaves, y prefiere verlas como continuas antes que como quebradas. Una columna de campos alineados se lee como una secuencia.</li><li><b>Región común</b> (<i>common region</i>): lo que está dentro de un mismo recuadro se agrupa. Fue descrita por Stephen Palmer en 1992, mucho después de los demás, y es un principio fuerte: un marco puede agrupar elementos que están lejos y separar elementos que están juntos.</li></ul></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 940 480" style="min-width:760px" role="img" aria-label="Las cinco leyes de la Gestalt con un ejemplo cada una. Proximidad: doce puntos en tres columnas se ven como tres grupos. Semejanza: puntos de dos colores alternados por filas se ven como filas. Cierre: un círculo con huecos se ve como un círculo. Continuidad: dos curvas que se cruzan se siguen como dos líneas continuas. Región común: dos recuadros agrupan los puntos de adentro. Debajo, qué significa cada una en la pantalla de la cita." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i025-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i025-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i025-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i025-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i025-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i025-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i025-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LAS LEYES DE LA GESTALT: EL OJO AGRUPA ANTES DE QUE LA PERSONA PIENSE</text>
+<rect x="20" y="44" width="172" height="190" rx="8" class="caja"/>
+<rect x="200" y="44" width="172" height="190" rx="8" class="caja"/>
+<rect x="380" y="44" width="172" height="190" rx="8" class="caja"/>
+<rect x="560" y="44" width="172" height="190" rx="8" class="caja"/>
+<rect x="740" y="44" width="172" height="190" rx="8" class="caja"/>
+<text x="106" y="66" class="t t-b" text-anchor="middle">Proximidad</text>
+<text x="286" y="66" class="t t-b" text-anchor="middle">Semejanza</text>
+<text x="466" y="66" class="t t-b" text-anchor="middle">Cierre</text>
+<text x="646" y="66" class="t t-b" text-anchor="middle">Continuidad</text>
+<text x="826" y="66" class="t t-b" text-anchor="middle">Región común</text>
+<circle cx="42" cy="124" r="6" class="k-red"/>
+<circle cx="42" cy="141" r="6" class="k-red"/>
+<circle cx="59" cy="124" r="6" class="k-red"/>
+<circle cx="59" cy="141" r="6" class="k-red"/>
+<circle cx="96" cy="124" r="6" class="k-red"/>
+<circle cx="96" cy="141" r="6" class="k-red"/>
+<circle cx="113" cy="124" r="6" class="k-red"/>
+<circle cx="113" cy="141" r="6" class="k-red"/>
+<circle cx="150" cy="124" r="6" class="k-red"/>
+<circle cx="150" cy="141" r="6" class="k-red"/>
+<circle cx="167" cy="124" r="6" class="k-red"/>
+<circle cx="167" cy="141" r="6" class="k-red"/>
+<circle cx="226" cy="96" r="7" class="k-red"/>
+<circle cx="256" cy="96" r="7" class="k-red"/>
+<circle cx="286" cy="96" r="7" class="k-red"/>
+<circle cx="316" cy="96" r="7" class="k-red"/>
+<circle cx="346" cy="96" r="7" class="k-red"/>
+<circle cx="226" cy="126" r="7" class="k-fis"/>
+<circle cx="256" cy="126" r="7" class="k-fis"/>
+<circle cx="286" cy="126" r="7" class="k-fis"/>
+<circle cx="316" cy="126" r="7" class="k-fis"/>
+<circle cx="346" cy="126" r="7" class="k-fis"/>
+<circle cx="226" cy="156" r="7" class="k-red"/>
+<circle cx="256" cy="156" r="7" class="k-red"/>
+<circle cx="286" cy="156" r="7" class="k-red"/>
+<circle cx="316" cy="156" r="7" class="k-red"/>
+<circle cx="346" cy="156" r="7" class="k-red"/>
+<circle cx="226" cy="186" r="7" class="k-fis"/>
+<circle cx="256" cy="186" r="7" class="k-fis"/>
+<circle cx="286" cy="186" r="7" class="k-fis"/>
+<circle cx="316" cy="186" r="7" class="k-fis"/>
+<circle cx="346" cy="186" r="7" class="k-fis"/>
+<path d="M514.0 148.0 A48 48 0 0 1 502.8 178.9" class="s-red" fill="none" style="stroke-width:5"/>
+<path d="M490.0 189.6 A48 48 0 0 1 457.7 195.3" class="s-red" fill="none" style="stroke-width:5"/>
+<path d="M442.0 189.6 A48 48 0 0 1 420.9 164.4" class="s-red" fill="none" style="stroke-width:5"/>
+<path d="M418.0 148.0 A48 48 0 0 1 429.2 117.1" class="s-red" fill="none" style="stroke-width:5"/>
+<path d="M442.0 106.4 A48 48 0 0 1 474.3 100.7" class="s-red" fill="none" style="stroke-width:5"/>
+<path d="M490.0 106.4 A48 48 0 0 1 511.1 131.6" class="s-red" fill="none" style="stroke-width:5"/>
+<circle cx="576" cy="100" r="5" class="k-red"/>
+<circle cx="596" cy="113" r="5" class="k-red"/>
+<circle cx="616" cy="126" r="5" class="k-red"/>
+<circle cx="636" cy="139" r="5" class="k-red"/>
+<circle cx="656" cy="152" r="5" class="k-red"/>
+<circle cx="676" cy="165" r="5" class="k-red"/>
+<circle cx="696" cy="178" r="5" class="k-red"/>
+<circle cx="716" cy="191" r="5" class="k-red"/>
+<circle cx="576" cy="200" r="5" class="k-fis"/>
+<circle cx="596" cy="187" r="5" class="k-fis"/>
+<circle cx="616" cy="174" r="5" class="k-fis"/>
+<circle cx="636" cy="161" r="5" class="k-fis"/>
+<circle cx="656" cy="148" r="5" class="k-fis"/>
+<circle cx="676" cy="135" r="5" class="k-fis"/>
+<circle cx="696" cy="122" r="5" class="k-fis"/>
+<circle cx="716" cy="109" r="5" class="k-fis"/>
+<rect x="750" y="84" width="72" height="134" rx="10" class="c-enl" style="fill-opacity:.5"/>
+<rect x="830" y="84" width="72" height="134" rx="10" class="c-tra" style="fill-opacity:.5"/>
+<circle cx="770" cy="108" r="6" class="k-red"/>
+<circle cx="850" cy="108" r="6" class="k-red"/>
+<circle cx="802" cy="108" r="6" class="k-red"/>
+<circle cx="882" cy="108" r="6" class="k-red"/>
+<circle cx="770" cy="148" r="6" class="k-red"/>
+<circle cx="850" cy="148" r="6" class="k-red"/>
+<circle cx="802" cy="148" r="6" class="k-red"/>
+<circle cx="882" cy="148" r="6" class="k-red"/>
+<circle cx="770" cy="188" r="6" class="k-red"/>
+<circle cx="850" cy="188" r="6" class="k-red"/>
+<circle cx="802" cy="188" r="6" class="k-red"/>
+<circle cx="882" cy="188" r="6" class="k-red"/>
+<text x="28" y="258" class="t t-xs t-m" text-anchor="start">En la pantalla:</text>
+<text x="28" y="276" class="t t-s t-b" text-anchor="start">Lo cercano se agrupa</text>
+<text x="28" y="294" class="t t-xs" text-anchor="start">Etiqueta junto a su campo y</text>
+<text x="28" y="308" class="t t-xs" text-anchor="start">más espacio entre grupos</text>
+<text x="208" y="258" class="t t-xs t-m" text-anchor="start">En la pantalla:</text>
+<text x="208" y="276" class="t t-s t-b" text-anchor="start">Lo parecido se agrupa</text>
+<text x="208" y="294" class="t t-xs" text-anchor="start">Mismo color y forma para</text>
+<text x="208" y="308" class="t t-xs" text-anchor="start">lo que hace lo mismo</text>
+<text x="388" y="258" class="t t-xs t-m" text-anchor="start">En la pantalla:</text>
+<text x="388" y="276" class="t t-s t-b" text-anchor="start">El ojo completa lo roto</text>
+<text x="388" y="294" class="t t-xs" text-anchor="start">Un ícono con huecos se</text>
+<text x="388" y="308" class="t t-xs" text-anchor="start">reconoce; un texto no</text>
+<text x="568" y="258" class="t t-xs t-m" text-anchor="start">En la pantalla:</text>
+<text x="568" y="276" class="t t-s t-b" text-anchor="start">Lo alineado continúa</text>
+<text x="568" y="294" class="t t-xs" text-anchor="start">Una columna de campos se</text>
+<text x="568" y="308" class="t t-xs" text-anchor="start">lee como una secuencia</text>
+<text x="748" y="258" class="t t-xs t-m" text-anchor="start">En la pantalla:</text>
+<text x="748" y="276" class="t t-s t-b" text-anchor="start">Lo encerrado se agrupa</text>
+<text x="748" y="294" class="t t-xs" text-anchor="start">Una tarjeta por servicio:</text>
+<text x="748" y="308" class="t t-xs" text-anchor="start">pesa más que la cercanía</text>
+<rect x="20" y="340" width="900" height="124" rx="6" class="c-red"/>
+<text x="30" y="364" class="t t-b" text-anchor="start">Cómo se combinan en la pantalla de la cita</text>
+<text x="30" y="388" class="t t-s" text-anchor="start">• Las tres tarjetas de servicio forman un grupo por región común y semejanza.</text>
+<text x="30" y="408" class="t t-s" text-anchor="start">• La tira de 7 días se agrupa por proximidad y se separa de las horas con más espacio.</text>
+<text x="30" y="428" class="t t-s" text-anchor="start">• El botón «Confirmar cita» se separa de todo y es el único del color de acento (semejanza rota a propósito).</text>
+<text x="30" y="448" class="t t-xs t-m" text-anchor="start">• Wertheimer (1923) describió proximidad, semejanza y continuidad; Palmer (1992) agregó la región común.</text>
+</svg></div><figcaption><b>Las cinco leyes de la Gestalt con un ejemplo cada una.</b> Proximidad: tres columnas de puntos se ven como tres grupos. Semejanza: los puntos de dos colores se ven como filas. Cierre: el círculo con huecos se ve como círculo. Continuidad: dos líneas de puntos que se cruzan se siguen como dos líneas. Región común: dos marcos agrupan los puntos de adentro. Debajo, qué significa cada una en la pantalla de la cita y cómo se combinan en el rediseño.</figcaption></figure><div class="prose"><p>En la práctica se combinan, y cuando chocan, gana la más fuerte: la región común pesa más que la proximidad, y la semejanza (el color) más que la proximidad cuando la diferencia es grande. Tomemos la pantalla de agendar. La app actual (A) pone todo con el mismo espacio y los mismos botones grises: el ojo ve una masa de 18 elementos y tiene que mirarlos uno por uno. El rediseño (B) hace tres cosas: las tres tarjetas de servicio se agrupan por región común y semejanza, la tira de 7 días se agrupa por proximidad y se separa de las horas con más espacio, y «Confirmar cita» se separa del resto y es el único del color de acento. El ojo no ve 18 elementos: ve 4 grupos.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La pantalla de la cita reagrupada con proximidad y región común: compara lo que se lee primero</h3></div><p class="hint">Parte de «Como la app actual (A)»: mismo espacio por todas partes, sin marcos. Sube el espacio entre grupos hasta que la lectura diga que el ojo ve 4 grupos; luego baja el espacio y activa los marcos: el agrupamiento persiste. Prueba la semejanza del botón de acento y activa los contornos para ver cómo agrupa el ojo.</p><style>
+[id="02-lab-2"] .ih22-pant{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px;max-width:420px;margin:0 auto;width:100%;box-sizing:border-box}
+[id="02-lab-2"] .ih22-g{display:flex;flex-direction:column;border-radius:10px;padding:2px;border:2px solid transparent}
+[id="02-lab-2"] .ih22-g.ih22-marco{border:1.5px solid var(--line);background:var(--paper);padding:8px 10px}
+[id="02-lab-2"] .ih22-g.ih22-perc{outline:2px dashed var(--warm);outline-offset:3px}
+[id="02-lab-2"] .ih22-g b{font:700 .78rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--dentro,8px)}
+[id="02-lab-2"] .ih22-f{display:flex;flex-wrap:wrap;gap:var(--dentro,8px)}
+[id="02-lab-2"] .ih22-f span{font:600 .82rem var(--f-display);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);color:var(--ink);white-space:nowrap}
+[id="02-lab-2"] .ih22-f span.ih22-d{padding:6px 6px;min-width:36px;text-align:center}
+[id="02-lab-2"] .ih22-f span.ih22-acc{background:var(--accent);border-color:var(--accent);color:var(--card);padding:9px 18px}
+[id="02-lab-2"] .ih22-sem span.ih22-sv{border-color:var(--accent);color:var(--accent)}
+</style>
+<div class="opciones">
+  <label class="ctl">Espacio entre elementos del mismo grupo (px) <output id="ih22-i-o">8</output><input id="ih22-i" type="range" min="2" max="24" step="1" value="8"></label>
+  <label class="ctl">Espacio entre grupos (px) <output id="ih22-o-o">8</output><input id="ih22-o" type="range" min="2" max="56" step="1" value="8"></label>
+  <label><span><input type="checkbox" id="ih22-m"> Región común: un marco por grupo</span></label>
+  <label><span><input type="checkbox" id="ih22-s"> Semejanza: el botón de confirmar en el color de acento</span></label>
+  <label><span><input type="checkbox" id="ih22-v"> Mostrar cómo agrupa el ojo (contornos)</span></label>
+  <div class="btns">
+    <button type="button" id="ih22-pa">Como la app actual (A)</button>
+    <button type="button" id="ih22-pb">Como el rediseño (B)</button>
+  </div>
+</div>
+<div class="ih22-pant" id="ih22-pant">
+  <div class="ih22-g" data-g="1"><b>Servicio</b><div class="ih22-f"><span>Consulta general</span><span>Control</span><span>Vacunación</span></div></div>
+  <div class="ih22-g" data-g="2"><b>Día</b><div class="ih22-f"><span class="ih22-d">jue 9</span><span class="ih22-d">vie 10</span><span class="ih22-d" style="opacity:.45" title="cerrado">sáb 11</span><span class="ih22-d" style="opacity:.45" title="cerrado">dom 12</span><span class="ih22-d">lun 13</span><span class="ih22-d">mar 14</span><span class="ih22-d">mié 15</span></div></div>
+  <div class="ih22-g" data-g="3"><b>Hora</b><div class="ih22-f"><span>08:30</span><span>09:30</span><span>10:00</span><span>11:00</span><span>11:30</span><span>13:00</span></div></div>
+  <div class="ih22-g" data-g="4"><b>Confirmar</b><div class="ih22-f"><span class="ih22-sv">Confirmar cita</span><span>Cancelar</span></div></div>
+</div>
+<div class="readout texto" id="ih22-out" aria-live="polite"></div>
+<p class="hint">La pantalla tiene 4 grupos lógicos (servicio, día, hora y confirmar) y 3 + 7 + 6 + 2 = 18 elementos. El laboratorio calcula qué estructura se ve a partir de dos reglas prácticas, no de constantes de la psicología: la proximidad agrupa cuando el espacio entre grupos es al menos 1,5 veces el espacio interno; un marco agrupa siempre, y pesa más que la proximidad.</p></div></section>
+<section><h2>Búsqueda visual y jerarquía: por qué no se ve el botón que está ahí</h2><div class="prose"><p>Hay una paradoja frecuente en las pruebas con usuarios: la persona dice «no hay ningún botón para cancelar» y el botón está en pantalla. Con lo visto hasta aquí, se entiende. Una <b>búsqueda visual</b> (<i>visual search</i>) es una tarea: la persona tiene una meta («cancelar») y busca un objetivo en la escena. Si el objetivo no se distingue por un rasgo preatentivo, la búsqueda es serial: lenta, impredecible y, cuando el diseño se lo pone difícil, un fracaso. Jeremy Wolfe llamó <b>búsqueda guiada</b> (<i>guided search</i>) a lo que ocurre en realidad: los rasgos de lo buscado (su color, su forma) guían la atención hacia los candidatos probables, de modo que, entre más rasgos conocidos tenga el objetivo, menos se busca. El problema 1 de la lista del curso («Cancelar» está escondido en el menú ⋮ de cada cita) es de este tipo: no hay rasgo que buscar, porque lo que se busca (un botón de cancelar) no está a la vista; está detrás de un ícono de tres puntos que no dice nada.</p><p>La otra cara de la búsqueda es la <b>jerarquía visual</b> (<i>visual hierarchy</i>): el orden en que la pantalla <i>invita</i> a mirar. Es el diseñador quien lo decide, con unas pocas variables:</p><div class="tbl"><table><thead><tr><th>Variable</th><th>Qué hace</th><th>Ejemplo en la cita</th></tr></thead><tbody><tr><td>Tamaño</td><td>Lo grande se lee antes</td><td>«Pedir cita» de 64 px frente a un enlace de 12 px</td></tr><tr><td>Contraste</td><td>Lo que contrasta más con su fondo atrae</td><td>Gris oscuro sobre blanco (7 a 1) frente a gris claro (2,85 a 1)</td></tr><tr><td>Color</td><td>Un color distinto entre iguales salta</td><td>El único botón de acento de la pantalla</td></tr><tr><td>Espacio</td><td>Lo aislado pesa más</td><td>«Confirmar cita» separado del resto</td></tr><tr><td>Posición</td><td>En escritura de izquierda a derecha, arriba a la izquierda se mira primero</td><td>El título del servicio, arriba</td></tr><tr><td>Movimiento</td><td>Lo que se mueve en la periferia atrae al instante</td><td>Una animación breve en la confirmación</td></tr></tbody></table></div><p>Dos advertencias. Primero, el principio central: <b>la saliencia debe coincidir con la importancia</b>. Si lo más llamativo de la pantalla es un anuncio y lo más importante es «Confirmar cita», la persona se va. Segundo, las personas aprenden a ignorar lo que parece publicidad (<b>ceguera a los banners</b>, <i>banner blindness</i>; Benway y Lane, 1998): un aviso importante con forma y posición de anuncio no se lee. Y el contraste de un texto no es un gusto: un texto gris claro de 12 px sobre blanco (problema 6, 2,85 a 1) cae por debajo del mínimo de 4,5 a 1 que piden las pautas de accesibilidad para texto normal y, además, es justo lo que el ojo de una persona mayor, como don Aurelio, con lentes de lectura, pierde primero. El capítulo <a href="12-accesibilidad-como-diseno.html">12</a> vuelve sobre esto.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>La prueba de entrecerrar los ojos: ¿qué se ve primero?</h3></div><p>Entrecerrar los ojos quita el detalle y deja solo lo que domina: tamaño, contraste, color. Las herramientas de desarrollo lo emulan con un desenfoque. Puedes hacerlo sobre la página que quieras, incluida una app o un sitio de tu trabajo.</p><ol class="steps"><li><span>En <b>Chrome o Edge</b>, abre la página y las herramientas de desarrollo con F12. Pulsa Ctrl+Shift+P (Cmd+Shift+P en macOS), escribe «Rendering» y elige «Show Rendering». En «Emulate vision deficiencies» elige «Blurred vision» y mira la página sin acercarte; después elige «Reduced contrast».</span></li><li><span>Escribe, antes de quitar el desenfoque, qué tres cosas se ven primero y en qué orden.</span></li><li><span>Quita el desenfoque y compara con lo que el diseñador <i>quería</i> que se viera primero.</span></li><li><span>Con el contraste reducido, ¿qué texto desaparece primero?</span></li></ol><p><b>Qué observar:</b> con el desenfoque se ven bloques, no palabras. Lo que sigue visible es lo grande, lo oscuro, lo de color y lo aislado. Si el botón principal no está entre lo primero que ves, o si un adorno gana al botón, la jerarquía está al revés. Los textos grises de 12 px son lo primero que se pierde con el contraste reducido: es la versión de bolsillo del problema 6.</p></div></section>
+<section><h2>Ceguera al cambio y ceguera por falta de atención</h2><div class="prose"><p>La persona no ve todo lo que tiene delante. Dos fenómenos lo demuestran.</p><p>La <b>ceguera al cambio</b> (<i>change blindness</i>) es no darse cuenta de un cambio, a veces enorme, si ocurre sin una señal local que lo delate: un parpadeo, un movimiento, una pausa. Ronald Rensink, Kevin O'Regan y James Clark mostraron en 1997 un método que se volvió clásico, el <b>paradigma del parpadeo</b> (<i>flicker paradigm</i>): se alternan dos fotos casi iguales, con una pantalla gris entre ellas de 80 ms; la gente puede tardar muchos ciclos en encontrar el cambio, aunque sea grande y esté en el centro. Sin la pausa, el cambio produce un movimiento que atrae la mirada y se encuentra enseguida. La razón es la del ojo: para comparar la imagen de antes con la de ahora hay que atender al sitio justo, y el cerebro no guarda un «cuadro completo» de lo anterior sino unos pocos detalles de lo que atendió. Daniel Simons y Daniel Levin (1998) lo llevaron al extremo en la calle: más de la mitad de las personas a quienes pedían indicaciones (8 de 15) no notó que el desconocido que las atendía era otro tras una interrupción breve.</p><p>La <b>ceguera por falta de atención</b> (<i>inattentional blindness</i>) es no ver algo evidente porque la atención está puesta en otra cosa. Es el experimento del gorila de Daniel Simons y Christopher Chabris (1999): se pide contar los pases de un equipo de baloncesto en un video, y alrededor de la mitad de las personas no ven que un disfraz de gorila cruza la escena y se golpea el pecho. Mack y Rock (1998) lo habían descrito con experimentos más simples.</p></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ceguera al cambio: dos versiones de la pantalla alternan y tú buscas la diferencia</h3></div><p class="hint">La pantalla de resumen de la cita alterna entre dos versiones que difieren en un solo detalle (la hora, el mes, el color del botón, el enlace «Cancelar cita» o el precio). Haz una ronda con pausa en blanco de 80 ms y otra sin pausa, y compara cuánto tardas. Prueba con distintos cambios: ¿cuál es el más difícil de ver? Si te rindes, el laboratorio te muestra dónde estaba.</p><style>
+[id="02-lab-3"] .ih23-cv{width:100%;max-width:440px;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin:0 auto;cursor:crosshair;touch-action:manipulation}
+[id="02-lab-3"] .ih23-tb{width:100%;border-collapse:collapse;font:500 .86rem var(--f-display)}
+[id="02-lab-3"] .ih23-tb th,[id="02-lab-3"] .ih23-tb td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;font-variant-numeric:tabular-nums}
+[id="02-lab-3"] .ih23-tb th:first-child,[id="02-lab-3"] .ih23-tb td:first-child{text-align:left}
+</style>
+<div class="opciones">
+  <label>Pausa en blanco entre las dos versiones
+    <select id="ih23-p">
+      <option value="0">Ninguna (el cambio ocurre a la vista)</option>
+      <option value="80" selected>80 ms (la parpadeada)</option>
+      <option value="250">250 ms</option>
+      <option value="600">600 ms</option>
+    </select>
+  </label>
+  <label>Qué cambia
+    <select id="ih23-c">
+      <option value="-1" selected>Uno al azar</option>
+      <option value="0">La hora (09:30 / 09:00)</option>
+      <option value="1">El mes de la fecha (14/04 / 14/05)</option>
+      <option value="2">El color del botón Confirmar</option>
+      <option value="3">Aparece o desaparece «Cancelar cita»</option>
+      <option value="4">El precio (25 USD / 15 USD)</option>
+    </select>
+  </label>
+  <div class="btns">
+    <button type="button" class="primary" id="ih23-ini">Empezar: busca la diferencia</button>
+    <button type="button" id="ih23-ren">Me rindo: mostrar</button>
+    <button type="button" id="ih23-bor">Borrar resultados</button>
+  </div>
+</div>
+<canvas class="ih23-cv" id="ih23-cv" width="440" height="300" role="img" aria-label="Pantalla de resumen de una cita que alterna entre dos versiones con una sola diferencia. Hay que hacer clic donde está el cambio."></canvas>
+<table class="ih23-tb" id="ih23-tb"><thead><tr><th>Ronda</th><th>Pausa</th><th>Cambio</th><th>Tiempo</th><th>Clics fallidos</th></tr></thead><tbody id="ih23-tbody"></tbody></table>
+<div class="readout texto" id="ih23-out" aria-live="polite"></div>
+<p class="hint">Las dos versiones alternan cada 240 ms, con la pausa en blanco que elijas entre ellas. Haz clic sobre la zona que cambia. Si la pausa es de 0 ms, el cambio es un movimiento que llama la atención solo; con la pausa en blanco desaparece la señal de movimiento y hay que buscar con la atención, de a un lugar por vez.</p></div><div class="prose"><p>Para una interfaz, el mensaje es incómodo: <b>un cambio en pantalla que la persona no mira, no existe</b>. Es la base de varios problemas de la lista del curso. Si la confirmación de una cita aparece como un aviso pequeño arriba mientras la persona mira el botón de abajo, no la ve (en el capítulo <a href="04-modelos-mentales.html">4</a> es la retroalimentación que falta, problema 4). Si una lista se reordena por sí sola, la persona sigue tocando donde estaba el elemento. Si un cambio de precio aparece en un rincón tras elegir una opción, pasa inadvertido (con el costo de una cita, 25 USD o 15 USD, según el servicio, eso no es un detalle). Las soluciones son las que ya vimos: poner la respuesta donde está la mirada (junto al botón que se tocó), dar al cambio un rasgo preatentivo (una animación breve, un color distinto) y dejar una constancia que no se esfuma, no un aviso que desaparece en tres segundos.</p></div></section>
+<section><h2>La ley de Weber-Fechner: diferencias que se notan y que no</h2><div class="prose"><p>Si sostienes una piedra de un kilo y alguien le agrega diez gramos, no lo notas. Si sostienes una bolsa de cien gramos y le agregan diez, sí. La diferencia absoluta es la misma; la relativa no. Ernst Weber, en 1834, midió esto con pesos y otros estímulos y encontró algo notable: la <b>diferencia mínima perceptible</b> (<i>just noticeable difference</i>, JND) es una <b>fracción constante</b> del estímulo de partida:</p><div class="math-display">\frac{\Delta I}{I} = k</div><p>con <span class="math">I</span> la intensidad de partida, <span class="math">\Delta I</span> el incremento mínimo que se nota y <span class="math">k</span> la <b>fracción de Weber</b> (<i>Weber fraction</i>), que depende del sentido y de las condiciones. Si, para ilustrar, <span class="math">k = 0{,}05</span>: sobre 20 unidades se nota un escalón de 1; sobre 40 hace falta 2, sobre 80 hace falta 4 y sobre 160 hace falta 8. Gustav Fechner, en 1860, partió de la ley de Weber y propuso que la <b>sensación</b> crece con el logaritmo de la intensidad:</p><div class="math-display">S = k \cdot \ln\!\left(\frac{I}{I_0}\right)</div><p>con <span class="math">I_0</span> el umbral por debajo del cual no se siente nada. Cada vez que la intensidad se duplica, la sensación suma lo mismo. Stanley Stevens (1957) sostuvo después, con más datos, que una <b>potencia</b> (<span class="math">S = k \cdot I^n</span>) describe mejor muchos sentidos. Para un diseñador alcanza con la idea común: <b>se percibe la razón, no la diferencia</b>.</p></div><figure class="fig fig-comparacion" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 940 440" style="min-width:760px" role="img" aria-label="La ley de Weber-Fechner. A la izquierda, la ley de Weber con una fracción ilustrativa de 5 por ciento: la diferencia mínima que se nota crece con la intensidad de partida; sobre 20 unidades basta 1, sobre 40 hacen falta 2, sobre 80 hacen falta 4 y sobre 160 hacen falta 8. A la derecha, la curva de Fechner: la sensación crece con el logaritmo de la intensidad, de modo que cada duplicación de la intensidad suma la misma cantidad de sensación." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i026-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="i026-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="i026-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="i026-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="i026-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="i026-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="i026-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">SE NOTA LA RAZÓN, NO LA DIFERENCIA ABSOLUTA</text>
+<text x="30" y="52" class="t t-b" text-anchor="start">Weber: la diferencia mínima notable es una fracción de la intensidad</text>
+<text x="30" y="72" class="t t-xs t-m" text-anchor="start">con k = 0,05 (ilustrativa; cada sentido y cada situación tiene la suya)</text>
+<rect x="30" y="96" width="40" height="28" rx="4" class="c-red"/>
+<rect x="70" y="96" width="12" height="28" rx="3" class="k-warm"/>
+<text x="50" y="115" class="t t-s t-b" text-anchor="middle">I = 20</text>
+<text x="30" y="142" class="t t-xs t-m" text-anchor="start">escalón mínimo ΔI = 1  (la barra naranja se amplía ×6)</text>
+<rect x="30" y="162" width="80" height="28" rx="4" class="c-red"/>
+<rect x="110" y="162" width="24" height="28" rx="3" class="k-warm"/>
+<text x="70" y="181" class="t t-s t-b" text-anchor="middle">I = 40</text>
+<text x="30" y="208" class="t t-xs t-m" text-anchor="start">escalón mínimo ΔI = 2  (la barra naranja se amplía ×6)</text>
+<rect x="30" y="228" width="160" height="28" rx="4" class="c-red"/>
+<rect x="190" y="228" width="48" height="28" rx="3" class="k-warm"/>
+<text x="110" y="247" class="t t-s t-b" text-anchor="middle">I = 80</text>
+<text x="30" y="274" class="t t-xs t-m" text-anchor="start">escalón mínimo ΔI = 4  (la barra naranja se amplía ×6)</text>
+<rect x="30" y="294" width="320" height="28" rx="4" class="c-red"/>
+<rect x="350" y="294" width="96" height="28" rx="3" class="k-warm"/>
+<text x="190" y="313" class="t t-s t-b" text-anchor="middle">I = 160</text>
+<text x="30" y="340" class="t t-xs t-m" text-anchor="start">escalón mínimo ΔI = 8  (la barra naranja se amplía ×6)</text>
+<text x="30" y="366" class="t t-s t-b" text-anchor="start">ΔI / I = k, el mismo cociente para cualquier I</text>
+<text x="520" y="52" class="t t-b" text-anchor="start">Fechner: S = k · ln(I / I₀)</text>
+<text x="520" y="72" class="t t-xs t-m" text-anchor="start">cada duplicación de la intensidad suma lo mismo</text>
+<line x1="520" y1="330" x2="900" y2="330" class="ln"/>
+<line x1="520" y1="330" x2="520" y2="100" class="ln"/>
+<path d="M523.0 330.0 L525.9 330.0 L528.9 309.0 L531.9 294.1 L534.8 282.5 L537.8 273.0 L540.8 265.0 L543.8 258.1 L546.7 252.0 L549.7 246.6 L552.7 241.6 L555.6 237.1 L558.6 233.0 L561.6 229.1 L564.5 225.5 L567.5 222.2 L570.5 219.0 L573.4 216.1 L576.4 213.3 L579.4 210.6 L582.3 208.1 L585.3 205.7 L588.3 203.4 L591.2 201.2 L594.2 199.0 L597.2 197.0 L600.2 195.1 L603.1 193.2 L606.1 191.4 L609.1 189.6 L612.0 187.9 L615.0 186.2 L618.0 184.7 L620.9 183.1 L623.9 181.6 L626.9 180.1 L629.8 178.7 L632.8 177.3 L635.8 176.0 L638.8 174.7 L641.7 173.4 L644.7 172.2 L647.7 170.9 L650.6 169.7 L653.6 168.6 L656.6 167.4 L659.5 166.3 L662.5 165.2 L665.5 164.2 L668.4 163.1 L671.4 162.1 L674.4 161.1 L677.3 160.1 L680.3 159.1 L683.3 158.2 L686.2 157.2 L689.2 156.3 L692.2 155.4 L695.2 154.5 L698.1 153.7 L701.1 152.8 L704.1 152.0 L707.0 151.1 L710.0 150.3 L713.0 149.5 L715.9 148.7 L718.9 147.9 L721.9 147.2 L724.8 146.4 L727.8 145.7 L730.8 144.9 L733.8 144.2 L736.7 143.5 L739.7 142.8 L742.7 142.1 L745.6 141.4 L748.6 140.7 L751.6 140.1 L754.5 139.4 L757.5 138.7 L760.5 138.1 L763.4 137.5 L766.4 136.8 L769.4 136.2 L772.3 135.6 L775.3 135.0 L778.3 134.4 L781.2 133.8 L784.2 133.2 L787.2 132.6 L790.2 132.1 L793.1 131.5 L796.1 130.9 L799.1 130.4 L802.0 129.8 L805.0 129.3 L808.0 128.8 L810.9 128.2 L813.9 127.7 L816.9 127.2 L819.8 126.7 L822.8 126.1 L825.8 125.6 L828.8 125.1 L831.7 124.6 L834.7 124.2 L837.7 123.7 L840.6 123.2 L843.6 122.7 L846.6 122.2 L849.5 121.8 L852.5 121.3 L855.5 120.8 L858.4 120.4 L861.4 119.9 L864.4 119.5 L867.3 119.0 L870.3 118.6 L873.3 118.2 L876.2 117.7 L879.2 117.3 L882.2 116.9 L885.2 116.4 L888.1 116.0 L891.1 115.6 L894.1 115.2 L897.0 114.8 L900.0 114.4" class="s-red" fill="none" style="stroke-width:3"/>
+<circle cx="525.938" cy="330" r="5" class="k-warm"/>
+<line x1="525.938" y1="330" x2="525.938" y2="335" class="ln"/>
+<circle cx="531.875" cy="294.062" r="5" class="k-warm"/>
+<line x1="531.875" y1="330" x2="531.875" y2="335" class="ln"/>
+<line x1="520" y1="294.062" x2="531.875" y2="294.062" class="ln ln-d"/>
+<circle cx="543.75" cy="258.125" r="5" class="k-warm"/>
+<line x1="543.75" y1="330" x2="543.75" y2="335" class="ln"/>
+<line x1="520" y1="258.125" x2="543.75" y2="258.125" class="ln ln-d"/>
+<circle cx="567.5" cy="222.188" r="5" class="k-warm"/>
+<line x1="567.5" y1="330" x2="567.5" y2="335" class="ln"/>
+<text x="567.5" y="348" class="t t-xs t-m" text-anchor="middle">8</text>
+<line x1="520" y1="222.188" x2="567.5" y2="222.188" class="ln ln-d"/>
+<circle cx="615" cy="186.25" r="5" class="k-warm"/>
+<line x1="615" y1="330" x2="615" y2="335" class="ln"/>
+<text x="615" y="348" class="t t-xs t-m" text-anchor="middle">16</text>
+<line x1="520" y1="186.25" x2="615" y2="186.25" class="ln ln-d"/>
+<circle cx="710" cy="150.312" r="5" class="k-warm"/>
+<line x1="710" y1="330" x2="710" y2="335" class="ln"/>
+<text x="710" y="348" class="t t-xs t-m" text-anchor="middle">32</text>
+<line x1="520" y1="150.312" x2="710" y2="150.312" class="ln ln-d"/>
+<circle cx="900" cy="114.375" r="5" class="k-warm"/>
+<line x1="900" y1="330" x2="900" y2="335" class="ln"/>
+<text x="900" y="348" class="t t-xs t-m" text-anchor="middle">64</text>
+<line x1="520" y1="114.375" x2="900" y2="114.375" class="ln ln-d"/>
+<text x="710" y="368" class="t t-s t-m" text-anchor="middle">intensidad del estímulo (unidades arbitrarias)</text>
+<text x="510" y="215" class="t t-xs t-m" text-anchor="middle" transform="rotate(-90 510 215.0)">sensación</text>
+<text x="894" y="96" class="t t-xs t-m" text-anchor="end">pasos iguales de sensación</text>
+<text x="894" y="110" class="t t-xs t-m" text-anchor="end">= duplicaciones de intensidad</text>
+<text x="520" y="408" class="t t-xs t-m" text-anchor="start">Stevens (1957) propuso una potencia en lugar del logaritmo: S = k·Iⁿ.</text>
+</svg></div><figcaption><b>Se nota la razón, no la diferencia absoluta.</b> A la izquierda, la ley de Weber con una fracción ilustrativa de 0,05: el escalón mínimo notable crece con la intensidad de partida (1 sobre 20, 2 sobre 40, 4 sobre 80, 8 sobre 160). A la derecha, la curva de Fechner: la sensación crece con el logaritmo de la intensidad, de modo que cada duplicación (1, 2, 4, 8, 16, 32, 64) suma el mismo paso.</figcaption></figure><div class="prose"><p>Hay tres usos concretos. <b>Tamaños de letra:</b> pasar de 12 a 13 px es un cambio del 8 %, que puede pasar inadvertido; de 12 a 16 px (33 %) se nota con claridad. Por eso las escalas tipográficas son <b>multiplicativas</b> (cada nivel es, por ejemplo, 1,25 veces el anterior) y no aditivas. <b>Claridades:</b> los códigos de gris de una imagen no son proporcionales a la luz, y el estándar sRGB (<i>standard RGB</i>, el espacio de color de casi todas las pantallas) aprovecha justamente esta idea: reparte los 256 niveles con más densidad en las sombras, donde la razón es más sensible (<a href="https://aaramirez.github.io/computacion-grafica/05-color-y-luz.html" target="_blank" rel="noopener">Color y luz</a>, en Computación gráfica). <b>Precios y cambios:</b> una diferencia de 1 USD pasa inadvertida entre 25 y 26, pero llama la atención entre 2 y 3. Y para las pruebas: cuando comparas dos diseños, un cambio demasiado pequeño no se nota, aunque exista, y por eso los experimentos del <a href="10-experimentos-controlados.html">capítulo 10</a> piden definir de antemano qué tamaño de efecto importa.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Las <b>guías de diseño</b> de plataformas y sistemas de diseño de empresas de tecnología (Material Design, Human Interface Guidelines, Carbon, entre otros) ya traen la percepción incorporada: tamaños mínimos de blanco táctil, escalas tipográficas multiplicativas, contraste mínimo, un color de acento para la acción principal y paletas probadas para daltonismo. En las herramientas de diseño (Figma, Penpot) hay <i>plugins</i> que simulan deficiencias de la visión y calculan el contraste, y los navegadores traen las mismas simulaciones en sus herramientas de desarrollo. Los <b>mapas de calor</b> y los rastreadores oculares (Tobii, y las herramientas de grabación de sesiones como Hotjar o Microsoft Clarity) muestran dónde se mira y dónde se hace clic. Y las pruebas de accesibilidad automáticas (Lighthouse, axe) revisan el contraste de cada texto de la página.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El ojo ve con nitidez un punto del tamaño de una moneda, y el resto es periferia: el cerebro arma la sensación de una escena completa moviendo la mirada. Antes de que la persona piense, procesa en paralelo los rasgos (un color, un tamaño, un movimiento distinto salta, y una combinación de rasgos no), agrupa por proximidad, semejanza, cierre, continuidad y región común, y selecciona un objeto a la vez según su meta. Percibe razones, no diferencias absolutas, y no ve lo que cambia fuera de su atención. El diseñador no puede cambiar nada de esto; solo puede decidir qué sobrevive a cada etapa. El ojo agrupa y prioriza antes de que la persona piense: el diseño decide qué se ve primero.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué un texto gris claro de 12 px a la derecha de un botón puede no ser visto aunque la persona mire la pantalla?</summary><p>La fóvea, de unos 2°, solo ve nítido el punto de la mirada; a 10° del botón la agudeza es una quinta parte, y el texto tiene además poco contraste (2,85 a 1 frente a los 4,5 a 1 recomendados). La periferia detecta que hay algo, no qué dice.</p></details><details><summary>¿Por qué en búsqueda de un círculo naranja entre círculos azules el tiempo casi no crece con el número de elementos, y entre cuadrados naranjas y círculos azules sí?</summary><p>En el primer caso el objetivo se distingue por un solo rasgo preatentivo (el color) y la búsqueda es paralela. En el segundo se define por una conjunción de dos rasgos y hay que atender a cada elemento, uno por uno: unos 25 ms por elemento.</p></details><details><summary>Un estado de la cita se muestra «Confirmada» en verde y «Cancelada» en rojo. ¿A quién le falla y cómo lo arreglas?</summary><p>A las personas con una deficiencia rojo-verde (cerca de 8 % de los hombres), para quienes los dos colores casi se confunden. Se arregla con un ícono (✓ y ✕) y el texto, de modo que el color no sea la única señal.</p></details><details><summary>Dos grupos de botones tienen el mismo espacio entre ellos que dentro de cada uno. ¿Qué ley de la Gestalt no está ayudando y cuáles dos puedes usar para separarlos?</summary><p>No ayuda la proximidad (el espacio entre grupos debe ser claramente mayor que el interno). Puedes usar más espacio entre grupos o un marco por grupo (región común), o un color distinto por grupo (semejanza).</p></details><details><summary>Si el escalón mínimo que se nota es el 5 % de la intensidad, ¿cuánto hay que subir una intensidad de 80 para notar la diferencia, y cuánto una de 160?</summary><p><span class="math">\Delta I = 0{,}05 \times 80 = 4</span> y <span class="math">0{,}05 \times 160 = 8</span>: el doble, porque el estímulo de partida es el doble. Es la ley de Weber.</p></details><details><summary>Un aviso de «Cita confirmada» aparece 3 segundos arriba de la pantalla mientras la persona mira el botón de abajo. ¿Qué fenómeno explica que no lo vea y cómo lo mejorarías?</summary><p>La ceguera por falta de atención (y al cambio): lo que aparece lejos del foco de atención no se ve. Se pone la confirmación junto al botón tocado, con un rasgo preatentivo y sin que desaparezca.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la agudeza visual «20/20» y cómo se traduce a un tamaño de letra legible en una pantalla a cierta distancia?<small>Pista: busca «visual acuity 20/20 arcminutes letter height».</small></li><li>¿Cómo funciona la prueba de Ishihara para detectar daltonismo y qué mide exactamente?<small>Pista: busca «Ishihara plates pseudoisochromatic».</small></li><li>¿Qué es un mapa de saliencia y cómo lo calculan los modelos computacionales de atención visual?<small>Pista: busca «Itti Koch Niebur saliency map 1998».</small></li><li>¿Qué es el amontonamiento (<i>crowding</i>) en la visión periférica y por qué una letra que se lee sola deja de leerse entre otras?<small>Pista: busca «visual crowding Bouma law periphery».</small></li><li>¿Qué dice la teoría de detección de señales sobre notar una diferencia y cómo se relaciona con la ley de Weber?<small>Pista: busca «signal detection theory d prime just noticeable difference».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://developer.chrome.com/docs/devtools/rendering/apply-effects" target="_blank" rel="noopener">Chrome DevTools, «Emulate vision deficiencies» <small>cómo simular deficiencias de la visión en el navegador, en inglés</small></a><a class="vid" href="https://www.csc2.ncsu.edu/faculty/healey/PP/" target="_blank" rel="noopener">Christopher Healey, «Perception in Visualization» <small>rasgos preatentivos con demostraciones interactivas, en inglés</small></a><a class="vid" href="http://www.cs.ubc.ca/~rensink/flicker/" target="_blank" rel="noopener">Ronald Rensink, demostraciones del paradigma del parpadeo <small>para ver la ceguera al cambio, en inglés</small></a><a class="vid" href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html" target="_blank" rel="noopener">Machado, Oliveira y Fernandes (2009), «A Physiologically-based Model for Simulation of Color Vision Deficiency» <small>el modelo detrás de la simulación de este capítulo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="02-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#ih21-' + id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), gr = $('gr'), g = gr.getContext('2d');
+  var W = cv.width, H = cv.height;
+  var NOM = { color: 'Color', forma: 'Forma', conj: 'Color y forma' };
+  var COL = { color: '--good', forma: '--accent', conj: '--warm' };
+  var NARANJA = '#e8832a', AZUL = '#2a6fd6';
+  var datos = [], errores = 0, ejemplo = false;
+  var serie = null, pantalla = null, tmr = 0, visible = true;
+  function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim() || '#888'; }
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rng = mulberry(20261209);
+  function normal(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  /* ---------- dibujo ---------- */
+  function figura(x, y, forma, color, r) {
+    ctx.fillStyle = color;
+    if (forma === 'c') { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); }
+    else ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  function limpiar() { ctx.fillStyle = css('--card'); ctx.fillRect(0, 0, W, H); }
+  function reposo(txt) {
+    limpiar();
+    ctx.fillStyle = css('--muted'); ctx.font = '600 16px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(txt, W / 2, H / 2 + 5); ctx.textAlign = 'start';
+  }
+  function armar(cond, n) {
+    var celdas = [];
+    for (var i = 0; i < 8; i++) for (var j = 0; j < 4; j++) celdas.push([i, j]);
+    for (var k = celdas.length - 1; k > 0; k--) { var m = Math.floor(rng() * (k + 1)); var t = celdas[k]; celdas[k] = celdas[m]; celdas[m] = t; }
+    var items = [];
+    for (var q = 0; q < n; q++) {
+      var c = celdas[q], x = 40 + c[0] * 80 + (rng() - 0.5) * 36, y = 36 + c[1] * 76 + (rng() - 0.5) * 30, it = { x: x, y: y, r: 12 };
+      if (cond === 'color') { it.f = 'c'; it.c = AZUL; }
+      else if (cond === 'forma') { it.f = 'c'; it.c = AZUL; }
+      else { if (rng() < 0.5) { it.f = 'c'; it.c = AZUL; } else { it.f = 'q'; it.c = NARANJA; } }
+      items.push(it);
+    }
+    var o = items[0];
+    if (cond === 'color') { o.f = 'c'; o.c = NARANJA; }
+    else if (cond === 'forma') { o.f = 'q'; o.c = AZUL; }
+    else { o.f = 'c'; o.c = NARANJA; }
+    return { items: items, objetivo: o, n: n };
+  }
+  function mostrar(p) {
+    limpiar();
+    p.items.forEach(function (it) { figura(it.x, it.y, it.f, it.c, it.r); });
+  }
+  function consigna() {
+    var c = $('cond').value, ico = c === 'forma' ? '<i style="background:' + AZUL + '"></i>' : '<i style="background:' + NARANJA + ';border-radius:50%"></i>';
+    if (c === 'forma') ico = '<i style="background:' + AZUL + '"></i>';
+    $('obj').innerHTML = 'Busca: ' + ico + ' ' + ({ color: 'el círculo naranja', forma: 'el cuadrado azul', conj: 'el círculo naranja' }[c]) + ' y haz clic sobre él.';
+  }
+
+  /* ---------- series ---------- */
+  function parar(txt) {
+    clearTimeout(tmr); serie = null; pantalla = null;
+    reposo(txt || 'Pulsa «Empezar una serie»'); resumen();
+  }
+  function siguiente() {
+    if (!serie) return;
+    if (serie.i >= serie.orden.length) { var s = serie; parar('Serie terminada. Puedes empezar otra o cambiar de condición.'); return; }
+    var n = serie.orden[serie.i];
+    reposo('Mira el centro… (' + (serie.i + 1) + ' de ' + serie.orden.length + ')');
+    tmr = setTimeout(function () {
+      if (!serie || !visible) return;
+      pantalla = armar(serie.cond, n);
+      mostrar(pantalla);
+      pantalla.t0 = performance.now();
+    }, 600 + Math.floor(rng() * 500));
+  }
+  $('ini').addEventListener('click', function () {
+    if (ejemplo) { datos = []; errores = 0; ejemplo = false; }
+    var base = [4, 8, 16, 32, 4, 8, 16, 32], orden = base.slice();
+    for (var k = orden.length - 1; k > 0; k--) { var m = Math.floor(rng() * (k + 1)); var t = orden[k]; orden[k] = orden[m]; orden[m] = t; }
+    serie = { cond: $('cond').value, orden: orden, i: 0 };
+    consigna(); siguiente();
+  });
+  cv.addEventListener('click', function (ev) {
+    if (!serie || !pantalla) return;
+    var b = cv.getBoundingClientRect(), x = (ev.clientX - b.left) * W / b.width, y = (ev.clientY - b.top) * H / b.height;
+    var rt = performance.now() - pantalla.t0, o = pantalla.objetivo;
+    if (Math.hypot(x - o.x, y - o.y) <= o.r + 6) {
+      datos.push({ cond: serie.cond, n: pantalla.n, rt: Math.max(rt, 1) });
+    } else errores++;
+    pantalla = null; serie.i++;
+    resumen(); siguiente();
+  });
+  $('cond').addEventListener('change', function () { consigna(); if (serie) parar('Serie cancelada al cambiar de condición.'); else resumen(); });
+  $('bor').addEventListener('click', function () { datos = []; errores = 0; ejemplo = false; if (serie) parar('Datos borrados.'); else { reposo('Datos borrados.'); resumen(); } });
+  $('ej').addEventListener('click', function () {
+    if (serie) parar('');
+    var r = mulberry(7); datos = []; errores = 0; ejemplo = true;
+    [['color', 470, 1.5], ['forma', 490, 2.5], ['conj', 520, 24]].forEach(function (c) {
+      [4, 8, 16, 32].forEach(function (n) { for (var i = 0; i < 4; i++) datos.push({ cond: c[0], n: n, rt: Math.max(250, c[1] + c[2] * n + normal(r) * 45) }); });
+    });
+    reposo('Datos de ejemplo cargados (simulados, no tuyos).'); resumen();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (!visible && serie) parar('Serie cancelada: el laboratorio salió de la pantalla.');
+    }).observe(raiz);
+  }
+
+  /* ---------- estadística y gráfica ---------- */
+  function ajuste(pts) {
+    var n = pts.length; if (n < 2) return null;
+    var mx = 0, my = 0, i; for (i = 0; i < n; i++) { mx += pts[i].n; my += pts[i].rt; } mx /= n; my /= n;
+    var sxx = 0, sxy = 0; for (i = 0; i < n; i++) { sxx += (pts[i].n - mx) * (pts[i].n - mx); sxy += (pts[i].n - mx) * (pts[i].rt - my); }
+    if (sxx < 1e-9) return null;
+    var b = sxy / sxx; return { b: b, a: my - b * mx };
+  }
+  function grafica() {
+    var w = gr.width, h = gr.height, L = 56, R = 16, T = 16, B = 40, ymax = 1600;
+    g.fillStyle = css('--card'); g.fillRect(0, 0, w, h);
+    var X = function (n) { return L + (w - L - R) * (n - 0) / 34; }, Y = function (ms) { return h - B - (h - B - T) * Math.min(ms, ymax) / ymax; };
+    g.strokeStyle = css('--line'); g.fillStyle = css('--muted'); g.font = '12px sans-serif'; g.lineWidth = 1;
+    for (var ms = 0; ms <= ymax; ms += 400) { g.beginPath(); g.moveTo(L, Y(ms)); g.lineTo(w - R, Y(ms)); g.stroke(); g.textAlign = 'right'; g.fillText(ms, L - 6, Y(ms) + 4); }
+    g.textAlign = 'center'; [4, 8, 16, 32].forEach(function (n) { g.fillText(n, X(n), h - B + 16); });
+    g.fillText('número de elementos en la pantalla', (L + w - R) / 2, h - 6);
+    g.save(); g.translate(14, (T + h - B) / 2); g.rotate(-Math.PI / 2); g.fillText('tiempo de búsqueda (ms)', 0, 0); g.restore();
+    ['color', 'forma', 'conj'].forEach(function (c) {
+      var pts = datos.filter(function (d) { return d.cond === c; });
+      g.fillStyle = css(COL[c]); g.strokeStyle = css(COL[c]);
+      pts.forEach(function (p) { g.globalAlpha = 0.35; g.beginPath(); g.arc(X(p.n) + (c === 'color' ? -4 : c === 'conj' ? 4 : 0), Y(p.rt), 3.2, 0, 6.2832); g.fill(); });
+      g.globalAlpha = 1;
+      [4, 8, 16, 32].forEach(function (n) {
+        var q = pts.filter(function (p) { return p.n === n; }); if (!q.length) return;
+        var m = q.reduce(function (s, p) { return s + p.rt; }, 0) / q.length;
+        g.beginPath(); g.arc(X(n), Y(m), 5.5, 0, 6.2832); g.fill();
+      });
+      var f = ajuste(pts);
+      if (f) { g.lineWidth = 2.5; g.beginPath(); g.moveTo(X(2), Y(f.a + f.b * 2)); g.lineTo(X(34), Y(f.a + f.b * 34)); g.stroke(); g.lineWidth = 1; }
+    });
+  }
+  function resumen() {
+    grafica();
+    var partes = [], pend = {};
+    ['color', 'forma', 'conj'].forEach(function (c) {
+      var pts = datos.filter(function (d) { return d.cond === c; }), f = ajuste(pts);
+      pend[c] = f ? f.b : null;
+      partes.push(NOM[c] + ': ' + (f ? nf(f.b, 1) + ' ms por elemento (' + pts.length + ' pruebas)' : (pts.length ? 'faltan datos con distintas cantidades de elementos (' + pts.length + ' prueba' + (pts.length === 1 ? '' : 's') + ')' : 'sin datos')));
+    });
+    var msg = (ejemplo ? 'Datos de ejemplo, simulados: ' : 'Tus datos' + (errores ? ' (' + errores + ' clic' + (errores === 1 ? '' : 's') + ' fallido' + (errores === 1 ? '' : 's') + ')' : '') + ': ') + partes.join('; ') + '. ';
+    if (pend.color !== null && pend.conj !== null) {
+      msg += Math.abs(pend.color) < 8
+        ? 'Con un solo rasgo la recta es casi plana: el objetivo «salta» sin importar cuántos distractores haya. Con color y forma juntos sube ' + nf(pend.conj, 1) + ' ms por cada elemento: hay que mirar de uno en uno.'
+        : 'Tu recta de color sube más de lo habitual (hay ruido: pocas pruebas, distracciones); repite la serie para ver si se aplana.';
+    } else msg += 'Haz una serie de «Color» y otra de «Color y forma», o carga los datos de ejemplo, para comparar las pendientes.';
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  consigna(); reposo('Pulsa «Empezar una serie»'); resumen();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="02-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#ih22-' + id); };
+  var pant = $('pant'), grupos = pant.querySelectorAll('.ih22-g'), sv = pant.querySelector('.ih22-sv');
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function actualizar() {
+    var di = +$('i').value, fu = +$('o').value, marco = $('m').checked, sem = $('s').checked, ver = $('v').checked;
+    $('i-o').textContent = di; $('o-o').textContent = fu;
+    pant.style.setProperty('--dentro', di + 'px');
+    pant.style.display = 'flex'; pant.style.flexDirection = 'column'; pant.style.gap = fu + 'px';
+    pant.className = 'ih22-pant' + (sem ? ' ih22-sem' : '');
+    sv.className = sem ? 'ih22-acc' : '';
+    var razon = fu / di, porProx = razon >= 1.5, agrupa = marco || porProx;
+    for (var i = 0; i < grupos.length; i++) {
+      grupos[i].className = 'ih22-g' + (marco ? ' ih22-marco' : '') + (ver && agrupa ? ' ih22-perc' : '');
+    }
+    var ambiguo = !marco && razon >= 1.15 && razon < 1.5;
+    var porque = marco ? 'por región común (los marcos pesan más que el espacio)' : (porProx ? 'por proximidad (el espacio entre grupos es ' + nf(razon, 1) + ' veces el interno)' : '');
+    var estr = agrupa ? 'El ojo ve 4 grupos ' + porque + ': para escanear la pantalla maneja 4 bloques en lugar de 18 elementos sueltos.'
+      : (ambiguo ? 'La estructura es ambigua: el espacio entre grupos es solo ' + nf(razon, 2) + ' veces el interno y no alcanza para separar con claridad. Se ve una masa con cortes dudosos.'
+        : 'El ojo ve una sola masa de 18 elementos: el espacio entre grupos (' + fu + ' px) es ' + (razon <= 1.0 ? 'igual o menor que' : 'casi igual a') + ' el interno (' + di + ' px), y nada indica dónde termina un grupo y empieza otro.');
+    var prim = sem ? ' La semejanza rota hace que lo primero que se lee sea «Confirmar cita»: es el único elemento de otro color.' : ' Sin un elemento distinto, no gana ninguno: la lectura va de arriba abajo y uno por uno.';
+    $('out').innerHTML = '<span>' + estr + prim + '</span>';
+  }
+  ['i', 'o', 'm', 's', 'v'].forEach(function (id) { $(id).addEventListener('input', actualizar); $(id).addEventListener('change', actualizar); });
+  $('pa').addEventListener('click', function () { $('i').value = 8; $('o').value = 8; $('m').checked = false; $('s').checked = false; actualizar(); });
+  $('pb').addEventListener('click', function () { $('i').value = 8; $('o').value = 28; $('m').checked = true; $('s').checked = true; actualizar(); });
+  actualizar();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="02-lab-3"]');
+  var $ = function (id) { return raiz.querySelector('#ih23-' + id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var CAMBIOS = ['la hora', 'el mes de la fecha', 'el color del botón Confirmar', 'el enlace «Cancelar cita»', 'el precio'];
+  var ZONAS = [[250, 132, 70, 22], [250, 100, 120, 22], [16, 222, 200, 46], [250, 236, 100, 20], [250, 164, 80, 22]];
+  var ronda = null, rondas = [], raf = 0, visible = true, n = 0;
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim() || '#888'; }
+  function dibujar(b, ca) { // b = versión (false original, true cambiada)
+    ctx.fillStyle = css('--card'); ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = css('--accent'); ctx.fillRect(0, 0, W, 44);
+    ctx.fillStyle = css('--card'); ctx.font = '700 16px sans-serif'; ctx.fillText('Clínica Ejemplo · Tu cita', 16, 28);
+    ctx.fillStyle = css('--ink'); ctx.font = '600 15px sans-serif';
+    var filas = [['Servicio', 'Consulta general'], ['Fecha', b && ca === 1 ? '14/05/2026' : '14/04/2026'], ['Hora', b && ca === 0 ? '09:00' : '09:30'], ['Precio', b && ca === 4 ? '15 USD' : '25 USD']];
+    for (var i = 0; i < filas.length; i++) {
+      var y = 84 + i * 32;
+      ctx.fillStyle = css('--muted'); ctx.font = '13px sans-serif'; ctx.fillText(filas[i][0], 16, y);
+      ctx.fillStyle = css('--ink'); ctx.font = '600 15px sans-serif'; ctx.fillText(filas[i][1], 250, y);
+      ctx.strokeStyle = css('--line'); ctx.beginPath(); ctx.moveTo(16, y + 10); ctx.lineTo(W - 16, y + 10); ctx.stroke();
+    }
+    ctx.fillStyle = b && ca === 2 ? css('--muted') : css('--accent'); ctx.fillRect(16, 222, 200, 46);
+    ctx.fillStyle = css('--card'); ctx.font = '700 15px sans-serif'; ctx.fillText('Confirmar cita', 62, 251);
+    if (!(b && ca === 3)) { ctx.fillStyle = css('--warm'); ctx.font = '600 14px sans-serif'; ctx.fillText('Cancelar cita', 250, 251); }
+    ctx.fillStyle = css('--muted'); ctx.font = '11px sans-serif'; ctx.fillText('Reservar con 2 horas de anticipación. Cancelar sin cargo hasta 24 h antes.', 16, 290);
+  }
+  function blanco() { ctx.fillStyle = css('--grid'); ctx.fillRect(0, 0, W, H); }
+  function reposo(t) { dibujar(false, -1); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 100, W, 60); ctx.fillStyle = '#fff'; ctx.font = '700 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(t, W / 2, 136); ctx.textAlign = 'start'; }
+  function marco(ca) {
+    var z = ZONAS[ca]; ctx.strokeStyle = css('--warm'); ctx.lineWidth = 3; ctx.strokeRect(z[0] - 6, z[1] - 6, z[2] + 12, z[3] + 12); ctx.lineWidth = 1;
+  }
+  function bucle(ts) {
+    if (!ronda) return;
+    var p = ronda.pausa, t = performance.now() - ronda.t0, per = 2 * (240 + p), f = t % per, b = f >= 240 + p;
+    if (f < 240) dibujar(false, ronda.ca);
+    else if (f < 240 + p) blanco();
+    else if (f < 480 + p) dibujar(true, ronda.ca);
+    else blanco();
+    raf = requestAnimationFrame(bucle);
+  }
+  function detener() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  function terminar(encontrado) {
+    if (!ronda) return;
+    var t = performance.now() - ronda.t0; detener();
+    rondas.push({ n: ++n, pausa: ronda.pausa, cambio: CAMBIOS[ronda.ca], t: encontrado ? t : null, fallos: ronda.fallos });
+    var ca = ronda.ca; ronda = null;
+    dibujar(true, ca); marco(ca);
+    tabla(encontrado ? t : null);
+  }
+  $('ini').addEventListener('click', function () {
+    detener();
+    var c = +$('c').value; if (c < 0) c = Math.floor(Math.random() * 5);
+    ronda = { ca: c, pausa: +$('p').value, t0: performance.now(), fallos: 0 };
+    $('out').innerHTML = '<span>Hay una sola diferencia entre las dos versiones. Haz clic donde cambia; llevas 0 clics fallidos.</span>';
+    raf = requestAnimationFrame(bucle);
+  });
+  $('ren').addEventListener('click', function () { if (ronda) terminar(false); else $('out').innerHTML = '<span>No hay ninguna ronda en curso: pulsa «Empezar».</span>'; });
+  $('bor').addEventListener('click', function () { detener(); ronda = null; rondas = []; n = 0; reposo('Pulsa «Empezar»'); tabla(undefined); });
+  cv.addEventListener('click', function (ev) {
+    if (!ronda) return;
+    var b = cv.getBoundingClientRect(), x = (ev.clientX - b.left) * W / b.width, y = (ev.clientY - b.top) * H / b.height, z = ZONAS[ronda.ca];
+    if (x >= z[0] - 10 && x <= z[0] + z[2] + 10 && y >= z[1] - 10 && y <= z[1] + z[3] + 10) terminar(true);
+    else { ronda.fallos++; $('out').innerHTML = '<span>Ahí no es. Llevas ' + ronda.fallos + ' clic' + (ronda.fallos === 1 ? '' : 's') + ' fallido' + (ronda.fallos === 1 ? '' : 's') + ' y ' + nf((performance.now() - ronda.t0) / 1000, 1) + ' s buscando.</span>'; }
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (!visible && ronda) { detener(); ronda = null; reposo('Ronda cancelada: el laboratorio salió de la pantalla.'); }
+    }).observe(raiz);
+  }
+  function tabla(ultimo) {
+    $('tbody').innerHTML = rondas.map(function (r) {
+      return '<tr><td>' + r.n + '</td><td>' + r.pausa + ' ms</td><td>' + r.cambio + '</td><td>' + (r.t === null ? 'me rendí' : nf(r.t / 1000, 1) + ' s') + '</td><td>' + r.fallos + '</td></tr>';
+    }).join('');
+    var msg;
+    if (!rondas.length) msg = 'Todavía no hay rondas. Empieza con pausa de 80 ms y mide cuánto tardas; después prueba con 0 ms.';
+    else {
+      var l = rondas[rondas.length - 1];
+      msg = ultimo === null || l.t === null ? 'Te rendiste en la ronda ' + l.n + ' (' + l.cambio + ', pausa de ' + l.pausa + ' ms) tras ' + l.fallos + ' clics fallidos: el cambio estaba ahí, a la vista, y no lo viste. Eso es la ceguera al cambio.'
+        : 'Ronda ' + l.n + ': encontraste ' + l.cambio + ' en ' + nf(l.t / 1000, 1) + ' s con pausa de ' + l.pausa + ' ms y ' + l.fallos + ' clics fallidos.';
+      var cero = rondas.filter(function (r) { return r.pausa === 0 && r.t !== null; }), con = rondas.filter(function (r) { return r.pausa > 0 && r.t !== null; });
+      if (cero.length && con.length) {
+        var m0 = cero.reduce(function (s, r) { return s + r.t; }, 0) / cero.length, m1 = con.reduce(function (s, r) { return s + r.t; }, 0) / con.length;
+        msg += ' En promedio, sin pausa tardas ' + nf(m0 / 1000, 1) + ' s y con pausa, ' + nf(m1 / 1000, 1) + ' s.';
+      }
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  reposo('Pulsa «Empezar»'); tabla(undefined);
+})();
+</script>
+</body>
+</html>

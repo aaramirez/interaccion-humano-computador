@@ -1,0 +1,1889 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visualización de información · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="visualizacion-de-informacion">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 13</span><h1>Visualización de información interactiva</h1><p class="lede">La clínica tiene 900 citas en junio y Rebeca, la recepcionista, necesita saber a qué horas se junta más gente en el mostrador. Con una hoja de cálculo de 900 filas la respuesta existe, pero nadie la ve; con un calendario pintado por intensidad, un histograma por hora y un clic para filtrar, se ve en segundos que el lunes es el día más cargado y que las 9 de la mañana son la hora pico. Este capítulo explica por qué: con qué canales visuales el ojo lee mejor un dato, cómo se recorre una visualización (vista general, zoom y filtro, detalle a pedido) y cómo se comprueba, con tareas y tiempos, que una visualización de verdad ayuda.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Datos, tareas y codificación: el orden de precisión de Cleveland y McGill y las marcas y canales de Munzner</h2><div class="prose"><p>Una <b>visualización de información</b> (<i>information visualization</i>) es una representación visual e interactiva de datos abstractos que amplifica lo que la persona puede pensar con ellos. Dos palabras importan: <i>interactiva</i>, porque la persona cambia lo que ve, y <i>amplifica</i>, porque el objetivo no es un dibujo bonito sino que alguien responda una pregunta que antes no podía responder, o que respondía despacio. Eso la pone en el terreno de este curso: como una interfaz, se evalúa con personas, tareas y medidas, no con opiniones.</p><p>El punto de partida es el que ya conoces del <a href="05-investigacion-con-usuarios.html">capítulo 5</a>: antes de elegir un dibujo hay que saber <b>quién pregunta qué</b>. Tamara Munzner, en <i>Visualization Analysis and Design</i>, ordena el diseño en tres preguntas: qué datos hay (<i>what</i>), qué quiere hacer la persona con ellos (<i>why</i>, la tarea) y cómo se dibujan (<i>how</i>). El ejemplo del capítulo es la agenda de la clínica de junio de 2025: 900 citas en 21 días hábiles, con tres consultorios, de 08:00 a 17:00 y con almuerzo de 12:00 a 13:00. Cada cita tiene un día, una hora de inicio, un servicio (consulta general de 30 minutos, control o vacunación de 15), un consultorio y un código de paciente como <code>P-0042</code>. Y Rebeca, la recepcionista que agenda por teléfono y recibe las quejas en el mostrador, tiene preguntas concretas: ¿qué días y a qué horas se junta más gente?, ¿se llenan los consultorios?, ¿en qué horas conviene dejar libre a una persona del mostrador?</p></div><div class="analogia"><b>Imagínalo así</b><p>Una visualización es como un mapa de metro. El mapa de metro no dibuja las distancias reales ni las curvas de las vías: dibuja lo que el viajero necesita (qué línea, dónde se cruza, cuántas paradas) y descarta el resto. Cambia la verdad geográfica por la tarea «llegar de A a B». Una visualización es buena cuando el dibujo está hecho para la pregunta de quien la lee, y no para mostrar todos los datos.</p></div><div class="prose"><p>Cada columna de los datos tiene un <b>tipo</b> (<i>data type</i>) que decide qué dibujos tienen sentido: <b>categórica</b> (<i>categorical</i>, sin orden, como el servicio o el consultorio), <b>ordinal</b> (<i>ordinal</i>, con orden, como el día de la semana) o <b>cuantitativa</b> (<i>quantitative</i>, con distancia entre valores, como los minutos de atención). Y cada dibujo se arma con dos piezas que Munzner llama <b>marcas</b> (<i>marks</i>, la forma básica: un punto, una línea, un área) y <b>canales</b> (<i>channels</i>, la propiedad visual con que se codifica un dato en la marca: posición, longitud, ángulo, área, color, forma). Una barra es una marca de línea con el canal de longitud para el número de citas y el canal de posición para la hora. Un <b>mapa de calor</b> (<i>heat map</i>) del calendario es una marca de área (la celda) con el canal de saturación del color para el número de citas y de posición para el día.</p><div class="tbl"><table><thead><tr><th>Dato de la agenda</th><th>Tipo</th><th>Cómo se codifica en el calendario y los histogramas</th></tr></thead><tbody><tr><td>Día del mes</td><td>ordinal</td><td>posición en la cuadrícula (semana y día de la semana)</td></tr><tr><td>Hora de inicio</td><td>ordinal</td><td>posición horizontal de cada barra</td></tr><tr><td>Número de citas</td><td>cuantitativo</td><td>longitud de la barra o saturación de la celda</td></tr><tr><td>Servicio</td><td>categórico</td><td>matiz del color o una fila por servicio</td></tr><tr><td>Consultorio</td><td>categórico</td><td>una fila por consultorio</td></tr></tbody></table></div><p>La pregunta de fondo es cuál canal conviene para cada dato, y la respuesta tiene una base experimental. William Cleveland y Robert McGill publicaron en 1984, en el <i>Journal of the American Statistical Association</i>, una serie de experimentos en los que las personas juzgaban qué porcentaje de una marca era otra, con distintos canales. Ordenaron las tareas de la más a la menos precisa: <b>posición en una escala común</b>, posición en escalas no alineadas, longitud (junto con dirección y ángulo), área, y por último volumen, curvatura y saturación del color. Heer y Bostock repitieron el estudio en 2010 con voluntarios pagados en línea y confirmaron en lo esencial el orden. La figura 1 lo muestra con la misma pareja de valores, 100 y 60, dibujada con cada canal.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="Seis canales de codificación ordenados de más a menos preciso según Cleveland y McGill, cada uno con la misma pareja de valores, 100 y 60. Uno: posición en una escala común, dos puntos sobre un mismo eje. Dos: posición en escalas no alineadas, dos ejes con origen distinto. Tres: longitud, dos barras sin base común. Cuatro: ángulo, dos sectores de 90 y 54 grados. Cinco: área, dos círculos con áreas en razón 100 a 60. Seis: saturación del color, dos cuadrados con saturación 100 y 60. Abajo, una nota: los canales de magnitud responden cuánto y los de identidad, cuál." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i111-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">EL MISMO DATO, SEIS CANALES: CUÁNTO SE EQUIVOCA EL OJO</text>
+<text x="60" y="56" class="t t-s t-b t-m" text-anchor="start">Canal</text>
+<text x="400" y="56" class="t t-s t-b t-m" text-anchor="start">La pareja 100 y 60</text>
+<text x="640" y="56" class="t t-s t-b t-m" text-anchor="start">Para qué sirve mejor</text>
+<rect x="20" y="68" width="860" height="48" rx="6" class="caja"/>
+<circle cx="44" cy="92" r="13" class="c-red"/>
+<text x="44" y="97" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="68" y="97" class="t t-s t-b" text-anchor="start">Posición en una escala común</text>
+<line x1="400" y1="92" x2="590" y2="92" class="ln"/>
+<line x1="400" y1="87" x2="400" y2="97" class="ln"/>
+<circle cx="580" cy="92" r="6" class="k-red"/>
+<circle cx="508" cy="92" r="6" class="k-red"/>
+<text x="640" y="97" class="t t-s" text-anchor="start">comparar valores: barras con la misma base</text>
+<rect x="20" y="123" width="860" height="48" rx="6" class="caja"/>
+<circle cx="44" cy="147" r="13" class="c-red"/>
+<text x="44" y="152" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="68" y="152" class="t t-s t-b" text-anchor="start">Posición en escalas no alineadas</text>
+<line x1="400" y1="138" x2="500" y2="138" class="ln"/>
+<circle cx="500" cy="138" r="5" class="k-red"/>
+<line x1="470" y1="158" x2="570" y2="158" class="ln"/>
+<circle cx="530" cy="158" r="5" class="k-red"/>
+<text x="640" y="152" class="t t-s" text-anchor="start">paneles pequeños, cada uno con su eje</text>
+<rect x="20" y="178" width="860" height="48" rx="6" class="caja"/>
+<circle cx="44" cy="202" r="13" class="c-red"/>
+<text x="44" y="207" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="68" y="207" class="t t-s t-b" text-anchor="start">Longitud</text>
+<rect x="400" y="187" width="100" height="12" rx="2" class="k-red"/>
+<rect x="450" y="205" width="60" height="12" rx="2" class="k-red"/>
+<text x="640" y="207" class="t t-s" text-anchor="start">barras sin base común, líneas</text>
+<rect x="20" y="233" width="860" height="48" rx="6" class="caja"/>
+<circle cx="44" cy="257" r="13" class="c-red"/>
+<text x="44" y="262" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="68" y="262" class="t t-s t-b" text-anchor="start">Ángulo y pendiente</text>
+<path d="M424 259 L424 239 A20 20 0 0 1 444 259 Z" class="k-red"/>
+<path d="M500 259 L500 239 A20 20 0 0 1 516.2 247.2 Z" class="k-red"/>
+<text x="640" y="262" class="t t-s" text-anchor="start">tartas, pendientes de una recta</text>
+<rect x="20" y="288" width="860" height="48" rx="6" class="caja"/>
+<circle cx="44" cy="312" r="13" class="c-red"/>
+<text x="44" y="317" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="68" y="317" class="t t-s t-b" text-anchor="start">Área</text>
+<circle cx="422" cy="312" r="20" class="k-red"/>
+<circle cx="500" cy="312" r="15.5" class="k-red"/>
+<text x="640" y="317" class="t t-s" text-anchor="start">burbujas: da idea de orden de magnitud</text>
+<rect x="20" y="343" width="860" height="48" rx="6" class="caja"/>
+<circle cx="44" cy="367" r="13" class="c-red"/>
+<text x="44" y="372" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="68" y="372" class="t t-s t-b" text-anchor="start">Saturación y luminosidad del color</text>
+<rect x="400" y="349" width="36" height="36" rx="3" class="k-red"/>
+<rect x="460" y="349" width="36" height="36" rx="3" class="k-red" fill-opacity="0.6"/>
+<text x="640" y="372" class="t t-s" text-anchor="start">un tercer dato sobre mapas y celdas</text>
+<line x1="10" y1="80" x2="10" y2="380" class="s-warm" marker-end="url(#i111-fl)" style="stroke-width:2"/>
+<rect x="20" y="410" width="860" height="48" rx="6" class="caja"/>
+<text x="36" y="430" class="t t-s" text-anchor="start">Magnitud (cuánto): posición, longitud, ángulo, área, saturación. Identidad (cuál): matiz de color, forma, textura.</text>
+<text x="36" y="448" class="t t-s t-m" text-anchor="start">Orden de Cleveland y McGill (1984); Munzner los llama canales de magnitud y de identidad. Primero se usa el canal más preciso para el dato que más importa.</text>
+</svg></div><figcaption><b>El mismo dato en seis canales, de más a menos preciso.</b> Cada fila codifica la pareja «100 y 60» con un canal distinto. Los dos puntos sobre un eje común se comparan con mucha exactitud; con barras sin base común hay que comparar longitudes que no empiezan en el mismo lugar; con ángulos, con áreas y con saturación el ojo ya estima por aproximación. Abajo, la distinción de Munzner entre canales de magnitud (cuánto) y de identidad (cuál).</figcaption></figure><div class="prose"><p>Hay una razón psicofísica detrás: la sensación no crece en proporción a la magnitud. Según la <b>ley de potencias de Stevens</b> (<i>Stevens' power law</i>), la longitud percibida crece casi en proporción a la real (exponente cercano a 1), pero el área percibida crece mucho más despacio (exponente cercano a 0,7): un círculo con la mitad del área se juzga como algo más de la mitad. Es la misma idea de las diferencias que se notan del <a href="02-percepcion.html">capítulo 2</a>, aplicada a un gráfico. La consecuencia práctica se dice en una línea: <b>usa el canal más preciso para el dato que más importa</b>. Si lo que Rebeca debe comparar son los picos de la agenda, esos picos van como posición o como longitud; el color, que el ojo estima peor, se queda para el servicio o para un tercer dato de apoyo.</p><p>Cleveland y McGill medían el error con la diferencia entre lo juzgado y lo verdadero, en una escala logarítmica para no dejar que dominara un solo error grande: <span class="math">\log_2(|\text{juzgado} - \text{verdadero}| + 1/8)</span>. En el laboratorio no hace falta el logaritmo: mides tu error medio en puntos porcentuales.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ordena canales: estima proporciones con posición, longitud, ángulo y área y mira tu error en cada uno</h3></div><p class="hint">Cada pregunta muestra dos marcas, A y B, y tú dices qué porcentaje de A es B con el deslizador. Responde unas diez por canal (puedes practicar uno solo con el selector) y mira el gráfico de la derecha: el error medio de cada canal, en puntos porcentuales. Casi todo el mundo se equivoca menos con la posición y más con el área, aunque con pocas respuestas el azar pesa. Si no quieres completar las pruebas, «Usar datos de ejemplo» simula a una persona con errores típicos (un error medio de unos 1,5; 3,6; 5,8 y 11 puntos) para ver el orden completo.</p><style>
+[id="11-lab-1"] .v1-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+[id="11-lab-1"] .v1-pre{font:600 1rem var(--f-display);color:var(--ink)}
+[id="11-lab-1"] .v1-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:680px){[id="11-lab-1"] .v1-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="opciones">
+  <label>Canal a practicar
+    <select id="v1-can">
+      <option value="mix" selected>Los cuatro, mezclados</option>
+      <option value="0">Solo posición (puntos sobre un eje común)</option>
+      <option value="1">Solo longitud (barras sin base común)</option>
+      <option value="2">Solo ángulo (sectores de una tarta)</option>
+      <option value="3">Solo área (círculos)</option>
+    </select>
+  </label>
+</div>
+<div class="v1-grid">
+  <div style="display:grid;gap:10px">
+    <div class="v1-pre" id="v1-pre" aria-live="polite"></div>
+    <canvas class="v1-cv" id="v1-cv" width="600" height="250" role="img" aria-label="Dos marcas, A y B, que codifican dos valores con el canal elegido; hay que estimar qué porcentaje de A es B"></canvas>
+    <label class="ctl">Tu estimación: B es ___ % de A <output id="v1-e-o">50 %</output><input id="v1-e" type="range" min="0" max="100" step="1" value="50"></label>
+    <div class="btns">
+      <button type="button" class="primary" id="v1-resp">Responder</button>
+      <button type="button" id="v1-ej">Usar datos de ejemplo</button>
+      <button type="button" id="v1-borrar">Borrar mis datos</button>
+    </div>
+  </div>
+  <div style="display:grid;gap:8px">
+    <b style="font:600 .82rem var(--f-display);color:var(--muted)">Error medio por canal (puntos porcentuales)</b>
+    <canvas class="v1-cv" id="v1-cv2" width="420" height="250" role="img" aria-label="Barras con el error medio de tus estimaciones en cada canal"></canvas>
+  </div>
+</div>
+<div class="readout texto" id="v1-out" aria-live="polite"></div>
+<p class="hint">Cada pregunta muestra dos marcas y pide qué porcentaje de A es B (de 15 a 90 %). El orden de Cleveland y McGill predice que el error crece de la posición a la longitud, el ángulo y el área; las respuestas de unas pocas pruebas son ruidosas, así que contesta unas diez por canal antes de comparar. El botón de datos de ejemplo simula a una persona con errores típicos para que veas la gráfica completa.</p></div></section>
+<section><h2>Qué gráfico para qué pregunta, en una línea (está en Ciencia de datos)</h2><div class="prose"><p>Elegir el tipo de gráfico según la pregunta (comparar, ver una distribución, una relación o una evolución en el tiempo) es el tema de <a href="https://aaramirez.github.io/ciencia-de-datos/06-visualizacion.html" target="_blank" rel="noopener">Ciencia de datos, visualización</a>: aquí se asume y se sigue adelante. Basta recordar una regla que sale del orden de arriba: para <b>comparar valores</b>, barras con la misma base; para <b>ver cómo cambia algo en el tiempo</b>, líneas; para <b>ver partes de un todo</b>, barras apiladas o, si son pocas partes y no hay que compararlas con exactitud, una tarta. El embudo de la app actual de la clínica (de 1.000 personas que abren «Agendar» quedan 380 con cita creada, el 38 %) se lee mejor como barras horizontales alineadas, una por paso, que como una tarta, porque lo que importa es comparar cuánto se pierde en cada paso y el registro de 12 campos (de 1.000 a 640) se destaca solo.</p></div></section>
+<section><h2>El mantra de Shneiderman: vista general, zoom y filtro, detalle a pedido</h2><div class="prose"><p>Ben Shneiderman resumió en 1996, en un artículo titulado «The eyes have it», una regla de diseño de interfaces de visualización que se conoce como su mantra: <b><i>overview first, zoom and filter, then details-on-demand</b></i> (vista general primero, zoom y filtro, y después detalle a pedido). La idea es que la persona no sabe qué quiere hasta que ve el todo; entonces acota (hace zoom a una zona, filtra lo que no importa) y solo al final abre un elemento concreto. Shneiderman lista siete tareas que una interfaz de visualización debe permitir: <b>vista general</b> (<i>overview</i>), <b>zoom</b>, <b>filtro</b> (<i>filter</i>), <b>detalle a pedido</b> (<i>details-on-demand</i>), <b>relacionar</b> (<i>relate</i>), <b>historial</b> (<i>history</i>, deshacer y rehacer) y <b>extraer</b> (<i>extract</i>, guardar lo encontrado).</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como buscar una casa en un mapa. Primero miras la ciudad entera (vista general). Acercas el barrio y quitas los precios que no pagas (zoom y filtro). Y solo al tocar una casa ves la foto, el baño y el teléfono del dueño (detalle a pedido). Si te mostraran todas las fotos de todas las casas de golpe, no verías nada; si no te dejaran volver a la ciudad entera, te perderías.</p></div><div class="prose"><p>En la agenda de la clínica el recorrido de la figura 2 es así. La <b>vista general</b> es el calendario de junio pintado por intensidad: las 900 citas caben en una pantalla y ya se ve que el lunes pesa más que el viernes (un lunes tiene en promedio 52,6 citas y un viernes, 32,0) y que los días del 9, 16 y 23 son los más cargados, con entre 54 y 55 citas. El <b>zoom y filtro</b> es elegir los martes por la mañana: quedan 94 citas y se ve por hora cuál es la más llena. El <b>detalle a pedido</b> es abrir una cita: día, hora, servicio, consultorio y paciente. El detalle no se muestra al principio, porque con 900 filas de detalle la vista general desaparece.</p></div><figure class="fig fig-flujo" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 940 420" style="min-width:760px" role="img" aria-label="El mantra de Shneiderman aplicado a la agenda de junio de la clínica, en tres pasos. Uno, vista general: un calendario de cuatro semanas y un día con las 900 citas del mes, donde cada día se pinta más oscuro cuanto más citas tiene, de 31 a 55. Dos, zoom y filtro: se elige martes por la mañana y quedan 94 citas, con barras por hora. Tres, detalle a pedido: se abre una sola cita con su día, hora, servicio, consultorio y código de paciente. Una flecha punteada vuelve del detalle a la vista general." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i112-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">PRIMERO LA VISTA GENERAL, LUEGO EL ZOOM Y EL FILTRO, Y EL DETALLE SOLO CUANDO SE PIDE</text>
+<rect x="30" y="50" width="270" height="280" rx="10" class="c-red"/>
+<text x="165" y="76" class="t t-b" text-anchor="middle">1 · Vista general</text>
+<rect x="335" y="50" width="270" height="280" rx="10" class="c-enl"/>
+<text x="470" y="76" class="t t-b" text-anchor="middle">2 · Zoom y filtro</text>
+<rect x="640" y="50" width="270" height="280" rx="10" class="c-apl"/>
+<text x="775" y="76" class="t t-b" text-anchor="middle">3 · Detalle a pedido</text>
+<line x1="301" y1="190" x2="334" y2="190" class="s-warm" marker-end="url(#i112-fl)" style="stroke-width:2"/>
+<line x1="606" y1="190" x2="639" y2="190" class="s-warm" marker-end="url(#i112-fl)" style="stroke-width:2"/>
+<text x="165" y="94" class="t t-s t-m" text-anchor="middle">las 900 citas de un vistazo</text>
+<text x="470" y="94" class="t t-s t-m" text-anchor="middle">se reduce a lo que importa</text>
+<text x="775" y="94" class="t t-s t-m" text-anchor="middle">una sola cita, completa</text>
+<text x="82" y="116" class="t t-s t-m" text-anchor="middle">L</text>
+<text x="122" y="116" class="t t-s t-m" text-anchor="middle">M</text>
+<text x="162" y="116" class="t t-s t-m" text-anchor="middle">X</text>
+<text x="202" y="116" class="t t-s t-m" text-anchor="middle">J</text>
+<text x="242" y="116" class="t t-s t-m" text-anchor="middle">V</text>
+<rect x="65" y="124" width="36" height="27" rx="3" class="k-red" fill-opacity="0.61"/>
+<text x="83" y="142" class="t t-s" text-anchor="middle">47</text>
+<rect x="105" y="124" width="36" height="27" rx="3" class="k-red" fill-opacity="0.52"/>
+<text x="123" y="142" class="t t-s" text-anchor="middle">44</text>
+<rect x="145" y="124" width="36" height="27" rx="3" class="k-red" fill-opacity="0.48"/>
+<text x="163" y="142" class="t t-s" text-anchor="middle">43</text>
+<rect x="185" y="124" width="36" height="27" rx="3" class="k-red" fill-opacity="0.36"/>
+<text x="203" y="142" class="t t-s" text-anchor="middle">39</text>
+<rect x="225" y="124" width="36" height="27" rx="3" class="k-red" fill-opacity="0.12"/>
+<text x="243" y="142" class="t t-s" text-anchor="middle">31</text>
+<rect x="65" y="156" width="36" height="27" rx="3" class="k-red" fill-opacity="0.82"/>
+<text x="83" y="174" class="t t-s" text-anchor="middle">54</text>
+<rect x="105" y="156" width="36" height="27" rx="3" class="k-red" fill-opacity="0.61"/>
+<text x="123" y="174" class="t t-s" text-anchor="middle">47</text>
+<rect x="145" y="156" width="36" height="27" rx="3" class="k-red" fill-opacity="0.58"/>
+<text x="163" y="174" class="t t-s" text-anchor="middle">46</text>
+<rect x="185" y="156" width="36" height="27" rx="3" class="k-red" fill-opacity="0.33"/>
+<text x="203" y="174" class="t t-s" text-anchor="middle">38</text>
+<rect x="225" y="156" width="36" height="27" rx="3" class="k-red" fill-opacity="0.15"/>
+<text x="243" y="174" class="t t-s" text-anchor="middle">32</text>
+<rect x="65" y="188" width="36" height="27" rx="3" class="k-red" fill-opacity="0.85"/>
+<text x="83" y="206" class="t t-s" text-anchor="middle">55</text>
+<rect x="105" y="188" width="36" height="27" rx="3" class="k-red" fill-opacity="0.42"/>
+<text x="123" y="206" class="t t-s" text-anchor="middle">41</text>
+<rect x="145" y="188" width="36" height="27" rx="3" class="k-red" fill-opacity="0.48"/>
+<text x="163" y="206" class="t t-s" text-anchor="middle">43</text>
+<rect x="185" y="188" width="36" height="27" rx="3" class="k-red" fill-opacity="0.48"/>
+<text x="203" y="206" class="t t-s" text-anchor="middle">43</text>
+<rect x="225" y="188" width="36" height="27" rx="3" class="k-red" fill-opacity="0.15"/>
+<text x="243" y="206" class="t t-s" text-anchor="middle">32</text>
+<rect x="65" y="220" width="36" height="27" rx="3" class="k-red" fill-opacity="0.85"/>
+<text x="83" y="238" class="t t-s" text-anchor="middle">55</text>
+<rect x="105" y="220" width="36" height="27" rx="3" class="k-red" fill-opacity="0.48"/>
+<text x="123" y="238" class="t t-s" text-anchor="middle">43</text>
+<rect x="145" y="220" width="36" height="27" rx="3" class="k-red" fill-opacity="0.42"/>
+<text x="163" y="238" class="t t-s" text-anchor="middle">41</text>
+<rect x="185" y="220" width="36" height="27" rx="3" class="k-red" fill-opacity="0.42"/>
+<text x="203" y="238" class="t t-s" text-anchor="middle">41</text>
+<rect x="225" y="220" width="36" height="27" rx="3" class="k-red" fill-opacity="0.18"/>
+<text x="243" y="238" class="t t-s" text-anchor="middle">33</text>
+<rect x="65" y="252" width="36" height="27" rx="3" class="k-red" fill-opacity="0.76"/>
+<text x="83" y="270" class="t t-s" text-anchor="middle">52</text>
+<text x="165" y="300" class="t t-s t-m" text-anchor="middle">cifra de cada día: 31 a 55 citas</text>
+<rect x="355" y="108" width="70" height="22" rx="11" class="caja"/>
+<text x="390" y="123" class="t t-s t-b" text-anchor="middle">martes</text>
+<rect x="435" y="108" width="110" height="22" rx="11" class="caja"/>
+<text x="490" y="123" class="t t-s t-b" text-anchor="middle">08:00 a 12:00</text>
+<rect x="372" y="169.2" width="40" height="100.8" rx="3" class="k-enl" fill-opacity="0.8"/>
+<text x="392" y="164.2" class="t t-s t-b" text-anchor="middle">24</text>
+<text x="392" y="288" class="t t-s t-m" text-anchor="middle">08:00</text>
+<rect x="426" y="160.8" width="40" height="109.2" rx="3" class="k-enl" fill-opacity="0.8"/>
+<text x="446" y="155.8" class="t t-s t-b" text-anchor="middle">26</text>
+<text x="446" y="288" class="t t-s t-m" text-anchor="middle">09:00</text>
+<rect x="480" y="202.8" width="40" height="67.2" rx="3" class="k-enl" fill-opacity="0.8"/>
+<text x="500" y="197.8" class="t t-s t-b" text-anchor="middle">16</text>
+<text x="500" y="288" class="t t-s t-m" text-anchor="middle">10:00</text>
+<rect x="534" y="152.4" width="40" height="117.6" rx="3" class="k-enl" fill-opacity="0.8"/>
+<text x="554" y="147.4" class="t t-s t-b" text-anchor="middle">28</text>
+<text x="554" y="288" class="t t-s t-m" text-anchor="middle">11:00</text>
+<line x1="360" y1="270" x2="590" y2="270" class="ln"/>
+<text x="470" y="318" class="t t-b" text-anchor="middle">94 citas de 900</text>
+<rect x="668" y="118" width="214" height="140" rx="8" class="caja"/>
+<text x="684" y="144" class="t t-s t-b" text-anchor="start">martes 3 de junio</text>
+<text x="684" y="166" class="t t-s" text-anchor="start">09:00 a 09:15</text>
+<text x="684" y="188" class="t t-s" text-anchor="start">Vacunación (15 min)</text>
+<text x="684" y="210" class="t t-s" text-anchor="start">consultorio 1</text>
+<text x="684" y="232" class="t t-s t-mono" text-anchor="start">paciente P-1597</text>
+<text x="775" y="300" class="t t-s t-m" text-anchor="middle">esto no se muestra al principio</text>
+<path d="M775 336 L775 372 L165 372 L165 338" class="s-warm" fill="none" stroke-dasharray="5 4" style="stroke-width:2" marker-end="url(#i112-fl)"/>
+<text x="470" y="392" class="t t-s t-m" text-anchor="middle">volver atrás: un clic, sin perder el contexto</text>
+<text x="470" y="410" class="t t-s t-m" text-anchor="middle">cada paso responde al instante (menos de 0,1 s) o el recorrido se siente roto</text>
+</svg></div><figcaption><b>El mantra de Shneiderman sobre la agenda de junio.</b> ① La vista general pinta cada día según su número de citas (de 31 a 55). ② Un filtro (martes, de 08:00 a 12:00) deja 94 citas y las reparte por hora. ③ Al pedir el detalle aparece una sola cita completa. La flecha punteada es el regreso: cada paso se puede deshacer y se responde al instante.</figcaption></figure><div class="prose"><p>Dos precisiones que importan en la práctica. La primera: <b>el retorno es parte del mantra</b>. Un zoom sin forma de volver a la vista general es una trampa; por eso Shneiderman incluye el historial entre las tareas. La segunda: <b>la respuesta debe ser casi inmediata</b>. Del procesador humano del <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a> viene el ciclo perceptual, de unos 100 ms; las investigaciones clásicas de tiempos de respuesta de las interfaces sitúan en torno a 0,1 s el límite por debajo del cual la acción y su resultado se sienten como una sola cosa. Esa es la base de las <b>consultas dinámicas</b> (<i>dynamic queries</i>) de Ahlberg y Shneiderman: filtros que se arrastran y cuyo resultado cambia mientras se arrastra, sin botón «Buscar». Si el filtro tarda un segundo, la persona deja de explorar y empieza a esperar.</p></div></section>
+<section><h2>Vistas coordinadas y selección enlazada (<i>brushing and linking</i>)</h2><div class="prose"><p>Una sola vista casi nunca contesta todo. Con varias vistas del mismo conjunto de datos, cada una con su codificación, se compensan las debilidades: un histograma muestra la distribución, un calendario muestra el orden en el tiempo y una lista muestra el detalle. Pero tres gráficos sueltos obligan a la persona a hacer la correspondencia en la cabeza. Las <b>vistas coordinadas</b> (<i>coordinated multiple views</i>) las enlazan. El mecanismo estrella es la <b>selección enlazada</b> (<i>brushing and linking</i>): al marcar o «pintar» (<i>brushing</i>) un subconjunto en una vista, los mismos elementos se resaltan en todas las demás (<i>linking</i>). Becker y Cleveland lo propusieron en 1987 para matrices de diagramas de dispersión; hoy es la interacción de base de cualquier tablero.</p><p>La figura 3 lo muestra con la agenda. Al elegir en el histograma las citas que empiezan a las 8 y a las 9 quedan 254 de las 900 (el 28,2 %). Las barras de servicio y el calendario se actualizan solos: 112 son consultas generales, 82 controles y 60 vacunaciones, y el día con más citas a esa hora es el lunes 23, con 17. Nadie escribió una consulta: se encontró un patrón arrastrando el ratón.</p></div><figure class="fig fig-esquema" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 940 430" style="min-width:760px" role="img" aria-label="Vistas coordinadas de la agenda de junio. Se seleccionan en el histograma de horas las barras de las 8 y las 9. Eso deja 254 de 900 citas (28,2 %). Las otras dos vistas se actualizan solas: las barras de servicios muestran en oscuro cuántas de las citas seleccionadas son de cada servicio, y el calendario pinta cada día según cuántas citas seleccionadas tiene." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i113-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">SELECCIÓN ENLAZADA: LO QUE SE ELIGE EN UNA VISTA SE RESALTA EN LAS OTRAS</text>
+<rect x="20" y="40" width="300" height="280" rx="8" class="caja"/>
+<text x="36" y="62" class="t t-s t-b" text-anchor="start">A · Citas por hora de inicio</text>
+<rect x="38" y="110" width="28" height="180" rx="3" class="k-warm"/>
+<text x="52" y="104" class="t t-xs" text-anchor="middle">120</text>
+<text x="52" y="306" class="t t-s t-m" text-anchor="middle">8</text>
+<rect x="72" y="89" width="28" height="201" rx="3" class="k-warm"/>
+<text x="86" y="83" class="t t-xs" text-anchor="middle">134</text>
+<text x="86" y="306" class="t t-s t-m" text-anchor="middle">9</text>
+<rect x="106" y="117.5" width="28" height="172.5" rx="3" class="k-red" fill-opacity="0.35"/>
+<text x="120" y="111.5" class="t t-xs" text-anchor="middle">115</text>
+<text x="120" y="306" class="t t-s t-m" text-anchor="middle">10</text>
+<rect x="140" y="107" width="28" height="183" rx="3" class="k-red" fill-opacity="0.35"/>
+<text x="154" y="101" class="t t-xs" text-anchor="middle">122</text>
+<text x="154" y="306" class="t t-s t-m" text-anchor="middle">11</text>
+<rect x="174" y="159.5" width="28" height="130.5" rx="3" class="k-red" fill-opacity="0.35"/>
+<text x="188" y="153.5" class="t t-xs" text-anchor="middle">87</text>
+<text x="188" y="306" class="t t-s t-m" text-anchor="middle">13</text>
+<rect x="208" y="123.5" width="28" height="166.5" rx="3" class="k-red" fill-opacity="0.35"/>
+<text x="222" y="117.5" class="t t-xs" text-anchor="middle">111</text>
+<text x="222" y="306" class="t t-s t-m" text-anchor="middle">14</text>
+<rect x="242" y="117.5" width="28" height="172.5" rx="3" class="k-red" fill-opacity="0.35"/>
+<text x="256" y="111.5" class="t t-xs" text-anchor="middle">115</text>
+<text x="256" y="306" class="t t-s t-m" text-anchor="middle">15</text>
+<rect x="276" y="146" width="28" height="144" rx="3" class="k-red" fill-opacity="0.35"/>
+<text x="290" y="140" class="t t-xs" text-anchor="middle">96</text>
+<text x="290" y="306" class="t t-s t-m" text-anchor="middle">16</text>
+<text x="170" y="316" class="t t-s k-warm" text-anchor="middle">elegidas: 8 h y 9 h</text>
+<rect x="350" y="40" width="270" height="280" rx="8" class="caja"/>
+<text x="366" y="62" class="t t-s t-b" text-anchor="start">B · Citas por servicio</text>
+<text x="366" y="90" class="t t-s" text-anchor="start">Consulta general (30 min)</text>
+<rect x="366" y="98" width="204" height="22" rx="3" class="k-red" fill-opacity="0.25"/>
+<rect x="366" y="98" width="56" height="22" rx="3" class="k-warm"/>
+<text x="576" y="114" class="t t-s t-b" text-anchor="start">112 de 408</text>
+<text x="366" y="160" class="t t-s" text-anchor="start">Control (15 min)</text>
+<rect x="366" y="168" width="140.5" height="22" rx="3" class="k-red" fill-opacity="0.25"/>
+<rect x="366" y="168" width="41" height="22" rx="3" class="k-warm"/>
+<text x="512.5" y="184" class="t t-s t-b" text-anchor="start">82 de 281</text>
+<text x="366" y="230" class="t t-s" text-anchor="start">Vacunación (15 min)</text>
+<rect x="366" y="238" width="105.5" height="22" rx="3" class="k-red" fill-opacity="0.25"/>
+<rect x="366" y="238" width="30" height="22" rx="3" class="k-warm"/>
+<text x="477.5" y="254" class="t t-s t-b" text-anchor="start">60 de 211</text>
+<rect x="650" y="40" width="270" height="280" rx="8" class="caja"/>
+<text x="666" y="62" class="t t-s t-b" text-anchor="start">C · Citas seleccionadas por día</text>
+<text x="684" y="86" class="t t-s t-m" text-anchor="middle">L</text>
+<text x="730" y="86" class="t t-s t-m" text-anchor="middle">M</text>
+<text x="776" y="86" class="t t-s t-m" text-anchor="middle">X</text>
+<text x="822" y="86" class="t t-s t-m" text-anchor="middle">J</text>
+<text x="868" y="86" class="t t-s t-m" text-anchor="middle">V</text>
+<rect x="666" y="94" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.53"/>
+<text x="686" y="117" class="t t-s" text-anchor="middle">13</text>
+<rect x="712" y="94" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.28"/>
+<text x="732" y="117" class="t t-s" text-anchor="middle">10</text>
+<rect x="758" y="94" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.61"/>
+<text x="778" y="117" class="t t-s" text-anchor="middle">14</text>
+<rect x="804" y="94" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.28"/>
+<text x="824" y="117" class="t t-s" text-anchor="middle">10</text>
+<rect x="850" y="94" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.2"/>
+<text x="870" y="117" class="t t-s" text-anchor="middle">9</text>
+<rect x="666" y="136" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.61"/>
+<text x="686" y="159" class="t t-s" text-anchor="middle">14</text>
+<rect x="712" y="136" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.53"/>
+<text x="732" y="159" class="t t-s" text-anchor="middle">13</text>
+<rect x="758" y="136" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.36"/>
+<text x="778" y="159" class="t t-s" text-anchor="middle">11</text>
+<rect x="804" y="136" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.12"/>
+<text x="824" y="159" class="t t-s" text-anchor="middle">8</text>
+<rect x="850" y="136" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.44"/>
+<text x="870" y="159" class="t t-s" text-anchor="middle">12</text>
+<rect x="666" y="178" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.61"/>
+<text x="686" y="201" class="t t-s" text-anchor="middle">14</text>
+<rect x="712" y="178" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.53"/>
+<text x="732" y="201" class="t t-s" text-anchor="middle">13</text>
+<rect x="758" y="178" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.61"/>
+<text x="778" y="201" class="t t-s" text-anchor="middle">14</text>
+<rect x="804" y="178" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.28"/>
+<text x="824" y="201" class="t t-s" text-anchor="middle">10</text>
+<rect x="850" y="178" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.36"/>
+<text x="870" y="201" class="t t-s" text-anchor="middle">11</text>
+<rect x="666" y="220" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.85"/>
+<text x="686" y="243" class="t t-s" text-anchor="middle">17</text>
+<rect x="712" y="220" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.61"/>
+<text x="732" y="243" class="t t-s" text-anchor="middle">14</text>
+<rect x="758" y="220" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.36"/>
+<text x="778" y="243" class="t t-s" text-anchor="middle">11</text>
+<rect x="804" y="220" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.28"/>
+<text x="824" y="243" class="t t-s" text-anchor="middle">10</text>
+<rect x="850" y="220" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.44"/>
+<text x="870" y="243" class="t t-s" text-anchor="middle">12</text>
+<rect x="666" y="262" width="40" height="36" rx="3" class="k-warm" fill-opacity="0.61"/>
+<text x="686" y="285" class="t t-s" text-anchor="middle">14</text>
+<line x1="322" y1="180" x2="348" y2="180" class="s-warm" marker-end="url(#i113-fl)" style="stroke-width:2"/>
+<line x1="622" y1="180" x2="648" y2="180" class="s-warm" marker-end="url(#i113-fl)" style="stroke-width:2"/>
+<text x="335" y="170" class="t t-xs t-m" text-anchor="middle">filtra</text>
+<text x="635" y="170" class="t t-xs t-m" text-anchor="middle">filtra</text>
+<rect x="20" y="340" width="900" height="76" rx="8" class="caja"/>
+<text x="36" y="364" class="t t-b" text-anchor="start">254 de 900 citas (28,2 %) empiezan a las 8 o a las 9.</text>
+<text x="36" y="386" class="t t-s" text-anchor="start">Las de consulta general son 112. El día con más citas a esa hora es el 23 (17).</text>
+<text x="36" y="404" class="t t-s t-m" text-anchor="start">Los días y los servicios que no cambian de color no tienen citas a esa hora; así se encuentra el patrón sin escribir una consulta.</text>
+</svg></div><figcaption><b>Selección enlazada en la agenda.</b> Se eligen las barras de las 8 y las 9 en el histograma (A); las vistas B y C se filtran solas. En B, la barra oscura es la parte de cada servicio que está en la selección; en C, cada día se pinta según cuántas de sus citas están seleccionadas.</figcaption></figure><div class="prose"><p>Tres decisiones de diseño separan una buena coordinación de una confusa. Primero, <b>cada vista muestra el resultado de elegir con los demás filtros puestos</b>, y no lo que ya está elegido: así la barra que vas a tocar te dice cuántas citas dejaría. Segundo, <b>lo elegido se distingue con un canal que no se confunde con el resto</b>: en el laboratorio, el naranja contra el azul apagado. Tercero, <b>hay que poder quitar los filtros fácil</b> y ver cuáles están puestos: un tablero con tres filtros olvidados es un tablero que miente sin que nadie lo note.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La agenda de la clínica en vistas coordinadas: selecciona en el histograma y mira cómo se filtra el calendario</h3></div><p class="hint">Las 900 citas de junio de 2025 en cuatro vistas: horas, servicios y consultorios, calendario y detalle. Elige una o varias barras (o días del calendario) y las demás vistas se filtran al instante. Prueba el botón de ejemplo (lunes y martes a las 8 y las 9: 122 citas) y después busca tú la respuesta a una pregunta de Rebeca: ¿qué día de la semana y qué hora son el pico de las consultas generales? Cambia el calendario a «Ocupación» para ver los días en que los consultorios se acercan a llenarse (el 23 llega a 87,5 %).</p><style>
+[id="11-lab-2"] .v2-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+[id="11-lab-2"] .v2-p{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);display:grid;gap:8px;min-width:0}
+[id="11-lab-2"] .v2-p>b{font:600 .82rem var(--f-display);color:var(--muted)}
+[id="11-lab-2"] .v2-hist{display:flex;gap:4px;align-items:flex-end;height:150px}
+[id="11-lab-2"] .v2-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2px;padding:2px;background:none;border:1px solid transparent;border-radius:6px;font:600 .72rem var(--f-mono);color:var(--muted)}
+[id="11-lab-2"] .v2-col i{display:block;background:var(--accent);opacity:.4;border-radius:3px 3px 0 0;min-height:2px}
+[id="11-lab-2"] .v2-col span{text-align:center}
+[id="11-lab-2"] .v2-col[aria-pressed="true"]{background:var(--warm-soft);border-color:var(--warm);color:var(--ink)}
+[id="11-lab-2"] .v2-col[aria-pressed="true"] i{background:var(--warm);opacity:1}
+[id="11-lab-2"] .v2-hay .v2-col i{opacity:.4}
+[id="11-lab-2"] .v2-hay .v2-col[aria-pressed="true"] i{opacity:1}
+[id="11-lab-2"] .v2-fila{display:grid;grid-template-columns:110px minmax(0,1fr) 38px;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;padding:4px;font:600 .8rem var(--f-display)}
+[id="11-lab-2"] .v2-fila u{display:block;height:16px;border-radius:3px;background:var(--accent);opacity:.4;text-decoration:none}
+[id="11-lab-2"] .v2-fila[aria-pressed="true"]{background:var(--warm-soft);border-color:var(--warm);color:var(--ink)}
+[id="11-lab-2"] .v2-fila[aria-pressed="true"] u{background:var(--warm);opacity:1}
+[id="11-lab-2"] .v2-fila em{font:600 .78rem var(--f-mono);font-style:normal;text-align:right}
+[id="11-lab-2"] .v2-cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+[id="11-lab-2"] .v2-cab{font:600 .72rem var(--f-display);color:var(--muted);text-align:center}
+[id="11-lab-2"] .v2-dia{display:grid;gap:0;padding:4px 2px;min-height:44px;line-height:1.15;font:600 .78rem var(--f-mono);border:2px solid transparent;color:var(--ink);background:color-mix(in srgb,var(--accent) var(--v2-i,0%),var(--card))}
+[id="11-lab-2"] .v2-dia small{font:600 .66rem var(--f-display);color:var(--ink);opacity:.8}
+[id="11-lab-2"] .v2-dia[aria-pressed="true"]{border-color:var(--warm);background:color-mix(in srgb,var(--warm) var(--v2-i,0%),var(--card));color:var(--ink)}
+[id="11-lab-2"] .v2-dia[disabled]{opacity:.35;cursor:default}
+[id="11-lab-2"] .v2-tab{width:100%;border-collapse:collapse;font:500 .8rem var(--f-mono)}
+[id="11-lab-2"] .v2-tab td{padding:3px 6px;border-bottom:1px solid var(--line)}
+</style>
+<div class="opciones">
+  <label>Pintar el calendario según
+    <select id="v2-modo">
+      <option value="citas" selected>Número de citas</option>
+      <option value="ocu">Ocupación de los consultorios (%)</option>
+    </select>
+  </label>
+</div>
+<div class="btns"><button type="button" id="v2-limpiar">Quitar todos los filtros</button><button type="button" id="v2-ej">Ejemplo: lunes y martes a las 8 y las 9</button></div>
+<div class="v2-wrap">
+  <div class="v2-p"><b>Hora de inicio (clic para elegir una o varias)</b><div class="v2-hist" id="v2-h"></div></div>
+  <div class="v2-p"><b>Servicio</b><div id="v2-s"></div><b>Consultorio</b><div id="v2-c"></div></div>
+  <div class="v2-p"><b>Calendario de junio (clic en un día)</b><div class="v2-cal" id="v2-cal"></div></div>
+  <div class="v2-p"><b>Detalle a pedido: las primeras citas de la selección</b><table class="v2-tab" id="v2-det"></table></div>
+</div>
+<div class="readout texto" id="v2-out" aria-live="polite"></div>
+<p class="hint">Cada vista muestra cuántas citas habría si eligieras esa barra con los demás filtros puestos, y las barras que elegiste se pintan en naranja. Las 900 citas son de la agenda de ejemplo de junio de 2025 (tres consultorios, de 08:00 a 17:00 con almuerzo de 12:00 a 13:00); la ocupación es los minutos de cita sobre los 1.440 minutos que ofrecen los tres consultorios en un día.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Arma vistas enlazadas con Vega-Lite, sin instalar nada</h3></div><p>El editor en línea de Vega-Lite (una gramática declarativa de gráficos interactivos, de código abierto) corre en el navegador y no pide registro. Vas a pegar una especificación en JSON (<i>JavaScript Object Notation</i>, un texto con llaves y comillas que describe datos y gráficos) de dos gráficos con la selección enlazada de la figura 3: el histograma de citas por hora y las mismas citas por día de la semana. Los datos son los de la agenda de junio, agregados por día de la semana y hora (40 filas). Abre <a href="https://vega.github.io/editor/#/custom/vega-lite" target="_blank" rel="noopener">el editor en modo Vega-Lite</a>, elige «Vega-Lite» en el modo del editor si hace falta, borra el contenido de la izquierda, pega la especificación y pulsa el botón de ejecutar.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln"> "$schema": "https://vega.github.io/schema/vega-lite/v5.json",</span>
+<span class="ln"> "description": "Citas de junio por hora y por dia",</span>
+<span class="ln"> "data": {</span>
+<span class="ln">  "values": [</span>
+<span class="ln">    {"dia":"lun","hora":8,"citas":36},</span>
+<span class="ln">    {"dia":"lun","hora":9,"citas":36},</span>
+<span class="ln">    {"dia":"lun","hora":10,"citas":33},</span>
+<span class="ln">    {"dia":"lun","hora":11,"citas":37},</span>
+<span class="ln">    {"dia":"lun","hora":13,"citas":29},</span>
+<span class="ln">    {"dia":"lun","hora":14,"citas":31},</span>
+<span class="ln">    {"dia":"lun","hora":15,"citas":30},</span>
+<span class="ln">    {"dia":"lun","hora":16,"citas":31},</span>
+<span class="ln">    {"dia":"mar","hora":8,"citas":24},</span>
+<span class="ln">    {"dia":"mar","hora":9,"citas":26},</span>
+<span class="ln">    {"dia":"mar","hora":10,"citas":16},</span>
+<span class="ln">    {"dia":"mar","hora":11,"citas":28},</span>
+<span class="ln">    {"dia":"mar","hora":13,"citas":16},</span>
+<span class="ln">    {"dia":"mar","hora":14,"citas":20},</span>
+<span class="ln">    {"dia":"mar","hora":15,"citas":24},</span>
+<span class="ln">    {"dia":"mar","hora":16,"citas":21},</span>
+<span class="ln">    {"dia":"mié","hora":8,"citas":23},</span>
+<span class="ln">    {"dia":"mié","hora":9,"citas":27},</span>
+<span class="ln">    {"dia":"mié","hora":10,"citas":25},</span>
+<span class="ln">    {"dia":"mié","hora":11,"citas":21},</span>
+<span class="ln">    {"dia":"mié","hora":13,"citas":16},</span>
+<span class="ln">    {"dia":"mié","hora":14,"citas":23},</span>
+<span class="ln">    {"dia":"mié","hora":15,"citas":21},</span>
+<span class="ln">    {"dia":"mié","hora":16,"citas":17},</span>
+<span class="ln">    {"dia":"jue","hora":8,"citas":14},</span>
+<span class="ln">    {"dia":"jue","hora":9,"citas":24},</span>
+<span class="ln">    {"dia":"jue","hora":10,"citas":24},</span>
+<span class="ln">    {"dia":"jue","hora":11,"citas":22},</span>
+<span class="ln">    {"dia":"jue","hora":13,"citas":17},</span>
+<span class="ln">    {"dia":"jue","hora":14,"citas":20},</span>
+<span class="ln">    {"dia":"jue","hora":15,"citas":26},</span>
+<span class="ln">    {"dia":"jue","hora":16,"citas":14},</span>
+<span class="ln">    {"dia":"vie","hora":8,"citas":23},</span>
+<span class="ln">    {"dia":"vie","hora":9,"citas":21},</span>
+<span class="ln">    {"dia":"vie","hora":10,"citas":17},</span>
+<span class="ln">    {"dia":"vie","hora":11,"citas":14},</span>
+<span class="ln">    {"dia":"vie","hora":13,"citas":9},</span>
+<span class="ln">    {"dia":"vie","hora":14,"citas":17},</span>
+<span class="ln">    {"dia":"vie","hora":15,"citas":14},</span>
+<span class="ln">    {"dia":"vie","hora":16,"citas":13}</span>
+<span class="ln">  ]</span>
+<span class="ln"> },</span>
+<span class="ln"> "hconcat": [</span>
+<span class="ln">  {</span>
+<span class="ln">   "title": "Citas por hora de inicio (arrastra para seleccionar)",</span>
+<span class="ln">   "width": 260,</span>
+<span class="ln">   "height": 200,</span>
+<span class="ln">   "params": [</span>
+<span class="ln">    {</span>
+<span class="ln">     "name": "brush",</span>
+<span class="ln">     "select": {</span>
+<span class="ln">      "type": "interval",</span>
+<span class="ln">      "encodings": [</span>
+<span class="ln">       "x"</span>
+<span class="ln">      ]</span>
+<span class="ln">     }</span>
+<span class="ln">    }</span>
+<span class="ln">   ],</span>
+<span class="ln">   "mark": "bar",</span>
+<span class="ln">   "encoding": {</span>
+<span class="ln">    "x": {</span>
+<span class="ln">     "field": "hora",</span>
+<span class="ln">     "type": "quantitative",</span>
+<span class="ln">     "bin": {</span>
+<span class="ln">      "step": 1</span>
+<span class="ln">     },</span>
+<span class="ln">     "title": "hora"</span>
+<span class="ln">    },</span>
+<span class="ln">    "y": {</span>
+<span class="ln">     "aggregate": "sum",</span>
+<span class="ln">     "field": "citas",</span>
+<span class="ln">     "title": "citas"</span>
+<span class="ln">    }</span>
+<span class="ln">   }</span>
+<span class="ln">  },</span>
+<span class="ln">  {</span>
+<span class="ln">   "title": "Las mismas citas por día de la semana",</span>
+<span class="ln">   "width": 260,</span>
+<span class="ln">   "height": 200,</span>
+<span class="ln">   "transform": [</span>
+<span class="ln">    {</span>
+<span class="ln">     "filter": {</span>
+<span class="ln">      "param": "brush"</span>
+<span class="ln">     }</span>
+<span class="ln">    }</span>
+<span class="ln">   ],</span>
+<span class="ln">   "mark": "bar",</span>
+<span class="ln">   "encoding": {</span>
+<span class="ln">    "x": {</span>
+<span class="ln">     "field": "dia",</span>
+<span class="ln">     "type": "nominal",</span>
+<span class="ln">     "sort": [</span>
+<span class="ln">      "lun",</span>
+<span class="ln">      "mar",</span>
+<span class="ln">      "mié",</span>
+<span class="ln">      "jue",</span>
+<span class="ln">      "vie"</span>
+<span class="ln">     ],</span>
+<span class="ln">     "title": "día"</span>
+<span class="ln">    },</span>
+<span class="ln">    "y": {</span>
+<span class="ln">     "aggregate": "sum",</span>
+<span class="ln">     "field": "citas",</span>
+<span class="ln">     "title": "citas"</span>
+<span class="ln">    }</span>
+<span class="ln">   }</span>
+<span class="ln">  }</span>
+<span class="ln"> ]</span>
+<span class="ln">}</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 114 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Arrastra un rectángulo sobre las barras del histograma de la izquierda y mira cómo cambia el gráfico de la derecha.</span></li><li><span>Selecciona solo las horas 8 y 9 y anota las citas del lunes. Después selecciona de 13 a 16 y compara.</span></li><li><span>Cambia <code>"encodings": ["x"]</code> por <code>"encodings": ["x", "y"]</code> y piensa qué cambia en la selección y si tiene sentido para un histograma.</span></li></ol><p><b>Qué observar:</b> con las horas 8 y 9 seleccionadas, el lunes pasa de 72 citas; el viernes, de 44. En la parte de la tarde se invierte el reparto entre los días. El gráfico de la derecha no tiene ningún botón de «filtrar»: la selección es la interacción. Si cambias a las dos codificaciones, la selección se vuelve un rectángulo, y en un histograma la altura no sirve para elegir horas.</p></div></section>
+<section><h2>Foco más contexto: ojos de pez y lentes</h2><div class="prose"><p>El zoom normal tiene un costo: al acercar se pierde el resto, y hay que volver a la vista general para saber dónde se estaba. Las técnicas de <b>foco más contexto</b> (<i>focus plus context</i>) muestran el detalle de una zona y, a la vez y en la misma pantalla, el entorno comprimido. Cockburn, Karlson y Bederson las compararon en 2008 con las otras dos familias de manejo de espacio, la de <b>vista general más detalle</b> (<i>overview plus detail</i>, dos ventanas separadas) y la de <b>zoom</b> (<i>zooming</i>, una ventana que se acerca y se aleja en el tiempo): ninguna gana siempre; la de foco más contexto ayuda cuando la persona necesita ver los vecinos del elemento y le basta una forma aproximada de ellos.</p><p>La más conocida es la <b>vista de ojo de pez</b> (<i>fisheye view</i>). George Furnas la formalizó en 1986 con un <b>grado de interés</b> (<i>degree of interest</i>): cada elemento tiene un interés que crece con su importancia previa y baja con su distancia al foco, y se muestran los de interés alto. La versión geométrica de Sarkar y Brown (1992) deforma el espacio: con un grado <span class="math">d</span> y la posición normalizada <span class="math">x</span> (0 en el foco, 1 en el borde), la nueva posición es</p><div class="math-display">x' = \frac{(d + 1)\,x}{d\,x + 1}</div><p>En el foco el espacio se multiplica por <span class="math">d + 1</span> y en el borde se divide entre <span class="math">d + 1</span>. Con <span class="math">d = 3</span> el día del foco se ve cuatro veces más ancho y los más lejanos, cuatro veces más angostos, pero <b>todos siguen visibles y en el mismo orden</b>. La figura 4 lo aplica a los 21 días hábiles de junio con el foco en el lunes 23, el día de 55 citas.</p></div><figure class="fig fig-esquema" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 940 436" style="min-width:760px" role="img" aria-label="Foco más contexto con un ojo de pez. Arriba, los 21 días hábiles de junio en fila con la misma separación y una barra por día según su número de citas, de 31 a 55. Abajo, los mismos 21 días con una distorsión de ojo de pez de grado 3 centrada en el día 23, que tiene 55 citas: los días cercanos al 23 se ensanchan hasta cuatro veces y los lejanos se comprimen, pero todos siguen visibles y en su orden." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i114-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">FOCO MÁS CONTEXTO: AMPLIAR LO QUE SE MIRA SIN PERDER DE VISTA EL RESTO</text>
+<text x="40" y="54" class="t t-s t-b" text-anchor="start">Sin distorsión: todos los días con el mismo espacio</text>
+<line x1="30" y1="185" x2="910" y2="185" class="ln"/>
+<rect x="22.4" y="95.7" width="35.3" height="89.3" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="40" y="200" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="40" y="90.7" class="t t-xs" text-anchor="middle">47</text>
+<rect x="65.4" y="101.4" width="35.3" height="83.6" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="83" y="200" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="83" y="96.4" class="t t-xs" text-anchor="middle">44</text>
+<rect x="108.4" y="103.3" width="35.3" height="81.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="126" y="200" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="126" y="98.3" class="t t-xs" text-anchor="middle">43</text>
+<rect x="151.4" y="110.9" width="35.3" height="74.1" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="169" y="200" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="169" y="105.9" class="t t-xs" text-anchor="middle">39</text>
+<rect x="194.4" y="126.1" width="35.3" height="58.9" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="212" y="200" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="212" y="121.1" class="t t-xs" text-anchor="middle">31</text>
+<rect x="237.4" y="82.4" width="35.3" height="102.6" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="255" y="200" class="t t-s t-b" text-anchor="middle">9</text>
+<text x="255" y="77.4" class="t t-xs" text-anchor="middle">54</text>
+<rect x="280.4" y="95.7" width="35.3" height="89.3" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="298" y="200" class="t t-s t-b" text-anchor="middle">10</text>
+<text x="298" y="90.7" class="t t-xs" text-anchor="middle">47</text>
+<rect x="323.4" y="97.6" width="35.3" height="87.4" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="341" y="200" class="t t-s t-b" text-anchor="middle">11</text>
+<text x="341" y="92.6" class="t t-xs" text-anchor="middle">46</text>
+<rect x="366.4" y="112.8" width="35.3" height="72.2" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="384" y="200" class="t t-s t-b" text-anchor="middle">12</text>
+<text x="384" y="107.8" class="t t-xs" text-anchor="middle">38</text>
+<rect x="409.4" y="124.2" width="35.3" height="60.8" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="427" y="200" class="t t-s t-b" text-anchor="middle">13</text>
+<text x="427" y="119.2" class="t t-xs" text-anchor="middle">32</text>
+<rect x="452.4" y="80.5" width="35.3" height="104.5" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="470" y="200" class="t t-s t-b" text-anchor="middle">16</text>
+<text x="470" y="75.5" class="t t-xs" text-anchor="middle">55</text>
+<rect x="495.4" y="107.1" width="35.3" height="77.9" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="513" y="200" class="t t-s t-b" text-anchor="middle">17</text>
+<text x="513" y="102.1" class="t t-xs" text-anchor="middle">41</text>
+<rect x="538.4" y="103.3" width="35.3" height="81.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="556" y="200" class="t t-s t-b" text-anchor="middle">18</text>
+<text x="556" y="98.3" class="t t-xs" text-anchor="middle">43</text>
+<rect x="581.4" y="103.3" width="35.3" height="81.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="599" y="200" class="t t-s t-b" text-anchor="middle">19</text>
+<text x="599" y="98.3" class="t t-xs" text-anchor="middle">43</text>
+<rect x="624.4" y="124.2" width="35.3" height="60.8" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="642" y="200" class="t t-s t-b" text-anchor="middle">20</text>
+<text x="642" y="119.2" class="t t-xs" text-anchor="middle">32</text>
+<rect x="667.4" y="80.5" width="35.3" height="104.5" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="685" y="200" class="t t-s t-b" text-anchor="middle">23</text>
+<text x="685" y="75.5" class="t t-xs" text-anchor="middle">55</text>
+<rect x="710.4" y="103.3" width="35.3" height="81.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="728" y="200" class="t t-s t-b" text-anchor="middle">24</text>
+<text x="728" y="98.3" class="t t-xs" text-anchor="middle">43</text>
+<rect x="753.4" y="107.1" width="35.3" height="77.9" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="771" y="200" class="t t-s t-b" text-anchor="middle">25</text>
+<text x="771" y="102.1" class="t t-xs" text-anchor="middle">41</text>
+<rect x="796.4" y="107.1" width="35.3" height="77.9" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="814" y="200" class="t t-s t-b" text-anchor="middle">26</text>
+<text x="814" y="102.1" class="t t-xs" text-anchor="middle">41</text>
+<rect x="839.4" y="122.3" width="35.3" height="62.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="857" y="200" class="t t-s t-b" text-anchor="middle">27</text>
+<text x="857" y="117.3" class="t t-xs" text-anchor="middle">33</text>
+<rect x="882.4" y="86.2" width="35.3" height="98.8" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="900" y="200" class="t t-s t-b" text-anchor="middle">30</text>
+<text x="900" y="81.2" class="t t-xs" text-anchor="middle">52</text>
+<text x="40" y="246" class="t t-s t-b" text-anchor="start">Ojo de pez, grado 3, foco en el 23: el foco crece y el contexto se comprime</text>
+<line x1="30" y1="372" x2="910" y2="372" class="ln"/>
+<rect x="35.4" y="282.7" width="9.3" height="89.3" rx="2" class="k-red" fill-opacity="0.55"/>
+<rect x="46.4" y="288.4" width="9.8" height="83.6" rx="2" class="k-red" fill-opacity="0.55"/>
+<rect x="58.4" y="290.3" width="10.9" height="81.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<rect x="71.8" y="297.9" width="12.2" height="74.1" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="77.9" y="387" class="t t-xs" text-anchor="middle">5</text>
+<rect x="86.8" y="313.1" width="13.8" height="58.9" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="93.8" y="387" class="t t-xs" text-anchor="middle">6</text>
+<rect x="103.8" y="269.4" width="15.7" height="102.6" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="111.7" y="387" class="t t-xs" text-anchor="middle">9</text>
+<rect x="123.1" y="282.7" width="18.1" height="89.3" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="132.1" y="387" class="t t-xs" text-anchor="middle">10</text>
+<rect x="145.3" y="284.6" width="21" height="87.4" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="155.8" y="387" class="t t-xs" text-anchor="middle">11</text>
+<rect x="171" y="299.8" width="24.7" height="72.2" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="183.3" y="387" class="t t-xs" text-anchor="middle">12</text>
+<rect x="201.2" y="311.2" width="29.4" height="60.8" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="215.9" y="387" class="t t-s t-b" text-anchor="middle">13</text>
+<text x="215.9" y="306.2" class="t t-xs" text-anchor="middle">32</text>
+<rect x="237.2" y="267.5" width="35.6" height="104.5" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="255" y="387" class="t t-s t-b" text-anchor="middle">16</text>
+<text x="255" y="262.5" class="t t-xs" text-anchor="middle">55</text>
+<rect x="280.7" y="294.1" width="44.1" height="77.9" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="302.8" y="387" class="t t-s t-b" text-anchor="middle">17</text>
+<text x="302.8" y="289.1" class="t t-xs" text-anchor="middle">41</text>
+<rect x="334.5" y="290.3" width="56" height="81.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="362.5" y="387" class="t t-s t-b" text-anchor="middle">18</text>
+<text x="362.5" y="285.3" class="t t-xs" text-anchor="middle">43</text>
+<rect x="402.6" y="290.3" width="73.5" height="81.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="439.3" y="387" class="t t-s t-b" text-anchor="middle">19</text>
+<text x="439.3" y="285.3" class="t t-xs" text-anchor="middle">43</text>
+<rect x="491.3" y="311.2" width="100.7" height="60.8" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="541.7" y="387" class="t t-s t-b" text-anchor="middle">20</text>
+<text x="541.7" y="306.2" class="t t-xs" text-anchor="middle">32</text>
+<rect x="633.6" y="267.5" width="102.8" height="104.5" rx="2" class="k-warm"/>
+<text x="685" y="387" class="t t-s t-b" text-anchor="middle">23</text>
+<text x="685" y="262.5" class="t t-xs" text-anchor="middle">55</text>
+<rect x="760.4" y="290.3" width="64.1" height="81.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="792.5" y="387" class="t t-s t-b" text-anchor="middle">24</text>
+<text x="792.5" y="285.3" class="t t-xs" text-anchor="middle">43</text>
+<rect x="825.6" y="294.1" width="31.5" height="77.9" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="841.4" y="387" class="t t-s t-b" text-anchor="middle">25</text>
+<text x="841.4" y="289.1" class="t t-xs" text-anchor="middle">41</text>
+<rect x="859.9" y="294.1" width="18.9" height="77.9" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="869.3" y="387" class="t t-xs" text-anchor="middle">26</text>
+<rect x="881.1" y="309.3" width="12.6" height="62.7" rx="2" class="k-red" fill-opacity="0.55"/>
+<text x="887.4" y="387" class="t t-xs" text-anchor="middle">27</text>
+<rect x="894.8" y="273.2" width="10.4" height="98.8" rx="2" class="k-red" fill-opacity="0.55"/>
+<line x1="470" y1="205" x2="470" y2="228" class="s-warm" marker-end="url(#i114-fl)" style="stroke-width:2"/>
+<text x="484" y="222" class="t t-s t-mono" text-anchor="start">x' = (d + 1)·x / (d·x + 1)</text>
+<text x="470" y="416" class="t t-s t-m" text-anchor="middle">En el foco el espacio se multiplica por d + 1 = 4; en el borde se divide entre 4. Pierde la proporción, no el orden.</text>
+</svg></div><figcaption><b>Un ojo de pez sobre los días hábiles de junio.</b> Arriba, los 21 días con el mismo espacio. Abajo, la distorsión de grado 3 con el foco en el 23: sus vecinos se ensanchan (y se pueden leer sus números y sus citas) y los lejanos se comprimen en barras delgadas, sin desaparecer.</figcaption></figure><div class="prose"><p>El costo es doble. La distorsión rompe la proporción (una barra ancha no es «más» que una angosta), así que no sirve para comparar medidas; y mover el foco hace que todo se desplace, lo que desorienta si no se anima despacio. Las <b>lentes</b> (<i>lenses</i>) son la variante sin deformar todo: una zona circular que se mueve sobre la vista y muestra otra codificación dentro de ella (el detalle, un filtro distinto, el dato bruto). La lupa de un mapa digital y la pestaña de «vista previa» de una línea de tiempo son lentes.</p></div></section>
+<section><h2>Muchos datos: agregación, densidad y paneles</h2><div class="prose"><p>Con 900 citas ya hay un problema que con 30 no existe: <b>superposición</b> (<i>overplotting</i>). Si cada cita es un punto con el día en horizontal y la hora en vertical, muchas caen en el mismo lugar (aquí, las 900 citas ocupan solo 481 posiciones distintas) y el ojo no distingue una cita de cinco. Las salidas están en la figura 5 y se aplican en este orden. <b>Agregar</b> (<i>aggregate</i>): en lugar de un punto por cita, un número por celda, como en la matriz de día de la semana por hora, donde se lee que el lunes a las 8 hay 36 citas y el viernes a las 13 solo 9. <b>Mostrar la densidad</b>: puntos semitransparentes, que se oscurecen donde se apilan, o celdas hexagonales (<i>hexbin</i>) pintadas por su conteo. <b>Muestrear</b>: dibujar solo una parte; funciona para ver la forma, pero esconde los casos raros.</p></div><figure class="fig fig-esquema" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 940 430" style="min-width:760px" role="img" aria-label="De 900 puntos a una matriz. A la izquierda, un diagrama de dispersión de las 900 citas de junio con el día del mes en horizontal y la hora de inicio en vertical: muchos puntos caen en el mismo lugar (481 posiciones distintas) y no se distingue cuántas citas hay en cada una. A la derecha, las mismas citas agregadas en una matriz de cinco días de la semana por ocho horas, con el número de citas en cada celda, de 9 a 37, y el color más fuerte donde hay más." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i115-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">MUCHOS DATOS: AGREGAR PARA QUE EL PATRÓN SE VEA</text>
+<text x="60" y="56" class="t t-s t-b" text-anchor="start">Cada punto es una cita (se superponen)</text>
+<line x1="60" y1="380" x2="440" y2="380" class="ln"/>
+<line x1="60" y1="80" x2="60" y2="380" class="ln"/>
+<text x="54" y="84" class="t t-xs t-m" text-anchor="end">8</text>
+<text x="54" y="117.3" class="t t-xs t-m" text-anchor="end">9</text>
+<text x="54" y="150.7" class="t t-xs t-m" text-anchor="end">10</text>
+<text x="54" y="184" class="t t-xs t-m" text-anchor="end">11</text>
+<text x="54" y="217.3" class="t t-xs t-m" text-anchor="end">12</text>
+<text x="54" y="250.7" class="t t-xs t-m" text-anchor="end">13</text>
+<text x="54" y="284" class="t t-xs t-m" text-anchor="end">14</text>
+<text x="54" y="317.3" class="t t-xs t-m" text-anchor="end">15</text>
+<text x="54" y="350.7" class="t t-xs t-m" text-anchor="end">16</text>
+<text x="54" y="384" class="t t-xs t-m" text-anchor="end">17</text>
+<text x="60" y="396" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="112.4" y="396" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="177.9" y="396" class="t t-xs t-m" text-anchor="middle">10</text>
+<text x="243.4" y="396" class="t t-xs t-m" text-anchor="middle">15</text>
+<text x="309" y="396" class="t t-xs t-m" text-anchor="middle">20</text>
+<text x="374.5" y="396" class="t t-xs t-m" text-anchor="middle">25</text>
+<text x="440" y="396" class="t t-xs t-m" text-anchor="middle">30</text>
+<text x="250" y="414" class="t t-s t-m" text-anchor="middle">día de junio</text>
+<circle cx="73.1" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="73.1" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="86.2" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="99.3" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="112.4" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="125.5" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="164.8" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="177.9" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="191" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="204.1" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="217.2" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="256.6" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="269.7" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="282.8" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="295.9" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="309" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="348.3" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="361.4" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="305" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="374.5" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="155" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="171.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="255" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="387.6" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="80" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="138.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="188.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="271.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="321.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="400.7" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="88.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="96.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="105" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="113.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="121.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="130" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="146.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="163.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="180" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="196.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="205" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="246.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="263.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="280" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="288.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="296.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="313.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="330" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="338.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="346.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="355" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="363.3" r="2.6" class="k-red" fill-opacity="0.35"/>
+<circle cx="440" cy="371.7" r="2.6" class="k-red" fill-opacity="0.35"/>
+<line x1="450" y1="230" x2="500" y2="230" class="s-warm" marker-end="url(#i115-fl)" style="stroke-width:2"/>
+<text x="475" y="218" class="t t-xs t-m" text-anchor="middle">agregar</text>
+<text x="520" y="56" class="t t-s t-b" text-anchor="start">Citas por día de la semana y hora</text>
+<text x="582" y="92" class="t t-xs t-m" text-anchor="middle">8h</text>
+<text x="626" y="92" class="t t-xs t-m" text-anchor="middle">9h</text>
+<text x="670" y="92" class="t t-xs t-m" text-anchor="middle">10h</text>
+<text x="714" y="92" class="t t-xs t-m" text-anchor="middle">11h</text>
+<text x="758" y="92" class="t t-xs t-m" text-anchor="middle">13h</text>
+<text x="802" y="92" class="t t-xs t-m" text-anchor="middle">14h</text>
+<text x="846" y="92" class="t t-xs t-m" text-anchor="middle">15h</text>
+<text x="890" y="92" class="t t-xs t-m" text-anchor="middle">16h</text>
+<text x="554" y="122" class="t t-s t-m" text-anchor="end">lun</text>
+<rect x="560" y="100" width="41" height="31" rx="3" class="k-red" fill-opacity="0.82"/>
+<text x="580.5" y="121" class="t t-s" text-anchor="middle">36</text>
+<rect x="604" y="100" width="41" height="31" rx="3" class="k-red" fill-opacity="0.82"/>
+<text x="624.5" y="121" class="t t-s" text-anchor="middle">36</text>
+<rect x="648" y="100" width="41" height="31" rx="3" class="k-red" fill-opacity="0.75"/>
+<text x="668.5" y="121" class="t t-s" text-anchor="middle">33</text>
+<rect x="692" y="100" width="41" height="31" rx="3" class="k-red" fill-opacity="0.85"/>
+<text x="712.5" y="121" class="t t-s" text-anchor="middle">37</text>
+<rect x="736" y="100" width="41" height="31" rx="3" class="k-red" fill-opacity="0.64"/>
+<text x="756.5" y="121" class="t t-s" text-anchor="middle">29</text>
+<rect x="780" y="100" width="41" height="31" rx="3" class="k-red" fill-opacity="0.69"/>
+<text x="800.5" y="121" class="t t-s" text-anchor="middle">31</text>
+<rect x="824" y="100" width="41" height="31" rx="3" class="k-red" fill-opacity="0.67"/>
+<text x="844.5" y="121" class="t t-s" text-anchor="middle">30</text>
+<rect x="868" y="100" width="41" height="31" rx="3" class="k-red" fill-opacity="0.69"/>
+<text x="888.5" y="121" class="t t-s" text-anchor="middle">31</text>
+<text x="554" y="156" class="t t-s t-m" text-anchor="end">mar</text>
+<rect x="560" y="134" width="41" height="31" rx="3" class="k-red" fill-opacity="0.51"/>
+<text x="580.5" y="155" class="t t-s" text-anchor="middle">24</text>
+<rect x="604" y="134" width="41" height="31" rx="3" class="k-red" fill-opacity="0.56"/>
+<text x="624.5" y="155" class="t t-s" text-anchor="middle">26</text>
+<rect x="648" y="134" width="41" height="31" rx="3" class="k-red" fill-opacity="0.3"/>
+<text x="668.5" y="155" class="t t-s" text-anchor="middle">16</text>
+<rect x="692" y="134" width="41" height="31" rx="3" class="k-red" fill-opacity="0.62"/>
+<text x="712.5" y="155" class="t t-s" text-anchor="middle">28</text>
+<rect x="736" y="134" width="41" height="31" rx="3" class="k-red" fill-opacity="0.3"/>
+<text x="756.5" y="155" class="t t-s" text-anchor="middle">16</text>
+<rect x="780" y="134" width="41" height="31" rx="3" class="k-red" fill-opacity="0.41"/>
+<text x="800.5" y="155" class="t t-s" text-anchor="middle">20</text>
+<rect x="824" y="134" width="41" height="31" rx="3" class="k-red" fill-opacity="0.51"/>
+<text x="844.5" y="155" class="t t-s" text-anchor="middle">24</text>
+<rect x="868" y="134" width="41" height="31" rx="3" class="k-red" fill-opacity="0.43"/>
+<text x="888.5" y="155" class="t t-s" text-anchor="middle">21</text>
+<text x="554" y="190" class="t t-s t-m" text-anchor="end">mié</text>
+<rect x="560" y="168" width="41" height="31" rx="3" class="k-red" fill-opacity="0.48"/>
+<text x="580.5" y="189" class="t t-s" text-anchor="middle">23</text>
+<rect x="604" y="168" width="41" height="31" rx="3" class="k-red" fill-opacity="0.59"/>
+<text x="624.5" y="189" class="t t-s" text-anchor="middle">27</text>
+<rect x="648" y="168" width="41" height="31" rx="3" class="k-red" fill-opacity="0.54"/>
+<text x="668.5" y="189" class="t t-s" text-anchor="middle">25</text>
+<rect x="692" y="168" width="41" height="31" rx="3" class="k-red" fill-opacity="0.43"/>
+<text x="712.5" y="189" class="t t-s" text-anchor="middle">21</text>
+<rect x="736" y="168" width="41" height="31" rx="3" class="k-red" fill-opacity="0.3"/>
+<text x="756.5" y="189" class="t t-s" text-anchor="middle">16</text>
+<rect x="780" y="168" width="41" height="31" rx="3" class="k-red" fill-opacity="0.48"/>
+<text x="800.5" y="189" class="t t-s" text-anchor="middle">23</text>
+<rect x="824" y="168" width="41" height="31" rx="3" class="k-red" fill-opacity="0.43"/>
+<text x="844.5" y="189" class="t t-s" text-anchor="middle">21</text>
+<rect x="868" y="168" width="41" height="31" rx="3" class="k-red" fill-opacity="0.33"/>
+<text x="888.5" y="189" class="t t-s" text-anchor="middle">17</text>
+<text x="554" y="224" class="t t-s t-m" text-anchor="end">jue</text>
+<rect x="560" y="202" width="41" height="31" rx="3" class="k-red" fill-opacity="0.25"/>
+<text x="580.5" y="223" class="t t-s" text-anchor="middle">14</text>
+<rect x="604" y="202" width="41" height="31" rx="3" class="k-red" fill-opacity="0.51"/>
+<text x="624.5" y="223" class="t t-s" text-anchor="middle">24</text>
+<rect x="648" y="202" width="41" height="31" rx="3" class="k-red" fill-opacity="0.51"/>
+<text x="668.5" y="223" class="t t-s" text-anchor="middle">24</text>
+<rect x="692" y="202" width="41" height="31" rx="3" class="k-red" fill-opacity="0.46"/>
+<text x="712.5" y="223" class="t t-s" text-anchor="middle">22</text>
+<rect x="736" y="202" width="41" height="31" rx="3" class="k-red" fill-opacity="0.33"/>
+<text x="756.5" y="223" class="t t-s" text-anchor="middle">17</text>
+<rect x="780" y="202" width="41" height="31" rx="3" class="k-red" fill-opacity="0.41"/>
+<text x="800.5" y="223" class="t t-s" text-anchor="middle">20</text>
+<rect x="824" y="202" width="41" height="31" rx="3" class="k-red" fill-opacity="0.56"/>
+<text x="844.5" y="223" class="t t-s" text-anchor="middle">26</text>
+<rect x="868" y="202" width="41" height="31" rx="3" class="k-red" fill-opacity="0.25"/>
+<text x="888.5" y="223" class="t t-s" text-anchor="middle">14</text>
+<text x="554" y="258" class="t t-s t-m" text-anchor="end">vie</text>
+<rect x="560" y="236" width="41" height="31" rx="3" class="k-red" fill-opacity="0.48"/>
+<text x="580.5" y="257" class="t t-s" text-anchor="middle">23</text>
+<rect x="604" y="236" width="41" height="31" rx="3" class="k-red" fill-opacity="0.43"/>
+<text x="624.5" y="257" class="t t-s" text-anchor="middle">21</text>
+<rect x="648" y="236" width="41" height="31" rx="3" class="k-red" fill-opacity="0.33"/>
+<text x="668.5" y="257" class="t t-s" text-anchor="middle">17</text>
+<rect x="692" y="236" width="41" height="31" rx="3" class="k-red" fill-opacity="0.25"/>
+<text x="712.5" y="257" class="t t-s" text-anchor="middle">14</text>
+<rect x="736" y="236" width="41" height="31" rx="3" class="k-red" fill-opacity="0.12"/>
+<text x="756.5" y="257" class="t t-s" text-anchor="middle">9</text>
+<rect x="780" y="236" width="41" height="31" rx="3" class="k-red" fill-opacity="0.33"/>
+<text x="800.5" y="257" class="t t-s" text-anchor="middle">17</text>
+<rect x="824" y="236" width="41" height="31" rx="3" class="k-red" fill-opacity="0.25"/>
+<text x="844.5" y="257" class="t t-s" text-anchor="middle">14</text>
+<rect x="868" y="236" width="41" height="31" rx="3" class="k-red" fill-opacity="0.22"/>
+<text x="888.5" y="257" class="t t-s" text-anchor="middle">13</text>
+<rect x="520" y="290" width="400" height="90" rx="8" class="caja"/>
+<text x="536" y="310" class="t t-s" text-anchor="start">El lunes a las 8 hay 36 citas; el viernes a las 13 h, solo 9.</text>
+<text x="536" y="330" class="t t-s t-m" text-anchor="start">En la dispersión ese patrón no se ve: los puntos se tapan.</text>
+<text x="536" y="350" class="t t-s t-m" text-anchor="start">Agregar cuesta el detalle, que vuelve a pedido.</text>
+</svg></div><figcaption><b>De 900 puntos a una matriz.</b> A la izquierda, la dispersión de las 900 citas (día del mes por hora de inicio): se superponen y el patrón no se ve. A la derecha, las mismas citas agregadas por día de la semana y hora, con el número en cada celda: el pico del lunes por la mañana salta a la vista.</figcaption></figure><div class="prose"><p>Agregar tiene un precio que el mantra ya prevé: se pierde el detalle, pero vuelve a pedido. Por eso las matrices de celdas llevan al detalle con un clic. Y hay que declarar la agregación (por día, por semana, por hora), porque cambiarla cambia lo que se ve: el promedio por día esconde que el lunes tiene 52,6 y el viernes 32,0.</p><p>Un <b>panel</b> (<i>dashboard</i>) junta varias vistas en una pantalla. Stephen Few, que lo ha estudiado como pocos, lo define como una presentación visual de la información más importante para lograr uno o varios objetivos, reunida en una sola pantalla para vigilarla de un vistazo. Dos consecuencias de esa definición. La primera: un panel no es un museo, es una herramienta de vigilancia: cada pieza responde a una pregunta que alguien hace a diario y si ninguna decisión depende de ella, sobra. La segunda: <b>todo cabe sin desplazarse</b>; el que obliga a bajar para ver la mitad de los números perdió su razón de ser. La agenda de laboratorio tiene cuatro vistas y un detalle porque el único usuario y la única pregunta («¿cuándo se junta la gente?») lo permiten.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Genera la agenda de junio y cuenta las citas por hora</h3></div><p>El programa de abajo (unos setenta renglones de Python, sin bibliotecas externas) genera con una semilla fija la agenda de ejemplo de la clínica, la guarda en un archivo CSV (<i>comma-separated values</i>, valores separados por comas, que abre cualquier hoja de cálculo) llamado <code>agenda-2025-06.csv</code> y escribe un histograma de texto por hora. Es la misma agenda que usa el laboratorio de vistas coordinadas. Necesitas Python 3.9 o más reciente (<code>python --version</code> lo comprueba). Guarda el código con el nombre <code>11-agenda.py</code> en una carpeta vacía y ejecútalo desde esa carpeta.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Agenda de ejemplo de la Clínica Ejemplo: las citas de junio de 2025 (capítulo 11 del curso de IHC).</span>
+<span class="ln"></span>
+<span class="ln">Uso: python 11-agenda.py            (resumen en pantalla y agenda-2025-06.csv en la carpeta actual)</span>
+<span class="ln">     python 11-agenda.py js         (las citas en el formato compacto que usa el laboratorio 11-2)</span>
+<span class="ln">Solo usa la biblioteca estándar. Con la misma semilla sale siempre la misma agenda.</span>
+<span class="ln">"""</span>
+<span class="ln">import csv</span>
+<span class="ln">import random</span>
+<span class="ln">import sys</span>
+<span class="ln">from datetime import date</span>
+<span class="ln"></span>
+<span class="ln">SEMILLA = 20261109</span>
+<span class="ln">TOTAL = 900  # citas del mes, como en la ficha de la clínica</span>
+<span class="ln">SERVICIOS = [("Consulta general", 30), ("Control", 15), ("Vacunación", 15)]</span>
+<span class="ln">PESO_SERVICIO = [0.50, 0.30, 0.20]</span>
+<span class="ln">PESO_HORA = {8: 0.14, 9: 0.16, 10: 0.15, 11: 0.12, 13: 0.10, 14: 0.12, 15: 0.13, 16: 0.08}  # sin 12 h: almuerzo</span>
+<span class="ln">PESO_DIA = [1.20, 1.05, 1.00, 0.95, 0.80]  # lunes a viernes: el lunes es el más cargado</span>
+<span class="ln">DIAS = [d for d in range(1, 31) if date(2025, 6, d).weekday() &lt; 5]  # 21 días hábiles</span>
+<span class="ln">ALMUERZO, CIERRE = (12 * 60, 13 * 60), 17 * 60</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def generar():</span>
+<span class="ln">    rng = random.Random(SEMILLA)</span>
+<span class="ln">    peso = [PESO_DIA[date(2025, 6, d).weekday()] * rng.uniform(0.9, 1.1) for d in DIAS]</span>
+<span class="ln">    por_dia = [int(TOTAL * w / sum(peso)) for w in peso]</span>
+<span class="ln">    for i in sorted(range(len(DIAS)), key=lambda i: -(TOTAL * peso[i] / sum(peso) - por_dia[i]))[: TOTAL - sum(por_dia)]:</span>
+<span class="ln">        por_dia[i] += 1  # reparte los que faltan para llegar a 900 exactos</span>
+<span class="ln">    citas = []</span>
+<span class="ln">    for dia, n in zip(DIAS, por_dia):</span>
+<span class="ln">        ocupado = {1: [], 2: [], 3: []}  # consultorio -&gt; intervalos (inicio, fin) en minutos</span>
+<span class="ln">        pacientes = set()</span>
+<span class="ln">        while sum(1 for c in citas if c[0] == dia) &lt; n:</span>
+<span class="ln">            s = rng.choices(range(3), PESO_SERVICIO)[0]</span>
+<span class="ln">            dur = SERVICIOS[s][1]</span>
+<span class="ln">            hora = rng.choices(list(PESO_HORA), list(PESO_HORA.values()))[0]</span>
+<span class="ln">            ini = hora * 60 + rng.choice([0, 30] if dur == 30 else [0, 15, 30, 45])</span>
+<span class="ln">            fin = ini + dur</span>
+<span class="ln">            if fin &gt; CIERRE or (ini &lt; ALMUERZO[1] and fin &gt; ALMUERZO[0]):</span>
+<span class="ln">                continue</span>
+<span class="ln">            libres = [c for c in (1, 2, 3) if all(fin &lt;= a or ini &gt;= b for a, b in ocupado[c])]</span>
+<span class="ln">            p = rng.randint(1, 3200)</span>
+<span class="ln">            if not libres or p in pacientes:</span>
+<span class="ln">                continue  # sin consultorio libre, o el paciente ya tiene cita ese día</span>
+<span class="ln">            c = rng.choice(libres)</span>
+<span class="ln">            ocupado[c].append((ini, fin))</span>
+<span class="ln">            pacientes.add(p)</span>
+<span class="ln">            citas.append((dia, ini, s, c, p))</span>
+<span class="ln">    return sorted(citas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def hhmm(m):</span>
+<span class="ln">    return f"{m // 60:02d}:{m % 60:02d}"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def main():</span>
+<span class="ln">    citas = generar()</span>
+<span class="ln">    if len(sys.argv) &gt; 1 and sys.argv[1] == "js":  # día,inicio en cuartos de hora desde las 8:00,servicio,consultorio,paciente</span>
+<span class="ln">        print(";".join(f"{d},{(i - 480) // 15},{s},{c},{p}" for d, i, s, c, p in citas))</span>
+<span class="ln">        return</span>
+<span class="ln">    with open("agenda-2025-06.csv", "w", newline="", encoding="utf-8") as f:</span>
+<span class="ln">        w = csv.writer(f)</span>
+<span class="ln">        w.writerow(["fecha", "inicio", "fin", "servicio", "consultorio", "paciente"])</span>
+<span class="ln">        for d, i, s, c, p in citas:</span>
+<span class="ln">            w.writerow([f"2025-06-{d:02d}", hhmm(i), hhmm(i + SERVICIOS[s][1]), SERVICIOS[s][0], c, f"P-{p:04d}"])</span>
+<span class="ln">    print(f"{len(citas)} citas en {len(DIAS)} días hábiles ({len(citas) / len(DIAS):.1f} por día)")</span>
+<span class="ln">    for s, (nombre, dur) in enumerate(SERVICIOS):</span>
+<span class="ln">        print(f"  {nombre} ({dur} min): {sum(1 for c in citas if c[2] == s)}")</span>
+<span class="ln">    por_hora = {h: sum(1 for c in citas if c[1] // 60 == h) for h in PESO_HORA}</span>
+<span class="ln">    for h, k in por_hora.items():</span>
+<span class="ln">        print(f"  {h:02d}:00  {k:3d} {'#' * (k // 6)}")</span>
+<span class="ln">    minutos = sum(SERVICIOS[c[2]][1] for c in citas)</span>
+<span class="ln">    print(f"ocupación de los consultorios: {100 * minutos / (len(DIAS) * 3 * 480):.1f} %")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    main()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 76 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python 11-agenda.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 11-agenda.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Abre <code>agenda-2025-06.csv</code> en una hoja de cálculo, ordénalo por servicio y cuenta las filas de cada uno.</span></li><li><span>Cambia en el programa el peso del lunes (<code>1.20</code> en <code>PESO_DIA</code>) por <code>0.80</code> y vuelve a correrlo: mira cómo se mueve el histograma por hora.</span></li><li><span>Con una tabla dinámica de la hoja de cálculo, cruza <code>fecha</code> por <code>inicio</code> y compáralo con la figura 5.</span></li></ol><p><b>Qué observar:</b> salen 900 citas en 21 días hábiles (42.9 por día; Python escribe el punto decimal), con 408 consultas generales, 281 controles y 211 vacunaciones; el pico es a las 9 (134 citas) y la hora de menor demanda, la 13 (87 citas, justo después del almuerzo). Con la misma semilla sale siempre la misma agenda, en cualquier sistema operativo. La ocupación de los consultorios queda en 64,9 %: hay lugar, pero se concentra en las horas y los días pico.</p></div></section>
+<section><h2>Evaluar una visualización: tareas, tiempos y errores</h2><div class="prose"><p>Una visualización no se evalúa por si gusta, sino por si deja hacer algo. Es el mismo principio de las <a href="09-pruebas-de-usabilidad.html">pruebas de usabilidad</a>, con una particularidad: las tareas son <b>preguntas sobre los datos con una respuesta conocida</b>. Para la agenda: «¿cuál es el día con más citas?» (el lunes 16 y el lunes 23, empatados con 55), «¿cuántas citas de vacunación hay el viernes en la tarde?» o «¿qué consultorio tiene más citas?» (el 2, con 304). Las medidas son las de siempre: <b>tasa de éxito</b> (la respuesta correcta), <b>tiempo</b> hasta responder y <b>errores</b>, por ejemplo en qué punto se equivocan. Y se compara contra algo: la tabla de 900 filas, la versión anterior del tablero o una variante con otro canal. Con 20 participantes por versión y un experimento entre sujetos, como el de los calendarios del <a href="10-experimentos-controlados.html">capítulo 10</a>, se puede decidir con una diferencia de medias; con 5 personas, se observa para descubrir problemas, como en el capítulo 9.</p><p>Lam y sus colegas (2012) revisaron cientos de estudios de visualización y los agruparon en siete escenarios, que sirven de guía de qué evaluar: entender el trabajo de las personas, el análisis visual de datos, la comunicación mediante la visualización, el análisis en colaboración, el desempeño de las personas, la experiencia de uso y los algoritmos. No todo se mide con un cronómetro: una visualización de exploración se evalúa también por lo que la gente descubre (el estudio basado en <b><i>insights</b></i>, hallazgos), y una de comunicación, por lo que recuerda el lector una semana después.</p><p>Tres errores comunes de evaluación y de diseño. <b>El eje que no empieza en cero</b> en barras exagera diferencias: Edward Tufte propone medirlo con el <b>factor de mentira</b> (<i>lie factor</i>), la razón entre el tamaño del efecto en el gráfico y el tamaño del efecto en los datos; un gráfico honesto da 1. <b>Codificar con color solo</b>: cerca del 8 % de los hombres (y del 0,5 % de las mujeres) tiene algún tipo de daltonismo (<i>color blindness</i>; ver el <a href="12-accesibilidad-como-diseno.html">capítulo 12</a>); si dos series se distinguen solo por el matiz, para esa persona son iguales. <b>Elegir con el gusto del equipo en lugar de las tareas</b>: una tarta es agradable y casi nunca responde bien «¿cuánto más?».</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Las bibliotecas D3, Vega-Lite y Observable Plot (en la web), Plotly y Altair (en Python) y los tableros de Grafana, Tableau o Looker Studio (en las empresas) implementan estas ideas: marcas y canales como bloques, selecciones enlazadas, zoom y filtros. Las herramientas de monitoreo de redes y de salud de sistemas reservan la vista general a un mapa de calor y dejan los registros para el detalle. Si tu equipo construye un tablero, empieza por las tres preguntas de las personas que lo usarán a diario, dibuja la vista general con el canal más preciso para el dato más importante y haz que el detalle esté a un clic.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Primero la vista general, luego el zoom y el filtro, y el detalle solo cuando se pide. Cada dato va en el canal más preciso que el ojo tiene para su tarea (posición, longitud, ángulo, área, color, en ese orden), las vistas se enlazan para que lo elegido en una se vea en todas, y la evaluación se hace con tareas de respuesta conocida, tiempos y errores. Una visualización buena es la que deja contestar más rápido y con menos errores una pregunta que importa.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tipo de dato es el servicio de una cita y qué tipo es el número de citas por hora, y qué canal conviene para cada uno?</summary><p>El servicio es categórico: se codifica con el matiz del color o con una fila por categoría. El número de citas es cuantitativo: va en un canal de magnitud preciso, como la longitud o la posición.</p></details><details><summary>Ordena de más a menos precisos: área, posición en una escala común, ángulo y longitud.</summary><p>Posición en una escala común, longitud, ángulo y área (según Cleveland y McGill, con la longitud y el ángulo muy cerca).</p></details><details><summary>¿Cuáles son los tres pasos del mantra de Shneiderman y qué haría Rebeca en cada uno con la agenda?</summary><p>Vista general (el calendario del mes pintado por intensidad), zoom y filtro (solo los lunes por la mañana) y detalle a pedido (abrir una cita con su paciente y su consultorio).</p></details><details><summary>Al seleccionar las citas de las 8 y las 9, ¿cuántas quedan y qué porcentaje de las 900 son?</summary><p>254 citas, el 28,2 %.</p></details><details><summary>Con un ojo de pez de grado 3, ¿por cuánto se multiplica el espacio en el foco y por cuánto se divide en el borde?</summary><p>Se multiplica por <span class="math">d + 1 = 4</span> en el foco y se divide entre 4 en el borde.</p></details><details><summary>Un grupo de 900 puntos se superpone en solo 481 posiciones. ¿Qué dos recursos puedes usar y qué se pierde con cada uno?</summary><p>Agregar (una celda con su conteo) o mostrar la densidad con transparencia. Al agregar se pierde el detalle de cada cita, que debe volver a pedido; con la transparencia, la lectura exacta del conteo.</p></details><details><summary>Para evaluar el tablero de la agenda, ¿qué tarea con respuesta conocida propondrías y qué medirías?</summary><p>Por ejemplo «¿qué día tiene más citas?» (el 16 y el 23, 55 cada uno): se mide la tasa de éxito, el tiempo hasta responder y los errores, y se compara con la tabla de 900 filas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un diagrama de coordenadas paralelas y qué tipo de datos permite ver que un histograma no?<small>Pista: busca «parallel coordinates plot multivariate data Inselberg».</small></li><li>¿Qué son los <i>small multiples</i> de Tufte y cuándo reemplazan a un panel con filtros?<small>Pista: busca «small multiples Tufte».</small></li><li>¿Cómo funciona un <i>treemap</i> y qué canal usa para el tamaño de cada rectángulo?<small>Pista: busca «treemap Shneiderman space-filling hierarchy».</small></li><li>¿Qué es la gramática de gráficos de Wilkinson y cómo se refleja en Vega-Lite y ggplot2?<small>Pista: busca «Grammar of Graphics Wilkinson ggplot2 Vega-Lite».</small></li><li>¿Por qué el arcoíris (<i>rainbow</i>) es un mal mapa de color para datos cuantitativos y qué se usa en su lugar?<small>Pista: busca «rainbow colormap harmful viridis».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.cs.ubc.ca/~tmm/vadbook/" target="_blank" rel="noopener">Munzner, «Visualization Analysis and Design» <small>la página del libro, con capítulos de muestra y diapositivas, en inglés</small></a><a class="vid" href="https://www.cs.umd.edu/~ben/papers/Shneiderman1996eyes.pdf" target="_blank" rel="noopener">Shneiderman, «The eyes have it» (1996) <small>el artículo del mantra y de las siete tareas, en inglés</small></a><a class="vid" href="https://www.jstor.org/stable/2288400" target="_blank" rel="noopener">Cleveland y McGill, «Graphical Perception» (1984) <small>el artículo de los experimentos de precisión de canales, en inglés</small></a><a class="vid" href="https://vega.github.io/vega-lite/docs/selection.html" target="_blank" rel="noopener">Vega-Lite, selecciones <small>la documentación de las selecciones y del filtrado enlazado, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="11-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#v1-' + id); };
+  var NOM = ['Posición', 'Longitud', 'Ángulo', 'Área'];
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = mulberry32(11);
+  var err = [[], [], [], []], ejemplo = false, prueba = null, ultimo = '';
+  function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim() || '#888'; }
+  function nuevaPrueba() {
+    var sel = $('can').value, c = sel === 'mix' ? Math.floor(rnd() * 4) : +sel;
+    var p = 15 + Math.floor(rnd() * 76);
+    var rest = [0.2 + rnd(), 0.2 + rnd()];
+    prueba = { c: c, p: p, rest: rest };
+    $('pre').textContent = 'Canal: ' + NOM[c].toLowerCase() + '. ¿Qué porcentaje de A es B?';
+    $('e').value = 50; $('e-o').textContent = '50 %';
+    dibujar();
+  }
+  function marca(ctx, x, y, s, col) { ctx.fillStyle = col; ctx.font = '600 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(s, x, y); }
+  function dibujar() {
+    var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var ink = css('--ink'), mut = css('--muted'), acc = css('--accent'), warm = css('--warm'), lin = css('--line');
+    ctx.clearRect(0, 0, W, H);
+    var c = prueba.c, p = prueba.p / 100;
+    if (c === 0) { // posición: dos puntos sobre un eje común
+      var y0 = H - 40, alto = H - 80;
+      ctx.strokeStyle = mut; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(150, y0); ctx.lineTo(450, y0); ctx.moveTo(150, y0); ctx.lineTo(150, y0 - alto - 10); ctx.stroke();
+      ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(250, y0 - alto, 9, 0, 7); ctx.fill();
+      ctx.fillStyle = warm; ctx.beginPath(); ctx.arc(350, y0 - alto * p, 9, 0, 7); ctx.fill();
+      marca(ctx, 250, y0 + 22, 'A', ink); marca(ctx, 350, y0 + 22, 'B', ink);
+    } else if (c === 1) { // longitud: barras flotantes sin base común
+      var ha = 190, hb = ha * p;
+      ctx.fillStyle = acc; ctx.fillRect(130, 30, 60, ha);
+      ctx.fillStyle = warm; ctx.fillRect(370, 90 + (ha - hb) / 2 + 20, 60, hb);
+      marca(ctx, 160, 245, 'A', ink); marca(ctx, 400, 245, 'B', ink);
+    } else if (c === 2) { // ángulo: tarta con cuatro sectores
+      var a = 0.30, b = a * p, r = (1 - a - b), f1 = r * prueba.rest[0] / (prueba.rest[0] + prueba.rest[1]);
+      var partes = [a, f1, b, r - f1], cols = [acc, lin, warm, mut], ang = -Math.PI / 2, cx = 300, cy = 125, R = 105;
+      for (var i = 0; i < 4; i++) {
+        var fin = ang + partes[i] * 2 * Math.PI;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, ang, fin); ctx.closePath();
+        ctx.globalAlpha = (i === 0 || i === 2) ? 1 : 0.35; ctx.fillStyle = cols[i]; ctx.fill(); ctx.globalAlpha = 1;
+        if (i === 0 || i === 2) { var m = (ang + fin) / 2; marca(ctx, cx + (R + 18) * Math.cos(m), cy + (R + 18) * Math.sin(m) + 6, i === 0 ? 'A' : 'B', ink); }
+        ang = fin;
+      }
+    } else { // área: dos círculos
+      var ra = 80, rb = ra * Math.sqrt(p);
+      ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(190, 125, ra, 0, 7); ctx.fill();
+      ctx.fillStyle = warm; ctx.beginPath(); ctx.arc(410, 125, rb, 0, 7); ctx.fill();
+      marca(ctx, 190, 240, 'A', ink); marca(ctx, 410, 240, 'B', ink);
+    }
+  }
+  function media(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return a.length ? s / a.length : 0; }
+  function grafica() {
+    var cv = $('cv2'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var ink = css('--ink'), mut = css('--muted'), warm = css('--warm'), lin = css('--line');
+    ctx.clearRect(0, 0, W, H);
+    var m = err.map(media), tope = Math.max(10, Math.ceil(Math.max.apply(null, m) / 5) * 5);
+    ctx.font = '600 13px sans-serif';
+    for (var i = 0; i < 4; i++) {
+      var y = 24 + i * 56;
+      ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.fillText(NOM[i] + ' (n = ' + err[i].length + ')', 10, y);
+      ctx.fillStyle = lin; ctx.fillRect(10, y + 8, W - 20, 20);
+      ctx.fillStyle = warm; ctx.fillRect(10, y + 8, (W - 20) * m[i] / tope, 20);
+      var txt = err[i].length ? nf(m[i], 1) : '—', ancho = (W - 20) * m[i] / tope;
+      ctx.fillStyle = ink; ctx.textAlign = ancho > W - 70 ? 'right' : 'left'; ctx.fillText(txt, ancho > W - 70 ? 10 + ancho - 6 : 10 + ancho + 6, y + 23);
+    }
+    ctx.fillStyle = mut; ctx.font = '12px sans-serif'; ctx.textAlign = 'right'; ctx.fillText('escala: 0 a ' + tope + ' puntos', W - 10, H - 6);
+  }
+  function lectura() {
+    var m = err.map(media), n = err.map(function (a) { return a.length; }), tot = n[0] + n[1] + n[2] + n[3], msg;
+    if (!tot) { msg = 'Aún no hay respuestas. Responde con el deslizador o usa los datos de ejemplo.'; }
+    else {
+      msg = (ejemplo ? 'Datos de ejemplo (una persona simulada). ' : '') + ultimo;
+      var ok = n.every(function (x) { return x > 0; });
+      if (ok) {
+        var orden = [0, 1, 2, 3].sort(function (a, b) { return m[a] - m[b]; }).map(function (i) { return NOM[i].toLowerCase(); });
+        var igual = m[0] <= m[1] && m[1] <= m[2] && m[2] <= m[3];
+        msg += ' De menor a mayor error: ' + orden.join(', ') + (igual ? '. Es exactamente el orden de Cleveland y McGill.' : '. No coincide del todo con el orden de Cleveland y McGill: con pocas respuestas el azar pesa mucho; sigue contestando.');
+      } else { msg += ' Faltan canales por probar para comparar.'; }
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  function responder() {
+    if (ejemplo) { err = [[], [], [], []]; ejemplo = false; }
+    var est = +$('e').value, e = Math.abs(est - prueba.p);
+    err[prueba.c].push(e);
+    ultimo = 'Respuesta ' + (err[0].length + err[1].length + err[2].length + err[3].length) + ' (' + NOM[prueba.c].toLowerCase() + '): B era el ' + prueba.p + ' % de A, dijiste ' + est + ' %, error de ' + e + ' puntos.';
+    grafica(); lectura(); nuevaPrueba();
+  }
+  function gauss() { var u = 1 - rnd(), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function datosEjemplo() {
+    var sd = [2, 4, 7, 11], r0 = rnd;
+    err = [[], [], [], []];
+    for (var c = 0; c < 4; c++) for (var k = 0; k < 12; k++) err[c].push(Math.min(60, Math.abs(gauss() * sd[c])));
+    ejemplo = true; ultimo = 'Doce estimaciones simuladas por canal.';
+    grafica(); lectura();
+  }
+  $('e').addEventListener('input', function () { $('e-o').textContent = $('e').value + ' %'; });
+  $('can').addEventListener('change', nuevaPrueba);
+  $('resp').addEventListener('click', responder);
+  $('ej').addEventListener('click', datosEjemplo);
+  $('borrar').addEventListener('click', function () { err = [[], [], [], []]; ejemplo = false; ultimo = ''; grafica(); lectura(); });
+  nuevaPrueba(); grafica(); lectura();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="11-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#v2-' + id); };
+  var CRUDO = '2,0,0,1,810;2,0,0,2,563;2,1,1,3,456;2,2,2,1,1600;2,2,2,3,1461;2,3,1,2,1700;2,4,0,1,2263;2,4,1,2,2498;2,6,1,2,163;2,6,2,1,155;2,6,2,3,652;2,7,2,1,1056;2,7,2,2,338;2,8,0,1,1771;2,9,1,2,161;2,9,1,3,3126;2,10,0,2,836;2,10,0,3,2318;2,10,2,1,2454;2,11,1,1,3;2,12,0,2,76;2,12,1,3,765;2,13,1,3,1845;2,13,2,1,958;2,14,0,1,1635;2,15,2,3,1646;2,20,0,2,1460;2,20,0,3,2206;2,22,0,3,1874;2,22,1,1,138;2,22,1,2,1183;2,23,2,2,2427;2,24,0,3,594;2,26,0,1,973;2,26,0,2,1212;2,26,1,3,385;2,27,1,3,3105;2,28,0,1,1321;2,29,1,2,925;2,29,2,3,2686;2,30,0,1,2063;2,30,0,2,2535;2,31,1,3,2261;2,33,2,2,2483;2,34,0,3,2211;2,35,1,1,117;2,35,2,2,2280;3,0,0,1,409;3,1,1,2,2157;3,2,0,1,1961;3,2,0,3,792;3,4,2,1,1597;3,5,1,1,1854;3,5,1,2,1664;3,5,1,3,3043;3,6,0,1,365;3,6,0,2,2437;3,8,0,1,1703;3,8,0,2,1970;3,8,0,3,1207;3,10,0,3,1883;3,12,0,2,1177;3,12,0,3,360;3,13,2,1,2960;3,14,0,3,37;3,14,1,2,298;3,14,2,1,1956;3,20,0,1,1831;3,20,0,2,2939;3,20,1,3,999;3,22,0,1,569;3,22,1,3,1746;3,22,2,2,394;3,24,0,3,2381;3,26,0,2,3010;3,26,1,1,3169;3,26,1,3,1995;3,27,1,1,2453;3,28,2,2,1977;3,29,1,2,479;3,29,2,1,1375;3,29,2,3,2828;3,30,0,1,1292;3,31,1,3,1879;3,31,2,2,1098;3,32,0,3,1943;3,32,2,2,1614;3,33,1,1,1840;3,33,2,2,564;3,34,1,1,79;3,35,1,3,2391;4,0,0,3,127;4,0,1,2,1383;4,0,2,1,897;4,2,0,1,479;4,2,0,3,2834;4,2,2,2,1541;4,3,2,2,1445;4,4,0,3,2169;4,4,2,2,1696;4,5,1,1,1423;4,5,2,2,2276;4,6,0,1,1980;4,6,0,3,2147;4,7,2,2,2955;4,8,0,3,1000;4,8,2,2,2265;4,9,1,1,2248;4,9,2,2,858;4,10,0,1,1129;4,10,0,2,3110;4,10,0,3,2504;4,12,0,1,2171;4,12,0,3,1185;4,12,1,2,2104;4,14,0,1,1087;4,15,2,2,605;4,20,0,1,2187;4,20,1,2,932;4,22,0,1,1718;4,24,0,2,2204;4,24,1,1,587;4,24,1,3,671;4,28,0,2,1004;4,28,0,3,843;4,28,1,1,2293;4,29,1,1,228;4,30,0,3,933;4,31,2,1,923;4,32,0,3,3020;4,34,1,2,631;4,34,1,3,386;4,35,1,1,706;4,35,2,3,47;5,0,0,1,75;5,3,1,1,1172;5,3,1,3,2867;5,3,2,2,2014;5,4,0,1,1543;5,4,0,2,2344;5,5,1,3,1970;5,6,0,2,581;5,6,2,3,2397;5,7,2,3,441;5,8,0,1,33;5,8,0,2,2451;5,8,0,3,309;5,10,0,1,962;5,10,0,2,622;5,12,0,2,2728;5,12,1,1,2423;5,12,2,3,3097;5,14,0,3,2611;5,14,1,1,727;5,15,2,2,1934;5,20,0,1,2173;5,20,0,3,2082;5,21,2,2,2750;5,24,0,3,2059;5,24,2,1,2724;5,24,2,2,1726;5,26,0,1,212;5,28,0,1,2732;5,28,1,2,3012;5,28,1,3,2776;5,29,1,3,2877;5,29,2,2,2546;5,30,0,2,1065;5,31,1,1,2971;5,31,1,3,1816;5,33,1,1,2160;5,35,1,1,2432;5,35,1,2,2474;6,1,1,2,2174;6,1,1,3,1649;6,1,2,1,755;6,2,0,2,283;6,2,1,1,2129;6,3,2,3,2889;6,4,0,3,1939;6,5,1,2,1321;6,6,0,2,1400;6,9,2,3,1519;6,11,1,3,2303;6,11,2,2,2060;6,14,0,3,661;6,15,1,1,1025;6,15,1,2,1874;6,22,1,1,1936;6,26,0,1,2669;6,26,0,2,822;6,27,1,3,1439;6,28,1,1,1879;6,28,1,2,2370;6,29,1,2,2937;6,30,0,1,2495;6,30,0,2,243;6,30,2,3,3128;6,32,0,2,2014;6,32,1,3,2851;6,32,2,1,645;6,33,1,1,1467;6,33,2,3,1445;6,34,0,1,766;9,0,0,1,2777;9,0,0,2,1553;9,0,0,3,1942;9,2,0,1,789;9,2,1,2,2916;9,2,1,3,1343;9,3,1,3,1390;9,3,2,2,1471;9,4,0,1,2153;9,4,0,2,393;9,4,0,3,1520;9,6,0,1,2778;9,6,0,2,1518;9,6,0,3,2988;9,8,0,2,2384;9,8,0,3,1975;9,8,2,1,1564;9,9,1,1,1679;9,10,0,1,1621;9,10,0,3,1141;9,10,1,2,1966;9,11,1,2,2525;9,12,0,2,1655;9,12,0,3,2146;9,13,1,1,2140;9,14,0,1,1054;9,14,1,3,372;9,14,2,2,469;9,15,1,3,882;9,15,2,2,2193;9,20,0,1,3171;9,20,0,2,2212;9,20,0,3,1830;9,22,0,1,2238;9,22,0,2,2722;9,22,2,3,2616;9,24,0,1,1591;9,24,2,3,2849;9,25,1,2,2885;9,25,1,3,2868;9,26,0,1,1782;9,26,1,3,2237;9,26,2,2,1817;9,27,2,2,2116;9,27,2,3,1840;9,29,2,2,483;9,30,0,3,1573;9,32,1,2,1119;9,32,1,3,858;9,33,1,1,534;9,33,2,2,2233;9,34,0,2,1323;9,34,1,1,1409;9,34,2,3,371;10,0,0,1,1422;10,0,0,2,1341;10,0,0,3,1420;10,2,0,3,333;10,2,1,2,1787;10,3,1,1,540;10,4,0,1,411;10,4,0,3,407;10,4,2,2,1034;10,5,1,2,1099;10,6,0,1,2436;10,6,0,3,724;10,7,1,2,649;10,8,1,1,485;10,8,1,2,297;10,10,0,1,2456;10,10,0,2,1370;10,10,0,3,1793;10,12,0,1,2445;10,12,1,2,2589;10,12,1,3,2976;10,14,0,2,1023;10,14,0,3,3097;10,14,1,1,2405;10,15,1,1,1822;10,20,1,2,387;10,21,2,2,1302;10,21,2,3,1249;10,22,0,1,2803;10,22,0,2,3105;10,24,0,1,1963;10,24,0,3,1670;10,25,1,2,2149;10,26,0,1,543;10,26,0,2,2002;10,26,0,3,238;10,28,0,2,2174;10,28,2,1,438;10,28,2,3,3029;10,30,0,1,982;10,30,0,2,2657;10,30,0,3,944;10,33,2,1,3198;10,34,0,1,762;10,34,2,3,1472;10,35,1,2,139;10,35,2,3,3165;11,0,0,1,539;11,0,0,2,1296;11,0,0,3,78;11,2,1,3,154;11,4,0,2,1013;11,4,0,3,1416;11,4,2,1,2199;11,5,1,1,2865;11,6,0,1,2766;11,6,0,3,893;11,6,1,2,2457;11,8,0,2,2523;11,8,0,3,447;11,8,1,1,214;11,9,1,1,2303;11,10,2,2,1248;11,10,2,3,777;11,12,0,1,1089;11,12,0,2,2137;11,12,2,3,513;11,13,2,3,1686;11,14,0,2,2389;11,14,1,1,2146;11,15,1,1,2300;11,15,2,3,1166;11,20,0,1,577;11,20,0,3,1081;11,22,0,1,3127;11,22,1,2,1964;11,23,1,3,2362;11,24,0,3,2018;11,24,1,2,2703;11,24,2,1,2016;11,26,0,3,572;11,26,1,1,1828;11,26,1,2,1511;11,27,1,1,883;11,27,1,2,265;11,28,0,1,1371;11,28,1,3,2993;11,29,2,3,2598;11,30,2,1,1755;11,32,0,2,2470;11,34,0,2,1050;11,34,0,3,97;11,35,2,1,1118;12,0,0,2,956;12,1,1,1,2753;12,1,1,3,2315;12,4,0,1,1805;12,4,0,2,227;12,4,0,3,1645;12,6,0,1,3111;12,7,1,3,2335;12,8,0,1,724;12,8,0,2,315;12,8,1,3,1188;12,9,2,3,2261;12,12,0,3,356;12,14,0,1,1263;12,14,0,3,2522;12,14,1,2,1086;12,15,2,2,2129;12,20,0,3,494;12,20,1,2,2948;12,22,0,3,2009;12,22,2,1,2548;12,24,0,2,490;12,25,1,1,1920;12,25,2,3,775;12,26,0,1,1075;12,26,0,3,2278;12,27,2,2,152;12,28,0,3,2190;12,28,1,2,499;12,28,2,1,272;12,29,2,1,2529;12,30,0,2,102;12,30,1,1,408;12,32,0,3,2756;12,32,1,2,1686;12,34,0,1,3156;12,34,0,2,1312;12,34,0,3,417;13,0,0,2,1463;13,0,1,1,1952;13,0,2,3,2795;13,2,0,1,1917;13,2,2,2,468;13,3,1,3,541;13,4,0,2,2974;13,4,0,3,906;13,5,1,1,2015;13,6,0,1,2378;13,6,1,3,231;13,6,2,2,1601;13,8,0,1,1768;13,8,2,2,2847;13,10,0,1,194;13,10,0,2,2782;13,10,1,3,619;13,11,1,3,1554;13,12,0,1,826;13,12,0,3,3095;13,14,0,3,2573;13,22,0,2,726;13,24,0,1,2217;13,24,0,2,57;13,24,1,3,480;13,26,0,1,405;13,26,0,2,611;13,27,2,3,1750;13,29,2,2,2465;13,30,1,1,1953;13,30,1,3,1856;13,32,0,1,1912;16,0,0,3,347;16,0,1,2,2122;16,1,1,1,1234;16,1,2,2,1727;16,2,0,1,1647;16,2,0,3,1793;16,2,1,2,353;16,3,1,2,100;16,4,0,2,1985;16,4,0,3,1828;16,6,0,2,2201;16,6,1,1,2910;16,6,1,3,175;16,7,1,3,574;16,8,0,2,2087;16,9,1,3,2558;16,10,0,2,3164;16,11,1,1,540;16,11,1,3,1282;16,12,0,3,1256;16,12,1,1,2402;16,13,2,1,150;16,13,2,2,1833;16,14,0,2,2629;16,14,1,1,204;16,14,2,3,2207;16,15,2,3,320;16,20,0,1,2447;16,20,0,2,432;16,20,0,3,1809;16,22,0,1,1493;16,22,2,2,624;16,23,2,3,2690;16,24,0,2,2437;16,24,2,3,2902;16,25,1,3,3030;16,25,2,1,2504;16,26,2,3,2161;16,27,2,1,1807;16,27,2,2,2882;16,28,0,1,2450;16,28,1,2,1074;16,28,2,3,1142;16,29,1,2,1120;16,29,1,3,1860;16,30,0,3,1964;16,30,1,1,516;16,30,2,2,2068;16,31,1,1,1222;16,32,0,1,2695;16,32,0,2,101;16,32,0,3,133;16,34,1,2,2174;16,34,2,1,2142;16,34,2,3,255;17,0,0,3,2676;17,1,2,1,2825;17,1,2,2,2844;17,2,0,3,566;17,2,2,1,702;17,3,1,2,2655;17,3,2,1,1941;17,4,0,1,1037;17,4,0,3,2818;17,4,1,2,2950;17,6,2,1,1753;17,6,2,3,2764;17,7,2,2,92;17,8,0,3,1840;17,8,1,1,271;17,10,0,2,2641;17,12,1,1,2507;17,12,2,3,2882;17,14,0,3,373;17,14,2,1,1499;17,14,2,2,746;17,15,2,1,1962;17,15,2,2,26;17,22,1,3,1517;17,24,2,1,2387;17,25,2,2,71;17,26,0,1,1894;17,26,2,2,1675;17,26,2,3,1953;17,28,1,3,1879;17,29,1,1,2857;17,29,1,2,2973;17,29,1,3,2968;17,30,1,1,2251;17,30,1,2,51;17,30,2,3,981;17,32,0,1,223;17,32,0,2,678;17,34,0,1,2405;17,34,0,2,96;17,34,2,3,1252;18,0,0,3,534;18,0,1,1,873;18,0,1,2,283;18,1,2,2,1997;18,2,0,1,91;18,2,0,2,2337;18,3,1,3,2580;18,4,0,1,2253;18,4,1,3,1417;18,5,2,2,2043;18,5,2,3,3085;18,6,0,1,3016;18,6,0,2,1754;18,6,0,3,1071;18,8,0,1,1170;18,8,0,2,496;18,8,1,3,660;18,10,0,1,53;18,10,0,2,1393;18,10,0,3,1102;18,12,0,1,2757;18,13,1,2,3180;18,13,1,3,2993;18,14,0,2,2659;18,15,2,1,1190;18,15,2,3,1913;18,20,0,1,1998;18,21,1,2,1852;18,22,1,2,3110;18,24,0,3,2472;18,25,1,2,1532;18,25,2,1,380;18,26,0,3,1285;18,26,2,1,1019;18,27,1,1,1640;18,28,2,2,389;18,29,1,3,920;18,29,2,1,1864;18,30,0,1,2293;18,30,0,3,2616;18,34,2,1,218;18,35,1,2,1264;18,35,1,3,2969;19,0,1,3,2793;19,2,1,2,1094;19,2,2,1,424;19,3,1,3,1225;19,4,0,1,2285;19,4,0,3,2292;19,4,2,2,1840;19,6,0,1,1639;19,6,0,2,572;19,6,1,3,743;19,8,0,1,1714;19,8,1,3,1992;19,8,2,2,1775;19,9,1,3,2368;19,9,2,2,2575;19,10,0,1,1239;19,10,0,3,1818;19,11,2,2,1363;19,12,2,1,2958;19,13,1,1,2252;19,14,0,2,303;19,15,1,3,735;19,15,2,1,1413;19,20,0,3,2850;19,21,1,1,414;19,21,1,2,295;19,22,1,3,2878;19,23,1,2,413;19,24,0,3,2075;19,24,1,1,2908;19,26,0,1,1205;19,26,0,3,1430;19,26,2,2,1691;19,28,0,3,2173;19,28,1,1,881;19,30,0,1,895;19,30,2,2,1125;19,31,1,3,179;19,32,0,1,3000;19,33,1,2,2686;19,33,2,3,2048;19,34,0,3,2246;19,35,1,2,654;20,0,1,2,904;20,0,1,3,2020;20,1,2,3,1290;20,2,0,1,1894;20,3,1,2,1900;20,3,2,3,715;20,4,0,1,1358;20,4,0,3,2924;20,6,0,1,2801;20,6,0,2,935;20,6,0,3,2863;20,8,0,1,1597;20,8,2,2,1022;20,10,0,3,2042;20,12,0,1,566;20,14,0,1,1865;20,14,0,3,180;20,15,1,2,912;20,22,0,2,3164;20,23,2,3,45;20,24,1,3,1523;20,24,2,1,36;20,24,2,2,1422;20,26,0,1,1941;20,26,0,3,2887;20,26,2,2,1344;20,27,2,2,1007;20,28,0,2,856;20,28,1,3,509;20,32,0,2,3186;20,34,0,1,2310;20,34,0,3,253;23,0,0,1,78;23,0,0,2,674;23,0,1,3,269;23,1,1,3,1211;23,2,0,2,1122;23,2,0,3,2528;23,2,1,1,2271;23,3,2,1,2867;23,4,0,2,904;23,4,1,3,1412;23,4,2,1,1731;23,5,1,3,2116;23,5,2,1,1243;23,6,0,1,1607;23,6,1,2,5;23,6,1,3,1750;23,7,1,3,727;23,8,0,2,1303;23,8,0,3,2168;23,8,1,1,2522;23,9,1,1,3117;23,10,0,2,1477;23,10,0,3,1620;23,11,1,1,3128;23,12,0,1,2728;23,12,0,3,2381;23,12,1,2,373;23,13,1,2,1298;23,14,0,2,524;23,14,0,3,742;23,14,1,1,2563;23,15,2,1,567;23,20,0,2,651;23,20,0,3,317;23,20,2,1,1259;23,22,0,2,1889;23,22,0,3,1153;23,22,1,1,675;23,23,1,1,1355;23,24,1,1,2687;23,24,1,2,1758;23,26,0,2,3018;23,28,0,1,1684;23,28,0,2,1727;23,28,0,3,2841;23,30,0,1,1457;23,30,0,2,347;23,30,0,3,1340;23,32,0,1,3039;23,32,0,2,105;23,32,0,3,621;23,34,0,3,586;23,34,2,1,1283;23,35,1,2,669;23,35,2,1,2795;24,0,0,2,1707;24,0,0,3,1354;24,0,1,1,2151;24,2,0,2,1944;24,2,0,3,2574;24,2,2,1,3173;24,3,1,1,531;24,4,1,1,637;24,4,1,3,3195;24,6,0,3,2426;24,6,1,2,22;24,6,2,1,2571;24,7,1,1,614;24,7,2,2,2834;24,8,2,2,1998;24,9,1,3,532;24,9,2,2,128;24,11,1,3,1061;24,12,0,2,2918;24,12,0,3,1287;24,12,1,1,621;24,13,2,1,141;24,14,0,2,191;24,14,1,1,1648;24,14,1,3,3125;24,15,1,1,741;24,21,2,1,553;24,22,0,1,1500;24,22,0,2,1572;24,22,1,3,757;24,24,0,3,861;24,24,1,2,2025;24,25,1,2,329;24,27,1,2,2103;24,28,1,3,2815;24,28,2,1,334;24,30,0,1,3176;24,30,0,3,1206;24,32,0,3,1108;24,32,1,2,539;24,34,0,1,2002;24,34,0,3,1949;24,34,2,2,19;25,0,0,1,2531;25,0,0,2,1015;25,0,0,3,633;25,2,2,2,2508;25,3,1,2,3130;25,4,0,1,1493;25,4,0,2,886;25,4,0,3,1933;25,6,0,1,800;25,6,0,2,2748;25,6,0,3,2244;25,8,0,1,802;25,8,0,2,3067;25,8,1,3,1267;25,9,2,3,913;25,10,0,1,3054;25,10,0,3,1571;25,12,2,2,1461;25,14,0,2,2210;25,20,0,1,2662;25,20,0,2,225;25,20,2,3,2898;25,23,1,3,1168;25,23,2,1,1626;25,24,0,1,249;25,24,0,2,580;25,25,1,3,1527;25,26,0,2,1829;25,27,1,3,2773;25,27,2,1,1206;25,28,0,2,224;25,29,1,1,1027;25,29,1,3,34;25,30,0,2,3101;25,30,0,3,3191;25,31,1,1,123;25,32,0,2,933;25,32,2,3,784;25,33,2,1,842;25,34,0,2,2841;25,34,0,3,217;26,1,2,3,451;26,3,1,1,3080;26,3,1,3,1557;26,4,0,3,1901;26,4,2,1,2547;26,5,2,2,889;26,6,0,1,1295;26,6,1,3,574;26,6,2,2,1674;26,7,2,2,2581;26,8,0,3,1261;26,8,1,1,1005;26,8,2,2,2879;26,9,1,2,400;26,10,0,1,2136;26,10,0,2,1088;26,11,2,3,2666;26,12,1,2,3033;26,12,2,1,1837;26,12,2,3,567;26,14,0,1,2292;26,14,0,2,2232;26,14,2,3,2500;26,20,0,1,2065;26,20,2,2,712;26,21,1,2,418;26,21,2,3,2302;26,22,0,2,244;26,24,1,3,635;26,25,1,3,234;26,26,0,2,2058;26,26,0,3,1792;26,26,1,1,2739;26,28,0,1,270;26,28,1,3,879;26,28,2,2,2108;26,29,1,2,2577;26,30,0,2,194;26,30,0,3,2333;26,31,1,1,1415;26,32,0,1,1699;27,0,0,3,1524;27,1,1,1,3091;27,2,0,1,2527;27,2,0,2,1849;27,2,0,3,896;27,5,1,1,2885;27,5,2,2,312;27,5,2,3,2491;27,6,1,1,2421;27,6,1,3,1611;27,6,2,2,1896;27,7,2,3,649;27,8,0,2,2213;27,8,0,3,1931;27,10,0,1,2772;27,10,0,3,605;27,10,2,2,2148;27,12,0,1,1232;27,12,0,3,1383;27,13,1,2,1151;27,14,0,2,1929;27,20,0,1,1422;27,20,0,2,824;27,20,0,3,475;27,22,0,1,2118;27,23,2,2,2796;27,26,0,2,941;27,28,0,3,999;27,29,1,2,1369;27,30,0,2,1794;27,34,0,3,1833;27,34,1,1,1907;27,35,1,2,1818;30,1,1,2,1122;30,1,1,3,2102;30,2,0,1,2212;30,2,1,2,2215;30,2,2,3,2665;30,3,1,3,1266;30,4,0,2,2519;30,4,1,3,1780;30,4,2,1,2447;30,5,1,1,1682;30,5,2,3,1109;30,6,0,3,1562;30,6,2,1,175;30,6,2,2,1183;30,8,0,1,2501;30,8,0,3,837;30,8,2,2,1245;30,10,0,3,515;30,10,1,1,1776;30,10,1,2,862;30,12,0,1,2132;30,12,2,2,1257;30,12,2,3,1008;30,14,0,3,3157;30,14,1,1,995;30,14,1,2,1378;30,15,1,2,2464;30,20,0,2,777;30,22,0,1,3049;30,22,0,2,2480;30,22,0,3,762;30,24,0,1,2092;30,24,0,2,347;30,24,2,3,2037;30,25,1,3,1269;30,26,0,1,2568;30,26,0,2,524;30,26,0,3,2470;30,28,0,1,2378;30,28,0,2,1711;30,28,0,3,1237;30,30,0,1,800;30,30,0,3,1085;30,30,2,2,79;30,31,2,2,1284;30,32,0,3,516;30,32,1,1,2227;30,32,2,2,1150;30,33,1,2,2097;30,34,0,1,1566;30,34,2,3,1542;30,35,1,2,1880';
+  var SERV = [['Consulta general', 30], ['Control', 15], ['Vacunación', 15]], HORAS = [8, 9, 10, 11, 13, 14, 15, 16];
+  var DS = ['lun', 'mar', 'mié', 'jue', 'vie'];
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function pad(n) { return ('0' + n).slice(-2); }
+  var citas = CRUDO.split(';').map(function (s) { var a = s.split(',').map(Number); var ini = 480 + a[1] * 15; return { d: a[0], ini: ini, h: Math.floor(ini / 60), s: a[2], c: a[3], p: a[4] }; });
+  var DIAS = []; citas.forEach(function (c) { if (DIAS.indexOf(c.d) < 0) DIAS.push(c.d); });
+  var SEMANAS = [[2, 3, 4, 5, 6], [9, 10, 11, 12, 13], [16, 17, 18, 19, 20], [23, 24, 25, 26, 27], [30]];
+  var F = { h: {}, s: {}, c: {}, d: {} };
+  function dsem(d) { return (d - 2) % 7; }
+  function pasa(c, salvo) {
+    return (salvo === 'h' || !nSel(F.h) || F.h[c.h]) && (salvo === 's' || !nSel(F.s) || F.s[c.s]) &&
+      (salvo === 'c' || !nSel(F.c) || F.c[c.c]) && (salvo === 'd' || !nSel(F.d) || F.d[c.d]);
+  }
+  function nSel(o) { var n = 0; for (var k in o) if (o[k]) n++; return n; }
+  function conteo(dim, clave, salvo) { var n = 0; citas.forEach(function (c) { if (pasa(c, dim) && c[clave.k] === clave.v) n++; }); return n; }
+  function boton(cls, html, pres, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.setAttribute('aria-pressed', pres ? 'true' : 'false'); b.addEventListener('click', fn); return b; }
+  function alternar(dim, k) { F[dim][k] = !F[dim][k]; dibujar(); }
+  function dibujar() {
+    var h = $('h'); h.innerHTML = ''; h.className = 'v2-hist v2-hay';
+    var vals = HORAS.map(function (x) { return conteo('h', { k: 'h', v: x }); }), mx = Math.max(1, Math.max.apply(null, vals));
+    HORAS.forEach(function (x, i) { h.appendChild(boton('v2-col', '<span>' + vals[i] + '</span><i style="height:' + Math.round(vals[i] / mx * 100) + '%"></i><span>' + x + '</span>', F.h[x], function () { alternar('h', x); })); });
+    [['s', 's', SERV.map(function (v) { return v[0]; }), 'v2-s'], ['c', 'c', ['Consultorio 1', 'Consultorio 2', 'Consultorio 3'], 'v2-c']].forEach(function (g) {
+      var cont = $(g[3].slice(3)); cont.innerHTML = '';
+      var base = g[0] === 's' ? 0 : 1, v = g[2].map(function (_, i) { return conteo(g[0], { k: g[1], v: i + base }); }), m = Math.max(1, Math.max.apply(null, v));
+      g[2].forEach(function (nom, i) { cont.appendChild(boton('v2-fila', '<span>' + nom + '</span><u style="width:' + Math.round(v[i] / m * 100) + '%"></u><em>' + v[i] + '</em>', F[g[0]][i + base], function () { alternar(g[0], i + base); })); });
+    });
+    var porDia = {}, minDia = {};
+    DIAS.forEach(function (d) { porDia[d] = 0; minDia[d] = 0; });
+    citas.forEach(function (c) { if (pasa(c, 'd')) { porDia[c.d]++; minDia[c.d] += SERV[c.s][1]; } });
+    var ocu = $('modo').value === 'ocu', val = function (d) { return ocu ? 100 * minDia[d] / 1440 : porDia[d]; };
+    var mxd = Math.max(1, Math.max.apply(null, DIAS.map(val)));
+    var cal = $('cal'); cal.innerHTML = '';
+    DS.forEach(function (n) { var e = document.createElement('div'); e.className = 'v2-cab'; e.textContent = n; cal.appendChild(e); });
+    for (var w = 0; w < 5; w++) for (var j = 0; j < 5; j++) {
+      var d = SEMANAS[w][j];
+      if (d === undefined) { cal.appendChild(document.createElement('div')); continue; }
+      var b = boton('v2-dia', '<small>' + d + '</small>' + (ocu ? nf(val(d), 0) + ' %' : porDia[d]), F.d[d], (function (dd) { return function () { alternar('d', dd); }; })(d));
+      b.style.setProperty('--v2-i', Math.round(15 + 70 * val(d) / mxd) + '%');
+      cal.appendChild(b);
+    }
+    var sel = citas.filter(function (c) { return pasa(c, null); });
+    var det = $('det'); det.innerHTML = '';
+    sel.slice(0, 8).forEach(function (c) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + DS[dsem(c.d)] + ' ' + c.d + '</td><td>' + pad(Math.floor(c.ini / 60)) + ':' + pad(c.ini % 60) + '</td><td>' + SERV[c.s][0] + '</td><td>C' + c.c + '</td><td>P-' + ('000' + c.p).slice(-4) + '</td>';
+      det.appendChild(tr);
+    });
+    var msg;
+    if (!sel.length) msg = 'Ninguna cita cumple todos los filtros: quita alguno para volver a ver datos.';
+    else {
+      var cd = {}, ch = {}; sel.forEach(function (c) { cd[c.d] = (cd[c.d] || 0) + 1; ch[c.h] = (ch[c.h] || 0) + 1; });
+      var dm = Object.keys(cd).sort(function (a, b) { return cd[b] - cd[a] || a - b; })[0], hm = Object.keys(ch).sort(function (a, b) { return ch[b] - ch[a] || a - b; })[0];
+      var mins = 0; sel.forEach(function (c) { mins += SERV[c.s][1]; });
+      msg = 'Selección: ' + nf(sel.length) + ' de ' + nf(citas.length) + ' citas (' + nf(100 * sel.length / citas.length, 1) + ' %). Día con más citas: ' + DS[dsem(+dm)] + ' ' + dm + ' (' + cd[dm] + '). Hora con más citas: ' + hm + ':00 (' + ch[hm] + '). ' +
+        'Minutos de atención: ' + nf(mins) + '. ' + (nSel(F.h) + nSel(F.s) + nSel(F.c) + nSel(F.d) ? 'Filtros puestos: ' + [['horas', F.h], ['servicios', F.s], ['consultorios', F.c], ['días', F.d]].filter(function (x) { return nSel(x[1]); }).map(function (x) { return nSel(x[1]) + ' de ' + x[0]; }).join(', ') + '.' : 'Sin filtros: es la vista general del mes.');
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  $('modo').addEventListener('change', dibujar);
+  $('limpiar').addEventListener('click', function () { F = { h: {}, s: {}, c: {}, d: {} }; dibujar(); });
+  $('ej').addEventListener('click', function () {
+    F = { h: { 8: true, 9: true }, s: {}, c: {}, d: {} };
+    DIAS.forEach(function (d) { if (dsem(d) < 2) F.d[d] = true; });
+    dibujar();
+  });
+  dibujar();
+})();
+</script>
+</body>
+</html>

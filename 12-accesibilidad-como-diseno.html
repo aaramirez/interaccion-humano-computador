@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accesibilidad como diseño · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="accesibilidad-como-diseno">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 13</span><h1>Accesibilidad como diseño: diseño inclusivo y universal</h1><p class="lede">Don Aurelio tiene 71 años, usa una tableta con la letra grande y lentes de lectura, y no puede pedir su cita: la app muestra el texto gris de 12 píxeles (px, *pixels*, los puntos de la pantalla) con un contraste de 2,85 a 1, sus botones son de 24 px y la sesión vence a los 5 minutos y borra lo que escribió. ¿Quién tiene el problema, él o la app? Según cómo se responda, se corrige a la persona o se corrige el diseño. Este capítulo explica por qué la discapacidad es un desajuste entre una persona y lo que se le ofrece, cómo el diseño universal lo previene para todos, y cómo se investiga y se prueba con las personas a las que de verdad les importa.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>El modelo médico y el modelo social de la discapacidad</h2><div class="prose"><p>Hay dos maneras de responder a «¿quién tiene el problema?». El <b>modelo médico</b> (<i>medical model</i>) ve la discapacidad como una característica de la persona, una deficiencia que se trata, se cura o se compensa: don Aurelio «tiene mala vista», así que debe usar lentes o pedir ayuda. El <b>modelo social</b> (<i>social model</i>) nació en el movimiento de personas con discapacidad del Reino Unido en los años setenta y lo nombró Michael Oliver en 1983. Dice que la discapacidad aparece cuando el entorno no prevé a la persona: la escalera «discapacita» a quien usa silla de ruedas y la rampa no. La Clasificación Internacional del Funcionamiento de la Organización Mundial de la Salud (OMS, <i>World Health Organization</i>, 2001) y la Convención de la Organización de las Naciones Unidas (ONU, <i>United Nations</i>) sobre los derechos de las personas con discapacidad (2006) adoptan una visión intermedia que ya no culpa solo a la persona: la discapacidad resulta de la interacción entre las condiciones de salud de una persona y las barreras del entorno.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una escalera y una rampa. Con la escalera, una persona en silla de ruedas «no puede subir». Cambia la escalera por una rampa y el «problema de la persona» desapareció, aunque nadie la haya curado de nada. La persona era la misma; lo que cambió fue el diseño. Kat Holmes, que fue directora de diseño inclusivo en Microsoft, lo resume en el título de su libro: la exclusión es un <i>desajuste</i> (<i>mismatch</i>) entre la persona y lo que el diseño le ofrece.</p></div><div class="prose"><p>Para quien diseña interfaces, la diferencia es práctica. Con el modelo médico, el trabajo termina en «agregar un modo especial para discapacitados»; con el modelo social, el trabajo es <b>encontrar dónde el diseño exige algo que no todos tienen</b> (ver un gris claro, apuntar a 24 px, escribir sin temblar, escribir en menos de cinco minutos) y quitar esa exigencia. La figura 1 lo muestra con la escalera y con la app de citas. Y no es un tema de pocos: la Organización Mundial de la Salud estima que unas 1.300 millones de personas, una de cada seis en el mundo, viven con una discapacidad importante, sin contar a quienes la tienen de forma pasajera o por la situación.</p></div><figure class="fig fig-comparacion" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 940 430" style="min-width:760px" role="img" aria-label="Dos formas de ver la discapacidad con el mismo ejemplo. A la izquierda, el modelo médico: una persona frente a una escalera, con una flecha que señala a la persona como el problema, y la solución es arreglar a la persona; en la app de citas, don Aurelio no lee la pantalla porque tiene mala vista y la solución sería que use lentes o pida ayuda. A la derecha, el modelo social: la misma persona frente a la escalera, con la flecha señalando el entorno, y la solución es una rampa; en la app, el texto gris de 12 píxeles tiene un contraste de 2,85 a 1 y la solución es cambiar la app a texto de 16 píxeles con contraste de 7 a 1." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i121-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LA DISCAPACIDAD, ¿ESTÁ EN LA PERSONA O EN EL ENTORNO?</text>
+<rect x="20" y="44" width="440" height="360" rx="10" class="c-fis"/>
+<text x="240" y="70" class="t t-b" text-anchor="middle">Modelo médico: el problema es de la persona</text>
+<circle cx="110" cy="130" r="12" class="caja"/>
+<line x1="110" y1="142" x2="110" y2="188" class="ln" style="stroke-width:3"/>
+<line x1="110" y1="150" x2="96" y2="172" class="ln"/>
+<line x1="110" y1="150" x2="124" y2="172" class="ln"/>
+<line x1="110" y1="188" x2="100" y2="214" class="ln"/>
+<line x1="110" y1="188" x2="120" y2="214" class="ln"/>
+<line x1="80" y1="214" x2="420" y2="214" class="ln"/>
+<path d="M220 214 L220 190 L260 190 L260 166 L300 166 L300 142 L340 142 L340 118 L380 118" class="ln" fill="none" style="stroke-width:3"/>
+<line x1="150" y1="100" x2="118" y2="118" class="s-warm" marker-end="url(#i121-fl)" style="stroke-width:2"/>
+<text x="156" y="96" class="t t-s t-b k-warm" text-anchor="start">«el problema está aquí»</text>
+<text x="50" y="250" class="t t-s t-b" text-anchor="start">Solución: arreglar a la persona</text>
+<text x="50" y="276" class="t t-s t-m" text-anchor="start">(tratamiento, ayudas, que "se adapte")</text>
+<text x="50" y="314" class="t t-s t-b" text-anchor="start">En la app: Don Aurelio no lee la pantalla</text>
+<text x="50" y="340" class="t t-s" text-anchor="start">porque "tiene mala vista".</text>
+<text x="50" y="366" class="t t-s t-m" text-anchor="start">Que use lentes o que pida ayuda a alguien.</text>
+<rect x="480" y="44" width="440" height="360" rx="10" class="c-enl"/>
+<text x="700" y="70" class="t t-b" text-anchor="middle">Modelo social: el problema es del entorno</text>
+<circle cx="570" cy="130" r="12" class="caja"/>
+<line x1="570" y1="142" x2="570" y2="188" class="ln" style="stroke-width:3"/>
+<line x1="570" y1="150" x2="556" y2="172" class="ln"/>
+<line x1="570" y1="150" x2="584" y2="172" class="ln"/>
+<line x1="570" y1="188" x2="560" y2="214" class="ln"/>
+<line x1="570" y1="188" x2="580" y2="214" class="ln"/>
+<line x1="540" y1="214" x2="880" y2="214" class="ln"/>
+<path d="M680 214 L840 118" class="ln" fill="none" style="stroke-width:3"/>
+<line x1="780" y1="96" x2="772" y2="140" class="s-warm" marker-end="url(#i121-fl)" style="stroke-width:2"/>
+<text x="670" y="92" class="t t-s t-b k-warm" text-anchor="start">«el problema está aquí»</text>
+<text x="510" y="250" class="t t-s t-b" text-anchor="start">Solución: cambiar el entorno</text>
+<text x="510" y="276" class="t t-s t-m" text-anchor="start">(rampa, diseño que ya prevé a todos)</text>
+<text x="510" y="314" class="t t-s t-b" text-anchor="start">En la app: texto gris de 12 px, contraste</text>
+<text x="510" y="340" class="t t-s" text-anchor="start">2,85:1 sobre blanco.</text>
+<text x="510" y="366" class="t t-s t-m" text-anchor="start">Cambiar la app: 16 px y 7:1.</text>
+<text x="470" y="422" class="t t-s t-m" text-anchor="middle">La discapacidad aparece en el desajuste entre la persona y lo que se le ofrece; se corrige donde se puede corregir para todos.</text>
+</svg></div><figcaption><b>Dos formas de ver el mismo problema.</b> A la izquierda, el modelo médico: el problema es de la persona y se arregla la persona. A la derecha, el modelo social: la persona es la misma y el problema está en el entorno, que se corrige. En la app de citas, el texto gris de 12 px (contraste 2,85:1) es el escalón; el texto de 16 px con 7,00:1 es la rampa.</figcaption></figure><div class="prose"><p>Esto no niega que existan necesidades médicas ni apoyos individuales (unos lentes, un audífono, un lector de pantalla): significa que <b>el diseño no debe depender de que cada persona se adapte</b>. El modelo social también se critica por restar peso a la experiencia del cuerpo (el dolor, el cansancio, la enfermedad), y por eso conviven en la práctica: el apoyo individual cuando hace falta y el diseño que no lo exige.</p></div></section>
+<section><h2>Permanente, temporal y situacional: un brazo, un yeso, un bebé en brazos</h2><div class="prose"><p>Si la discapacidad fuera solo de unas pocas personas, bastaría un modo especial. Pero el mismo obstáculo afecta a mucha más gente por razones distintas. El juego de herramientas de diseño inclusivo de Microsoft lo ordena en el <b>espectro de la persona</b> (<i>persona spectrum</i>): una misma limitación puede ser <b>permanente</b> (una persona con un solo brazo), <b>temporal</b> (alguien con el brazo enyesado) o <b>situacional</b> (una madre o un padre con un bebé en brazos). Para la vista: ceguera, catarata, conductor distraído. Para el oído: sordera, infección de oído, una persona en un bar ruidoso. Para el habla: sin habla, laringitis, acento fuerte. La figura 2 pone las tres columnas.</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 940 430" style="min-width:760px" role="img" aria-label="Espectro de la persona, adaptado del juego de herramientas de diseño inclusivo de Microsoft. Una tabla de cuatro filas, tacto, vista, oído y habla, y tres columnas: permanente, temporal y situacional. Tacto: un solo brazo, una lesión en el brazo, una madre o un padre con un bebé en brazos. Vista: ceguera, catarata, conductor distraído. Oído: sordera, infección de oído, persona en un bar. Habla: sin habla, laringitis, acento fuerte. La mano libre de Paola en el bus es la fila de tacto en la columna situacional." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i122-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">PERMANENTE, TEMPORAL O SITUACIONAL: EL MISMO OBSTÁCULO PARA MUCHAS MÁS PERSONAS</text>
+<rect x="160" y="50" width="250" height="36" rx="6" class="c-red"/>
+<text x="285" y="73" class="t t-b" text-anchor="middle">Permanente</text>
+<rect x="416" y="50" width="250" height="36" rx="6" class="c-fis"/>
+<text x="541" y="73" class="t t-b" text-anchor="middle">Temporal</text>
+<rect x="672" y="50" width="250" height="36" rx="6" class="c-enl"/>
+<text x="797" y="73" class="t t-b" text-anchor="middle">Situacional</text>
+<text x="146" y="132" class="t t-b" text-anchor="end">Tacto</text>
+<rect x="160" y="94" width="250" height="64" rx="6" class="caja"/>
+<text x="285" y="132" class="t" text-anchor="middle">un solo brazo</text>
+<rect x="416" y="94" width="250" height="64" rx="6" class="caja"/>
+<text x="541" y="132" class="t" text-anchor="middle">una lesión en el brazo</text>
+<rect x="672" y="94" width="250" height="64" rx="6" class="caja"/>
+<text x="797" y="132" class="t" text-anchor="middle">un bebé en brazos</text>
+<text x="146" y="202" class="t t-b" text-anchor="end">Vista</text>
+<rect x="160" y="164" width="250" height="64" rx="6" class="caja"/>
+<text x="285" y="202" class="t" text-anchor="middle">ceguera</text>
+<rect x="416" y="164" width="250" height="64" rx="6" class="caja"/>
+<text x="541" y="202" class="t" text-anchor="middle">catarata</text>
+<rect x="672" y="164" width="250" height="64" rx="6" class="caja"/>
+<text x="797" y="202" class="t" text-anchor="middle">conductor distraído</text>
+<text x="146" y="272" class="t t-b" text-anchor="end">Oído</text>
+<rect x="160" y="234" width="250" height="64" rx="6" class="caja"/>
+<text x="285" y="272" class="t" text-anchor="middle">sordera</text>
+<rect x="416" y="234" width="250" height="64" rx="6" class="caja"/>
+<text x="541" y="272" class="t" text-anchor="middle">infección de oído</text>
+<rect x="672" y="234" width="250" height="64" rx="6" class="caja"/>
+<text x="797" y="272" class="t" text-anchor="middle">una persona en un bar</text>
+<text x="146" y="342" class="t t-b" text-anchor="end">Habla</text>
+<rect x="160" y="304" width="250" height="64" rx="6" class="caja"/>
+<text x="285" y="342" class="t" text-anchor="middle">sin habla</text>
+<rect x="416" y="304" width="250" height="64" rx="6" class="caja"/>
+<text x="541" y="342" class="t" text-anchor="middle">laringitis</text>
+<rect x="672" y="304" width="250" height="64" rx="6" class="caja"/>
+<text x="797" y="342" class="t" text-anchor="middle">acento fuerte</text>
+<rect x="670" y="92" width="254" height="68" rx="8" class="c-enl" fill-opacity="0.0" style="stroke-width:3"/>
+<rect x="20" y="372" width="900" height="44" rx="8" class="caja"/>
+<text x="36" y="392" class="t t-s" text-anchor="start">Paola, en el bus, con su hijo en un brazo y el teléfono en la otra mano, vive la fila «Tacto» en su columna situacional.</text>
+<text x="36" y="408" class="t t-s t-m" text-anchor="start">Si la app se puede usar con una mano, sirve a las tres columnas: una decisión de diseño, no tres funciones aparte.</text>
+</svg></div><figcaption><b>El espectro de la persona.</b> Cuatro capacidades (tacto, vista, oído, habla) y tres duraciones. Una misma solución de diseño sirve a toda la fila: quien diseña para una mano también ayuda a quien tiene un yeso y a Paola en el bus.</figcaption></figure><div class="prose"><p>Paola, la protopersona del curso que pide citas para su hijo desde el teléfono en el bus, con una mano, es el ejemplo: su limitación es situacional y desaparece al bajar del bus, pero la interfaz que la excluye es la misma que excluye a quien tiene un solo brazo de forma permanente. La consecuencia de diseño es económica: <b>diseñar para el caso permanente cubre los otros dos</b>, y los casos temporales y situacionales son mucho más frecuentes que los permanentes. Una persona se encuentra en algún punto del espectro varias veces en la vida, a veces en el mismo día.</p><p>Esto responde la objeción de que la accesibilidad «es un costo para pocos»: la mayoría de la gente la usa sin saber que lo es. Los subtítulos se pensaron para personas sordas y los usa quien mira un video en el metro sin audio. La rampa del borde de la acera, para sillas de ruedas, la usan carritos, maletas y bicicletas: se le llama a veces el efecto de la rampa (<i>curb-cut effect</i>).</p></div></section>
+<section><h2>Los siete principios del diseño universal</h2><div class="prose"><p>El <b>diseño universal</b> (<i>universal design</i>) es el diseño de productos y entornos para que los use la mayor cantidad posible de personas, sin necesidad de adaptarlos. Lo formuló un grupo de arquitectos, diseñadores de producto, ingenieros e investigadores del Centro de Diseño Universal de la Universidad Estatal de Carolina del Norte, liderado por el arquitecto Ronald Mace, y publicó sus siete principios en 1997. No son específicos del software: se escribieron para edificios y objetos, pero se aplican a una pantalla. La figura 3 los traduce a la app de citas.</p></div><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 940 470" style="min-width:760px" role="img" aria-label="Los siete principios del diseño universal, con un ejemplo de la app de citas de la clínica para cada uno: uno, uso equitativo; dos, flexibilidad en el uso; tres, uso simple e intuitivo; cuatro, información perceptible; cinco, tolerancia al error; seis, poco esfuerzo físico; siete, tamaño y espacio para el acceso y el uso." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i123-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LOS SIETE PRINCIPIOS DEL DISEÑO UNIVERSAL, EN LA APP DE CITAS</text>
+<rect x="20" y="44" width="218" height="200" rx="8" class="c-red"/>
+<text x="32" y="70" class="t t-s t-b" text-anchor="start">1 · Uso equitativo</text>
+<text x="32" y="94" class="t t-s t-m" text-anchor="start">Útil para personas con capacidades</text>
+<text x="32" y="109" class="t t-s t-m" text-anchor="start">distintas.</text>
+<line x1="32" y1="136" x2="226" y2="136" class="ln"/>
+<text x="32" y="154" class="t t-xs t-b" text-anchor="start">En la app:</text>
+<text x="32" y="174" class="t t-s" text-anchor="start">B: la misma pantalla «Pedir cita»</text>
+<text x="32" y="189" class="t t-s" text-anchor="start">para todos, con lector de</text>
+<text x="32" y="204" class="t t-s" text-anchor="start">pantalla o sin él.</text>
+<rect x="247" y="44" width="218" height="200" rx="8" class="c-fis"/>
+<text x="259" y="70" class="t t-s t-b" text-anchor="start">2 · Flexibilidad en el uso</text>
+<text x="259" y="94" class="t t-s t-m" text-anchor="start">Admite preferencias y capacidades</text>
+<text x="259" y="109" class="t t-s t-m" text-anchor="start">diversas.</text>
+<line x1="259" y1="136" x2="453" y2="136" class="ln"/>
+<text x="259" y="154" class="t t-xs t-b" text-anchor="start">En la app:</text>
+<text x="259" y="174" class="t t-s" text-anchor="start">Se agenda en la app o por</text>
+<text x="259" y="189" class="t t-s" text-anchor="start">teléfono con la recepcionista; la</text>
+<text x="259" y="204" class="t t-s" text-anchor="start">letra se agranda.</text>
+<rect x="474" y="44" width="218" height="200" rx="8" class="c-enl"/>
+<text x="486" y="70" class="t t-s t-b" text-anchor="start">3 · Uso simple e intuitivo</text>
+<text x="486" y="94" class="t t-s t-m" text-anchor="start">Fácil de entender, sin importar la</text>
+<text x="486" y="109" class="t t-s t-m" text-anchor="start">experiencia.</text>
+<line x1="486" y1="136" x2="680" y2="136" class="ln"/>
+<text x="486" y="154" class="t t-xs t-b" text-anchor="start">En la app:</text>
+<text x="486" y="174" class="t t-s" text-anchor="start">Tres tarjetas de servicio y</text>
+<text x="486" y="189" class="t t-s" text-anchor="start">«Confirmar cita»; sin «slot» ni</text>
+<text x="486" y="204" class="t t-s" text-anchor="start">«CG-30».</text>
+<rect x="701" y="44" width="218" height="200" rx="8" class="c-tra"/>
+<text x="713" y="70" class="t t-s t-b" text-anchor="start">4 · Información perceptible</text>
+<text x="713" y="94" class="t t-s t-m" text-anchor="start">La información llega por varios</text>
+<text x="713" y="109" class="t t-s t-m" text-anchor="start">canales.</text>
+<line x1="713" y1="136" x2="907" y2="136" class="ln"/>
+<text x="713" y="154" class="t t-xs t-b" text-anchor="start">En la app:</text>
+<text x="713" y="174" class="t t-s" text-anchor="start">Día en letras y color más texto;</text>
+<text x="713" y="189" class="t t-s" text-anchor="start">confirmación visible y leída.</text>
+<rect x="20" y="254" width="218" height="200" rx="8" class="c-apl"/>
+<text x="32" y="280" class="t t-s t-b" text-anchor="start">5 · Tolerancia al error</text>
+<text x="32" y="304" class="t t-s t-m" text-anchor="start">Minimiza riesgos y consecuencias</text>
+<text x="32" y="319" class="t t-s t-m" text-anchor="start">de los errores.</text>
+<line x1="32" y1="346" x2="226" y2="346" class="ln"/>
+<text x="32" y="364" class="t t-xs t-b" text-anchor="start">En la app:</text>
+<text x="32" y="384" class="t t-s" text-anchor="start">«Cancelar» pide confirmar o</text>
+<text x="32" y="399" class="t t-s" text-anchor="start">ofrece «Deshacer» unos segundos.</text>
+<rect x="247" y="254" width="218" height="200" rx="8" class="c-red"/>
+<text x="259" y="280" class="t t-s t-b" text-anchor="start">6 · Poco esfuerzo físico</text>
+<text x="259" y="304" class="t t-s t-m" text-anchor="start">Se usa con comodidad y poca</text>
+<text x="259" y="319" class="t t-s t-m" text-anchor="start">fatiga.</text>
+<line x1="259" y1="346" x2="453" y2="346" class="ln"/>
+<text x="259" y="364" class="t t-xs t-b" text-anchor="start">En la app:</text>
+<text x="259" y="384" class="t t-s" text-anchor="start">Botones grandes al alcance del</text>
+<text x="259" y="399" class="t t-s" text-anchor="start">pulgar; sin gestos finos.</text>
+<rect x="474" y="254" width="218" height="200" rx="8" class="c-fis"/>
+<text x="486" y="280" class="t t-s t-b" text-anchor="start">7 · Tamaño y espacio</text>
+<text x="486" y="304" class="t t-s t-m" text-anchor="start">Espacio para alcanzar y manejar,</text>
+<text x="486" y="319" class="t t-s t-m" text-anchor="start">de pie o sentado.</text>
+<line x1="486" y1="346" x2="680" y2="346" class="ln"/>
+<text x="486" y="364" class="t t-xs t-b" text-anchor="start">En la app:</text>
+<text x="486" y="384" class="t t-s" text-anchor="start">Blancos de 96 px separados, no de</text>
+<text x="486" y="399" class="t t-s" text-anchor="start">24 px pegados.</text>
+<rect x="701" y="254" width="218" height="200" rx="8" class="caja" stroke-dasharray="4 4"/>
+<text x="810" y="340" class="t t-s t-m" text-anchor="middle">Principios del Centro de</text>
+<text x="810" y="356" class="t t-s t-m" text-anchor="middle">Diseño Universal (1997):</text>
+<text x="810" y="372" class="t t-s t-m" text-anchor="middle">se aplican a objetos,</text>
+<text x="810" y="388" class="t t-s t-m" text-anchor="middle">espacios y software.</text>
+</svg></div><figcaption><b>Los siete principios del diseño universal y un ejemplo de la app para cada uno.</b> Los principios son los del Centro de Diseño Universal (1997); los ejemplos son del rediseño B de la clínica.</figcaption></figure><div class="prose"><p>Una advertencia sobre las palabras. <b>Accesibilidad</b> (<i>accessibility</i>) suele significar que una persona con una discapacidad <i>concreta</i> pueda usar el producto (un lector de pantalla puede leer el botón). <b>Diseño inclusivo</b> (<i>inclusive design</i>) es el proceso de diseñar <i>con</i> la diversidad de las personas, empezando por los extremos. <b>Diseño universal</b> es el resultado ideal: un único diseño que no necesita adaptarse. Se parecen y se mezclan, pero distinguirlos ayuda a no creer que cumplir una lista de verificación (accesibilidad) equivale a haber diseñado para todos. También hay un límite honesto: ningún diseño sirve a absolutamente todos, y a veces dos necesidades chocan (un botón grande ocupa espacio que otro usuario quería para ver más información). El diseño universal es una dirección, no una meta que se alcanza.</p></div></section>
+<section><h2>Envejecer: vista, oído, motricidad y memoria en el adulto mayor</h2><div class="prose"><p>Don Aurelio, de 71 años, jubilado, con controles de presión cada mes, es una de las protopersonas del curso y representa algo que le pasa a casi todo el mundo: el cuerpo cambia con la edad, de forma gradual y distinta en cada persona. Cambia la <b>vista</b>: desde los 40 o 45 años enfocar de cerca se vuelve más difícil (presbicia, <i>presbyopia</i>), el cristalino se amarillea y deja pasar menos luz, y distinguir un gris claro sobre blanco o un texto pequeño se vuelve más difícil, por lo que el contraste importa más. Cambia el <b>oído</b>: la pérdida suele empezar por los sonidos agudos (presbiacusia, <i>presbycusis</i>), y las voces de fondo y los avisos agudos del teléfono se pierden. Cambia la <b>motricidad</b>: aparecen temblor, rigidez y más lentitud, y apuntar a un blanco chico y pegado a otro (la ley de Fitts del <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>) cuesta más. Y cambia la <b>memoria</b>: la de trabajo (la que sostiene lo que se está haciendo, ver el <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a>) rinde menos, y lo que cuesta no es el vocabulario sino sostener varios pasos a la vez.</p><div class="tbl"><table><thead><tr><th>Qué cambia con la edad</th><th>Dónde lo choca la app actual (A)</th><th>Qué hace el rediseño (B)</th></tr></thead><tbody><tr><td>Vista: menos luz, menos contraste</td><td>Texto gris claro de 12 px (problema 6): 2,85:1</td><td>Texto de 16 px o más con 7,00:1; se respeta el tamaño de letra del sistema</td></tr><tr><td>Motricidad: temblor, lentitud</td><td>Botones de 24 px y pegados (problema 5)</td><td>Blancos de 96 px con espacio entre ellos</td></tr><tr><td>Memoria de trabajo y tiempo</td><td>La sesión vence a los 5 minutos y borra lo escrito (problema 10)</td><td>La sesión no borra el trabajo y avisa antes de vencer</td></tr><tr><td>Comprensión de la fecha</td><td>La fecha a mano en dd/mm/aaaa (problema 2)</td><td>Una tira de siete días con el día escrito en letras («martes»)</td></tr><tr><td>Vocabulario técnico</td><td>«slot», «servicio CG-30» (problema 9)</td><td>«Consulta general», «martes a las 10:00»</td></tr></tbody></table></div><p>La tabla muestra algo que conviene recordar: ninguno de esos problemas es «de adultos mayores». Es de personas con luz mala, de quien viaja, de quien tiene prisa. Y las pautas <b>WCAG</b> (<i>Web Content Accessibility Guidelines</i>, pautas de accesibilidad para el contenido web) del consorcio de la web (W3C, <i>World Wide Web Consortium</i>) lo expresan en criterios concretos que se pueden verificar: el criterio 1.4.3 pide una razón de contraste (<i>contrast ratio</i>) de al menos 4,5 a 1 para texto normal y de 3 a 1 para texto grande; el 2.5.8 de WCAG 2.2 pide blancos de al menos 24 por 24 píxeles, y el nivel AAA (2.5.5) sube a 44 por 44; y el 2.2.1 pide que quien usa un límite de tiempo pueda desactivarlo, ajustarlo o ampliarlo (al menos diez veces el valor por omisión, es decir, 50 minutos en lugar de 5). La figura 4 compara A y B con esos umbrales.</p></div><figure class="fig fig-comparacion" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 940 430" style="min-width:760px" role="img" aria-label="El texto y los botones de la app actual frente al rediseño, contra los umbrales de WCAG 2.2. A la izquierda, el contraste del texto: la app actual, gris sobre blanco, da 2,85 a 1, por debajo del mínimo de 4,5 a 1 para texto normal; el rediseño, texto gris oscuro sobre blanco, da 7,00 a 1, justo en el umbral AAA. A la derecha, el tamaño del botón Cancelar dibujado a escala: 24 píxeles en la app actual, que apenas cumple el mínimo de 24 de WCAG 2.5.8, frente a 44 píxeles del nivel AAA y 96 píxeles en el rediseño." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i124-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LA APP ACTUAL FRENTE A LOS UMBRALES DE ACCESIBILIDAD (WCAG 2.2)</text>
+<rect x="20" y="44" width="440" height="370" rx="8" class="caja"/>
+<text x="36" y="68" class="t t-b" text-anchor="start">Contraste del texto sobre el fondo</text>
+<line x1="60" y1="330" x2="430" y2="330" class="ln"/>
+<line x1="60" y1="326" x2="60" y2="334" class="ln"/>
+<text x="60" y="350" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="129.4" y1="326" x2="129.4" y2="334" class="ln"/>
+<text x="129.4" y="350" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="164.1" y1="326" x2="164.1" y2="334" class="ln"/>
+<text x="164.1" y="350" class="t t-s t-m" text-anchor="middle">4,5</text>
+<line x1="221.9" y1="326" x2="221.9" y2="334" class="ln"/>
+<text x="221.9" y="350" class="t t-s t-m" text-anchor="middle">7</text>
+<line x1="430" y1="326" x2="430" y2="334" class="ln"/>
+<text x="430" y="350" class="t t-s t-m" text-anchor="middle">16</text>
+<text x="245" y="370" class="t t-s t-m" text-anchor="middle">razón de contraste (a 1)</text>
+<line x1="129.4" y1="96" x2="129.4" y2="326" class="ln ln-d"/>
+<text x="129.4" y="90" class="t t-xs t-m" text-anchor="end">3:1 texto grande</text>
+<line x1="164.1" y1="96" x2="164.1" y2="326" class="ln ln-d"/>
+<text x="164.1" y="90" class="t t-xs t-m" text-anchor="middle">4,5:1 AA</text>
+<line x1="221.9" y1="96" x2="221.9" y2="326" class="ln ln-d"/>
+<text x="221.9" y="90" class="t t-xs t-m" text-anchor="middle">7:1 AAA</text>
+<text x="60" y="120" class="t t-s t-b" text-anchor="start">App actual (texto de 12 px)</text>
+<rect x="60" y="130" width="65.9" height="26" rx="3" class="k-warm"/>
+<text x="131.9" y="148" class="t t-s t-b" text-anchor="start">2,85:1</text>
+<rect x="60" y="164" width="140" height="32" rx="4" class="caja" style="fill:#ffffff"/>
+<text x="70" y="186" style="fill:#999999;font-size:12px" class="t">Cancelar cita</text>
+<text x="60" y="220" class="t t-s t-b" text-anchor="start">Rediseño (texto de 16 px)</text>
+<rect x="60" y="230" width="161.9" height="26" rx="3" class="k-enl"/>
+<text x="232" y="248" class="t t-s t-b" text-anchor="start">7,00:1</text>
+<rect x="60" y="264" width="140" height="32" rx="4" class="caja" style="fill:#ffffff"/>
+<text x="70" y="286" style="fill:#595959;font-size:16px" class="t">Cancelar cita</text>
+<rect x="480" y="44" width="440" height="370" rx="8" class="caja"/>
+<text x="496" y="68" class="t t-b" text-anchor="start">Tamaño del botón «Cancelar cita» (a escala)</text>
+<rect x="510" y="286.8" width="43.2" height="43.2" rx="4" class="c-fis"/>
+<text x="531.6" y="354" class="t t-s t-b" text-anchor="middle">24 px</text>
+<text x="531.6" y="372" class="t t-s t-m" text-anchor="middle">App actual</text>
+<rect x="603.2" y="250.8" width="79.2" height="79.2" rx="4" class="c-red"/>
+<text x="642.8" y="354" class="t t-s t-b" text-anchor="middle">44 px</text>
+<text x="642.8" y="372" class="t t-s t-m" text-anchor="middle">AAA</text>
+<rect x="732.4" y="157.2" width="172.8" height="172.8" rx="4" class="c-enl"/>
+<text x="818.8" y="354" class="t t-s t-b" text-anchor="middle">96 px</text>
+<text x="818.8" y="372" class="t t-s t-m" text-anchor="middle">Rediseño</text>
+<text x="496" y="96" class="t t-s" text-anchor="start">WCAG 2.2, criterio 2.5.8 (AA): 24 por 24 px como mínimo.</text>
+<text x="496" y="114" class="t t-s" text-anchor="start">Criterio 2.5.5 (AAA): 44 por 44 px.</text>
+<text x="496" y="132" class="t t-s t-m" text-anchor="start">La app actual cumple el mínimo por poco y no el cómodo.</text>
+</svg></div><figcaption><b>La app actual frente a los umbrales de WCAG 2.2.</b> A la izquierda, el contraste: gris 2,85:1 frente al texto del rediseño 7,00:1, contra los umbrales de 3:1, 4,5:1 y 7:1. A la derecha, el botón «Cancelar cita» a escala: 24 px, 44 px (el nivel cómodo, AAA) y 96 px.</figcaption></figure><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Simulador de condiciones: visión borrosa, temblor y una sola mano sobre la app de citas; mide tu tiempo y tus errores</h3></div><p class="hint">Elige la versión de la app (A, la actual, o B, el rediseño) y una o varias condiciones: visión borrosa, temblor en la mano (desvía tus toques) y una sola mano (con el pulgar derecho: los toques fuera de su alcance suman 1,5 s por cambiar el agarre). Pulsa «Iniciar tarea» y cancela la cita del jueves (la tarea T2). Repite con las dos versiones y mira el gráfico: el tiempo medio de cada combinación. «Usar datos de ejemplo» carga personas simuladas.</p><style>
+[id="12-lab-1"] .a1-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:680px){[id="12-lab-1"] .a1-grid{grid-template-columns:minmax(0,1fr);justify-items:center}}
+[id="12-lab-1"] .a1-tel{position:relative;width:296px;max-width:100%;height:440px;border:8px solid var(--ink);border-radius:30px;overflow:hidden;background:#f2f2f2;color:#222;font-family:Arial,Helvetica,sans-serif;user-select:none}
+[id="12-lab-1"] .a1-pant{position:absolute;inset:0;transition:filter .15s}
+[id="12-lab-1"] .a1-barra{height:36px;padding:10px 12px;font-size:13px;font-weight:700;border-bottom:1px solid #ddd}
+[id="12-lab-1"] .a1-tel button{font-family:inherit;border-radius:4px;cursor:pointer}
+[id="12-lab-1"] .a1-cita{position:relative;margin:4px 8px 0;background:#fff;border:1px solid #e0e0e0;padding:6px 8px;height:60px}
+[id="12-lab-1"] .a1-cita .a1-f{font-size:12px;color:#999}
+[id="12-lab-1"] .a1-cita .a1-s{font-size:12px;color:#aaa}
+[id="12-lab-1"] .a1-kebab{position:absolute;right:6px;top:6px;width:24px;height:24px;padding:0;border:1px solid #ddd;background:#f7f7f7;color:#888;font-size:14px;line-height:1}
+[id="12-lab-1"] .a1-menu{position:absolute;right:6px;top:32px;z-index:2;background:#fff;border:1px solid #ccc;display:grid;width:96px}
+[id="12-lab-1"] .a1-menu button{height:24px;border:0;border-bottom:1px solid #eee;background:#fff;color:#999;font-size:12px;text-align:left;padding:0 6px;border-radius:0}
+[id="12-lab-1"] .a1-B{background:var(--card);color:var(--ink)}
+[id="12-lab-1"] .a1-B .a1-barra{border-color:var(--line);font-size:16px;height:44px;padding:12px}
+[id="12-lab-1"] .a1-B .a1-cita{background:var(--paper);border:1px solid var(--line);border-radius:10px;height:96px;margin:8px 10px 0;padding:8px 12px}
+[id="12-lab-1"] .a1-B .a1-f{font-size:16px;font-weight:700;color:var(--ink)}
+[id="12-lab-1"] .a1-B .a1-s{font-size:14px;color:var(--ink)}
+[id="12-lab-1"] .a1-B .a1-fila{position:absolute;right:10px;bottom:8px;display:flex;gap:8px}
+[id="12-lab-1"] .a1-B .a1-fila button{height:40px;min-width:96px;font-size:15px;font-weight:700;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:8px}
+[id="12-lab-1"] .a1-B .a1-fila button.a1-c{background:var(--accent);color:var(--card)}
+[id="12-lab-1"] .a1-alc{position:absolute;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(circle at 100% 100%,transparent 270px,#e9a999 271px)}
+[id="12-lab-1"] .a1-aviso{position:absolute;left:8px;right:8px;bottom:8px;background:#222;color:#fff;padding:10px;border-radius:6px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+[id="12-lab-1"] .a1-aviso button{background:none;border:0;color:#9fc0ff;font-weight:700;font-size:14px}
+[id="12-lab-1"] .a1-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+[id="12-lab-1"] .a1-chk{display:flex;align-items:center;gap:8px;font:600 .86rem var(--f-display);color:var(--ink)}
+[id="12-lab-1"] .a1-cond{display:grid;gap:6px;align-content:start}
+</style>
+<div class="opciones">
+  <label>Versión de la app
+    <select id="a1-ver">
+      <option value="A" selected>A, la app actual</option>
+      <option value="B">B, el rediseño</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+  <div class="a1-cond"><label class="a1-chk"><input type="checkbox" id="a1-bor"> Visión borrosa</label><label class="ctl">Desenfoque <output id="a1-bor-o">2 px</output><input id="a1-bor-r" type="range" min="1" max="4" step="0.5" value="2"></label></div>
+  <div class="a1-cond"><label class="a1-chk"><input type="checkbox" id="a1-tem"> Temblor en la mano</label><label class="ctl">Amplitud del temblor <output id="a1-tem-o">12 px</output><input id="a1-tem-r" type="range" min="4" max="30" step="1" value="12"></label></div>
+  <div class="a1-cond"><label class="a1-chk"><input type="checkbox" id="a1-man"> Una sola mano (pulgar derecho)</label></div>
+</div>
+<div class="a1-grid">
+  <div style="display:grid;gap:8px;justify-items:center">
+    <div class="a1-tel" id="a1-tel"><div class="a1-pant" id="a1-pant"></div><div class="a1-alc" id="a1-alc" hidden></div></div>
+    <div class="btns"><button type="button" class="primary" id="a1-ini">Iniciar tarea</button></div>
+  </div>
+  <div style="display:grid;gap:10px">
+    <div class="readout texto" id="a1-estado" aria-live="polite"></div>
+    <canvas class="a1-cv" id="a1-cv" width="520" height="260" role="img" aria-label="Barras con el tiempo medio de la tarea de cancelar la cita del jueves en cada combinación de versión y condición"></canvas>
+    <div class="btns"><button type="button" id="a1-ej">Usar datos de ejemplo</button><button type="button" id="a1-borrar">Borrar mis datos</button></div>
+  </div>
+</div>
+<div class="readout texto" id="a1-out" aria-live="polite"></div>
+<p class="hint">La tarea es la T2: «cancelar la cita del jueves». El cronómetro corre desde «Iniciar tarea» hasta que termina. Los toques que no caen en un botón (por el temblor o por errar) cuentan como fallos; con una mano, cada toque en la zona rosada (fuera del alcance del pulgar) suma 1,5 s por cambiar el agarre. En la versión A, «Cancelar» está en el menú ⋮ de cada cita, con botones de 24 px y texto gris de 12 px; en la B, el botón está a la vista.</p></div><div class="prose"><p>Este laboratorio es un ejercicio para el equipo de diseño, no un sustituto de las personas. Los estudios sobre simulaciones de discapacidad han encontrado que, en vez de comprensión, pueden producir lástima o la idea de que la discapacidad es «lo difícil» de hacer algo, porque quien simula no tiene la práctica, las técnicas ni las herramientas de quien convive con la condición. Sirve para <b>notar las exigencias del diseño</b> (qué botón falla con el temblor, qué pasa si el pulgar no llega), y a la hora de decidir se prueba con las personas, como se verá más adelante en este capítulo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Emula deficiencias de visión y mide un contraste con las herramientas del navegador</h3></div><p>Las herramientas de desarrollo de Chrome (o de Edge) pueden emular deficiencias de visión sobre cualquier página y mostrar el contraste de un texto, sin instalar nada. Abre una página pública del sitio, por ejemplo <a href="02-percepcion.html">el capítulo 2 de este curso</a>, o cualquier página pública. Abre las herramientas con F12 (o Cmd+Opción+I en macOS), después el menú de los tres puntos, «Más herramientas» y «Representación» (<i>Rendering</i>).</p><ol class="steps"><li><span>En «Representación», baja hasta «Emular deficiencias de la visión» y elige «Visión borrosa», «Deuteranopía» (el daltonismo rojo-verde más común) y «Acromatopsia» (sin color) una por una; en cada una mira si sigues distinguiendo lo importante de la página.</span></li><li><span>En la pestaña «Elementos», elige un texto gris, haz clic en el cuadrito de su color dentro del panel de estilos y mira la razón de contraste que muestra el selector de color, con la marca de AA y AAA (<a href="https://developer.chrome.com/docs/devtools/accessibility/contrast" target="_blank" rel="noopener">la guía de Chrome sobre contraste</a> lo explica con capturas).</span></li><li><span>Con las herramientas abiertas, aumenta el zoom de la página al 200 % (Ctrl y la tecla +) y comprueba si se rompe algo. En Firefox, el panel «Accesibilidad» tiene un menú «Simular» con las mismas deficiencias de visión.</span></li></ol><p><b>Qué observar:</b> con la deuteranopía y la acromatopsia, lo que se distingue solo por el matiz (por ejemplo, un enlace rojo en un texto negro) se vuelve igual que el resto; lo que además se distingue por otra cosa (subrayado, forma, texto) sigue visible. La visión borrosa deja ver qué elementos se leen aún por su tamaño y su peso. Un texto con menos de 4,5:1 aparece marcado como que no cumple AA. Es el efecto que el <a href="02-percepcion.html">capítulo 2</a> explicó con los conos: dos colores que antes se separaban, ahora no.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula la razón de contraste de WCAG de dos colores con Python</h3></div><p>La razón de contraste de WCAG es una fórmula corta: la luminancia relativa (<i>relative luminance</i>) de cada color (la misma que se usa en el <a href="https://aaramirez.github.io/computacion-grafica/05-color-y-luz.html" target="_blank" rel="noopener">capítulo 5 de Computación gráfica</a>) y <span class="math">(L_1 + 0{,}05)/(L_2 + 0{,}05)</span> con el color más claro arriba. El programa de abajo (sin bibliotecas externas) lo calcula para un color de texto y uno de fondo. Guárdalo como <code>contraste.py</code> y ejecútalo con los colores del texto de la app actual y de la nueva.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def luminancia(hex6):</span>
+<span class="ln">    canales = [int(hex6.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]</span>
+<span class="ln">    lineal = [c / 12.92 if c &lt;= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in canales]</span>
+<span class="ln">    return 0.2126 * lineal[0] + 0.7152 * lineal[1] + 0.0722 * lineal[2]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def contraste(a, b):</span>
+<span class="ln">    la, lb = sorted([luminancia(a), luminancia(b)], reverse=True)</span>
+<span class="ln">    return (la + 0.05) / (lb + 0.05)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">texto, fondo = sys.argv[1], sys.argv[2]</span>
+<span class="ln">r = contraste(texto, fondo)</span>
+<span class="ln">print(f"contraste {r:.2f}:1")</span>
+<span class="ln">print("AA texto normal (4,5:1):", "cumple" if r &gt;= 4.5 else "no cumple")</span>
+<span class="ln">print("AA texto grande y componentes (3:1):", "cumple" if r &gt;= 3 else "no cumple")</span>
+<span class="ln">print("AAA texto normal (7:1):", "cumple" if r &gt;= 7 else "no cumple")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python contraste.py "#999999" "#ffffff"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python contraste.py "#595959" "#ffffff"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python contraste.py "#222222" "#ffffff"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python contraste.py "#767676" "#ffffff"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 contraste.py "#999999" "#ffffff"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 contraste.py "#595959" "#ffffff"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 contraste.py "#222222" "#ffffff"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 contraste.py "#767676" "#ffffff"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota los cuatro contrastes y qué niveles cumple cada uno.</span></li><li><span>Busca el gris más claro que aún cumple 4,5:1 sobre blanco probando valores entre <code>#767676</code> y <code>#999999</code>.</span></li><li><span>Prueba el texto gris sobre un fondo gris claro (<code>#f2f2f2</code>), como el de la tarjeta de la app actual, y mira cuánto empeora.</span></li></ol><p><b>Qué observar:</b> <code>#999999</code> sobre blanco da 2,85:1 y no cumple ningún nivel; <code>#595959</code>, el gris del texto del rediseño, da 7,00:1 y cumple AAA por poco; <code>#222222</code> da 15,91:1; <code>#767676</code> da 4,54:1, justo por encima del 4,5 de AA y es el gris más claro que lo cumple sobre blanco. El mismo gris sobre <code>#f2f2f2</code> baja a 2,54:1. Los números salen iguales en cualquier sistema operativo: son aritmética de punto flotante.</p></div></section>
+<section><h2>Carga cognitiva y lenguaje claro como accesibilidad</h2><div class="prose"><p>No todas las barreras son sensoriales ni motoras. Una pantalla con muchas decisiones, términos que no se entienden o instrucciones largas excluye a personas con dificultades de atención, de memoria o de lectura, con una discapacidad cognitiva, con estrés, con el español como segunda lengua, o simplemente con prisa. En el <a href="03-cognicion-y-modelos-predictivos.html">capítulo 3</a> viste la <b>carga cognitiva</b> (<i>cognitive load</i>): lo que el diseño añade sin necesidad (jerga, pasos de más, información repetida) es carga extrínseca, y se puede quitar. El <b>lenguaje claro</b> (<i>plain language</i>) es la parte de eso que está en las palabras: escribir para que la persona encuentre lo que necesita, lo entienda a la primera y pueda usarlo. La norma 24495-1 (2023) de la Organización Internacional de Normalización (ISO, <i>International Organization for Standardization</i>) lo establece como cuatro principios: contenido relevante, fácil de encontrar, fácil de entender y fácil de usar. Las pautas de accesibilidad cognitiva de la W3C van en el mismo sentido, y WCAG incluye un criterio de nivel AAA (3.1.5) para que el texto tenga un nivel de lectura de educación secundaria inferior.</p><p>Las reglas prácticas de lenguaje claro caben en una lista corta: frases cortas (de unas 20 palabras o menos), una idea por frase, palabras comunes en lugar de técnicas («examen de sangre» y no «toma de muestra hemática»), verbos activos y directos («traiga la orden», no «deberá presentarse la orden»), el dato más importante primero, y las cifras con su unidad. Aquí, «slot» pasa a «horario», «servicio CG-30» pasa a «consulta general», y el «Error 409» (problema 7) pasa a «Ese horario ya se ocupó. Elige otro».</p><p>Se puede medir una parte con una fórmula. El <b>índice de legibilidad de Fernández Huerta</b> (<i>Fernández Huerta readability index</i>, 1959) adapta al español la fórmula de Flesch:</p><div class="math-display">L = 206{,}84 - 0{,}60\,P - 1{,}02\,F</div><p>donde <span class="math">P</span> es el número de sílabas por cada 100 palabras y <span class="math">F</span> el promedio de palabras por frase. Más alto es más fácil: la escala nominal va de 0 a 100, con tramos de «muy difícil» (hasta 30), «difícil», «algo difícil», «normal» (60 a 70), «algo fácil», «fácil» y «muy fácil» (más de 90); los tramos varían un poco de una fuente a otra, y conviene verlos como una orientación. El índice puede salir negativo con frases larguísimas y pasar de 100 con textos muy simples. Cada palabra más por frase resta 1,02 puntos, así que <b>el índice castiga las frases largas y las palabras largas, pero no ve la jerga</b>: «slot» es corta y el índice no sabe que el lector no la conoce. Algunas versiones impresas definen <span class="math">F</span> como frases por cada 100 palabras: es una errata conocida, porque entonces partir una frase bajaría el índice.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un índice de legibilidad es como un detector de humo: avisa cuando hay un problema, pero no demuestra que no haya fuego. Un texto puede dar «fácil» y estar lleno de jerga en frases cortas («Slot ocupado. Error 409.»), que el índice no ve, y uno puede dar «difícil» por las palabras técnicas que el lector sí conoce. La prueba definitiva es la misma de siempre: dárselo a las personas y ver si lo entienden.</p></div><div class="prose"><p>La figura 5 muestra las instrucciones de preparación de un examen de sangre antes y después de reescribirlas: de una frase de 81 palabras a cinco frases de unas 10. El índice sube de −9,9 («muy difícil», fuera de la escala) a 84,2 («fácil»): unos 94 puntos, de los cuales 72,6 vienen de partir la frase y 21,4 de usar palabras más cortas.</p></div><figure class="fig fig-comparacion" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 940 430" style="min-width:760px" role="img" aria-label="El índice de legibilidad de Fernández Huerta de las instrucciones de un examen de sangre, antes y después de reescribirlas. El texto original, de 81 palabras en una sola frase, da −9,9, fuera de la escala por la izquierda (muy difícil). La versión en lenguaje claro, de 49 palabras en 5 frases, da 84,2 (fácil). La escala va de 0 a 100 en siete tramos: muy difícil, difícil, algo difícil, normal, algo fácil, fácil y muy fácil. Las palabras por frase bajan de 81,0 a 9,8: una frase de 81 palabras pesa 82,6 puntos. El índice castiga las frases largas y no ve la jerga." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i126-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LENGUAJE CLARO: LO QUE EL ÍNDICE VE Y LO QUE NO VE</text>
+<rect x="40" y="120" width="256" height="40" rx="4" class="c-fis"/>
+<text x="169" y="145" class="t t-s" text-anchor="middle">muy difícil</text>
+<text x="40" y="178" class="t t-s t-m" text-anchor="middle">0</text>
+<rect x="298" y="120" width="170" height="40" rx="4" class="c-fis"/>
+<text x="384" y="145" class="t t-s" text-anchor="middle">difícil</text>
+<text x="298" y="178" class="t t-s t-m" text-anchor="middle">30</text>
+<rect x="470" y="120" width="84" height="40" rx="4" class="c-apl"/>
+<text x="513" y="145" class="t t-s" text-anchor="middle">algo difícil</text>
+<text x="470" y="178" class="t t-s t-m" text-anchor="middle">50</text>
+<rect x="556" y="120" width="84" height="40" rx="4" class="c-tra"/>
+<text x="599" y="145" class="t t-s" text-anchor="middle">normal</text>
+<text x="556" y="178" class="t t-s t-m" text-anchor="middle">60</text>
+<rect x="642" y="120" width="84" height="40" rx="4" class="c-red"/>
+<text x="685" y="145" class="t t-s" text-anchor="middle">algo fácil</text>
+<text x="642" y="178" class="t t-s t-m" text-anchor="middle">70</text>
+<rect x="728" y="120" width="84" height="40" rx="4" class="c-enl"/>
+<text x="771" y="145" class="t t-s" text-anchor="middle">fácil</text>
+<text x="728" y="178" class="t t-s t-m" text-anchor="middle">80</text>
+<rect x="814" y="120" width="84" height="40" rx="4" class="c-enl"/>
+<text x="857" y="145" class="t t-s" text-anchor="middle">muy fácil</text>
+<text x="814" y="178" class="t t-s t-m" text-anchor="middle">90</text>
+<text x="900" y="178" class="t t-s t-m" text-anchor="middle">100</text>
+<path d="M40 118 L33 104 L47 104 Z" class="k-warm"/>
+<text x="26" y="92" class="t t-s t-b k-warm" text-anchor="start">original: −9,9 (fuera de la escala)</text>
+<path d="M764 118 L757 104 L771 104 Z" class="k-enl"/>
+<text x="764" y="92" class="t t-s t-b k-enl" text-anchor="middle">lenguaje claro: 84,2</text>
+<rect x="20" y="208" width="440" height="200" rx="8" class="c-fis"/>
+<rect x="480" y="208" width="440" height="200" rx="8" class="c-enl"/>
+<text x="36" y="232" class="t t-b" text-anchor="start">Original (una sola frase)</text>
+<text x="496" y="232" class="t t-b" text-anchor="start">En lenguaje claro (cinco frases)</text>
+<text x="36" y="262" class="t t-s" text-anchor="start">palabras</text>
+<text x="436" y="262" class="t t-s t-b" text-anchor="end">81</text>
+<text x="36" y="288" class="t t-s" text-anchor="start">frases</text>
+<text x="436" y="288" class="t t-s t-b" text-anchor="end">1</text>
+<text x="36" y="314" class="t t-s" text-anchor="start">palabras por frase</text>
+<text x="436" y="314" class="t t-s t-b" text-anchor="end">81,0</text>
+<text x="36" y="340" class="t t-s" text-anchor="start">sílabas por 100 palabras (P)</text>
+<text x="436" y="340" class="t t-s t-b" text-anchor="end">223,5</text>
+<text x="36" y="366" class="t t-s" text-anchor="start">índice</text>
+<text x="436" y="366" class="t t-s t-b" text-anchor="end">−9,9</text>
+<text x="496" y="262" class="t t-s" text-anchor="start">palabras</text>
+<text x="896" y="262" class="t t-s t-b" text-anchor="end">49</text>
+<text x="496" y="288" class="t t-s" text-anchor="start">frases</text>
+<text x="896" y="288" class="t t-s t-b" text-anchor="end">5</text>
+<text x="496" y="314" class="t t-s" text-anchor="start">palabras por frase</text>
+<text x="896" y="314" class="t t-s t-b" text-anchor="end">9,8</text>
+<text x="496" y="340" class="t t-s" text-anchor="start">sílabas por 100 palabras (P)</text>
+<text x="896" y="340" class="t t-s t-b" text-anchor="end">187,8</text>
+<text x="496" y="366" class="t t-s" text-anchor="start">índice</text>
+<text x="896" y="366" class="t t-s t-b" text-anchor="end">84,2</text>
+<text x="470" y="424" class="t t-s t-m" text-anchor="middle">Una frase de 81 palabras pesa 82,6 puntos: el índice castiga las frases largas; no ve la jerga.</text>
+</svg></div><figcaption><b>El mismo texto, antes y después, en la escala de Fernández Huerta.</b> El original (una sola frase de 81 palabras) da −9,9, fuera de la escala; la versión en lenguaje claro (cinco frases, 49 palabras en total) da 84,2. Una frase de 81 palabras pesa 82,6 puntos: el índice castiga las frases largas; no ve la jerga.</figcaption></figure><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reescribe las instrucciones de preparación para un examen en lenguaje claro y mira cómo cambia el índice de legibilidad</h3></div><p class="hint">El texto del examen de sangre, con su índice de Fernández Huerta (−9,9, «muy difícil»). Edítalo: parte las frases, cambia «exceptuando» por «solo» y «extracción de la muestra» por «toma de sangre». Mira cuánto sube y qué palabras de cuatro o más sílabas quedan. Cárgalo en la versión en lenguaje claro (84,2) y prueba juntar de nuevo las frases para ver cuánto castiga la frase larga. Después escribe tu propio texto, por ejemplo cómo confirmar una cita.</p><style>
+[id="12-lab-2"] .a2-ta{width:100%;min-height:150px;font:500 .95rem/1.5 var(--f-body);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);box-sizing:border-box;resize:vertical}
+[id="12-lab-2"] .a2-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+[id="12-lab-2"] .a2-lab{font:600 .82rem var(--f-display);color:var(--muted)}
+</style>
+<label class="a2-lab" for="a2-txt">Instrucciones de preparación para un examen de sangre (edítalas)</label>
+<textarea class="a2-ta" id="a2-txt" spellcheck="false"></textarea>
+<div class="btns">
+  <button type="button" id="a2-orig">Cargar el texto original</button>
+  <button type="button" id="a2-claro">Cargar la versión en lenguaje claro</button>
+  <button type="button" id="a2-vacio">Borrar</button>
+</div>
+<canvas class="a2-cv" id="a2-cv" width="640" height="130" role="img" aria-label="Escala de legibilidad de Fernández Huerta de 0 a 100, con siete tramos de muy difícil a muy fácil y una marca en el índice del texto"></canvas>
+<div class="readout texto" id="a2-out" aria-live="polite"></div>
+<p class="hint">Índice de Fernández Huerta: 206,84 − 0,60·P − 1,02·F, con P las sílabas por cada 100 palabras y F las palabras por frase. Las sílabas se cuentan con reglas del español (diptongos, hiatos y tildes) y pueden fallar con palabras raras. Las cifras escritas con números no cuentan como palabras: escribe «doce», no «12». El índice castiga las frases largas y las palabras largas, pero no ve la jerga. Puede salir negativo (la barra lo marca en 0) o pasar de 100.</p></div></section>
+<section><h2>Investigar y probar con personas con discapacidad</h2><div class="prose"><p>Las listas de verificación (WCAG) y las herramientas automáticas encuentran una parte de los problemas, y solo una parte: una herramienta automática puede comprobar que una imagen tenga <b>texto alternativo</b> (<i>alt text</i>, la descripción que lee el lector de pantalla), pero no que ese texto describa algo útil. Lo que falta se encuentra probando con personas. El lema del movimiento de personas con discapacidad, <b>«nada sobre nosotros sin nosotros»</b> (<i>nothing about us without us</i>), es también una regla de investigación: se diseña <b>con</b> personas con discapacidad, desde el comienzo, y no solo se les pide al final que validen. Jacob Wobbrock y sus colegas lo llaman <b>diseño basado en capacidades</b> (<i>ability-based design</i>): en lugar de preguntar qué le falta a la persona, preguntar qué puede hacer y diseñar el sistema para que se ajuste a eso.</p><p>Las pruebas de usabilidad del <a href="09-pruebas-de-usabilidad.html">capítulo 9</a> se hacen igual, con ajustes que importan:</p><ul><li><b>Reclutar con ayuda.</b> Las asociaciones de personas con discapacidad, y la propia clínica entre sus pacientes que quieran participar, conocen a las personas y facilitan el contacto. Se paga el tiempo, como a cualquier participante.</li><li><b>Dejar que traigan su equipo.</b> Una persona que usa un <b>lector de pantalla</b> (<i>screen reader</i>, programa que lee en voz alta lo que hay en la pantalla) tiene el suyo, con su configuración, su velocidad de voz y sus atajos de años; una prueba en un equipo ajeno mide su torpeza con una herramienta desconocida y no la calidad de la app. Los lectores de pantalla más usados son NVDA (<i>NonVisual Desktop Access</i>, gratuito) y JAWS (<i>Job Access With Speech</i>) en Windows, VoiceOver en macOS y iOS, TalkBack en Android, y Orca en Linux.</li><li><b>Adaptar la sesión.</b> El consentimiento en el formato que la persona pueda leer, tiempos más largos, descansos, y un lugar accesible o una sesión remota.</li><li><b>No tratar la barrera como error de la persona.</b> Si la persona se pierde, la pregunta es qué en el diseño la perdió. Se registra en dónde, con qué tecnología y cuánto tiempo.</li><li><b>Recoger lo necesario.</b> Una prueba de una app de citas médicas no necesita diagnósticos. La <a href="https://aaramirez.github.io/proteccion-de-datos/09-principios-de-la-proteccion-de-datos.html" target="_blank" rel="noopener">privacidad de los datos de salud</a> y el <a href="https://aaramirez.github.io/proteccion-de-datos/12-privacidad-desde-el-diseno.html" target="_blank" rel="noopener">diseño de la privacidad</a> se tratan en Protección de datos: aquí basta con no preguntar lo que no se necesita.</li></ul></div><figure class="fig fig-flujo" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 940 400" style="min-width:760px" role="img" aria-label="Una sesión de prueba de usabilidad con una persona que usa lector de pantalla, en cinco pasos. Uno, reclutar con ayuda de una asociación o de la propia clínica y pagar el tiempo. Dos, preparar: preguntar qué tecnología usa, dar el consentimiento en su formato y probar el prototipo antes. Tres, la sesión con su equipo y sus ajustes, la tarea T2 sin ayudar y pensar en voz alta si quiere. Cuatro, analizar si lo que falló es una barrera de la app o un error de la persona. Cinco, devolver un informe con prioridades, arreglar y volver a probar. Debajo, una nota: solo se recoge lo necesario para la tarea, sin diagnósticos." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="i125-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">UNA SESIÓN DE PRUEBA INCLUSIVA, PASO A PASO</text>
+<rect x="20" y="56" width="168" height="190" rx="10" class="c-red"/>
+<text x="104" y="84" class="t t-b" text-anchor="middle">1 · Reclutar</text>
+<text x="32" y="124" class="t t-s" text-anchor="start">con una asociación</text>
+<line x1="32" y1="138" x2="176" y2="138" class="ln ln-d"/>
+<text x="32" y="160" class="t t-s" text-anchor="start">o con la propia clínica</text>
+<line x1="32" y1="174" x2="176" y2="174" class="ln ln-d"/>
+<text x="32" y="196" class="t t-s" text-anchor="start">pagar el tiempo</text>
+<line x1="189" y1="150" x2="201" y2="150" class="s-warm" marker-end="url(#i125-fl)" style="stroke-width:2"/>
+<rect x="202" y="56" width="168" height="190" rx="10" class="c-fis"/>
+<text x="286" y="84" class="t t-b" text-anchor="middle">2 · Preparar</text>
+<text x="214" y="124" class="t t-s" text-anchor="start">preguntar su tecnología</text>
+<line x1="214" y1="138" x2="358" y2="138" class="ln ln-d"/>
+<text x="214" y="160" class="t t-s" text-anchor="start">consentimiento accesible</text>
+<line x1="214" y1="174" x2="358" y2="174" class="ln ln-d"/>
+<text x="214" y="196" class="t t-s" text-anchor="start">probar el prototipo</text>
+<line x1="371" y1="150" x2="383" y2="150" class="s-warm" marker-end="url(#i125-fl)" style="stroke-width:2"/>
+<rect x="384" y="56" width="168" height="190" rx="10" class="c-enl"/>
+<text x="468" y="84" class="t t-b" text-anchor="middle">3 · Sesión</text>
+<text x="396" y="124" class="t t-s" text-anchor="start">su equipo y sus ajustes</text>
+<line x1="396" y1="138" x2="540" y2="138" class="ln ln-d"/>
+<text x="396" y="160" class="t t-s" text-anchor="start">tarea T2, sin ayudar</text>
+<line x1="396" y1="174" x2="540" y2="174" class="ln ln-d"/>
+<text x="396" y="196" class="t t-s" text-anchor="start">voz alta, si quiere</text>
+<line x1="553" y1="150" x2="565" y2="150" class="s-warm" marker-end="url(#i125-fl)" style="stroke-width:2"/>
+<rect x="566" y="56" width="168" height="190" rx="10" class="c-tra"/>
+<text x="650" y="84" class="t t-b" text-anchor="middle">4 · Analizar</text>
+<text x="578" y="124" class="t t-s" text-anchor="start">¿barrera o error?</text>
+<line x1="578" y1="138" x2="722" y2="138" class="ln ln-d"/>
+<text x="578" y="160" class="t t-s" text-anchor="start">dónde se perdió</text>
+<line x1="578" y1="174" x2="722" y2="174" class="ln ln-d"/>
+<text x="578" y="196" class="t t-s" text-anchor="start">gusto frente a bloqueo</text>
+<line x1="735" y1="150" x2="747" y2="150" class="s-warm" marker-end="url(#i125-fl)" style="stroke-width:2"/>
+<rect x="748" y="56" width="168" height="190" rx="10" class="c-apl"/>
+<text x="832" y="84" class="t t-b" text-anchor="middle">5 · Devolver</text>
+<text x="760" y="124" class="t t-s" text-anchor="start">informe priorizado</text>
+<line x1="760" y1="138" x2="904" y2="138" class="ln ln-d"/>
+<text x="760" y="160" class="t t-s" text-anchor="start">arreglar y volver a probar</text>
+<line x1="760" y1="174" x2="904" y2="174" class="ln ln-d"/>
+<text x="760" y="196" class="t t-s" text-anchor="start">avisar a quien participó</text>
+<path d="M850 248 L850 276 L104 276 L104 250" class="s-warm" fill="none" stroke-dasharray="5 4" style="stroke-width:2" marker-end="url(#i125-fl)"/>
+<text x="480" y="296" class="t t-s t-m" text-anchor="middle">lo que se aprende vuelve al diseño: se repite con otra persona, con otra tecnología</text>
+<rect x="20" y="318" width="900" height="60" rx="8" class="caja"/>
+<text x="36" y="342" class="t t-s" text-anchor="start">Se recoge solo lo necesario para la tarea: no se pregunta por diagnósticos ni se guardan datos de salud.</text>
+<text x="36" y="362" class="t t-s t-m" text-anchor="start">Quien participa decide qué se anota y puede parar cuando quiera. Los participantes van sin nombre: «el participante 3».</text>
+</svg></div><figcaption><b>Una sesión de prueba inclusiva en cinco pasos.</b> Se recluta con ayuda y se paga; se prepara con la persona; en la sesión usa su propio equipo y hace la tarea T2 sin ayuda; se analiza qué es barrera del diseño y qué no; se devuelve un informe, se arregla y se vuelve a probar. Los participantes van sin nombre.</figcaption></figure><div class="prose"><p>Con pocas personas se encuentra mucho (la curva del <a href="09-pruebas-de-usabilidad.html">capítulo 9</a> vale igual), pero con variedad: dos personas con lectores de pantalla distintos y una con baja visión que usa ampliación encuentran más que cinco con el mismo equipo. Las pruebas con personas son moderadas casi siempre, porque la observación enseña más que el cuestionario, y el cuestionario de usabilidad del capítulo 9 se puede aplicar si se ofrece en un formato accesible.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Escucha un lector de pantalla durante un minuto sobre una página pública</h3></div><p>El objetivo no es aprender a usarlo, sino <b>oír</b> cómo suena una página: es la única forma de notar que una imagen sin texto alternativo se anuncia como «gráfico» y nada más. Cada sistema trae uno: Narrador en Windows (se activa con Windows, Ctrl y Enter), VoiceOver en macOS (Cmd y F5) y Orca en Linux (Super, Alt y S, en la mayoría de los entornos). Se apaga con la misma combinación. Pon el volumen bajo y ten a mano cómo apagarlo antes de empezar.</p><ol class="steps"><li><span>Activa el lector y abre una página pública con figuras: <a href="https://aaramirez.github.io/computacion-grafica/05-color-y-luz.html" target="_blank" rel="noopener">el capítulo de color de Computación gráfica</a>.</span></li><li><span>Navega solo con el teclado durante un minuto: Tab pasa entre enlaces y botones y las flechas leen el texto. Mira la pantalla solo para volver al principio. Escucha cómo anuncia los títulos, los enlaces y las figuras.</span></li><li><span>Apaga el lector. Si tienes a mano una app o una página con un formulario, repite y fíjate en qué campos se anuncian con su etiqueta y cuáles solo como «cuadro de edición».</span></li></ol><p><b>Qué observar:</b> el lector anuncia el tipo y el nombre de cada elemento («enlace», «botón», «título de nivel 2»). Lo que no tiene nombre se oye como «sin nombre» o se salta; las figuras con <code>aria-label</code> se leen completas. Un botón que solo tiene un icono sin texto alternativo es, para quien depende de la voz, un botón sin nombre. No se graba a nadie ni se guardan datos.</p></div></section>
+<section><h2>WCAG, ARIA y el foco implementados están en Páginas web y Frontend</h2><div class="prose"><p>Este capítulo explica el porqué y el proceso; <b>cómo se implementa</b> está en otros cursos y no se repite aquí. Las pautas WCAG, los atributos de ARIA (<i>Accessible Rich Internet Applications</i>, que dan nombre y rol a lo que el HTML no expresa), el orden de tabulación y el foco visible, el marcado accesible y las etiquetas de los formularios están en <a href="https://aaramirez.github.io/frontend/09-accesibilidad.html" target="_blank" rel="noopener">Frontend, accesibilidad</a> y <a href="https://aaramirez.github.io/frontend/06-formularios.html" target="_blank" rel="noopener">Frontend, formularios</a>, y en los capítulos «Accesibilidad del marcado» y «Formularios» de <a href="https://aaramirez.github.io/paginas-web/temario.html" target="_blank" rel="noopener">Páginas web</a> (todavía en preparación). La accesibilidad como tema social y como derecho, y los patrones oscuros que excluyen de forma deliberada, están en <a href="https://aaramirez.github.io/etica-de-la-computacion/temario.html" target="_blank" rel="noopener">Ética y sociedad de la computación</a>. Los criterios WCAG que aparecen arriba (1.4.3, 2.5.8, 2.2.1, 3.1.5) son los que más se encuentran en una auditoría de una app de citas, y los verificadores automáticos (Lighthouse, axe) los cubren solo en parte: nunca sustituyen a una persona con un lector de pantalla.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Los sistemas operativos traen lectores de pantalla, ampliación, contraste alto, subtítulos y control por voz, y las plataformas móviles exigen o piden que las apps declaren nombres y roles accesibles. Muchos países obligan por ley a que los sitios públicos cumplan WCAG, y las guías de diseño de Apple y de Google dan tamaños mínimos de blanco táctil (44 y 48 unidades). Lighthouse (en Chrome) y axe (extensión del navegador) dan una primera revisión automática. Un equipo que empieza puede hacer tres cosas esta semana: medir el contraste de sus textos, comprobar que todo se alcanza y se activa con el teclado, y sentar a una persona usuaria de lector de pantalla a hacer la tarea más importante.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Diseñar para los extremos mejora la experiencia de todos: la rampa también la usa quien lleva una maleta. La discapacidad es un desajuste entre una persona y lo que se le ofrece, y se corrige en el diseño, no en la persona. Lo que cuesta a una persona de forma permanente, cuesta a otra de forma temporal y a una tercera en una situación (Paola, con una mano y un bebé, en el bus). Los siete principios del diseño universal, el contraste, los blancos grandes, el lenguaje claro y las pruebas con personas lo concretan.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es la diferencia entre el modelo médico y el modelo social, con el ejemplo de la app?</summary><p>En el médico el problema es de la persona (don Aurelio «tiene mala vista»); en el social está en el diseño (texto gris de 12 px con 2,85:1), que se cambia, y la persona es la misma.</p></details><details><summary>Una madre con el bebé en brazos, una persona con el brazo enyesado y una persona con un solo brazo: ¿qué tienen en común y qué decisión de diseño las cubre?</summary><p>La misma limitación de tacto, situacional, temporal y permanente. Diseñar para usarse con una mano cubre las tres.</p></details><details><summary>Nombra tres de los siete principios del diseño universal y da un ejemplo de la app.</summary><p>Por ejemplo: tolerancia al error («Deshacer» al cancelar), información perceptible (día en letras y confirmación visible) y tamaño y espacio para el acceso y el uso (blancos de 96 px separados).</p></details><details><summary>El texto de A tiene 2,85:1. ¿Qué niveles de WCAG cumple y cuál es el contraste mínimo de AA para texto normal?</summary><p>Ninguno: el mínimo de AA es 4,5:1 (3:1 para texto grande). El del rediseño, con 7,00:1, cumple también AAA (7:1) por poco.</p></details><details><summary>Si el límite de tiempo de la sesión es de 5 minutos, ¿hasta cuánto debe poder ampliarse según el criterio 2.2.1?</summary><p>Al menos diez veces el valor por omisión: 50 minutos.</p></details><details><summary>Un texto da −9,9 y su versión reescrita 84,2 en el índice de Fernández Huerta: ¿qué explica casi todo el salto y qué no ve el índice?</summary><p>Partir la frase de 81 palabras (72,6 de unos 94 puntos). El índice no ve la jerga.</p></details><details><summary>¿Qué es el efecto de la rampa (<i>curb-cut effect</i>)?</summary><p>Que lo hecho para un grupo (la rebaja de la acera para sillas de ruedas) lo usan muchos más: carritos, maletas, bicicletas.</p></details><details><summary>¿Por qué un gris legible a los 20 años puede no serlo a los 70?</summary><p>El cristalino amarillea y deja pasar menos luz, así que baja la sensibilidad al contraste.</p></details><details><summary>¿Por qué una prueba con una persona usuaria de lector de pantalla debe hacerse con su propio equipo?</summary><p>Porque una configuración ajena mide su torpeza con una herramienta desconocida y no la calidad de la app: quien lo usa a diario tiene su voz, sus atajos y sus hábitos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se mide la sensibilidad al contraste de una persona (prueba Pelli-Robson) y qué se considera normal a los 70 años?<small>Pista: busca «Pelli-Robson contrast sensitivity chart».</small></li><li>¿Qué exige la Ley Europea de Accesibilidad (<i>European Accessibility Act</i>) a los servicios digitales y a qué tipo de empresas alcanza?<small>Pista: busca «European Accessibility Act services requirements».</small></li><li>¿Qué son los niveles A, AA y AAA de WCAG y qué nivel suelen exigir las leyes?<small>Pista: busca «WCAG conformance levels A AA AAA».</small></li><li>¿Qué es la lectura fácil y en qué se diferencia del lenguaje claro?<small>Pista: busca «lectura fácil easy read Inclusion Europe».</small></li><li>¿Qué es la comunicación aumentativa y alternativa y cómo la usa una persona con habla limitada?<small>Pista: busca «comunicación aumentativa y alternativa».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://design.ncsu.edu/research/center-for-universal-design/" target="_blank" rel="noopener">Centro de Diseño Universal, Universidad Estatal de Carolina del Norte <small>el origen de los siete principios, en inglés</small></a><a class="vid" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">W3C, «WCAG 2.2» <small>las pautas de accesibilidad del contenido web, con los criterios de contraste, tamaño del blanco y tiempo</small></a><a class="vid" href="https://www.w3.org/WAI/test-evaluate/involving-users/" target="_blank" rel="noopener">W3C, «Involving users in evaluating web accessibility» <small>cómo planear una prueba con personas con discapacidad, en inglés</small></a><a class="vid" href="https://listserv.linguistlist.org/pipermail/linguist/2011-June/053303.html" target="_blank" rel="noopener">LINGUIST List, «Error in the Fernandez Huerta readability formula» <small>la errata de la fórmula (F como frases por cada 100 palabras), en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="12-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#a1-' + id); };
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = mulberry32(12), corriendo = false, t0 = 0, fallos = 0, agarres = 0, toques = 0, pasando = false, menu = null, hecho = false;
+  var runs = [], ejemplo = false;
+  var CITAS = [['jue', 'Jue 16/04 · 10:30', 'jueves 16 · 10:30', 'Consulta general'], ['mar', 'Mar 14/04 · 09:00', 'martes 14 · 09:00', 'Control'], ['vie', 'Vie 17/04 · 15:00', 'viernes 17 · 15:00', 'Vacunación']];
+  function cond() { var c = []; if ($('bor').checked) c.push('borrosa'); if ($('tem').checked) c.push('temblor'); if ($('man').checked) c.push('una mano'); return c.length ? c.join(' + ') : 'normal'; }
+  function pintar() {
+    var v = $('ver').value, p = $('pant'); menu = null;
+    $('tel').className = 'a1-tel' + (v === 'B' ? ' a1-B' : '');
+    p.className = 'a1-pant' + (v === 'B' ? ' a1-B' : '');
+    var h = '<div class="a1-barra">Mis citas</div>';
+    CITAS.forEach(function (c) {
+      if (v === 'A') h += '<div class="a1-cita"><div class="a1-f">' + c[1] + '</div><div class="a1-s">' + c[3] + '</div><button type="button" class="a1-kebab" data-act="menu" data-c="' + c[0] + '" aria-label="Opciones de la cita">⋮</button></div>';
+      else h += '<div class="a1-cita"><div class="a1-f">' + c[2] + '</div><div class="a1-s">' + c[3] + '</div><div class="a1-fila"><button type="button" data-act="cambiar" data-c="' + c[0] + '">Cambiar</button><button type="button" class="a1-c" data-act="cancel" data-c="' + c[0] + '">Cancelar</button></div></div>';
+    });
+    p.innerHTML = h;
+    p.style.filter = $('bor').checked ? 'blur(' + $('bor-r').value + 'px)' : 'none';
+    $('alc').hidden = !$('man').checked;
+    $('bor-o').textContent = nf($('bor-r').value, 1) + ' px'; $('tem-o').textContent = $('tem-r').value + ' px';
+  }
+  function abrirMenu(c, btn) {
+    cerrarMenu();
+    var m = document.createElement('div'); m.className = 'a1-menu';
+    m.innerHTML = '<button type="button" data-act="rep">Reprogramar</button><button type="button" data-act="cancel" data-c="' + c + '">Cancelar</button><button type="button" data-act="det">Detalles</button>';
+    btn.parentNode.appendChild(m); menu = m;
+  }
+  function cerrarMenu() { if (menu && menu.parentNode) menu.parentNode.removeChild(menu); menu = null; }
+  function terminar() {
+    hecho = true; corriendo = false;
+    var t = (performance.now() - t0) / 1000 + 1.5 * agarres;
+    runs.push({ v: $('ver').value, c: cond(), t: t, f: fallos }); ejemplo = false;
+    var p = $('pant');
+    if ($('ver').value === 'B') { var av = document.createElement('div'); av.className = 'a1-aviso'; av.innerHTML = '<span>Cita cancelada</span><button type="button" data-act="des">Deshacer</button>'; p.appendChild(av); }
+    $('estado').innerHTML = '<span>Hecho: cancelaste la cita del jueves en ' + nf(t, 1) + ' s con ' + toques + ' toques, ' + fallos + ' fallos y ' + agarres + ' cambios de agarre (versión ' + $('ver').value + ', condición: ' + cond() + ').</span>';
+    grafica(); lectura();
+  }
+  function accion(b) {
+    var a = b.getAttribute('data-act'), c = b.getAttribute('data-c');
+    if (!corriendo) { if (a === 'des') { pintar(); } return; }
+    if (a === 'menu') { if (menu && menu.parentNode === b.parentNode) cerrarMenu(); else abrirMenu(c, b); return; }
+    if (a === 'cancel') {
+      if (c === 'jue') { terminar(); } else { fallos++; cerrarMenu(); $('estado').innerHTML = '<span>Esa era la cita del ' + (c === 'mar' ? 'martes' : 'viernes') + ', no la del jueves: cuenta como fallo.</span>'; }
+      return;
+    }
+    if (a === 'rep' || a === 'det' || a === 'cambiar') { fallos++; cerrarMenu(); $('estado').innerHTML = '<span>Ese botón no cancela la cita: cuenta como fallo.</span>'; }
+  }
+  var tel = $('tel');
+  tel.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (pasando) return;
+    if (e.clientX || e.clientY) { // toque real: aplica temblor y alcance
+      e.stopPropagation(); e.preventDefault();
+      if (!corriendo) { $('estado').innerHTML = '<span>Pulsa «Iniciar tarea» y después cancela la cita del jueves.</span>'; return; }
+      toques++;
+      var x = e.clientX, y = e.clientY, r = tel.getBoundingClientRect();
+      if ($('man').checked && Math.hypot(r.right - x, r.bottom - y) > 270) agarres++;
+      if ($('tem').checked) { var a = rnd() * 6.2832, d = Math.sqrt(rnd()) * +$('tem-r').value; x += Math.cos(a) * d; y += Math.sin(a) * d; }
+      var el = document.elementFromPoint(x, y), bb = el && el.closest ? el.closest('[data-act]') : null;
+      if (!bb || !tel.contains(bb)) { fallos++; if (menu && !(el && el.closest && el.closest('.a1-menu'))) cerrarMenu(); $('estado').innerHTML = '<span>Fallaste: el toque no cayó en ningún botón.</span>'; return; }
+      pasando = true; accion(bb); pasando = false;
+    } else if (b) { accion(b); }
+  }, true);
+  function media(a) { var s = 0; a.forEach(function (x) { s += x; }); return a.length ? s / a.length : 0; }
+  function grupos() {
+    var g = {}, orden = [];
+    runs.forEach(function (r) { var k = r.v + ' · ' + r.c; if (!g[k]) { g[k] = { t: [], f: [], v: r.v }; orden.push(k); } g[k].t.push(r.t); g[k].f.push(r.f); });
+    return orden.map(function (k) { return { k: k, v: g[k].v, t: media(g[k].t), f: media(g[k].f), n: g[k].t.length }; });
+  }
+  function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim() || '#888'; }
+  function grafica() {
+    var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, g = grupos();
+    ctx.clearRect(0, 0, W, H); ctx.font = '600 12px sans-serif';
+    if (!g.length) { ctx.fillStyle = css('--muted'); ctx.textAlign = 'center'; ctx.fillText('Sin datos: haz la tarea o usa los datos de ejemplo', W / 2, H / 2); return; }
+    var mx = Math.max(5, Math.max.apply(null, g.map(function (x) { return x.t; }))), alto = Math.min(26, (H - 20) / g.length - 6);
+    g.forEach(function (x, i) {
+      var y = 10 + i * (alto + 6), w = (W - 190) * x.t / mx;
+      ctx.fillStyle = css('--muted'); ctx.textAlign = 'left'; ctx.fillText(x.k + ' (n = ' + x.n + ')', 6, y + alto / 2 + 4);
+      ctx.fillStyle = x.v === 'A' ? css('--warm') : css('--accent'); ctx.fillRect(176, y, w, alto);
+      ctx.fillStyle = css('--ink'); ctx.fillText(nf(x.t, 1) + ' s', 180 + w, y + alto / 2 + 4);
+    });
+  }
+  function lectura() {
+    var g = grupos(), msg;
+    if (!g.length) msg = 'Todavía no hay tareas terminadas. Elige las condiciones, pulsa «Iniciar tarea» y cancela la cita del jueves; después cambia de versión y repite.';
+    else {
+      msg = (ejemplo ? 'Datos de ejemplo (personas simuladas, cinco por combinación). ' : '') + g.length + ' combinaciones. ';
+      var nor = {}; g.forEach(function (x) { if (x.k.indexOf('normal') > 0) nor[x.v] = x; });
+      if (nor.A && nor.B) msg += 'Sin condiciones, B ahorra ' + nf(nor.A.t - nor.B.t, 1) + ' s (' + nf(100 * (nor.A.t - nor.B.t) / nor.A.t, 0) + ' %). ';
+      var peor = g.slice().sort(function (a, b) { return b.t - a.t; })[0];
+      msg += 'La combinación más lenta es «' + peor.k + '» con ' + nf(peor.t, 1) + ' s y ' + nf(peor.f, 1) + ' fallos por intento.';
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  function iniciar() {
+    pintar(); cerrarMenu(); corriendo = true; hecho = false; fallos = 0; agarres = 0; toques = 0; t0 = performance.now();
+    $('estado').innerHTML = '<span>En marcha: cancela la cita del jueves.</span>';
+  }
+  function datosEjemplo() {
+    var base = { A: 7.5, B: 2.8 }, mul = { normal: [1, 0], borrosa: [1.5, 0.6], temblor: [1.8, 2.2], 'una mano': [1.4, 0.2] };
+    var fb = { A: [0, 0.8], B: [0, 0.2] }; runs = [];
+    ['A', 'B'].forEach(function (v) {
+      Object.keys(mul).forEach(function (c) {
+        for (var k = 0; k < 5; k++) {
+          var extra = v === 'B' ? 0.55 : 1;
+          var t = base[v] * (1 + (mul[c][0] - 1) * extra) * (0.85 + rnd() * 0.3) + (c === 'una mano' ? (v === 'A' ? 3 : 1.5) : 0);
+          runs.push({ v: v, c: c, t: t, f: Math.round(fb[v][1] * (c === 'normal' ? 1 : 1) + mul[c][1] * extra * rnd() * 2) });
+        }
+      });
+    });
+    ejemplo = true; corriendo = false; grafica(); lectura();
+    $('estado').innerHTML = '<span>Datos simulados cargados. Tu primera tarea real los reemplaza.</span>';
+  }
+  var _push = null;
+  function reiniciarSiEjemplo() { if (ejemplo) { runs = []; ejemplo = false; } }
+  $('ini').addEventListener('click', function () { reiniciarSiEjemplo(); iniciar(); });
+  $('ej').addEventListener('click', datosEjemplo);
+  $('borrar').addEventListener('click', function () { runs = []; ejemplo = false; grafica(); lectura(); $('estado').innerHTML = '<span>Datos borrados.</span>'; });
+  ['ver', 'bor', 'tem', 'man', 'bor-r', 'tem-r'].forEach(function (id) { $(id).addEventListener('input', function () { corriendo = false; pintar(); $('estado').innerHTML = '<span>Condiciones cambiadas: pulsa «Iniciar tarea».</span>'; }); $(id).addEventListener('change', function () { corriendo = false; pintar(); }); });
+  pintar(); grafica(); lectura();
+  $('estado').innerHTML = '<span>Elige versión y condiciones, pulsa «Iniciar tarea» y cancela la cita del jueves.</span>';
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="12-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#a2-' + id); };
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  var ORIGINAL = 'En cumplimiento de las indicaciones institucionales para la realización del examen de laboratorio, se requiere la abstención de ingestión de alimentos y de líquidos, exceptuando el agua, durante las doce horas anteriores a la extracción de la muestra, que será efectuada en el horario comprendido entre las ocho y las diez de la mañana, previa presentación de la orden médica correspondiente y del documento de identidad, y con la autorización expresa del médico tratante para la administración de los medicamentos habituales.';
+  var CLARO = 'Antes del examen de sangre no coma ni beba nada, solo agua. Hágalo desde doce horas antes. Venga entre las ocho y las diez de la mañana. Traiga la orden del médico y su documento de identidad. Si toma medicinas todos los días, pregunte al médico antes de tomarlas.';
+  var TRAMOS = [[0, 30, 'muy difícil'], [30, 50, 'difícil'], [50, 60, 'algo difícil'], [60, 70, 'normal'], [70, 80, 'algo fácil'], [80, 90, 'fácil'], [90, 100, 'muy fácil']];
+  function silabas(palabra) {
+    var w = palabra.toLowerCase(), V = 'aeiouáéíóúü', FUERTE = 'aeoáéó', TONICA = 'íú';
+    if (w === 'y') return 1;
+    var cs = w.split('');
+    if (cs.length > 1 && cs[cs.length - 1] === 'y' && V.indexOf(cs[cs.length - 2]) >= 0) cs[cs.length - 1] = 'i';
+    var total = 0, enGrupo = false, prev = '';
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i];
+      if (V.indexOf(c) < 0) { enGrupo = false; continue; }
+      if (!enGrupo) { total++; enGrupo = true; }
+      else if ((FUERTE.indexOf(prev) >= 0 && FUERTE.indexOf(c) >= 0) || TONICA.indexOf(prev) >= 0 || TONICA.indexOf(c) >= 0) total++;
+      prev = c;
+    }
+    return Math.max(total, 1);
+  }
+  function analizar(texto) {
+    var pal = texto.toLowerCase().match(/[a-záéíóúüñ]+/g) || [];
+    if (!pal.length) return null;
+    var partes = texto.split(/[.!?…]+/).filter(function (s) { return /[a-záéíóúüñ]/i.test(s); });
+    var sil = 0, largas = [];
+    pal.forEach(function (p) { var s = silabas(p); sil += s; if (s >= 4 && largas.indexOf(p) < 0) largas.push(p); });
+    var P = 100 * sil / pal.length, F = pal.length / partes.length;
+    var mx = 0; partes.forEach(function (s) { var n = (s.toLowerCase().match(/[a-záéíóúüñ]+/g) || []).length; if (n > mx) mx = n; });
+    return { pal: pal.length, fr: partes.length, sil: sil, P: P, F: F, L: 206.84 - 0.60 * P - 1.02 * F, largas: largas, maxFrase: mx, nLargas: pal.filter(function (p) { return silabas(p) >= 4; }).length };
+  }
+  function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim() || '#888'; }
+  function dibujar(L) {
+    var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, x0 = 20, x1 = W - 20;
+    ctx.clearRect(0, 0, W, H);
+    var cols = [css('--warm'), css('--warm'), css('--c-fis'), css('--muted'), css('--accent'), css('--good'), css('--good')];
+    ctx.font = '600 11px sans-serif'; ctx.textAlign = 'center';
+    TRAMOS.forEach(function (t, i) {
+      var a = x0 + (x1 - x0) * t[0] / 100, b = x0 + (x1 - x0) * t[1] / 100;
+      ctx.globalAlpha = 0.28 + 0.1 * (i % 2); ctx.fillStyle = cols[i]; ctx.fillRect(a, 50, b - a - 2, 34); ctx.globalAlpha = 1;
+      ctx.fillStyle = css('--ink'); ctx.fillText(t[2], (a + b) / 2, 72);
+      ctx.fillStyle = css('--muted'); ctx.fillText(String(t[0]), a, 102);
+    });
+    ctx.fillStyle = css('--muted'); ctx.fillText('100', x1, 102);
+    if (L !== null) {
+      var c = Math.min(Math.max(L, 0), 100), x = x0 + (x1 - x0) * c / 100;
+      ctx.fillStyle = css('--ink'); ctx.beginPath(); ctx.moveTo(x, 46); ctx.lineTo(x - 7, 30); ctx.lineTo(x + 7, 30); ctx.closePath(); ctx.fill();
+      ctx.font = '700 13px sans-serif'; ctx.fillText(nf(L, 1), Math.min(Math.max(x, 24), W - 24), 22);
+    }
+  }
+  function categoria(L) { var c = Math.min(Math.max(L, 0), 99.99); for (var i = 0; i < TRAMOS.length; i++) if (c >= TRAMOS[i][0] && c < TRAMOS[i][1]) return TRAMOS[i][2]; return 'muy fácil'; }
+  function actualizar() {
+    var a = analizar($('txt').value), msg;
+    if (!a) { dibujar(null); msg = 'Escribe o carga un texto: sin palabras no hay índice que calcular.'; }
+    else {
+      dibujar(a.L);
+      msg = 'Índice de Fernández Huerta: ' + nf(a.L, 1) + ' (' + categoria(a.L) + '). ' + a.pal + ' palabras, ' + a.fr + (a.fr === 1 ? ' frase' : ' frases') + ' y ' + a.sil + ' sílabas: P = ' + nf(a.P, 1) + ' sílabas por cada 100 palabras y F = ' + nf(a.F, 1) + ' palabras por frase. ' +
+        (a.maxFrase > 25 ? 'La frase más larga tiene ' + a.maxFrase + ' palabras: conviene partirla. ' : '') +
+        'Palabras de cuatro o más sílabas: ' + a.nLargas + (a.largas.length ? ' (por ejemplo: ' + a.largas.slice(0, 6).join(', ') + ')' : '') + '.';
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  $('txt').addEventListener('input', actualizar);
+  $('orig').addEventListener('click', function () { $('txt').value = ORIGINAL; actualizar(); });
+  $('claro').addEventListener('click', function () { $('txt').value = CLARO; actualizar(); });
+  $('vacio').addEventListener('click', function () { $('txt').value = ''; actualizar(); });
+  $('txt').value = ORIGINAL; actualizar();
+})();
+</script>
+</body>
+</html>

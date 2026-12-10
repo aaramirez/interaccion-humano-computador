@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experimentos controlados · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="experimentos-controlados">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 13</span><h1>Experimentos controlados y pruebas A/B</h1><p class="lede">En la clínica hay dos opiniones sobre el calendario de la app: unos quieren una lista de fechas y otros una cuadrícula mensual. Se prueban con 20 personas por versión y la cuadrícula gana por 11 segundos (41 contra 52) y la diferencia sale «significativa». ¿Ya está decidido? Depende de cómo se armó el experimento: si el orden favoreció a una versión, si 20 personas alcanzaban para ver un efecto real, y si alguien miró los números a la mitad y paró cuando le convenía. Este capítulo explica cómo se diseña un experimento para que su resultado signifique algo: hipótesis, diseños entre e intra sujetos, validez, la prueba t en una línea, la potencia que dice cuántos participantes hacen falta, y por qué una prueba A/B con tráfico real engaña tanto cuando se mira antes de tiempo.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>De la intuición a la hipótesis: variables independientes y dependientes</h2><div class="prose"><p>Una prueba de usabilidad (<a href="09-pruebas-de-usabilidad.html">capítulo 9</a>) busca <b>problemas</b>: mira a pocas personas y pregunta qué pasó y por qué. Un <b>experimento controlado</b> (<i>controlled experiment</i>) hace otra pregunta: ¿<b>este cambio</b> produce <b>aquel efecto</b>? Compara dos o más versiones de algo, cambiando una sola cosa a propósito y dejando todo lo demás igual, para poder decir que la diferencia que se ve la causó ese cambio y no otra cosa.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una jardinera quiere saber si un fertilizante nuevo hace crecer más las plantas. Planta dos macetas iguales con la misma tierra, el mismo tamaño de semilla, la misma agua; a una le echa el fertilizante y a la otra no. Si una maceta estuviera junto a la ventana y la otra en el rincón, no sabría si creció más por el fertilizante o por el sol. Un experimento es esa disciplina de las dos macetas: <b>igualar todo menos una cosa</b>.</p></div><div class="prose"><p>Todo parte de una intuición vaga: «creo que la cuadrícula mensual es mejor que la lista de fechas». Para ponerla a prueba hay que convertirla en una <b>hipótesis</b> (<i>hypothesis</i>) que se pueda desmentir. «Mejor» no se mide; el tiempo en la tarea sí. Queda así: <i>los participantes que agendan la consulta de T1 con la cuadrícula tardan menos que quienes lo hacen con la lista.</i> Frente a ella se plantea la <b>hipótesis nula</b> (<i>null hypothesis</i>, <span class="math">H_0</span>): no hay diferencia en el tiempo medio. El experimento no intenta probar la hipótesis alternativa: intenta ver si los datos son demasiado raros como para que <span class="math">H_0</span> los explique.</p><p>Los términos de un experimento son pocos y conviene dominarlos:</p><ul><li><b>Variable independiente</b> (<i>independent variable</i>, o factor): lo que el experimentador cambia. Aquí, el calendario, con dos <b>niveles</b>: lista y cuadrícula.</li><li><b>Variable dependiente</b> (<i>dependent variable</i>): lo que se mide para ver el efecto. Aquí, los segundos que tarda en completar T1. Se pueden medir varias (éxito, errores, la pregunta de facilidad SEQ, <i>Single Ease Question</i>: «¿qué tan fácil fue esta tarea?», de 1 a 7), pero hay que declarar <b>la principal</b> antes de empezar.</li><li><b>Variables controladas</b> (<i>controlled variables</i>): lo que se mantiene igual en todas las sesiones: la tarea, el teléfono, el moderador, el guion, la hora del día.</li><li><b>Variables de confusión</b> (<i>confounding variables</i>): lo que cambia junto con la independiente sin que se haya querido, y que mezcla sus efectos con los de ella. Si la cuadrícula se probara siempre por la mañana y la lista por la tarde, el calendario y el cansancio quedarían confundidos.</li></ul><p>Fíjate en una decisión que parece un detalle: la hipótesis se escribe <b>antes</b> de ver los datos, con su dirección (la cuadrícula es más rápida, no «hay alguna diferencia») y con la medida principal. Lo que se declara después de ver los datos deja de ser una hipótesis y pasa a ser un hallazgo que hay que confirmar. La última sección vuelve sobre esto.</p></div><figure class="fig fig-flujo" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="El diseño y análisis de un experimento, en siete pasos. Uno: la pregunta, ¿se agenda más rápido con una cuadrícula mensual que con una lista de fechas? Dos: la hipótesis, la cuadrícula reduce el tiempo en T1. Tres: las variables, independiente el calendario (lista o cuadrícula), dependiente el tiempo en T1, controladas el dispositivo y la tarea. Cuatro: el diseño y la muestra, entre sujetos con 20 más 20 participantes asignados al azar. Cinco: ejecutar con el mismo guion y sin mirar los resultados. Seis: analizar con la prueba t, el tamaño del efecto y el intervalo de confianza. Siete: reportar con las cifras, el intervalo y lo que no se pudo controlar." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g101-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">UN EXPERIMENTO, PASO A PASO: EL DE LOS DOS CALENDARIOS</text>
+<rect x="24.0" y="44.0" width="198.0" height="130.0" rx="8" class="c-fis"/>
+<text x="123.0" y="68.0" class="t t-b" text-anchor="middle">1 · Pregunta</text>
+<text x="123.0" y="92.0" class="t t-s t-m" text-anchor="middle">¿Se agenda más rápido con una</text>
+<text x="123.0" y="107.0" class="t t-s t-m" text-anchor="middle">cuadrícula mensual que con</text>
+<text x="123.0" y="122.0" class="t t-s t-m" text-anchor="middle">una lista de fechas?</text>
+<line x1="223.0" y1="109.0" x2="261.0" y2="109.0" class="ln" marker-end="url(#g101-m)" style="stroke-width:2"/>
+<rect x="262.0" y="44.0" width="198.0" height="130.0" rx="8" class="c-fis"/>
+<text x="361.0" y="68.0" class="t t-b" text-anchor="middle">2 · Hipótesis</text>
+<text x="361.0" y="92.0" class="t t-s t-m" text-anchor="middle">H₁: la cuadrícula reduce el</text>
+<text x="361.0" y="107.0" class="t t-s t-m" text-anchor="middle">tiempo en T1. H₀: no hay</text>
+<text x="361.0" y="122.0" class="t t-s t-m" text-anchor="middle">diferencia.</text>
+<line x1="461.0" y1="109.0" x2="499.0" y2="109.0" class="ln" marker-end="url(#g101-m)" style="stroke-width:2"/>
+<rect x="500.0" y="44.0" width="198.0" height="130.0" rx="8" class="c-tra"/>
+<text x="599.0" y="68.0" class="t t-b" text-anchor="middle">3 · Variables</text>
+<text x="599.0" y="92.0" class="t t-s t-m" text-anchor="middle">Independiente: calendario.</text>
+<text x="599.0" y="107.0" class="t t-s t-m" text-anchor="middle">Dependiente: segundos en T1.</text>
+<text x="599.0" y="122.0" class="t t-s t-m" text-anchor="middle">Fijas: tarea, teléfono.</text>
+<line x1="699.0" y1="109.0" x2="737.0" y2="109.0" class="ln" marker-end="url(#g101-m)" style="stroke-width:2"/>
+<rect x="738.0" y="44.0" width="198.0" height="130.0" rx="8" class="c-tra"/>
+<text x="837.0" y="68.0" class="t t-b" text-anchor="middle">4 · Diseño y muestra</text>
+<text x="837.0" y="92.0" class="t t-s t-m" text-anchor="middle">Entre sujetos, 20 + 20 al</text>
+<text x="837.0" y="107.0" class="t t-s t-m" text-anchor="middle">azar; la potencia dijo</text>
+<text x="837.0" y="122.0" class="t t-s t-m" text-anchor="middle">cuántos.</text>
+<path d="M837 175 V196 H123 V214" class="ln" marker-end="url(#g101-m)" style="stroke-width:2"/>
+<rect x="24.0" y="216.0" width="198.0" height="130.0" rx="8" class="c-red"/>
+<text x="123.0" y="240.0" class="t t-b" text-anchor="middle">5 · Ejecutar</text>
+<text x="123.0" y="264.0" class="t t-s t-m" text-anchor="middle">Mismo guion, mismo moderador;</text>
+<text x="123.0" y="279.0" class="t t-s t-m" text-anchor="middle">no mirar los resultados a la</text>
+<text x="123.0" y="294.0" class="t t-s t-m" text-anchor="middle">mitad.</text>
+<line x1="223.0" y1="281.0" x2="261.0" y2="281.0" class="ln" marker-end="url(#g101-m)" style="stroke-width:2"/>
+<rect x="262.0" y="216.0" width="198.0" height="130.0" rx="8" class="c-red"/>
+<text x="361.0" y="240.0" class="t t-b" text-anchor="middle">6 · Analizar</text>
+<text x="361.0" y="264.0" class="t t-s t-m" text-anchor="middle">t(38) = 2,668; p = 0,0112; d</text>
+<text x="361.0" y="279.0" class="t t-s t-m" text-anchor="middle">= 0,844; IC 95 % de 2,7 a</text>
+<text x="361.0" y="294.0" class="t t-s t-m" text-anchor="middle">19,3 s.</text>
+<line x1="461.0" y1="281.0" x2="499.0" y2="281.0" class="ln" marker-end="url(#g101-m)" style="stroke-width:2"/>
+<rect x="500.0" y="216.0" width="198.0" height="130.0" rx="8" class="c-enl"/>
+<text x="599.0" y="240.0" class="t t-b" text-anchor="middle">7 · Reportar</text>
+<text x="599.0" y="264.0" class="t t-s t-m" text-anchor="middle">Cifras, intervalo, límites y</text>
+<text x="599.0" y="279.0" class="t t-s t-m" text-anchor="middle">datos. Lo que no salió,</text>
+<text x="599.0" y="294.0" class="t t-s t-m" text-anchor="middle">también.</text>
+<rect x="738.0" y="216.0" width="198.0" height="130.0" rx="8" class="caja"/>
+<text x="837.0" y="240.0" class="t t-s t-b" text-anchor="middle">Antes de ejecutar</text>
+<text x="837.0" y="262.0" class="t t-s t-m" text-anchor="middle">los pasos 1 a 4 se escriben</text>
+<text x="837.0" y="277.0" class="t t-s t-m" text-anchor="middle">(preregistro): después ya no</text>
+<text x="837.0" y="292.0" class="t t-s t-m" text-anchor="middle">se cambian sin decirlo.</text>
+</svg></div><figcaption><b>Un experimento, paso a paso, con el de los dos calendarios.</b> Pregunta, hipótesis, variables, diseño y muestra, ejecución, análisis y reporte. Los pasos 1 a 4 se deciden y se escriben <b>antes</b> de recoger datos; los números del paso 6 son los de la sección de la prueba t, más abajo, donde se explican uno por uno.</figcaption></figure></section>
+<section><h2>Entre sujetos o intra sujetos: costo, aprendizaje y contrabalanceo (cuadrado latino)</h2><div class="prose"><p>Hay dos maneras de repartir a las personas entre las versiones, y cada una resuelve un problema y crea otro.</p><p>En un diseño <b>entre sujetos</b> (<i>between-subjects</i>) cada persona ve <b>una sola</b> versión: 20 usan la lista y otras 20 usan la cuadrícula, asignadas <b>al azar</b>. Ventajas: nadie aprende de la otra versión, la sesión es corta y la comparación es limpia. Desventaja: las personas son distintas (unas más rápidas que otras), y esa variación entre personas se mete en el ruido; hacen falta más participantes.</p><p>En un diseño <b>intra sujetos</b> (<i>within-subjects</i>) cada persona usa <b>las dos</b>. La diferencia se mide dentro de cada persona, de modo que su velocidad propia se cancela: con la mitad de personas (20 que hacen las dos), el experimento suele tener más sensibilidad. Pero aparecen los <b>efectos de orden</b> (<i>order effects</i>): la segunda versión se beneficia de lo que se aprendió con la primera (<b>aprendizaje</b>), o sale perjudicada por el cansancio o el aburrimiento (<b>fatiga</b>), o arrastra sensaciones de la anterior (<b>arrastre</b>, <i>carryover</i>). Si todos usaran primero la lista y después la cuadrícula, la cuadrícula parecería mejor simplemente por ser la segunda.</p><p>El antídoto es el <b>contrabalanceo</b> (<i>counterbalancing</i>): se reparte el orden para que el aprendizaje afecte a las dos versiones por igual. Con dos versiones, la mitad empieza por la lista y la otra mitad por la cuadrícula (<b>AB/BA</b>): 10 y 10 entre las 20 personas. Con más versiones, el número de órdenes crece como el factorial (para 4, 24), y no se pueden usar todos. Un <b>cuadrado latino</b> (<i>Latin square</i>) usa tantos órdenes como versiones, de modo que cada versión aparece <b>una vez en cada posición</b>. Con un cuadrado <b>balanceado</b> (diseño de Williams), además cada versión sigue a cada otra exactamente una vez, lo que controla el arrastre. Se necesita que el número de versiones sea par; si es impar, se duplican los órdenes.</p><p>Con cuatro selectores de fecha, los de las versiones de la app (el texto <code>dd/mm/aaaa</code> de A, una lista, una cuadrícula y la tira de 7 días de B), el cuadrado es:</p><div class="tbl"><table><thead><tr><th></th><th>Posición 1</th><th>Posición 2</th><th>Posición 3</th><th>Posición 4</th></tr></thead><tbody><tr><td>Grupo 1</td><td>texto</td><td>lista</td><td>tira de 7 días</td><td>cuadrícula</td></tr><tr><td>Grupo 2</td><td>lista</td><td>cuadrícula</td><td>texto</td><td>tira de 7 días</td></tr><tr><td>Grupo 3</td><td>cuadrícula</td><td>tira de 7 días</td><td>lista</td><td>texto</td></tr><tr><td>Grupo 4</td><td>tira de 7 días</td><td>texto</td><td>cuadrícula</td><td>lista</td></tr></tbody></table></div><p>Las personas se asignan al azar a los cuatro grupos, en partes iguales.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:760px" role="img" aria-label="Tres maneras de repartir a los participantes. Arriba, entre sujetos: 40 personas se asignan al azar, 20 a la lista y 20 a la cuadrícula; cada persona usa un solo calendario. En medio, intra sujetos con contrabalanceo: 20 personas usan los dos calendarios, 10 empiezan por la lista y 10 por la cuadrícula. Abajo, un cuadrado latino balanceado para cuatro selectores de fecha: texto dd/mm/aaaa, lista, cuadrícula y tira de 7 días; cuatro órdenes de modo que cada selector aparece una vez en cada posición y cada selector sigue a cada otro una vez." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g102-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">ENTRE SUJETOS, INTRA SUJETOS Y CUADRADO LATINO</text>
+<rect x="24.0" y="40.0" width="912.0" height="120.0" rx="8" class="caja"/>
+<text x="44.0" y="62.0" class="t t-xs t-b t-m" text-anchor="start">ENTRE SUJETOS · cada persona ve una sola versión · 40 personas</text>
+<rect x="140.0" y="78.0" width="200.0" height="60.0" rx="8" class="c-fis"/>
+<text x="240.0" y="104.0" class="t t-b" text-anchor="middle">20 personas</text>
+<text x="240.0" y="124.0" class="t t-s t-m" text-anchor="middle">solo la lista de fechas</text>
+<rect x="620.0" y="78.0" width="200.0" height="60.0" rx="8" class="c-enl"/>
+<text x="720.0" y="104.0" class="t t-b" text-anchor="middle">20 personas</text>
+<text x="720.0" y="124.0" class="t t-s t-m" text-anchor="middle">solo la cuadrícula</text>
+<text x="480.0" y="112.0" class="t t-s t-b" text-anchor="middle">asignación al azar</text>
+<line x1="426.0" y1="108.0" x2="342.0" y2="108.0" class="ln" marker-end="url(#g102-m)" style="stroke-width:2"/>
+<line x1="534.0" y1="108.0" x2="618.0" y2="108.0" class="ln" marker-end="url(#g102-m)" style="stroke-width:2"/>
+<rect x="24.0" y="172.0" width="912.0" height="140.0" rx="8" class="caja"/>
+<text x="44.0" y="194.0" class="t t-xs t-b t-m" text-anchor="start">INTRA SUJETOS · cada persona ve las dos, en orden contrabalanceado · 20 personas</text>
+<text x="120.0" y="236.0" class="t t-s t-b" text-anchor="middle">10 personas</text>
+<rect x="200.0" y="212.0" width="150.0" height="36.0" rx="6" class="c-fis"/>
+<text x="275.0" y="235.0" class="t t-s" text-anchor="middle">1.º  lista</text>
+<line x1="352.0" y1="230.0" x2="418.0" y2="230.0" class="ln" marker-end="url(#g102-m)" style="stroke-width:2"/>
+<rect x="420.0" y="212.0" width="150.0" height="36.0" rx="6" class="c-enl"/>
+<text x="495.0" y="235.0" class="t t-s" text-anchor="middle">2.º  cuadrícula</text>
+<text x="120.0" y="286.0" class="t t-s t-b" text-anchor="middle">10 personas</text>
+<rect x="200.0" y="262.0" width="150.0" height="36.0" rx="6" class="c-enl"/>
+<text x="275.0" y="285.0" class="t t-s" text-anchor="middle">1.º  cuadrícula</text>
+<line x1="352.0" y1="280.0" x2="418.0" y2="280.0" class="ln" marker-end="url(#g102-m)" style="stroke-width:2"/>
+<rect x="420.0" y="262.0" width="150.0" height="36.0" rx="6" class="c-fis"/>
+<text x="495.0" y="285.0" class="t t-s" text-anchor="middle">2.º  lista</text>
+<text x="760.0" y="236.0" class="t t-s t-m" text-anchor="middle">Si siempre fuera la lista primero, el</text>
+<text x="760.0" y="251.0" class="t t-s t-m" text-anchor="middle">aprendizaje de la primera mejoraría a la segunda</text>
+<text x="760.0" y="266.0" class="t t-s t-m" text-anchor="middle">y parecería que la cuadrícula gana.</text>
+<rect x="24.0" y="330.0" width="912.0" height="176.0" rx="8" class="caja"/>
+<text x="44.0" y="352.0" class="t t-xs t-b t-m" text-anchor="start">CUADRADO LATINO BALANCEADO · cuatro selectores de fecha, cuatro órdenes</text>
+<text x="262.0" y="378.0" class="t t-s t-b t-m" text-anchor="middle">posición 1</text>
+<text x="382.0" y="378.0" class="t t-s t-b t-m" text-anchor="middle">posición 2</text>
+<text x="502.0" y="378.0" class="t t-s t-b t-m" text-anchor="middle">posición 3</text>
+<text x="622.0" y="378.0" class="t t-s t-b t-m" text-anchor="middle">posición 4</text>
+<text x="150.0" y="405.0" class="t t-s t-b" text-anchor="end">grupo 1</text>
+<rect x="202.0" y="388.0" width="116.0" height="24.0" rx="4" class="c-apl"/>
+<text x="260.0" y="404.0" class="t t-s" text-anchor="middle">texto</text>
+<rect x="322.0" y="388.0" width="116.0" height="24.0" rx="4" class="c-fis"/>
+<text x="380.0" y="404.0" class="t t-s" text-anchor="middle">lista</text>
+<rect x="442.0" y="388.0" width="116.0" height="24.0" rx="4" class="c-red"/>
+<text x="500.0" y="404.0" class="t t-s" text-anchor="middle">tira 7 días</text>
+<rect x="562.0" y="388.0" width="116.0" height="24.0" rx="4" class="c-enl"/>
+<text x="620.0" y="404.0" class="t t-s" text-anchor="middle">cuadrícula</text>
+<text x="150.0" y="433.0" class="t t-s t-b" text-anchor="end">grupo 2</text>
+<rect x="202.0" y="416.0" width="116.0" height="24.0" rx="4" class="c-fis"/>
+<text x="260.0" y="432.0" class="t t-s" text-anchor="middle">lista</text>
+<rect x="322.0" y="416.0" width="116.0" height="24.0" rx="4" class="c-enl"/>
+<text x="380.0" y="432.0" class="t t-s" text-anchor="middle">cuadrícula</text>
+<rect x="442.0" y="416.0" width="116.0" height="24.0" rx="4" class="c-apl"/>
+<text x="500.0" y="432.0" class="t t-s" text-anchor="middle">texto</text>
+<rect x="562.0" y="416.0" width="116.0" height="24.0" rx="4" class="c-red"/>
+<text x="620.0" y="432.0" class="t t-s" text-anchor="middle">tira 7 días</text>
+<text x="150.0" y="461.0" class="t t-s t-b" text-anchor="end">grupo 3</text>
+<rect x="202.0" y="444.0" width="116.0" height="24.0" rx="4" class="c-enl"/>
+<text x="260.0" y="460.0" class="t t-s" text-anchor="middle">cuadrícula</text>
+<rect x="322.0" y="444.0" width="116.0" height="24.0" rx="4" class="c-red"/>
+<text x="380.0" y="460.0" class="t t-s" text-anchor="middle">tira 7 días</text>
+<rect x="442.0" y="444.0" width="116.0" height="24.0" rx="4" class="c-fis"/>
+<text x="500.0" y="460.0" class="t t-s" text-anchor="middle">lista</text>
+<rect x="562.0" y="444.0" width="116.0" height="24.0" rx="4" class="c-apl"/>
+<text x="620.0" y="460.0" class="t t-s" text-anchor="middle">texto</text>
+<text x="150.0" y="489.0" class="t t-s t-b" text-anchor="end">grupo 4</text>
+<rect x="202.0" y="472.0" width="116.0" height="24.0" rx="4" class="c-red"/>
+<text x="260.0" y="488.0" class="t t-s" text-anchor="middle">tira 7 días</text>
+<rect x="322.0" y="472.0" width="116.0" height="24.0" rx="4" class="c-apl"/>
+<text x="380.0" y="488.0" class="t t-s" text-anchor="middle">texto</text>
+<rect x="442.0" y="472.0" width="116.0" height="24.0" rx="4" class="c-enl"/>
+<text x="500.0" y="488.0" class="t t-s" text-anchor="middle">cuadrícula</text>
+<rect x="562.0" y="472.0" width="116.0" height="24.0" rx="4" class="c-fis"/>
+<text x="620.0" y="488.0" class="t t-s" text-anchor="middle">lista</text>
+<text x="800.0" y="400.0" class="t t-s t-m" text-anchor="middle">Cada selector, una vez en cada</text>
+<text x="800.0" y="415.0" class="t t-s t-m" text-anchor="middle">posición; cada uno sigue a cada</text>
+<text x="800.0" y="430.0" class="t t-s t-m" text-anchor="middle">otro una vez.</text>
+</svg></div><figcaption><b>Tres maneras de repartir a los participantes.</b> Arriba, entre sujetos: 40 personas, 20 para cada calendario, por azar. En medio, intra sujetos: 20 personas usan las dos versiones, 10 empiezan por cada una. Abajo, el cuadrado latino balanceado de los cuatro selectores de fecha: cada uno en cada posición una vez y siguiendo a cada otro una vez.</figcaption></figure><div class="prose"><p>Hay otra precaución con los diseños intra sujetos: si la tarea es idéntica en las dos versiones, la persona recuerda la respuesta. Por eso se usan <b>tareas equivalentes</b> pero no iguales (agendar para un martes en la lista y para un jueves en la cuadrícula, balanceando cuál va con cuál).</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diseña el experimento de los dos calendarios: elige el diseño, el orden y el tamaño de muestra, y simula los resultados</h3></div><p class="hint">Elige entre sujetos o intra sujetos, el orden de las versiones (contrabalanceado o siempre la lista primero) y el número de participantes. Simula un experimento y mira el resultado; repite 200 veces para ver en cuántos aparece una diferencia significativa. Con «Usar las cifras del capítulo» el laboratorio calcula la prueba con las medias y desviaciones de los datos reales (52 y 14, 41 y 12). Con la lista siempre primero, el aprendizaje infla la diferencia.</p><style>
+[id="10-lab-1"] .g10a-mq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:460px}
+[id="10-lab-1"] .g10a-ph{border:2px solid var(--ink);border-radius:14px;padding:8px;background:var(--card);display:grid;gap:4px;align-content:start}
+[id="10-lab-1"] .g10a-ph b{font:700 .72rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] .g10a-ph .it{border:1px solid var(--line);border-radius:4px;padding:2px 5px;font:500 .64rem var(--f-display);color:var(--muted);background:var(--paper)}
+[id="10-lab-1"] .g10a-ph .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+[id="10-lab-1"] .g10a-ph .gr span{border:1px solid var(--line);border-radius:3px;text-align:center;font:600 .56rem/1.7 var(--f-display);background:var(--paper);color:var(--muted)}
+[id="10-lab-1"] .g10a-ph .gr span.s{background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="10-lab-1"] .g10a-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+</style>
+<div class="g10a-mq" role="img" aria-label="Las dos versiones del calendario: una lista de fechas y una cuadrícula mensual">
+  <div class="g10a-ph"><b>Lista de fechas</b><div class="it">lun 13 abr</div><div class="it">mar 14 abr</div><div class="it">mié 15 abr</div><div class="it">jue 16 abr</div><div class="it">vie 17 abr ▾</div></div>
+  <div class="g10a-ph"><b>Cuadrícula mensual</b><div class="gr"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="s">14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div></div>
+</div>
+<div class="opciones">
+  <label>Diseño
+    <select id="g10a-dis"><option value="entre" selected>Entre sujetos</option><option value="intra">Intra sujetos</option></select>
+  </label>
+  <label>Orden de las versiones (solo intra sujetos)
+    <select id="g10a-ord"><option value="contra" selected>Contrabalanceado</option><option value="lista">Lista siempre primero</option><option value="cuad">Cuadrícula siempre primero</option><option value="azar">Al azar</option></select>
+  </label>
+</div>
+<div class="ctls">
+  <label class="ctl"><span id="g10a-n-t">Participantes por grupo</span> <output id="g10a-n-o">20</output><input id="g10a-n" type="range" min="4" max="100" step="1" value="20"></label>
+  <label class="ctl">Diferencia real: lista menos cuadrícula (s) <output id="g10a-d-o">11</output><input id="g10a-d" type="range" min="0" max="20" step="1" value="11"></label>
+  <label class="ctl">Aprendizaje: segundos que se gana en la 2.ª versión <output id="g10a-a-o">6</output><input id="g10a-a" type="range" min="0" max="12" step="1" value="6"></label>
+</div>
+<div class="btns">
+  <button type="button" id="g10a-uno" class="primary">Simular un experimento</button>
+  <button type="button" id="g10a-rep">Repetir 200 veces</button>
+  <button type="button" id="g10a-cap">Usar las cifras del capítulo</button>
+</div>
+<canvas class="g10a-cv" id="g10a-cv" width="640" height="300" role="img" aria-label="Tiempos de cada participante con la lista y con la cuadrícula, con la media de cada una; en el diseño intra sujetos, una línea une los dos tiempos de cada persona"></canvas>
+<div class="readout texto" id="g10a-out" aria-live="polite"></div>
+<p class="hint">El mundo simulado: la gente tiene su propia velocidad (desviación de 8 s) y cada intento tiene ruido (10,3 s), así que cada versión tiene una desviación total de unos 13 s, como en los datos. «Usar las cifras del capítulo» genera 20 + 20 tiempos con exactamente las medias y desviaciones de los datos (52 y 14, 41 y 12) y da t(38) = 2,668 y p = 0,0112.</p></div></section>
+<section><h2>Validez interna y externa, y las amenazas a cada una</h2><div class="prose"><p>Un experimento puede salir bien hecho y aun así no servir. La pregunta que lo vigila es si el resultado <b>vale algo</b>, y tiene dos caras.</p><p>La <b>validez interna</b> (<i>internal validity</i>) es la confianza de que la diferencia observada <b>la causó</b> la variable independiente, y no otra cosa. Se la amenaza con:</p><ul><li><b>Confusión</b>: algo cambió junto con la variable (la cuadrícula se probó con el equipo nuevo, la lista con el viejo).</li><li><b>Efectos de orden</b>, vistos arriba, si no se contrabalancean.</li><li><b>Selección</b>: los grupos no eran comparables desde el principio (los más jóvenes terminaron en la cuadrícula). El azar lo evita <b>en promedio</b>, no en cada grupo de 20.</li><li><b>Instrumentación</b>: se cronometró con criterios distintos (con la mano en una versión, con el registro de la app en la otra).</li><li><b>Abandono diferencial</b>: se retiran más personas de una condición que de la otra, y quienes quedan ya no son comparables.</li><li><b>Expectativas</b>: el moderador, que sabe qué versión es «la nueva», anima más sin darse cuenta. Se reduce con un guion fijo y, cuando se puede, con moderadores que no conocen la hipótesis.</li></ul><p>La <b>validez externa</b> (<i>external validity</i>) es la confianza de que el resultado <b>se aplica</b> fuera del experimento: a otras personas, otras tareas, otro lugar. Se la amenaza con:</p><ul><li><b>Muestra rara</b>: veinte estudiantes de computación no son pacientes de 71 años con una tableta. Henrich, Heine y Norenzayan (2010) mostraron que gran parte de la psicología se hizo con personas WEIRD (<i>Western, Educated, Industrialized, Rich, Democratic</i>: de sociedades occidentales, instruidas, industrializadas, ricas y democráticas) y no se generaliza al resto del mundo.</li><li><b>Tarea artificial</b>: agendar un martes inventado, sin tos, sin prisa, no es lo mismo que agendar con un hijo enfermo. Es el problema de la <b>validez ecológica</b> (<i>ecological validity</i>).</li><li><b>Entorno</b>: el laboratorio, con su silencio, su buena conexión y su atención completa, no es el autobús.</li></ul><p>Las dos compiten. Un experimento muy controlado (en laboratorio, con tareas exactas) gana validez interna y pierde externa; una prueba en el mundo real (como la A/B de abajo) hace lo contrario. No hay un diseño que las maximice a la vez: se elige según la pregunta, y se dicen los límites. A esto se suman otras dos cuestiones clásicas: la <b>validez de constructo</b> (<i>construct validity</i>: ¿el «tiempo en T1» mide de verdad la facilidad?) y la <b>validez de la conclusión estadística</b> (¿la prueba y su muestra se usaron bien?), que vienen enseguida.</p></div></section>
+<section><h2>La prueba t, el ANOVA y el tamaño del efecto en una línea (a fondo en Probabilidad y estadística)</h2><div class="prose"><p>La estadística de los experimentos está completa en <a href="https://aaramirez.github.io/mate-probabilidad/temario.html" target="_blank" rel="noopener">Probabilidad y estadística</a>; aquí solo hace falta leer tres números sin engañarse.</p><p>La <b>prueba t de Student</b> (<i>t-test</i>, Gosset, 1908) compara las medias de dos grupos. Pregunta: la diferencia observada entre medias, ¿es grande comparada con el ruido que se esperaría solo por el azar? Con dos grupos independientes de tamaños <span class="math">n_1</span> y <span class="math">n_2</span>, con medias <span class="math">\bar{x}_1</span>, <span class="math">\bar{x}_2</span> y desviaciones estándar (DE, <i>standard deviation</i>) <span class="math">s_1</span>, <span class="math">s_2</span>:</p><div class="math-display">t = \frac{\bar{x}_1 - \bar{x}_2}{s_p\sqrt{\dfrac{1}{n_1} + \dfrac{1}{n_2}}}\qquad s_p = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}</div><p>donde <span class="math">s_p</span> es la desviación estándar combinada y los <b>grados de libertad</b> son <span class="math">n_1 + n_2 - 2 = 38</span>. Con los datos de la clínica (lista: media 52 s, desviación 14; cuadrícula: 41 s, desviación 12; 20 y 20):</p><div class="math-display">s_p = 13{,}038\ \text{s}\qquad t(38) = \frac{52 - 41}{13{,}038\sqrt{1/20 + 1/20}} = 2{,}668\qquad p = 0{,}0112</div><p>El <b>valor p</b> (<i>p-value</i>) de 0,0112 es la probabilidad de ver una diferencia igual o mayor que 11 segundos <b>si en realidad no hubiera ninguna</b> (<span class="math">H_0</span> cierta). Es chica (por debajo del umbral convencional <span class="math">\alpha = 0{,}05</span>), así que se rechaza <span class="math">H_0</span>. Lo que <b>no</b> es: no es la probabilidad de que <span class="math">H_0</span> sea cierta, ni de que el resultado se repita, ni dice qué tan grande es el efecto.</p><p>Para el tamaño del efecto está la <b>d de Cohen</b> (<i>Cohen's d</i>): la diferencia de medias medida en desviaciones estándar, <span class="math">d = (\bar{x}_1 - \bar{x}_2)/s_p = 11/13{,}038 = 0{,}844</span>. Cohen propuso como referencia 0,2 «pequeño», 0,5 «mediano» y 0,8 «grande», con la advertencia de que son convenciones: lo que importa es si 11 segundos de 52 valen algo para la clínica. Un <b>intervalo de confianza</b> (<i>confidence interval</i>) del 95 % para la diferencia lo dice mejor que el p: <span class="math">11 \pm 2{,}024 \times 4{,}123</span>, es decir, de 2,7 a 19,3 segundos. El efecto real podría ser de 3 segundos o de 19. Un p chico con un intervalo ancho dice «hay algo», no «cuánto».</p></div><figure class="fig fig-comparacion" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Las dos distribuciones de tiempos del experimento de los dos calendarios, entre sujetos con 20 más 20 participantes. Lista de fechas: media 52 segundos y desviación estándar 14. Cuadrícula mensual: media 41 segundos y desviación estándar 12. La diferencia es 11 segundos; la desviación combinada es 13,038 s; t(38) = 2,668; p = 0,0112; d de Cohen = 0,844; el intervalo de confianza de la diferencia al 95 por ciento va de 2,7 a 19,3 segundos. Las dos curvas se encuentran: la diferencia es mayor que el azar típico, pero hay mucho traslape." xmlns="http://www.w3.org/2000/svg">
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">DOS CALENDARIOS, DOS DISTRIBUCIONES: LA DIFERENCIA Y SU TRASLAPE</text>
+<line x1="60.0" y1="340.0" x2="620.0" y2="340.0" class="ln"/>
+<line x1="60.0" y1="340.0" x2="60.0" y2="345.0" class="ln"/>
+<text x="60.0" y="362.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="172.0" y1="340.0" x2="172.0" y2="345.0" class="ln"/>
+<text x="172.0" y="362.0" class="t t-s t-m" text-anchor="middle">20</text>
+<line x1="284.0" y1="340.0" x2="284.0" y2="345.0" class="ln"/>
+<text x="284.0" y="362.0" class="t t-s t-m" text-anchor="middle">40</text>
+<line x1="396.0" y1="340.0" x2="396.0" y2="345.0" class="ln"/>
+<text x="396.0" y="362.0" class="t t-s t-m" text-anchor="middle">60</text>
+<line x1="508.0" y1="340.0" x2="508.0" y2="345.0" class="ln"/>
+<text x="508.0" y="362.0" class="t t-s t-m" text-anchor="middle">80</text>
+<line x1="620.0" y1="340.0" x2="620.0" y2="345.0" class="ln"/>
+<text x="620.0" y="362.0" class="t t-s t-m" text-anchor="middle">100</text>
+<text x="340.0" y="384.0" class="t t-s t-m" text-anchor="middle">tiempo en T1 (s)</text>
+<path d="M60.0 339.8 L65.6 339.7 L71.2 339.6 L76.8 339.5 L82.4 339.4 L88.0 339.2 L93.6 339.0 L99.2 338.7 L104.8 338.3 L110.4 337.9 L116.0 337.4 L121.6 336.8 L127.2 336.1 L132.8 335.2 L138.4 334.2 L144.0 333.0 L149.6 331.5 L155.2 329.8 L160.8 327.9 L166.4 325.6 L172.0 323.0 L177.6 320.1 L183.2 316.7 L188.8 312.9 L194.4 308.7 L200.0 304.0 L205.6 298.7 L211.2 293.0 L216.8 286.8 L222.4 280.0 L228.0 272.7 L233.6 264.9 L239.2 256.6 L244.8 247.9 L250.4 238.7 L256.0 229.3 L261.6 219.6 L267.2 209.6 L272.8 199.6 L278.4 189.6 L284.0 179.7 L289.6 170.0 L295.2 160.7 L300.8 151.8 L306.4 143.4 L312.0 135.8 L317.6 128.9 L323.2 122.9 L328.8 117.8 L334.4 113.8 L340.0 110.9 L345.6 109.2 L351.2 108.6 L356.8 109.2 L362.4 110.9 L368.0 113.8 L373.6 117.8 L379.2 122.9 L384.8 128.9 L390.4 135.8 L396.0 143.4 L401.6 151.8 L407.2 160.7 L412.8 170.0 L418.4 179.7 L424.0 189.6 L429.6 199.6 L435.2 209.6 L440.8 219.6 L446.4 229.3 L452.0 238.7 L457.6 247.9 L463.2 256.6 L468.8 264.9 L474.4 272.7 L480.0 280.0 L485.6 286.8 L491.2 293.0 L496.8 298.7 L502.4 304.0 L508.0 308.7 L513.6 312.9 L519.2 316.7 L524.8 320.1 L530.4 323.0 L536.0 325.6 L541.6 327.9 L547.2 329.8 L552.8 331.5 L558.4 333.0 L564.0 334.2 L569.6 335.2 L575.2 336.1 L580.8 336.8 L586.4 337.4 L592.0 337.9 L597.6 338.3 L603.2 338.7 L608.8 339.0 L614.4 339.2 L620.0 339.4 L620.0 340.0 L60.0 340.0 Z" class="c-apl" style="fill-opacity:.35"/>
+<line x1="351.2" y1="340.0" x2="351.2" y2="102.6" class="ln s-apl" style="stroke-width:2.5"/>
+<path d="M60.0 339.2 L65.6 339.0 L71.2 338.6 L76.8 338.2 L82.4 337.7 L88.0 337.0 L93.6 336.2 L99.2 335.1 L104.8 333.8 L110.4 332.3 L116.0 330.4 L121.6 328.1 L127.2 325.4 L132.8 322.3 L138.4 318.5 L144.0 314.2 L149.6 309.2 L155.2 303.5 L160.8 297.0 L166.4 289.7 L172.0 281.6 L177.6 272.7 L183.2 262.9 L188.8 252.3 L194.4 241.0 L200.0 229.0 L205.6 216.4 L211.2 203.3 L216.8 189.9 L222.4 176.2 L228.0 162.6 L233.6 149.2 L239.2 136.2 L244.8 123.8 L250.4 112.2 L256.0 101.7 L261.6 92.4 L267.2 84.6 L272.8 78.3 L278.4 73.7 L284.0 70.9 L289.6 70.0 L295.2 70.9 L300.8 73.7 L306.4 78.3 L312.0 84.6 L317.6 92.4 L323.2 101.7 L328.8 112.2 L334.4 123.8 L340.0 136.2 L345.6 149.2 L351.2 162.6 L356.8 176.2 L362.4 189.9 L368.0 203.3 L373.6 216.4 L379.2 229.0 L384.8 241.0 L390.4 252.3 L396.0 262.9 L401.6 272.7 L407.2 281.6 L412.8 289.7 L418.4 297.0 L424.0 303.5 L429.6 309.2 L435.2 314.2 L440.8 318.5 L446.4 322.3 L452.0 325.4 L457.6 328.1 L463.2 330.4 L468.8 332.3 L474.4 333.8 L480.0 335.1 L485.6 336.2 L491.2 337.0 L496.8 337.7 L502.4 338.2 L508.0 338.6 L513.6 339.0 L519.2 339.2 L524.8 339.4 L530.4 339.6 L536.0 339.7 L541.6 339.8 L547.2 339.8 L552.8 339.9 L558.4 339.9 L564.0 339.9 L569.6 340.0 L575.2 340.0 L580.8 340.0 L586.4 340.0 L592.0 340.0 L597.6 340.0 L603.2 340.0 L608.8 340.0 L614.4 340.0 L620.0 340.0 L620.0 340.0 L60.0 340.0 Z" class="c-enl" style="fill-opacity:.35"/>
+<line x1="289.6" y1="340.0" x2="289.6" y2="64.0" class="ln s-enl" style="stroke-width:2.5"/>
+<text x="361.2" y="84.0" class="t t-s t-b k-apl" text-anchor="start">Lista: 52 s (DE 14)</text>
+<text x="279.6" y="84.0" class="t t-s t-b k-enl" text-anchor="end">Cuadrícula: 41 s (DE 12)</text>
+<line x1="289.6" y1="322.0" x2="351.2" y2="322.0" class="ln" style="stroke-width:2"/>
+<text x="320.4" y="314.0" class="t t-s t-b" text-anchor="middle">11 s</text>
+<rect x="660.0" y="56.0" width="280.0" height="300.0" rx="8" class="caja"/>
+<text x="800.0" y="80.0" class="t t-b" text-anchor="middle">Prueba t entre sujetos</text>
+<text x="676.0" y="112.0" class="t t-s" text-anchor="start">n por grupo</text>
+<text x="924.0" y="112.0" class="t t-s t-b t-mono" text-anchor="end">20 + 20</text>
+<line x1="676.0" y1="124.0" x2="924.0" y2="124.0" class="vida"/>
+<text x="676.0" y="146.0" class="t t-s" text-anchor="start">DE combinada</text>
+<text x="924.0" y="146.0" class="t t-s t-b t-mono" text-anchor="end">13,038 s</text>
+<line x1="676.0" y1="158.0" x2="924.0" y2="158.0" class="vida"/>
+<text x="676.0" y="180.0" class="t t-s" text-anchor="start">t(38)</text>
+<text x="924.0" y="180.0" class="t t-s t-b t-mono" text-anchor="end">2,668</text>
+<line x1="676.0" y1="192.0" x2="924.0" y2="192.0" class="vida"/>
+<text x="676.0" y="214.0" class="t t-s" text-anchor="start">p (dos colas)</text>
+<text x="924.0" y="214.0" class="t t-s t-b t-mono" text-anchor="end">0,0112</text>
+<line x1="676.0" y1="226.0" x2="924.0" y2="226.0" class="vida"/>
+<text x="676.0" y="248.0" class="t t-s" text-anchor="start">d de Cohen</text>
+<text x="924.0" y="248.0" class="t t-s t-b t-mono" text-anchor="end">0,844</text>
+<line x1="676.0" y1="260.0" x2="924.0" y2="260.0" class="vida"/>
+<text x="676.0" y="282.0" class="t t-s" text-anchor="start">IC 95 % de la dif.</text>
+<text x="924.0" y="282.0" class="t t-s t-b t-mono" text-anchor="end">2,7 a 19,3 s</text>
+<line x1="676.0" y1="294.0" x2="924.0" y2="294.0" class="vida"/>
+<text x="800.0" y="330.0" class="t t-s t-m" text-anchor="middle">Un efecto grande, pero con muchas</text>
+<text x="800.0" y="345.0" class="t t-s t-m" text-anchor="middle">personas de cada grupo en el terreno del</text>
+<text x="800.0" y="360.0" class="t t-s t-m" text-anchor="middle">otro.</text>
+</svg></div><figcaption><b>Los dos calendarios, con sus datos.</b> Las distribuciones de tiempos de la lista (media 52 s, desviación estándar 14 s) y de la cuadrícula (41 s, desviación estándar 12 s) con 20 personas cada una, y la prueba t entre sujetos: t(38) = 2,668; p = 0,0112; d = 0,844; intervalo de confianza del 95 % de la diferencia, de 2,7 a 19,3 s. Las curvas se traslapan mucho: la diferencia de medias es real, pero muchas personas de la lista fueron más rápidas que muchas de la cuadrícula.</figcaption></figure><div class="prose"><p>El <b>ANOVA</b> (<i>analysis of variance</i>, análisis de varianza, Fisher) generaliza la t a <b>tres o más</b> grupos, como los cuatro selectores de fecha: compara la variación <b>entre</b> los grupos con la variación <b>dentro</b> de cada uno mediante un cociente <span class="math">F</span>, con su p. Con dos grupos coincide con la t: <span class="math">F = t^2 = 7{,}12</span>. Un ANOVA significativo dice que algún grupo difiere, no cuál; para eso se hacen comparaciones por pares y se <b>corrige</b> el umbral (Bonferroni: dividir <span class="math">\alpha</span> entre el número de comparaciones, para no acumular falsos positivos). Su tamaño del efecto es <span class="math">\eta^2</span> (la fracción de la variación total que explica el factor; aquí <span class="math">t^2/(t^2 + 38) = 0{,}16</span>). Los <b>diseños intra sujetos</b> usan la t <b>pareada</b> (o el ANOVA de medidas repetidas), que trabaja con la diferencia dentro de cada persona.</p><p>Dos cuidados con los tiempos: son positivos y con cola a la derecha, así que a menudo se analizan con el logaritmo del tiempo o con una prueba que no supone la normal (Mann-Whitney, <i>Mann-Whitney U test</i>, que compara los rangos de los dos grupos y no sus medias). Y la t de Welch, que no supone varianzas iguales, es una opción más segura cuando los grupos son de tamaños distintos.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula la t, la d y un valor p por permutación con Python</h3></div><p>Vas a guardar un programa de unas treinta líneas en <code>calendarios.py</code>. Genera 20 tiempos para cada calendario con una semilla fija, los reescala para que tengan <b>exactamente</b> la media y la desviación del capítulo (52 y 14, 41 y 12), calcula la t y la d, y luego estima el valor p sin fórmulas: mezcla al azar las etiquetas de «lista» y «cuadrícula» 20.000 veces y cuenta cuántas veces una diferencia de medias queda tan grande como la observada (una prueba de <b>permutación</b>). Solo usa la biblioteca estándar.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import math</span>
+<span class="ln">import random</span>
+<span class="ln">import statistics as st</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def datos(n, media, de, semilla):</span>
+<span class="ln">    r = random.Random(semilla)</span>
+<span class="ln">    x = [r.gauss(0, 1) for _ in range(n)]</span>
+<span class="ln">    m, s = st.fmean(x), st.stdev(x)</span>
+<span class="ln">    return [media + de * (v - m) / s for v in x]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">lista = datos(20, 52, 14, 1)</span>
+<span class="ln">cuadricula = datos(20, 41, 12, 2)</span>
+<span class="ln">n1 = n2 = 20</span>
+<span class="ln">m1, m2 = st.fmean(lista), st.fmean(cuadricula)</span>
+<span class="ln">s1, s2 = st.stdev(lista), st.stdev(cuadricula)</span>
+<span class="ln">sp = math.sqrt(((n1 - 1) * s1**2 + (n2 - 1) * s2**2) / (n1 + n2 - 2))</span>
+<span class="ln">t = (m1 - m2) / (sp * math.sqrt(1 / n1 + 1 / n2))</span>
+<span class="ln">d = (m1 - m2) / sp</span>
+<span class="ln">print("medias %.1f y %.1f; DE %.1f y %.1f" % (m1, m2, s1, s2))</span>
+<span class="ln">print("DE combinada %.3f; t(38) = %.3f; d = %.3f" % (sp, t, d))</span>
+<span class="ln"></span>
+<span class="ln">todos = lista + cuadricula</span>
+<span class="ln">r = random.Random(7)</span>
+<span class="ln">REPS = 20000</span>
+<span class="ln">mayores = 0</span>
+<span class="ln">for _ in range(REPS):</span>
+<span class="ln">    r.shuffle(todos)</span>
+<span class="ln">    dif = st.fmean(todos[:20]) - st.fmean(todos[20:])</span>
+<span class="ln">    if abs(dif) &gt;= abs(m1 - m2):</span>
+<span class="ln">        mayores += 1</span>
+<span class="ln">print("p por permutación: %.4f" % (mayores / REPS))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 33 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python calendarios.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 calendarios.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia 12 por 20 en la desviación de la cuadrícula y vuelve a correrlo: ¿qué pasa con <span class="math">t</span> y con <span class="math">d</span>?</span></li><li><span>Cambia <code>REPS</code> a 2000 y a 200000 y mira cuánto se mueve el valor p estimado.</span></li></ol><p><b>Qué observar:</b> el programa imprime una desviación combinada de 13,038, <span class="math">t(38) = 2{,}668</span> y <span class="math">d = 0{,}844</span>, los números del capítulo. El valor p por permutación sale cerca de 0,010, parecido al 0,0112 de la t sin necesidad de suponer una distribución: la t y la permutación cuentan la misma historia. Con 2.000 repeticiones el valor p oscila más entre corridas, y con 200.000 se estabiliza: es azar de simulación, no de los datos. En el paso 1, subir la desviación de la cuadrícula baja la <span class="math">t</span> y la <span class="math">d</span>: más ruido, menos evidencia.</p></div></section>
+<section><h2>Potencia: cuántos participantes hacen falta</h2><div class="prose"><p>Un experimento puede equivocarse de dos maneras. El <b>error de tipo I</b> (falso positivo) es declarar una diferencia que no existe: su probabilidad es <span class="math">\alpha</span>, normalmente 0,05. El <b>error de tipo II</b> (falso negativo) es no ver una diferencia que sí existe: su probabilidad es <span class="math">\beta</span>. La <b>potencia</b> (<i>power</i>) es <span class="math">1 - \beta</span>: la probabilidad de <b>detectar</b> un efecto real de un tamaño dado. La convención es apuntar a 0,80.</p><p>Lo que determina la potencia son cuatro cosas ligadas: el tamaño del efecto <span class="math">d</span>, el umbral <span class="math">\alpha</span>, la potencia buscada y el número de participantes. Si se fijan tres, la cuarta queda determinada. Para dos grupos independientes, con <span class="math">\alpha = 0{,}05</span> a dos colas y potencia 0,80, una aproximación muy usada es</p><div class="math-display">n \approx 2\left(\frac{z_{1-\alpha/2} + z_{1-\beta}}{d}\right)^2 = 2\left(\frac{1{,}96 + 0{,}84}{d}\right)^2 \approx \frac{15{,}7}{d^2}\ \text{por grupo}</div><p>Con las tres convenciones de Cohen: <span class="math">d = 0{,}2</span> pide <b>393</b> por grupo; <span class="math">d = 0{,}5</span>, <b>63</b>; <span class="math">d = 0{,}8</span>, <b>25</b>. El efecto de los dos calendarios, <span class="math">d = 0{,}844</span>, pediría unos <b>23</b> por grupo (con la t, uno o dos más). El costo crece con el cuadrado: un efecto a la mitad cuesta cuatro veces más personas.</p></div><figure class="fig fig-comparacion" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 410" style="min-width:760px" role="img" aria-label="Participantes por grupo para una potencia de 0,80 con alfa 0,05 a dos colas, según el tamaño del efecto d de Cohen. Con d = 0,2 hacen falta unos 393 por grupo; con d = 0,5, unos 63; con d = 0,8, unos 25; con d = 0,844, el del experimento de los calendarios, unos 23. La escala vertical es logarítmica. Los grupos de 20 del experimento quedan justo por debajo." xmlns="http://www.w3.org/2000/svg">
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">POTENCIA 0,80: CUÁNTOS POR GRUPO HACEN FALTA SEGÚN EL TAMAÑO DEL EFECTO</text>
+<line x1="90.0" y1="350.0" x2="640.0" y2="350.0" class="vida"/>
+<text x="80.0" y="354.0" class="t t-s t-m" text-anchor="end">10</text>
+<line x1="90.0" y1="205.0" x2="640.0" y2="205.0" class="vida"/>
+<text x="80.0" y="209.0" class="t t-s t-m" text-anchor="end">100</text>
+<line x1="90.0" y1="60.0" x2="640.0" y2="60.0" class="vida"/>
+<text x="80.0" y="64.0" class="t t-s t-m" text-anchor="end">1000</text>
+<line x1="140.0" y1="350.0" x2="140.0" y2="355.0" class="ln"/>
+<text x="140.0" y="372.0" class="t t-s t-m" text-anchor="middle">0,2</text>
+<line x1="240.0" y1="350.0" x2="240.0" y2="355.0" class="ln"/>
+<text x="240.0" y="372.0" class="t t-s t-m" text-anchor="middle">0,4</text>
+<line x1="340.0" y1="350.0" x2="340.0" y2="355.0" class="ln"/>
+<text x="340.0" y="372.0" class="t t-s t-m" text-anchor="middle">0,6</text>
+<line x1="440.0" y1="350.0" x2="440.0" y2="355.0" class="ln"/>
+<text x="440.0" y="372.0" class="t t-s t-m" text-anchor="middle">0,8</text>
+<line x1="540.0" y1="350.0" x2="540.0" y2="355.0" class="ln"/>
+<text x="540.0" y="372.0" class="t t-s t-m" text-anchor="middle">1,0</text>
+<line x1="640.0" y1="350.0" x2="640.0" y2="355.0" class="ln"/>
+<text x="640.0" y="372.0" class="t t-s t-m" text-anchor="middle">1,2</text>
+<line x1="90.0" y1="350.0" x2="640.0" y2="350.0" class="ln"/>
+<line x1="90.0" y1="350.0" x2="90.0" y2="60.0" class="ln"/>
+<text x="365.0" y="394.0" class="t t-s t-m" text-anchor="middle">tamaño del efecto d de Cohen</text>
+<text x="30.0" y="205.0" class="t t-s t-m" text-anchor="middle" transform="rotate(-90 30 205)">participantes por grupo (escala log.)</text>
+<path d="M110.0 74.0 L115.0 82.7 L120.0 90.8 L125.0 98.4 L130.0 105.6 L135.0 112.4 L140.0 118.9 L145.0 125.0 L150.0 130.9 L155.0 136.5 L160.0 141.9 L165.0 147.0 L170.0 151.9 L175.0 156.7 L180.0 161.3 L185.0 165.7 L190.0 170.0 L195.0 174.1 L200.0 178.1 L205.0 182.0 L210.0 185.7 L215.0 189.4 L220.0 192.9 L225.0 196.4 L230.0 199.7 L235.0 203.0 L240.0 206.2 L245.0 209.3 L250.0 212.3 L255.0 215.3 L260.0 218.2 L265.0 221.0 L270.0 223.8 L275.0 226.5 L280.0 229.2 L285.0 231.8 L290.0 234.3 L295.0 236.8 L300.0 239.2 L305.0 241.6 L310.0 244.0 L315.0 246.3 L320.0 248.6 L325.0 250.8 L330.0 253.0 L335.0 255.1 L340.0 257.3 L345.0 259.3 L350.0 261.4 L355.0 263.4 L360.0 265.4 L365.0 267.3 L370.0 269.3 L375.0 271.2 L380.0 273.0 L385.0 274.9 L390.0 276.7 L395.0 278.5 L400.0 280.2 L405.0 282.0 L410.0 283.7 L415.0 285.4 L420.0 287.0 L425.0 288.7 L430.0 290.3 L435.0 291.9 L440.0 293.5 L445.0 295.1 L450.0 296.6 L455.0 298.1 L460.0 299.6 L465.0 301.1 L470.0 302.6 L475.0 304.1 L480.0 305.5 L485.0 306.9 L490.0 308.3 L495.0 309.7 L500.0 311.1 L505.0 312.5 L510.0 313.8 L515.0 315.1 L520.0 316.5 L525.0 317.8 L530.0 319.1 L535.0 320.3 L540.0 321.6 L545.0 322.8 L550.0 324.1 L555.0 325.3 L560.0 326.5 L565.0 327.7 L570.0 328.9 L575.0 330.1 L580.0 331.3 L585.0 332.4 L590.0 333.6 L595.0 334.7 L600.0 335.9 L605.0 337.0 L610.0 338.1 L615.0 339.2 L620.0 340.3 L625.0 341.4 L630.0 342.4 L635.0 343.5 L640.0 344.6" class="s-red" style="fill:none;stroke-width:3"/>
+<circle cx="140.0" cy="118.8" r="6" class="k-red"/>
+<text x="152.0" y="110.8" class="t t-s t-b" text-anchor="start">d = 0,2 → 393</text>
+<circle cx="290.0" cy="234.1" r="6" class="k-red"/>
+<text x="302.0" y="226.1" class="t t-s t-b" text-anchor="start">d = 0,5 → 63</text>
+<circle cx="440.0" cy="292.3" r="6" class="k-red"/>
+<text x="452.0" y="284.3" class="t t-s t-b" text-anchor="start">d = 0,8 → 25</text>
+<circle cx="462.0" cy="297.5" r="6" class="k-apl"/>
+<text x="474.0" y="319.5" class="t t-s t-b k-apl" text-anchor="start">d = 0,844 → 23 (el experimento)</text>
+<rect x="690.0" y="60.0" width="250.0" height="290.0" rx="8" class="caja"/>
+<text x="815.0" y="84.0" class="t t-b" text-anchor="middle">Regla práctica</text>
+<text x="815.0" y="112.0" class="t t-s t-mono" text-anchor="middle">n ≈ 2 · ((1,96 + 0,84) / d)²</text>
+<text x="815.0" y="130.0" class="t t-s t-mono" text-anchor="middle">= 15,7 / d²</text>
+<text x="815.0" y="162.0" class="t t-s t-m" text-anchor="middle">Efecto mitad de grande, cuatro</text>
+<text x="815.0" y="177.0" class="t t-s t-m" text-anchor="middle">veces más personas: el costo crece</text>
+<text x="815.0" y="192.0" class="t t-s t-m" text-anchor="middle">con el cuadrado.</text>
+<text x="815.0" y="232.0" class="t t-s t-m" text-anchor="middle">Con 20 por grupo y d = 0,844 la</text>
+<text x="815.0" y="247.0" class="t t-s t-m" text-anchor="middle">potencia es de unos tres cuartos:</text>
+<text x="815.0" y="262.0" class="t t-s t-m" text-anchor="middle">el resultado fue significativo,</text>
+<text x="815.0" y="277.0" class="t t-s t-m" text-anchor="middle">pero pudo no serlo.</text>
+</svg></div><figcaption><b>Cuántas personas por grupo para una potencia de 0,80.</b> La curva de <span class="math">15{,}7/d^2</span> en escala logarítmica, con los puntos de <span class="math">d</span> = 0,2, 0,5, 0,8 y el del experimento, 0,844. Con 20 por grupo, el experimento quedó apenas por debajo de lo necesario.</figcaption></figure><div class="prose"><p>Eso último importa. Con 20 por grupo y un efecto verdadero de <span class="math">d = 0{,}844</span>, la potencia es de unos tres cuartos (alrededor de 0,73 en una simulación): en uno de cada cuatro experimentos iguales, <b>el efecto real no sale significativo</b>. El de los calendarios salió, y por eso se cuenta; en otro experimento idéntico podría no haber salido, y alguien habría concluido «la cuadrícula no ayuda». Es el error más caro de las pruebas pequeñas: no ver lo que está ahí, y no saber que no se vio.</p><p>¿De dónde sale la <span class="math">d</span> con la que se calcula <span class="math">n</span>? Tres fuentes, en orden de honestidad: el <b>efecto mínimo que valdría la pena</b> (si 5 segundos de 52 ya justifican cambiar el calendario, <span class="math">d \approx 0{,}38</span> y hacen falta unos 107 por grupo), una <b>prueba piloto</b> y la literatura, con cuidado, porque los efectos publicados tienden a estar inflados. Elegir la <span class="math">d</span> <b>después</b> de ver los datos, para «justificar» la muestra, es lo contrario de calcular la potencia. Y el diseño intra sujetos suele necesitar menos personas, porque cancela la variación entre ellas (en el laboratorio, 20 personas que hacen las dos versiones superan en sensibilidad a 20 + 20).</p></div></section>
+<section><h2>Pruebas A/B en producción: métricas de guarda, efecto novedad y mirar antes de tiempo</h2><div class="prose"><p>Una <b>prueba A/B</b> (<i>A/B test</i>) es un experimento controlado dentro del producto real: una parte de los usuarios ve la versión A y otra la B, <b>repartidos al azar</b>, y se compara una métrica de comportamiento. Es el experimento con la mayor validez externa posible: personas reales, tareas reales, sin que sepan que participan. En la clínica, la métrica principal es la <b>tasa de citas creadas sobre aperturas de «Agendar»</b>: hoy 38 % con la app actual; la hipótesis es que el rediseño la sube a 42 %.</p></div><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="La prueba A/B en producción, en ocho pasos. Uno: la hipótesis y la métrica primaria, citas creadas sobre aperturas de Agendar, hoy 38 por ciento, se espera 42. Dos: las métricas de guarda, llamadas al mostrador, cancelaciones y errores. Tres: el tamaño y la duración fijados antes, unos 2.354 por grupo, semanas completas. Cuatro: asignar al azar por paciente, mitad A y mitad B, siempre la misma versión para el mismo paciente. Cinco: verificar la proporción de la asignación. Seis: ejecutar sin decidir antes de tiempo. Siete: analizar una sola vez y separar el efecto novedad. Ocho: decidir si lanzar B, descartarla o seguir midiendo." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g105-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">UNA PRUEBA A/B EN LA CLÍNICA, DE LA HIPÓTESIS A LA DECISIÓN</text>
+<rect x="24.0" y="44.0" width="198.0" height="150.0" rx="8" class="c-fis"/>
+<text x="123.0" y="68.0" class="t t-b" text-anchor="middle">1 · Hipótesis</text>
+<text x="123.0" y="94.0" class="t t-s t-m" text-anchor="middle">Métrica primaria: citas</text>
+<text x="123.0" y="109.0" class="t t-s t-m" text-anchor="middle">creadas / aperturas de</text>
+<text x="123.0" y="124.0" class="t t-s t-m" text-anchor="middle">«Agendar». Hoy 38 %; se</text>
+<text x="123.0" y="139.0" class="t t-s t-m" text-anchor="middle">espera 42 %.</text>
+<line x1="223.0" y1="119.0" x2="261.0" y2="119.0" class="ln" marker-end="url(#g105-m)" style="stroke-width:2"/>
+<rect x="262.0" y="44.0" width="198.0" height="150.0" rx="8" class="c-fis"/>
+<text x="361.0" y="68.0" class="t t-b" text-anchor="middle">2 · Guardas</text>
+<text x="361.0" y="94.0" class="t t-s t-m" text-anchor="middle">Que no empeoren: llamadas al</text>
+<text x="361.0" y="109.0" class="t t-s t-m" text-anchor="middle">mostrador, cancelaciones,</text>
+<text x="361.0" y="124.0" class="t t-s t-m" text-anchor="middle">errores y tiempo de carga.</text>
+<line x1="461.0" y1="119.0" x2="499.0" y2="119.0" class="ln" marker-end="url(#g105-m)" style="stroke-width:2"/>
+<rect x="500.0" y="44.0" width="198.0" height="150.0" rx="8" class="c-tra"/>
+<text x="599.0" y="68.0" class="t t-b" text-anchor="middle">3 · Tamaño y plazo</text>
+<text x="599.0" y="94.0" class="t t-s t-m" text-anchor="middle">2.354 por grupo; semanas</text>
+<text x="599.0" y="109.0" class="t t-s t-m" text-anchor="middle">completas. Se fija antes y no</text>
+<text x="599.0" y="124.0" class="t t-s t-m" text-anchor="middle">se cambia.</text>
+<line x1="699.0" y1="119.0" x2="737.0" y2="119.0" class="ln" marker-end="url(#g105-m)" style="stroke-width:2"/>
+<rect x="738.0" y="44.0" width="198.0" height="150.0" rx="8" class="c-tra"/>
+<text x="837.0" y="68.0" class="t t-b" text-anchor="middle">4 · Asignar</text>
+<text x="837.0" y="94.0" class="t t-s t-m" text-anchor="middle">Al azar por paciente, 50/50.</text>
+<text x="837.0" y="109.0" class="t t-s t-m" text-anchor="middle">El mismo código P-0042 ve</text>
+<text x="837.0" y="124.0" class="t t-s t-m" text-anchor="middle">siempre la misma versión.</text>
+<rect x="24.0" y="234.0" width="198.0" height="150.0" rx="8" class="c-red"/>
+<text x="123.0" y="258.0" class="t t-b" text-anchor="middle">5 · Verificar</text>
+<text x="123.0" y="284.0" class="t t-s t-m" text-anchor="middle">¿Quedaron cerca de 50/50? Si</text>
+<text x="123.0" y="299.0" class="t t-s t-m" text-anchor="middle">no, hay un error y los datos</text>
+<text x="123.0" y="314.0" class="t t-s t-m" text-anchor="middle">no sirven.</text>
+<line x1="223.0" y1="309.0" x2="261.0" y2="309.0" class="ln" marker-end="url(#g105-m)" style="stroke-width:2"/>
+<rect x="262.0" y="234.0" width="198.0" height="150.0" rx="8" class="c-red"/>
+<text x="361.0" y="258.0" class="t t-b" text-anchor="middle">6 · Ejecutar</text>
+<text x="361.0" y="284.0" class="t t-s t-m" text-anchor="middle">Sin decidir a la mitad. Se</text>
+<text x="361.0" y="299.0" class="t t-s t-m" text-anchor="middle">puede vigilar que nada se</text>
+<text x="361.0" y="314.0" class="t t-s t-m" text-anchor="middle">rompa, no el ganador.</text>
+<line x1="461.0" y1="309.0" x2="499.0" y2="309.0" class="ln" marker-end="url(#g105-m)" style="stroke-width:2"/>
+<rect x="500.0" y="234.0" width="198.0" height="150.0" rx="8" class="c-enl"/>
+<text x="599.0" y="258.0" class="t t-b" text-anchor="middle">7 · Analizar</text>
+<text x="599.0" y="284.0" class="t t-s t-m" text-anchor="middle">Una sola vez. Mirar el efecto</text>
+<text x="599.0" y="299.0" class="t t-s t-m" text-anchor="middle">novedad: ¿la ventaja se</text>
+<text x="599.0" y="314.0" class="t t-s t-m" text-anchor="middle">mantiene en la semana 3?</text>
+<line x1="699.0" y1="309.0" x2="737.0" y2="309.0" class="ln" marker-end="url(#g105-m)" style="stroke-width:2"/>
+<rect x="738.0" y="234.0" width="198.0" height="150.0" rx="8" class="c-enl"/>
+<text x="837.0" y="258.0" class="t t-b" text-anchor="middle">8 · Decidir</text>
+<text x="837.0" y="284.0" class="t t-s t-m" text-anchor="middle">Lanzar B, descartarla o</text>
+<text x="837.0" y="299.0" class="t t-s t-m" text-anchor="middle">seguir midiendo. Con las</text>
+<text x="837.0" y="314.0" class="t t-s t-m" text-anchor="middle">guardas a la vista.</text>
+<path d="M837 195 V206 H123 V228" class="ln" marker-end="url(#g105-m)" style="stroke-width:2"/>
+<rect x="24.0" y="392.0" width="912.0" height="34.0" rx="6" class="caja"/>
+<text x="480.0" y="414.0" class="t t-s" text-anchor="middle">Con unas 1.000 aperturas al mes, 2 × 2.354 = 4.708 aperturas son unos 4,7 meses.</text>
+</svg></div><figcaption><b>Una prueba A/B en la clínica, de la hipótesis a la decisión.</b> Métrica primaria y de guarda, tamaño y plazo fijados antes, asignación al azar por paciente, verificación de la proporción, ejecución sin decidir a la mitad, un solo análisis (mirando el efecto novedad) y la decisión.</figcaption></figure><div class="prose"><p>El reparto tiene reglas. La <b>unidad de asignación</b> es el usuario, no la visita: un mismo paciente (<code>P-0042</code>) debe ver siempre la misma versión, o se mezclan los efectos; para eso se asigna con una función del código del paciente, no con una moneda en cada sesión. Y se verifica que la proporción real se parezca a la planeada (50/50): una desviación visible (<i>sample ratio mismatch</i>) indica un error técnico, y los datos no sirven.</p><p>Las <b>métricas de guarda</b> (<i>guardrail metrics</i>) son lo que <b>no debe empeorar</b> mientras se mejora la principal: las llamadas al mostrador (el trabajo de Rebeca), las cancelaciones, los errores del sistema, el tiempo de carga. Una versión que sube las citas creadas pero duplica las llamadas para corregirlas no ganó. Se decide <b>antes</b> cuáles son.</p><p>Dos sesgos del comportamiento real. El <b>efecto novedad</b> (<i>novelty effect</i>): lo nuevo atrae clics por ser nuevo, y la ventaja se evapora en semanas. Lo contrario, la <b>aversión al cambio</b>: quien está acostumbrado a la versión vieja (don Aurelio) tropieza con la nueva y su desempeño empeora al principio. Las dos se ven si la prueba dura lo suficiente y se mira el efecto por semana de exposición. Y los ciclos del negocio: se corre en <b>semanas completas</b>, porque un lunes no se parece a un sábado.</p><p>Y la cuenta honesta de la <b>muestra</b>. Pasar de 38 % a 42 % (cuatro puntos) con potencia 0,80 y <span class="math">\alpha = 0{,}05</span> pide unos <b>2.354 visitantes por grupo</b>. Con unas 1.000 aperturas de «Agendar» al mes en total, repartidas mitad y mitad, 4.708 aperturas son unos <b>4,7 meses</b>. La clínica es chica para pruebas A/B finas. Si el efecto fuera de diez puntos (38 % contra 48 %), bastarían unos 384 por grupo, menos de un mes: las pruebas A/B funcionan para cambios grandes o tráfico grande. Para los demás cambios (la mayoría) se usan pruebas de usabilidad y experimentos como el de los calendarios. Hay otra cautela: la B de la clínica cambia muchas cosas a la vez (botón, tarjetas, tira de 7 días, registro). Una A/B dice <b>si</b> la B gana, no <b>cuál</b> de sus piezas lo logró.</p><p><b>Mirar antes de tiempo</b> (<i>peeking</i>) es el error más común de las pruebas A/B. La prueba se planeó con 2.354 visitantes por grupo, pero hay un panel que se actualiza todos los días, y a alguien le resulta tentador parar apenas el p baja de 0,05. El daño es grande porque cada vez que se mira hay otra oportunidad de que el azar dé un resultado «significativo». Con las dos versiones <b>iguales</b> (40 % en ambas, 2.000 por grupo), una simulación de 4.000 pruebas con 20 miradas da:</p><div class="tbl"><table><thead><tr><th>Regla de parada</th><th>Falsos positivos</th></tr></thead><tbody><tr><td>Mirar <b>solo al final</b> (la regla de la teoría)</td><td>4,8 %</td></tr><tr><td><b>Detener</b> en la primera mirada «significativa»</td><td>24,9 %</td></tr></tbody></table></div><p>Casi uno de cada cuatro «ganadores» es un fantasma, cuando el nivel prometido era 5 %. Las salidas son dos. La simple: fijar el tamaño y el plazo antes y <b>no decidir</b> hasta el final (se puede mirar para ver que nada se rompa, no para elegir ganador). La técnica: usar métodos <b>secuenciales</b> (<i>sequential testing</i>), con umbrales que cambian en cada mirada o con inferencia válida bajo monitoreo continuo, que permiten parar antes sin inflar los falsos positivos; muchas plataformas de experimentación los traen.</p></div><figure class="fig fig-comparacion" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Mirar antes de tiempo. Izquierda: una prueba A/B donde A y B son iguales, 40 por ciento, con 20 miradas cada 100 visitantes por grupo. El valor absoluto de z cruza 1,96 en la mirada 8 y quien detuviera ahí declararía un ganador que no existe; al final, en la mirada 20, z vale 0,71. Derecha: en 4.000 simulaciones, mirando solo al final hay 4,8 por ciento de falsos positivos; deteniendo en la primera mirada significativa, 24,9 por ciento." xmlns="http://www.w3.org/2000/svg">
+<text x="20.0" y="24.0" class="t t-xs t-b t-m" text-anchor="start">MIRAR ANTES DE TIEMPO DISPARA LOS FALSOS POSITIVOS (A Y B SON IGUALES)</text>
+<line x1="70.0" y1="350.0" x2="560.0" y2="350.0" class="vida"/>
+<text x="60.0" y="354.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="70.0" y1="256.7" x2="560.0" y2="256.7" class="vida"/>
+<text x="60.0" y="260.7" class="t t-s t-m" text-anchor="end">1</text>
+<line x1="70.0" y1="163.3" x2="560.0" y2="163.3" class="vida"/>
+<text x="60.0" y="167.3" class="t t-s t-m" text-anchor="end">2</text>
+<line x1="70.0" y1="70.0" x2="560.0" y2="70.0" class="vida"/>
+<text x="60.0" y="74.0" class="t t-s t-m" text-anchor="end">3</text>
+<line x1="70.0" y1="167.1" x2="560.0" y2="167.1" class="ln ln-d"/>
+<text x="566.0" y="171.1" class="t t-s t-b" text-anchor="start">1,96</text>
+<text x="70.0" y="372.0" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="173.2" y="372.0" class="t t-s t-m" text-anchor="middle">5</text>
+<text x="302.1" y="372.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="431.1" y="372.0" class="t t-s t-m" text-anchor="middle">15</text>
+<text x="560.0" y="372.0" class="t t-s t-m" text-anchor="middle">20</text>
+<text x="315.0" y="394.0" class="t t-s t-m" text-anchor="middle">mirada (cada 100 visitantes por grupo)</text>
+<text x="30.0" y="210.0" class="t t-s t-m" text-anchor="middle">|z|</text>
+<path d="M70.0 309.1 L95.8 224.5 L121.6 231.9 L147.4 208.5 L173.2 235.4 L198.9 223.8 L224.7 177.2 L250.5 164.4 L276.3 237.9 L302.1 235.0 L327.9 240.5 L353.7 241.3 L379.5 264.1 L405.3 238.4 L431.1 277.1 L456.8 272.6 L482.6 265.1 L508.4 264.4 L534.2 266.6 L560.0 283.8" class="s-red" style="fill:none;stroke-width:2.5"/>
+<circle cx="70.0" cy="309.1" r="4.5" class="k-red"/>
+<circle cx="95.8" cy="224.5" r="4.5" class="k-red"/>
+<circle cx="121.6" cy="231.9" r="4.5" class="k-red"/>
+<circle cx="147.4" cy="208.5" r="4.5" class="k-red"/>
+<circle cx="173.2" cy="235.4" r="4.5" class="k-red"/>
+<circle cx="198.9" cy="223.8" r="4.5" class="k-red"/>
+<circle cx="224.7" cy="177.2" r="4.5" class="k-red"/>
+<circle cx="250.5" cy="164.4" r="4.5" class="k-apl"/>
+<circle cx="276.3" cy="237.9" r="4.5" class="k-red"/>
+<circle cx="302.1" cy="235.0" r="4.5" class="k-red"/>
+<circle cx="327.9" cy="240.5" r="4.5" class="k-red"/>
+<circle cx="353.7" cy="241.3" r="4.5" class="k-red"/>
+<circle cx="379.5" cy="264.1" r="4.5" class="k-red"/>
+<circle cx="405.3" cy="238.4" r="4.5" class="k-red"/>
+<circle cx="431.1" cy="277.1" r="4.5" class="k-red"/>
+<circle cx="456.8" cy="272.6" r="4.5" class="k-red"/>
+<circle cx="482.6" cy="265.1" r="4.5" class="k-red"/>
+<circle cx="508.4" cy="264.4" r="4.5" class="k-red"/>
+<circle cx="534.2" cy="266.6" r="4.5" class="k-red"/>
+<circle cx="560.0" cy="283.8" r="4.5" class="k-red"/>
+<text x="250.5" y="152.4" class="t t-s t-b k-apl" text-anchor="middle">mirada 8: «¡significativo!»</text>
+<text x="560.0" y="255.8" class="t t-s t-b" text-anchor="end">al final: |z| = 0,71</text>
+<rect x="620.0" y="56.0" width="320.0" height="300.0" rx="8" class="caja"/>
+<text x="780.0" y="80.0" class="t t-b" text-anchor="middle">Falsos positivos (A = B)</text>
+<text x="780.0" y="112.0" class="t t-s" text-anchor="middle">Mirar solo al final</text>
+<rect x="640.0" y="132.0" width="280.0" height="26.0" rx="4" class="caja"/>
+<rect x="640.0" y="132.0" width="44.8" height="26.0" rx="4" class="c-enl"/>
+<text x="692.8" y="150.0" class="t t-s t-b" text-anchor="start">4,8 %</text>
+<text x="780.0" y="212.0" class="t t-s" text-anchor="middle">Detener en la primera mirada «significativa»</text>
+<rect x="640.0" y="232.0" width="280.0" height="26.0" rx="4" class="caja"/>
+<rect x="640.0" y="232.0" width="232.4" height="26.0" rx="4" class="c-apl"/>
+<text x="880.4" y="250.0" class="t t-s t-b" text-anchor="end">24,9 %</text>
+<line x1="686.7" y1="310.0" x2="686.7" y2="326.0" class="ln" style="stroke-width:2"/>
+<text x="686.7" y="342.0" class="t t-xs t-m" text-anchor="middle">5 % esperado</text>
+</svg></div><figcaption><b>Mirar antes de tiempo, con A y B iguales.</b> Izquierda: la trayectoria de una prueba (A = B = 40 %) con 20 miradas; en la mirada 8 cruza el umbral 1,96 y quien se detuviera ahí declararía un ganador que no existe; al final, el valor ya no es significativo. Derecha: los falsos positivos de 4.000 simulaciones, 4,8 % mirando solo al final y 24,9 % deteniendo en la primera mirada significativa.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mirar antes de tiempo: detén una prueba A/B cuando quieras y mira cómo se dispara la tasa de falsos positivos</h3></div><p class="hint">A y B son iguales (40 %). Avanza de una mirada en una mirada (100 visitantes por grupo) y pulsa «Detener y declarar» cuando veas un resultado significativo: ese ganador es un falso positivo. Después simula 500 pruebas completas y compara cuántas se declaran significativas mirando solo al final y cuántas deteniendo en la primera mirada «significativa» (en los datos del curso, 4,8 % y 24,9 %).</p><style>
+[id="10-lab-2"] .g10b-cv{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+[id="10-lab-2"] .g10b-tab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+[id="10-lab-2"] .g10b-tab div{background:var(--paper);border-radius:8px;padding:8px 10px;display:grid;gap:2px;font:600 .76rem var(--f-display);color:var(--muted)}
+[id="10-lab-2"] .g10b-tab b{font:700 1.05rem var(--f-mono);color:var(--ink)}
+@media (max-width:640px){[id="10-lab-2"] .g10b-tab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="ctls">
+  <label class="ctl">Mejora real de B sobre A (puntos porcentuales; 0 = son iguales) <output id="g10b-d-o">0</output><input id="g10b-d" type="range" min="0" max="6" step="1" value="0"></label>
+</div>
+<div class="g10b-tab" aria-live="off">
+  <div>Mirada<b id="g10b-k">0 de 20</b></div>
+  <div>A (40 %)<b id="g10b-a">—</b></div>
+  <div>B<b id="g10b-b">—</b></div>
+  <div>p (dos colas)<b id="g10b-p">—</b></div>
+</div>
+<canvas class="g10b-cv" id="g10b-cv" width="640" height="260" role="img" aria-label="Valor absoluto de z en cada mirada de la prueba A/B, con la línea de 1,96 que marca la significancia"></canvas>
+<div class="btns">
+  <button type="button" id="g10b-sig" class="primary">Avanzar una mirada (+100 por grupo)</button>
+  <button type="button" id="g10b-fin">Avanzar hasta el final</button>
+  <button type="button" id="g10b-stop">Detener y declarar</button>
+  <button type="button" id="g10b-nue">Nueva prueba</button>
+  <button type="button" id="g10b-sim">Simular 500 pruebas</button>
+</div>
+<div class="readout texto" id="g10b-out" aria-live="polite"></div>
+<p class="hint">En cada mirada llegan 100 visitantes más por grupo, hasta 2.000. La línea punteada es |z| = 1,96, el umbral de p = 0,05. Con la mejora en 0 las dos versiones son idénticas: cualquier «ganador» es un falso positivo. La primera prueba, con A = B, cruza 1,96 en la mirada 8 y termina sin significancia, como la de la figura (no es la misma trayectoria, pero cuenta la misma historia). En las 4.000 simulaciones del curso, mirar solo al final dio 4,8 % de falsos positivos y detener en la primera mirada significativa dio 24,9 %.</p></div><div class="caso"><b>Un caso real</b><p>Un equipo de producto de una tienda en línea probó un botón de compra nuevo. El tercer día el panel mostraba un aumento «significativo» de 8 % y el equipo lo lanzó a todos. Un mes después, la tasa de compra era igual a la anterior. La prueba se había planeado para tres semanas; al detenerla antes, aprovecharon la racha de azar de los primeros días (y el efecto novedad) y no la diferencia real, que no existía. Dejaron de mirar el panel como un marcador y empezaron a fijar el tamaño y el plazo antes de empezar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Simula el efecto de mirar antes de tiempo con Python</h3></div><p>Guarda este programa como <code>mirar.py</code>. Hace 1.000 pruebas A/B en las que A y B son idénticas (40 % de citas creadas, 2.000 visitantes por grupo, 20 miradas) y cuenta en cuántas el resultado resulta «significativo» (|z| &gt; 1,96) mirando solo al final y en cuántas lo es en <b>alguna</b> mirada. Usa solo la biblioteca estándar y tarda un par de segundos.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import math</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">random.seed(20261209)</span>
+<span class="ln">SIMS, MAXN, MIRADAS = 1000, 2000, 20</span>
+<span class="ln">paso = MAXN // MIRADAS</span>
+<span class="ln">solo_final = antes = 0</span>
+<span class="ln">for _ in range(SIMS):</span>
+<span class="ln">    ca = cb = 0</span>
+<span class="ln">    significativa = False</span>
+<span class="ln">    for i in range(1, MAXN + 1):</span>
+<span class="ln">        ca += random.random() &lt; 0.40</span>
+<span class="ln">        cb += random.random() &lt; 0.40</span>
+<span class="ln">        if i % paso == 0:</span>
+<span class="ln">            p = (ca + cb) / (2 * i)</span>
+<span class="ln">            z = abs(ca - cb) / i / math.sqrt(2 * p * (1 - p) / i)</span>
+<span class="ln">            if z &gt; 1.96:</span>
+<span class="ln">                significativa = True</span>
+<span class="ln">                if i == MAXN:</span>
+<span class="ln">                    solo_final += 1</span>
+<span class="ln">    antes += significativa</span>
+<span class="ln">print("mirando solo al final: %.1f %%" % (100 * solo_final / SIMS))</span>
+<span class="ln">print("deteniendo en la primera mirada significativa: %.1f %%" % (100 * antes / SIMS))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python mirar.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 mirar.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia <code>MIRADAS</code> a 5 y a 100 y mira cómo cambia la segunda cifra.</span></li><li><span>Cambia el 0.40 de <code>cb</code> a 0.44 (B de verdad mejor por cuatro puntos) y compara las dos cifras.</span></li></ol><p><b>Qué observar:</b> con las semillas del programa salen 4,5 % y 23,4 %, cerca de los 4,8 % y 24,9 % de 4.000 simulaciones del curso; la diferencia es el azar de simular menos veces. Mirar solo al final cumple su promesa (alrededor de 5 %); detenerse en la primera mirada «significativa» multiplica los falsos positivos por cinco. Con 5 miradas el daño es menor (unos 12 %) y con 100 miradas es mayor (unos 36 %): cada mirada es otra oportunidad para el azar. En el paso 2, con B mejor por cuatro puntos, la primera cifra (la potencia de esta muestra de 2.000, unos 72 %) sube a 83 % si se mira en cada paso, pero a costa de que las pruebas sin efecto también se declaren ganadoras.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Las empresas grandes tienen plataformas de experimentación (propias o comerciales, como Optimizely, Statsig o LaunchDarkly) que reparten el tráfico, calculan las métricas, vigilan las de guarda y usan métodos secuenciales para que mirar el panel sea seguro. Kohavi, Tang y Xu, que dirigieron experimentos en grandes buscadores y tiendas, cuentan que una gran parte de las ideas probadas no mejora la métrica, y que con frecuencia la intuición del equipo se equivoca: de ahí que tanta gente pruebe en lugar de opinar. Para una clínica pequeña o un equipo con poco tráfico, lo que sirve es lo del capítulo anterior (pruebas de usabilidad), experimentos en laboratorio con muestras planificadas y, cuando se pueda, una A/B de cambios grandes.</p></div></section>
+<section><h2>Reproducibilidad y preregistro en la investigación en IHC</h2><div class="prose"><p>La ciencia exige que un resultado se pueda <b>repetir</b>. Esa exigencia está en crisis en varios campos: en 2015, el proyecto Open Science Collaboration intentó replicar 100 estudios de psicología y menos de la mitad reprodujo el efecto con significación estadística. La interacción humano-computador (IHC, <i>human-computer interaction</i>, HCI) no es inmune, porque comparte sus métodos (muestras pequeñas, muchas medidas, análisis flexible). En los congresos de la comunidad se discute desde hace años la falta de réplicas y de datos abiertos.</p><p>El mecanismo de fondo es la libertad de quien analiza: con una tabla de datos se pueden hacer muchas pruebas (otra variable dependiente, otro subgrupo, quitar a «los atípicos», cambiar de prueba), y alguna dará p &lt; 0,05 por azar. Es el <b>p-hacking</b> (buscar el análisis que da significancia) y el <b>HARKing</b> (<i>hypothesizing after the results are known</i>, formular la hipótesis después de ver los resultados y presentarla como si fuera previa), que Gelman y Loken llamaron el «jardín de los caminos que se bifurcan»: aunque nadie haga trampa a propósito, cada decisión tomada mirando los datos aumenta los falsos positivos. Es la misma inflación del <i>peeking</i>, repartida en muchas pequeñas decisiones.</p><p>El remedio es el <b>preregistro</b> (<i>preregistration</i>): escribir y <b>fechar</b> antes de recoger datos el plan del estudio, en un registro público como el <i>Open Science Framework</i> (OSF). Un preregistro útil dice:</p><ul><li>la <b>pregunta</b> y la <b>hipótesis</b>, con su dirección;</li><li>las <b>variables</b>: la dependiente principal y cómo se mide el tiempo en T1;</li><li>el <b>diseño</b>: entre o intra sujetos, el orden contrabalanceado y quién modera;</li><li>la <b>muestra</b>: cuántos participantes (con su cálculo de potencia), cómo se reclutan y cuándo se deja de recoger;</li><li>las <b>reglas de exclusión</b> (quién se descarta y por qué);</li><li>el <b>análisis</b>: qué prueba, qué <span class="math">\alpha</span> y cómo se corrigen las comparaciones múltiples.</li></ul><p>Preregistrar no prohíbe explorar: lo que se explora y no estaba en el plan se informa como <b>exploratorio</b>. En los <b>informes registrados</b> (<i>registered reports</i>), algunas revistas y congresos evalúan el plan <b>antes</b> de los resultados y se comprometen a publicar el estudio sea cual sea el resultado, lo que quita el incentivo a buscar la significancia. Cockburn, Gutwin y Dix defendieron el preregistro en la IHC en un artículo del congreso CHI (<i>Conference on Human Factors in Computing Systems</i>) de 2018.</p><p>Otras prácticas completan el cuadro: informar el <b>tamaño del efecto con su intervalo de confianza</b> y no solo el p; publicar los <b>materiales</b> (guion, tareas, prototipos) y los <b>datos</b> anonimizados para que otros repitan el análisis; y decir lo que no funcionó. En un experimento con personas hay un cuidado más: los datos abiertos no deben identificar a nadie (ni su nombre ni datos de salud), con el consentimiento informado del <a href="05-investigacion-con-usuarios.html">capítulo 5</a>. En el experimento de los dos calendarios, preregistrar habría sido una página: la hipótesis (cuadrícula más rápida), la variable (segundos en T1), la muestra (20 + 20, con su potencia), la prueba (t entre sujetos, <span class="math">\alpha = 0{,}05</span>) y la regla de exclusión (quien no completa T1 se informa aparte). Fijar eso antes costó diez minutos.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un experimento controlado cambia <b>una cosa a propósito</b> y deja el resto igual, para atribuirle a ella la diferencia. Se escribe la hipótesis antes, se reparten las personas al azar y, si cada una prueba las dos versiones, se contrabalancea el orden (AB/BA, o un cuadrado latino). La prueba t, con su valor p, su tamaño del efecto <span class="math">d</span> y su intervalo de confianza, dice qué tan raro es el resultado si no hubiera efecto: los calendarios dieron t(38) = 2,668, p = 0,0112 y d = 0,844. Pero un resultado significativo con pocas personas puede ser casualidad y uno no significativo puede ser falta de <b>potencia</b>: con <span class="math">d = 0{,}5</span> hacen falta unos 63 por grupo. En producción, la prueba A/B vive del tamaño y el plazo fijados de antemano: 38 % contra 42 % pide unas 2.354 personas por grupo, y mirar antes de tiempo sube los falsos positivos de 4,8 % a 24,9 %. Una diferencia que se ve no es una diferencia que existe: se decide con un experimento bien diseñado.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>En el experimento de los calendarios, ¿cuál es la variable independiente, cuál la dependiente y cuáles dos variables controladas?</summary><p>Independiente: el calendario (lista o cuadrícula). Dependiente: los segundos en T1. Controladas, por ejemplo: la tarea, el teléfono, el guion y el moderador.</p></details><details><summary>Si en un diseño intra sujetos todas las personas usaran primero la lista y después la cuadrícula, ¿qué sesgo habría y en qué dirección?</summary><p>El aprendizaje de la primera versión ayudaría a la segunda: la cuadrícula parecería más rápida de lo que es. Se corrige con contrabalanceo (la mitad en cada orden).</p></details><details><summary>Con las medias de 52 y 41 s y una desviación combinada de 13,038 s, ¿cuál es la d de Cohen y cómo se interpreta?</summary><p><span class="math">d = 11/13{,}038 = 0{,}844</span>: la diferencia es casi una desviación estándar completa, un efecto grande según la convención de Cohen, aunque lo que importa es si 11 s valen algo para la clínica.</p></details><details><summary>Un valor p de 0,0112, ¿significa que la probabilidad de que la cuadrícula no sea mejor es del 1,12 %?</summary><p>No. Es la probabilidad de ver una diferencia así de grande, o mayor, <b>si no hubiera diferencia real</b>. No es la probabilidad de <span class="math">H_0</span> ni la de que el resultado se repita.</p></details><details><summary>¿Cuántos participantes por grupo harían falta para detectar <span class="math">d = 0{,}5</span> con potencia 0,80 y <span class="math">\alpha = 0{,}05</span>? ¿Y para <span class="math">d = 0{,}25</span>?</summary><p>Para 0,5, unos 63. Para 0,25, cuatro veces más: unos 252, porque <span class="math">n \approx 15{,}7/d^2</span>.</p></details><details><summary>Un compañero detiene la prueba A/B el quinto día porque «ya salió p = 0,03». ¿Qué le dices?</summary><p>Que la prueba se planeó para un tamaño y un plazo, y que mirar a diario hasta que sale significativo sube los falsos positivos hacia un 25 % cuando el nivel prometido era 5 %. Debe esperar al tamaño planeado o usar un método secuencial.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo funciona la corrección de Holm y por qué es más potente que dividir <span class="math">\alpha</span> entre el número de comparaciones?<small>Pista: busca «Holm-Bonferroni method».</small></li><li>¿Qué compara en realidad la prueba de Mann-Whitney y cuándo conviene en lugar de la t con tiempos de tarea?<small>Pista: busca «Mann-Whitney U test vs t-test skewed data».</small></li><li>¿Qué es el sesgo de publicación y cómo afecta lo que leemos en las revistas de IHC?<small>Pista: busca «publication bias file drawer problem HCI».</small></li><li>¿Cómo funcionan la prueba secuencial de razón de verosimilitud (<i>sequential probability ratio test</i>, SPRT) y los diseños secuenciales por grupos (<i>group sequential</i>), y en qué se diferencian en cuántas veces se puede mirar?<small>Pista: busca «SPRT Wald sequential probability ratio test» y «group sequential design O'Brien-Fleming».</small></li><li>¿Qué es un intervalo de confianza y por qué se interpreta mal tan seguido?<small>Pista: busca «confidence interval interpretation misconceptions».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html" target="_blank" rel="noopener">Evan Miller, «How Not To Run an A/B Test» <small>el artículo clásico sobre por qué no se mira antes de tiempo, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1512.04922" target="_blank" rel="noopener">Johari, Pekelis y Walsh, «Always Valid Inference: Bringing Sequential Analysis to A/B Testing» <small>la base de los métodos que permiten vigilar una A/B sin trampa, en inglés</small></a><a class="vid" href="https://experimentguide.com/" target="_blank" rel="noopener">Kohavi, Tang y Xu, «Trustworthy Online Controlled Experiments» <small>el libro de referencia sobre experimentos en línea, en inglés</small></a><a class="vid" href="https://www.cos.io/initiatives/prereg" target="_blank" rel="noopener">Centro para la Ciencia Abierta, «Preregistration» <small>qué es el preregistro y cómo se hace, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="10-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#g10a-' + id); };
+  function nf(x, d) { var p = Number(x).toFixed(d).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return p.join(','); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var semilla = 20261209, rnd = mulberry32(semilla);
+  function gauss() { var u = 1 - rnd(), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307 * v); }
+  function lgamma(x) {
+    var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    x -= 1; var a = c[0], t = x + 7.5;
+    for (var i = 1; i < 9; i++) a += c[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+  }
+  function betacf(a, b, x) {
+    var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < 1e-300) d = 1e-300; d = 1 / d; var h = d;
+    for (var m = 1; m <= 300; m++) {
+      var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; d = 1 / d;
+      c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; d = 1 / d;
+      c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+      var de = d * c; h *= de; if (Math.abs(de - 1) < 3e-14) break;
+    }
+    return h;
+  }
+  function betai(a, b, x) {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function pT(t, gl) { return betai(gl / 2, 0.5, gl / (gl + t * t)); }
+  function tCrit(gl) { var lo = 1, hi = 40; for (var i = 0; i < 50; i++) { var m = (lo + hi) / 2; if (pT(m, gl) > 0.05) lo = m; else hi = m; } return (lo + hi) / 2; }
+  function media(x) { var s = 0; for (var i = 0; i < x.length; i++) s += x[i]; return s / x.length; }
+  function de(x) { var m = media(x), s = 0; for (var i = 0; i < x.length; i++) s += (x[i] - m) * (x[i] - m); return Math.sqrt(s / (x.length - 1)); }
+  var P = {};
+  function leer() {
+    P.dis = $('dis').value; P.ord = $('ord').value; P.n = +$('n').value; P.dif = +$('d').value; P.apr = +$('a').value;
+    $('ord').disabled = P.dis !== 'intra';
+    $('n-t').textContent = P.dis === 'entre' ? 'Participantes por grupo' : 'Participantes (todos usan las dos)';
+    $('n-o').textContent = P.dis === 'entre' ? P.n + ' + ' + P.n : P.n;
+    $('d-o').textContent = P.dif; $('a-o').textContent = P.apr;
+  }
+  function generar(p) {
+    var n = p.n, A = [], B = [], i, base;
+    if (p.dis === 'entre') {
+      for (i = 0; i < n; i++) A.push(52 + 8 * gauss() + 10.3 * gauss());
+      for (i = 0; i < n; i++) B.push(52 - p.dif + 8 * gauss() + 10.3 * gauss());
+      return { A: A, B: B };
+    }
+    for (i = 0; i < n; i++) {
+      base = 8 * gauss();
+      var la = 52 + base + 10.3 * gauss(), cu = 52 - p.dif + base + 10.3 * gauss();
+      var listaPrimero = p.ord === 'lista' || (p.ord === 'contra' && i % 2 === 0) || (p.ord === 'azar' && rnd() < 0.5);
+      if (listaPrimero) cu -= p.apr; else la -= p.apr;
+      A.push(la); B.push(cu);
+    }
+    return { A: A, B: B };
+  }
+  function analizar(d, dis) {
+    var A = d.A, B = d.B, n = A.length, r = {};
+    if (dis === 'entre') {
+      var sa = de(A), sb = de(B), sp = Math.sqrt(((n - 1) * sa * sa + (n - 1) * sb * sb) / (2 * n - 2));
+      var se = sp * Math.sqrt(2 / n); r.dif = media(A) - media(B); r.gl = 2 * n - 2; r.se = se;
+      r.t = se > 0 ? r.dif / se : 0; r.d = sp > 0 ? r.dif / sp : 0;
+    } else {
+      var df = A.map(function (v, i) { return v - B[i]; }), sd = de(df), se2 = sd / Math.sqrt(n);
+      r.dif = media(df); r.gl = n - 1; r.se = se2; r.t = se2 > 0 ? r.dif / se2 : 0; r.d = sd > 0 ? r.dif / sd : 0;
+    }
+    r.p = se > 0 || r.se > 0 ? pT(r.t, r.gl) : 1;
+    var tc = tCrit(r.gl); r.lo = r.dif - tc * r.se; r.hi = r.dif + tc * r.se;
+    return r;
+  }
+  var actual = null, dispActual = 'entre';
+  function dibujar() {
+    var cv = $('cv'), c = cv.getContext('2d'), W = cv.width, H = cv.height, cs = getComputedStyle(raiz);
+    var g = function (v, d) { return (cs.getPropertyValue(v) || d).trim(); };
+    var ink = g('--ink', '#000'), muted = g('--muted', '#666'), line = g('--line', '#ccc'), acc = g('--accent', '#2a4fd6'), warm = g('--warm', '#d4492f');
+    c.clearRect(0, 0, W, H);
+    var Y0 = H - 30, Y1 = 16, sy = function (v) { return Y0 - (Y0 - Y1) * Math.max(0, Math.min(110, v)) / 110; };
+    c.font = '12px sans-serif'; c.textAlign = 'right';
+    [0, 25, 50, 75, 100].forEach(function (v) { c.strokeStyle = line; c.beginPath(); c.moveTo(50, sy(v)); c.lineTo(W - 10, sy(v)); c.stroke(); c.fillStyle = muted; c.fillText(v + ' s', 44, sy(v) + 4); });
+    if (!actual) { c.textAlign = 'center'; c.fillStyle = muted; c.fillText('Pulsa «Simular un experimento»', W / 2, H / 2); return; }
+    var xa = W * 0.33, xb = W * 0.7, n = actual.A.length, i;
+    c.textAlign = 'center'; c.fillStyle = ink; c.fillText('Lista', xa, H - 8); c.fillText('Cuadrícula', xb, H - 8);
+    if (dispActual === 'intra') {
+      c.strokeStyle = line; c.lineWidth = 1;
+      for (i = 0; i < n; i++) { c.beginPath(); c.moveTo(xa, sy(actual.A[i])); c.lineTo(xb, sy(actual.B[i])); c.stroke(); }
+    }
+    var jit = function (k) { return ((k * 37) % 23 - 11) * 2.2; };
+    for (i = 0; i < n; i++) {
+      c.fillStyle = warm; c.beginPath(); c.arc(xa + (dispActual === 'intra' ? 0 : jit(i)), sy(actual.A[i]), 4, 0, 6.2832); c.fill();
+      c.fillStyle = acc; c.beginPath(); c.arc(xb + (dispActual === 'intra' ? 0 : jit(i + 5)), sy(actual.B[i]), 4, 0, 6.2832); c.fill();
+    }
+    c.lineWidth = 3; c.strokeStyle = ink;
+    [[xa, media(actual.A)], [xb, media(actual.B)]].forEach(function (m) { c.beginPath(); c.moveTo(m[0] - 55, sy(m[1])); c.lineTo(m[0] + 55, sy(m[1])); c.stroke(); c.textAlign = 'left'; c.fillStyle = ink; c.fillText(nf(m[1], 1) + ' s', m[0] + 58, sy(m[1]) + 4); });
+    c.lineWidth = 1;
+  }
+  function veredicto(r) {
+    return 't(' + r.gl + ') = ' + nf(r.t, 3) + ', p = ' + nf(r.p, 4) + (r.p < 0.05 ? ' (significativo)' : ' (no significativo)') + ', ' + (dispActual === 'entre' ? 'd' : 'd de la diferencia') + ' = ' + nf(r.d, 3) + ', intervalo del 95 % de la diferencia de ' + nf(r.lo, 1) + ' a ' + nf(r.hi, 1) + ' s';
+  }
+  function uno(especial) {
+    leer(); var p = {}; for (var k in P) p[k] = P[k];
+    if (especial) {
+      p.dis = 'entre'; p.n = 20; $('dis').value = 'entre'; $('n').value = 20; leer();
+      var za = [], zb = [], i;
+      for (i = 0; i < 20; i++) { za.push(gauss()); zb.push(gauss()); }
+      var ma = media(za), sa = de(za), mb = media(zb), sb = de(zb);
+      actual = { A: za.map(function (v) { return 52 + 14 * (v - ma) / sa; }), B: zb.map(function (v) { return 41 + 12 * (v - mb) / sb; }) };
+      dispActual = 'entre';
+    } else { actual = generar(p); dispActual = p.dis; }
+    var r = analizar(actual, dispActual);
+    var msg = (especial ? 'Con las cifras del capítulo (20 + 20, entre sujetos): lista ' + nf(media(actual.A), 0) + ' s (DE ' + nf(de(actual.A), 0) + '), cuadrícula ' + nf(media(actual.B), 0) + ' s (DE ' + nf(de(actual.B), 0) + '). ' :
+      'Un experimento simulado (' + (dispActual === 'entre' ? p.n + ' + ' + p.n + ' personas, entre sujetos' : p.n + ' personas, intra sujetos, orden ' + ({ contra: 'contrabalanceado', lista: 'con la lista siempre primero', cuad: 'con la cuadrícula siempre primero', azar: 'al azar' })[p.ord]) + '): diferencia observada ' + nf(r.dif, 1) + ' s (la real es ' + p.dif + ' s). ') + veredicto(r) + '.';
+    $('out').innerHTML = '<span>' + msg + '</span>';
+    dibujar();
+  }
+  function repetir() {
+    leer(); var sig = 0, suma = 0, R = 200;
+    for (var k = 0; k < R; k++) { var r = analizar(generar(P), P.dis); if (r.p < 0.05) sig++; suma += r.dif; }
+    var msg = 'En ' + R + ' experimentos iguales (' + (P.dis === 'entre' ? P.n + ' + ' + P.n + ' personas, entre sujetos' : P.n + ' personas, intra sujetos, ' + ({ contra: 'contrabalanceado', lista: 'lista siempre primero', cuad: 'cuadrícula siempre primero', azar: 'orden al azar' })[P.ord]) + '), la diferencia salió significativa en ' + sig + ' (' + nf(100 * sig / R, 0) + ' %): esa es la potencia empírica con una diferencia real de ' + P.dif + ' s. La diferencia media estimada fue ' + nf(suma / R, 1) + ' s' +
+      (Math.abs(suma / R - P.dif) > 2 ? ': ' + (P.ord === 'lista' && P.dis === 'intra' ? 'el aprendizaje infla la diferencia.' : P.ord === 'cuad' && P.dis === 'intra' ? 'el aprendizaje la reduce.' : 'se aleja de la real.') : ', cerca de la real.');
+    $('out').innerHTML = '<span>' + msg + '</span>';
+    actual = generar(P); dispActual = P.dis; dibujar();
+  }
+  ['dis', 'ord', 'n', 'd', 'a'].forEach(function (id) { $(id).addEventListener('input', leer); $(id).addEventListener('change', leer); });
+  $('uno').addEventListener('click', function () { uno(false); });
+  $('rep').addEventListener('click', repetir);
+  $('cap').addEventListener('click', function () { uno(true); });
+  leer(); uno(true);
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="10-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#g10b-' + id); };
+  function nf(x, d) { var p = Number(x).toFixed(d).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return p.join(','); }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function erf(x) { var s = x < 0 ? -1 : 1; x = Math.abs(x); var t = 1 / (1 + 0.3275911 * x); var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; }
+  function pZ(z) { return 1 - erf(Math.abs(z) / Math.SQRT2); }
+  var LOOKS = 20, PASO = 100, PA = 0.40;
+  var semilla = 3142, rnd, ca, cb, k, zs, parada;
+  function nueva() { rnd = mulberry32(semilla); ca = 0; cb = 0; k = 0; zs = []; parada = null; }
+  function zDe(a, b, n) { var p = (a + b) / (2 * n); var se = p > 0 && p < 1 ? Math.sqrt(2 * p * (1 - p) / n) : 0; return se > 0 ? (a - b) / n / se : 0; }
+  function avanzar() {
+    if (k >= LOOKS || parada !== null) return;
+    var pb = PA + (+$('d').value) / 100;
+    for (var i = 0; i < PASO; i++) { if (rnd() < PA) ca++; if (rnd() < pb) cb++; }
+    k++; zs.push(zDe(ca, cb, k * PASO));
+  }
+  function dibujar() {
+    var cv = $('cv'), c = cv.getContext('2d'), W = cv.width, H = cv.height, cs = getComputedStyle(raiz);
+    var g = function (v, d) { return (cs.getPropertyValue(v) || d).trim(); };
+    var ink = g('--ink', '#000'), muted = g('--muted', '#666'), line = g('--line', '#ccc'), acc = g('--accent', '#2a4fd6'), warm = g('--warm', '#d4492f');
+    c.clearRect(0, 0, W, H);
+    var X0 = 50, X1 = W - 20, Y0 = H - 34, Y1 = 16, sx = function (i) { return X0 + (X1 - X0) * (i - 1) / (LOOKS - 1); }, sy = function (z) { return Y0 - (Y0 - Y1) * Math.min(3.2, Math.abs(z)) / 3.2; };
+    c.font = '12px sans-serif'; c.textAlign = 'right';
+    [0, 1, 2, 3].forEach(function (z) { c.strokeStyle = line; c.beginPath(); c.moveTo(X0, sy(z)); c.lineTo(X1, sy(z)); c.stroke(); c.fillStyle = muted; c.fillText(z, X0 - 6, sy(z) + 4); });
+    c.setLineDash([5, 4]); c.strokeStyle = warm; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X0, sy(1.96)); c.lineTo(X1, sy(1.96)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = warm; c.textAlign = 'left'; c.fillText('1,96', X1 - 30, sy(1.96) - 5);
+    c.textAlign = 'center'; c.fillStyle = muted;
+    [1, 5, 10, 15, 20].forEach(function (i) { c.fillText(i, sx(i), H - 16); });
+    c.fillText('mirada (cada 100 visitantes por grupo)', (X0 + X1) / 2, H - 2);
+    c.lineWidth = 2.5; c.strokeStyle = acc; c.beginPath();
+    zs.forEach(function (z, i) { if (i === 0) c.moveTo(sx(1), sy(z)); else c.lineTo(sx(i + 1), sy(z)); });
+    c.stroke();
+    zs.forEach(function (z, i) { c.fillStyle = Math.abs(z) > 1.96 ? warm : acc; c.beginPath(); c.arc(sx(i + 1), sy(z), 4.5, 0, 6.2832); c.fill(); });
+    if (parada !== null) { c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(sx(parada), Y1); c.lineTo(sx(parada), Y0); c.stroke(); c.fillStyle = ink; c.textAlign = 'left'; c.fillText('detenida', sx(parada) + 6, Y1 + 12); }
+  }
+  function actualizar(msg) {
+    $('d-o').textContent = $('d').value;
+    $('k').textContent = k + ' de ' + LOOKS;
+    if (k > 0) {
+      var n = k * PASO, z = zs[k - 1];
+      $('a').textContent = nf(100 * ca / n, 1) + ' %'; $('b').textContent = nf(100 * cb / n, 1) + ' %'; $('p').textContent = nf(pZ(z), 4);
+    } else { $('a').textContent = '—'; $('b').textContent = '—'; $('p').textContent = '—'; }
+    dibujar();
+    if (!msg) {
+      if (k === 0) msg = 'Pulsa «Avanzar una mirada» para recibir los primeros 100 visitantes por grupo.';
+      else {
+        var zz = zs[k - 1];
+        msg = 'Mirada ' + k + ' de ' + LOOKS + ' (' + (k * PASO) + ' por grupo): A ' + nf(100 * ca / (k * PASO), 1) + ' %, B ' + nf(100 * cb / (k * PASO), 1) + ' %, z = ' + nf(zz, 2) + ', p = ' + nf(pZ(zz), 4) + (Math.abs(zz) > 1.96 ? '. ¡Parece significativo! ¿Te detienes? Sigue hasta el final para ver si se mantiene.' : '. Todavía no es significativo.');
+      }
+    }
+    $('out').innerHTML = '<span>' + msg + '</span>';
+  }
+  $('sig').addEventListener('click', function () { avanzar(); actualizar(); });
+  $('fin').addEventListener('click', function () {
+    while (k < LOOKS && parada === null) avanzar();
+    var zz = zs[k - 1], previa = zs.some(function (z) { return Math.abs(z) > 1.96; });
+    actualizar('Llegaste al final (' + (LOOKS * PASO) + ' por grupo): z = ' + nf(zz, 2) + ', p = ' + nf(pZ(zz), 4) + (Math.abs(zz) > 1.96 ? ', significativo.' : ', no significativo.') + (previa && Math.abs(zz) <= 1.96 ? ' Pero en alguna mirada anterior sí lo había parecido: quien se hubiera detenido ahí habría declarado un ganador que el resto de los datos no sostiene.' : ''));
+  });
+  $('stop').addEventListener('click', function () {
+    if (k === 0) { actualizar('Todavía no hay datos: avanza al menos una mirada.'); return; }
+    parada = k; var zz = zs[k - 1], real = +$('d').value, sig = Math.abs(zz) > 1.96;
+    var msg = 'Detuviste la prueba en la mirada ' + k + ' (' + (k * PASO) + ' por grupo) con p = ' + nf(pZ(zz), 4) + '. ';
+    if (sig && real === 0) msg += 'Declaras un ganador, pero A y B son iguales: es un falso positivo.';
+    else if (sig) msg += 'Declaras que ' + (zz < 0 ? 'B' : 'A') + ' gana; en el mundo simulado B es mejor por ' + real + ' puntos' + (zz < 0 ? ': esta vez acertaste, pero sin garantía de que la regla de parada sea buena.' : ', así que te equivocaste de signo.');
+    else msg += 'No hay diferencia significativa: no declaras ganador y la prueba terminaría sin resultado.';
+    actualizar(msg);
+  });
+  $('nue').addEventListener('click', function () { semilla += 101; nueva(); actualizar(); });
+  $('d').addEventListener('input', function () { nueva(); actualizar(); });
+  $('sim').addEventListener('click', function () {
+    var R = 500, final = 0, alguna = 0, pb = PA + (+$('d').value) / 100;
+    for (var s = 0; s < R; s++) {
+      var r = mulberry32(777 + s * 31), a = 0, b = 0, hallo = false;
+      for (var i = 1; i <= LOOKS; i++) {
+        for (var j = 0; j < PASO; j++) { if (r() < PA) a++; if (r() < pb) b++; }
+        if (Math.abs(zDe(a, b, i * PASO)) > 1.96) { hallo = true; if (i === LOOKS) final++; }
+      }
+      if (hallo) alguna++;
+    }
+    var real = +$('d').value;
+    actualizar('En ' + R + ' pruebas simuladas con ' + (real === 0 ? 'A y B iguales' : 'B mejor por ' + real + ' puntos') + ': mirando solo al final, ' + nf(100 * final / R, 1) + ' % salieron significativas; deteniendo en la primera mirada significativa, ' + nf(100 * alguna / R, 1) + ' %.' + (real === 0 ? ' Son falsos positivos: la teoría promete 5 %, y mirar de más lo multiplica.' : ' Mirar de más sube el aparente acierto, pero también el riesgo de declarar ganadores cuando no los hay.') + ' Estos porcentajes difieren de los 4,8 % y 24,9 % de las 4.000 simulaciones del capítulo porque son otras 500 pruebas: es azar de simular.');
+  });
+  nueva(); actualizar();
+})();
+</script>
+</body>
+</html>

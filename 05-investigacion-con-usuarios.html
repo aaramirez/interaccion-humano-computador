@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Investigación con usuarios · Interacción humano-computador · Interacción humano-computador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="investigacion-con-usuarios">
+<header class="topbar"><a class="brand" href="index.html">Interacción <b>humano</b>-computador</a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 13</span><h1>Investigación con usuarios</h1><p class="lede">Una paciente dice que la app de citas «está bien». Pero de cada 1.000 personas que abren «Agendar», 380 terminan con una cita y 620 se van, 360 de ellas en el registro de 12 campos. Las dos cosas son ciertas y ninguna sirve sola: lo que la gente dice no es lo que hace, y lo que hace no dice por qué. Este capítulo recorre los métodos que juntan las dos mitades (entrevistas, observación en el lugar, encuestas, diarios y analítica) y hace, con nueve entrevistas, el trabajo que en el capítulo siguiente se vuelve Paola, don Aurelio y Rebeca.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Qué dicen, qué hacen y qué sienten: el mapa de métodos</h2><div class="prose"><p>El <a href="01-que-es-ihc.html">capítulo 1</a> dejó la app de citas de Clínica Ejemplo con sus quejas, y el <a href="04-modelos-mentales.html">capítulo 4</a> explicó por qué una persona se equivoca frente a una interfaz. Falta lo más básico del ciclo centrado en las personas: <b>entender</b> a quienes la usan, y eso no se hace imaginándolos. Quien diseña tiende a pensar que los demás son como él; la regla del curso es la contraria: se diseña para personas que se <i>observan</i>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un médico no receta con solo preguntarle al paciente «¿cómo se siente?». Escucha el relato, pero también mira, mide la presión y revisa los exámenes. Cada fuente corrige a las otras: el relato dice cómo se vive el problema, la medición dice cuánto, y la exploración dice dónde. Investigar con usuarios es el mismo oficio aplicado a una interfaz: un método sin los demás da un diagnóstico a medias.</p></div><div class="prose"><p>Una distinción ordena todo el capítulo. Lo que la gente <b>dice</b> (sus opiniones, recuerdos y deseos) es la dimensión <b>actitudinal</b> (<i>attitudinal</i>). Lo que la gente <b>hace</b> (los clics, los rodeos, los papelitos pegados en el monitor) es la <b>comportamental</b> (<i>behavioral</i>). Cada una se puede estudiar de forma <b>cualitativa</b> (<i>qualitative</i>: pocos casos y a fondo, para saber <i>por qué</i>) o <b>cuantitativa</b> (<i>quantitative</i>: muchos casos y con números, para saber <i>cuántos</i>). Christian Rohrer (Nielsen Norman Group, 2014) cruzó las dos ideas en el mapa de métodos que se usa hasta hoy, y es el de la figura. Jakob Nielsen lo resume en una regla de 2001: lo que dicen y lo que hacen difieren, y ante el conflicto «observa lo que hacen».</p></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="El mapa de métodos de investigación con usuarios. Dos ejes: lo que la gente dice frente a lo que hace, y por qué (cualitativo) frente a cuántos (cuantitativo). Las entrevistas están en dicen y por qué; la indagación contextual y la prueba de usabilidad, en hacen y por qué; las encuestas, en dicen y cuántos; la analítica, en hacen y cuántos; el estudio de diario está en el centro. A la derecha, el ejemplo de la clínica: la analítica dice que el 38 por ciento termina una cita, una entrevista dice que el registro pide hasta una dirección, y juntas señalan el problema 3, el registro de 12 campos." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g5a-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="g5a-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="g5a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="g5a-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="g5a-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="g5a-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="g5a-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">CUATRO CUADRANTES: DICEN O HACEN, POR QUÉ O CUÁNTOS</text>
+<rect x="93" y="63" width="254" height="159" rx="10" class="c-tra" style="fill-opacity:.55"/>
+<text x="106" y="88" class="t t-b" text-anchor="start">Entrevistas</text>
+<text x="106" y="106" class="t t-s t-m" text-anchor="start">qué dicen y por qué</text>
+<text x="106" y="134" class="t t-s" text-anchor="start">· semiestructuradas</text>
+<text x="106" y="152" class="t t-s" text-anchor="start">· grupos de enfoque</text>
+<rect x="353" y="63" width="254" height="159" rx="10" class="c-enl" style="fill-opacity:.55"/>
+<text x="366" y="88" class="t t-b" text-anchor="start">Indagación contextual</text>
+<text x="366" y="106" class="t t-s t-m" text-anchor="start">qué hacen y por qué</text>
+<text x="366" y="134" class="t t-s" text-anchor="start">· observación en el lugar</text>
+<text x="366" y="152" class="t t-s" text-anchor="start">· prueba de usabilidad (cap. 9)</text>
+<rect x="93" y="228" width="254" height="159" rx="10" class="c-red" style="fill-opacity:.55"/>
+<text x="106" y="291" class="t t-b" text-anchor="start">Encuestas</text>
+<text x="106" y="309" class="t t-s t-m" text-anchor="start">qué dicen y cuántos</text>
+<text x="106" y="337" class="t t-s" text-anchor="start">· escalas de Likert</text>
+<text x="106" y="355" class="t t-s" text-anchor="start">· cuestionarios (SUS, cap. 9)</text>
+<rect x="353" y="228" width="254" height="159" rx="10" class="c-fis" style="fill-opacity:.55"/>
+<text x="366" y="291" class="t t-b" text-anchor="start">Analítica</text>
+<text x="366" y="309" class="t t-s t-m" text-anchor="start">qué hacen y cuántos</text>
+<text x="366" y="337" class="t t-s" text-anchor="start">· embudos y tasas</text>
+<text x="366" y="355" class="t t-s" text-anchor="start">· pruebas A/B (cap. 10)</text>
+<text x="220" y="46" class="t t-xs t-b t-m" text-anchor="middle">LO QUE DICEN (actitudinal)</text>
+<text x="480" y="46" class="t t-xs t-b t-m" text-anchor="middle">LO QUE HACEN (comportamental)</text>
+<text x="76" y="142.5" class="t t-xs t-b t-m" text-anchor="middle" transform="rotate(-90 76 142.5)">POR QUÉ (cualitativo)</text>
+<text x="76" y="307.5" class="t t-xs t-b t-m" text-anchor="middle" transform="rotate(-90 76 307.5)">CUÁNTOS (cuantitativo)</text>
+<rect x="288" y="201" width="124" height="48" rx="24" class="caja" style="stroke-width:2"/>
+<text x="350" y="222" class="t t-s t-b" text-anchor="middle">Estudio de diario</text>
+<text x="350" y="237" class="t t-xs t-m" text-anchor="middle">relato + conducta</text>
+<rect x="640" y="60" width="240" height="330" rx="10" class="caja"/>
+<text x="654" y="84" class="t t-xs t-b t-m" text-anchor="start">EL CASO DE LA CLÍNICA</text>
+<rect x="652" y="106" width="216" height="70" rx="8" class="c-fis" style="fill-opacity:.55"/>
+<text x="662" y="126" class="t t-s t-b" text-anchor="start">Analítica</text>
+<text x="662" y="144" class="t t-s" text-anchor="start">«De 1.000 que abren Agendar,</text>
+<text x="662" y="159" class="t t-s" text-anchor="start">380 terminan: 38 %.»</text>
+<rect x="652" y="188" width="216" height="70" rx="8" class="c-tra" style="fill-opacity:.55"/>
+<text x="662" y="208" class="t t-s t-b" text-anchor="start">Entrevista</text>
+<text x="662" y="226" class="t t-s" text-anchor="start">«Me pidió hasta una dirección;</text>
+<text x="662" y="241" class="t t-s" text-anchor="start">a la mitad me bajé del bus.»</text>
+<path d="M760 262L760 292" class="ln" style="stroke-width:2;stroke:var(--warm)" marker-end="url(#g5a-w)"/>
+<rect x="652" y="296" width="216" height="86" rx="8" class="c-apl" style="fill-opacity:.55"/>
+<text x="662" y="315" class="t t-s t-b" text-anchor="start">Juntas</text>
+<text x="662" y="332" class="t t-s" text-anchor="start">El registro de 12 campos antes</text>
+<text x="662" y="347" class="t t-s" text-anchor="start">de ver horarios (problema 3) es</text>
+<text x="662" y="362" class="t t-s" text-anchor="start">dónde y por qué se pierde la</text>
+<text x="662" y="377" class="t t-s" text-anchor="start">gente.</text>
+<text x="20" y="430" class="t t-s t-m" text-anchor="start">Cada método tiene un punto ciego. Se combinan: uno del lado «dicen» y uno del lado «hacen», uno de por qué y uno de cuántos.</text>
+<text x="20" y="450" class="t t-xs t-m" text-anchor="start">Adaptado de Rohrer (Nielsen Norman Group, 2014).</text>
+</svg></div><figcaption><b>El mapa de métodos.</b> Dos ejes: lo que la gente dice frente a lo que hace (horizontal) y por qué frente a cuántos (vertical). Las entrevistas son qué dicen y por qué; la indagación contextual, qué hacen y por qué; las encuestas, qué dicen y cuántos; la analítica, qué hacen y cuántos; el diario va en el centro porque mezcla relato y comportamiento. La prueba de usabilidad (capítulo 9) queda en el lado del hacer. Debajo, el ejemplo del curso: «38 % termina una cita» (analítica) no explica nada hasta que una entrevista dice por qué.</figcaption></figure><div class="prose"><p>El caso de la clínica lo muestra con las cifras de un mes. La analítica de la app actual (la versión A) cuenta 1.000 aperturas de «Agendar» y 380 citas creadas, una <b>conversión</b> (<i>conversion rate</i>, la fracción de quienes empiezan que llegan al final) de 38,0 %. Es un dato duro y no dice por qué. Una paciente entrevistada dice que la app «no está mal» y, sin embargo, después contará que llamó por teléfono tres veces porque no encontró cómo cancelar. Cada método responde una pregunta distinta:</p><div class="tbl"><table><thead><tr><th>Pregunta del equipo</th><th>Método</th><th>Qué da</th></tr></thead><tbody><tr><td>¿Qué problemas tienen al pedir una cita y por qué?</td><td>Entrevista semiestructurada</td><td>Historias, motivos y vocabulario</td></tr><tr><td>¿Cómo lo hacen de verdad, con sus manos y su entorno?</td><td>Indagación contextual</td><td>Rodeos, apuntes, interrupciones</td></tr><tr><td>¿Cuántos pacientes sienten esto?</td><td>Encuesta</td><td>Proporciones con margen de error (cuánto puede alejarse el dato de la muestra del valor real)</td></tr><tr><td>¿Dónde abandonan y cuánto?</td><td>Analítica</td><td>Embudos y tasas</td></tr><tr><td>¿Cómo se vive una tarea rara, por ejemplo un control cada mes?</td><td>Estudio de diario</td><td>Episodios a lo largo de semanas</td></tr><tr><td>¿Puede una persona lograr la tarea con este diseño?</td><td>Prueba de usabilidad (<a href="09-pruebas-de-usabilidad.html">capítulo 9</a>)</td><td>Éxito, tiempo y errores observados</td></tr></tbody></table></div><p>Un proyecto serio combina al menos un método de cada fila de arriba y de abajo del mapa. Los libros de referencia (Rogers, Sharp y Preece, <i>Interaction Design</i>; Lazar, Feng y Hochheiser, <i>Research Methods in Human-Computer Interaction</i>) los describen todos con más detalle del que cabe aquí. En lo que sigue, el estudio del curso es concreto: el equipo de desarrollo de la clínica y una diseñadora entrevistan a <b>nueve</b> personas (siete pacientes de 31 a 75 años y las dos recepcionistas) y analizan lo que recogen. A cada una se le llama por su número: «la persona entrevistada 3» (E3), «una paciente de 58 años».</p></div></section>
+<section><h2>Entrevistas semiestructuradas: preguntas abiertas y sin inducir</h2><div class="prose"><p>Una <b>entrevista semiestructurada</b> (<i>semi-structured interview</i>) es una conversación con un guion de temas y de preguntas de partida, pero sin obligación de seguirlo al pie de la letra: si la persona dice algo inesperado, se sigue por ahí. Frente a la <b>estructurada</b> (todas las preguntas, en el mismo orden, como un cuestionario hablado) gana profundidad; frente a la <b>no estructurada</b> (una charla libre) gana comparabilidad entre participantes.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una entrevista es como pescar con caña, no con red. La red (el cuestionario) trae lo que ya se sabía que había. En la caña se tira una carnada abierta («cuénteme de la última vez…») y se espera: lo que pica no estaba en el plan, y suele ser lo más valioso.</p></div><div class="prose"><p>El guion del estudio dura unos 40 minutos y tiene cinco tramos: <b>apertura y consentimiento</b> (el propósito, el permiso y la posibilidad de parar, ver la última sección); <b>contexto</b> (quién es, cómo es su día); <b>historias recientes</b> (el núcleo: la última vez que pidió, canceló o cambió una cita); <b>sondeos</b> (<i>probes</i>, las preguntas de seguimiento: «¿y entonces qué hizo?», «¿por qué?», «cuénteme más») y <b>cierre</b> («¿hay algo que no le pregunté y debería haberle preguntado?»).</p></div><figure class="fig fig-flujo" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 485" style="min-width:760px" role="img" aria-label="La sesión de entrevista de 40 minutos como línea de tiempo. Cinco tramos: apertura y consentimiento, 5 minutos; contexto, 5; historias recientes, 20; cierre, 5; y un colchón de 5 para imprevistos. Sobre las historias, una franja de sondeos: y entonces qué hizo, por qué, cuénteme más. A la derecha, el embudo de preguntas, de las generales a las concretas, y una advertencia: nunca las que proponen la solución." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g5b-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="g5b-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="g5b-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="g5b-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="g5b-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="g5b-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="g5b-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">UNA ENTREVISTA, TRAMO A TRAMO</text>
+<rect x="30" y="150" width="54.5" height="50" rx="6" class="c-tra"/>
+<circle cx="57.2" cy="175" r="11" class="caja"/>
+<text x="57.2" y="179.5" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="57.2" y="216" class="t t-s t-m" text-anchor="middle">5 min</text>
+<rect x="87.5" y="150" width="54.5" height="50" rx="6" class="c-enl"/>
+<circle cx="114.8" cy="175" r="11" class="caja"/>
+<text x="114.8" y="179.5" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="114.8" y="216" class="t t-s t-m" text-anchor="middle">5 min</text>
+<rect x="145" y="150" width="227" height="50" rx="6" class="c-red"/>
+<circle cx="169" cy="175" r="11" class="caja"/>
+<text x="169" y="179.5" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="268.5" y="180" class="t t-b" text-anchor="middle">Historias recientes</text>
+<text x="258.5" y="216" class="t t-s t-m" text-anchor="middle">20 min</text>
+<rect x="375" y="150" width="54.5" height="50" rx="6" class="c-apl"/>
+<circle cx="402.2" cy="175" r="11" class="caja"/>
+<text x="402.2" y="179.5" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="402.2" y="216" class="t t-s t-m" text-anchor="middle">5 min</text>
+<rect x="432.5" y="150" width="54.5" height="50" rx="6" class="caja"/>
+<circle cx="459.8" cy="175" r="11" class="caja"/>
+<text x="459.8" y="179.5" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="459.8" y="216" class="t t-s t-m" text-anchor="middle">5 min</text>
+<rect x="145" y="78" width="227" height="40" rx="8" class="caja" style="stroke-dasharray:4 4"/>
+<text x="258.5" y="96" class="t t-s t-b" text-anchor="middle">Sondeos dentro de cada historia</text>
+<text x="258.5" y="111" class="t t-xs t-m" text-anchor="middle">¿y entonces qué hizo? · ¿por qué? · cuénteme más</text>
+<path d="M260 120L260 146" class="ln" style="stroke-width:1.6" marker-end="url(#g5b-m)"/>
+<text x="30" y="70" class="t t-xs t-b t-m" text-anchor="start">TIEMPO (minutos)</text>
+<circle cx="42" cy="242" r="10" class="caja"/>
+<text x="42" y="246.5" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="62" y="246" class="t t-s t-b" text-anchor="start">Apertura y consentimiento</text>
+<text x="62" y="261" class="t t-s t-m" text-anchor="start">propósito, permiso para anotar o grabar, derecho a parar sin</text>
+<text x="62" y="276" class="t t-s t-m" text-anchor="start">consecuencia.</text>
+<circle cx="42" cy="297" r="10" class="caja"/>
+<text x="42" y="301.5" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="62" y="301" class="t t-s t-b" text-anchor="start">Contexto</text>
+<text x="62" y="316" class="t t-s t-m" text-anchor="start">quién es, cómo es su día, con qué aparato pide la cita.</text>
+<circle cx="42" cy="337" r="10" class="caja"/>
+<text x="42" y="341.5" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="62" y="341" class="t t-s t-b" text-anchor="start">Historias recientes</text>
+<text x="62" y="356" class="t t-s t-m" text-anchor="start">la última vez que pidió, canceló o cambió una cita; sin sugerir la</text>
+<text x="62" y="371" class="t t-s t-m" text-anchor="start">respuesta.</text>
+<circle cx="42" cy="392" r="10" class="caja"/>
+<text x="42" y="396.5" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="62" y="396" class="t t-s t-b" text-anchor="start">Cierre</text>
+<text x="62" y="411" class="t t-s t-m" text-anchor="start">«¿hay algo que no le pregunté y debería haberle preguntado?» y gracias.</text>
+<circle cx="42" cy="432" r="10" class="caja"/>
+<text x="42" y="436.5" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="62" y="436" class="t t-s t-b" text-anchor="start">Colchón</text>
+<text x="62" y="451" class="t t-s t-m" text-anchor="start">imprevistos y silencios; no se llena de preguntas.</text>
+<text x="700" y="54" class="t t-xs t-b t-m" text-anchor="middle">EL EMBUDO DE PREGUNTAS</text>
+<rect x="570" y="70" width="260" height="66" rx="8" class="c-tra"/>
+<text x="700" y="96" class="t t-b" text-anchor="middle">Generales</text>
+<text x="700" y="116" class="t t-xs" text-anchor="middle">«¿Cómo es su semana?»</text>
+<rect x="594" y="150" width="212" height="66" rx="8" class="c-enl"/>
+<text x="700" y="176" class="t t-b" text-anchor="middle">Sobre un caso</text>
+<text x="700" y="196" class="t t-xs" text-anchor="middle">«Cuénteme de la última vez…»</text>
+<rect x="618" y="230" width="164" height="66" rx="8" class="c-red"/>
+<text x="700" y="256" class="t t-b" text-anchor="middle">Concretas</text>
+<text x="700" y="276" class="t t-xs" text-anchor="middle">«¿Qué tocó después?»</text>
+<path d="M700 138L700 148" class="ln" style="stroke-width:1.4" marker-end="url(#g5b-m)"/>
+<path d="M700 218L700 228" class="ln" style="stroke-width:1.4" marker-end="url(#g5b-m)"/>
+<rect x="570" y="322" width="260" height="80" rx="8" class="c-apl" style="stroke-dasharray:5 4;fill-opacity:.4"/>
+<text x="700" y="344" class="t t-b k-apl" text-anchor="middle">Nunca</text>
+<text x="700" y="362" class="t t-s" text-anchor="middle">«¿No le parece difícil?»</text>
+<text x="700" y="378" class="t t-s" text-anchor="middle">«¿Le gustaría un botón grande?»</text>
+<text x="700" y="394" class="t t-xs t-m" text-anchor="middle">(inducen o piden predecir)</text>
+</svg></div><figcaption><b>La sesión de entrevista, de 40 minutos.</b> Cinco tramos en orden: apertura y consentimiento (5 min), contexto (5), historias recientes (20), sondeos intercalados dentro de las historias (se ven como una franja encima) y cierre (5), con un colchón de 5 minutos. A la derecha, el embudo de preguntas: de las generales («¿cómo es su semana?») a las concretas («¿qué tocó después?») y nunca a las que proponen la solución.</figcaption></figure><div class="prose"><p>La habilidad central es <b>no inducir</b> (<i>not leading</i>). Una <b>pregunta inductora</b> (<i>leading question</i>) trae la respuesta puesta: «¿No le parece que la app es difícil de usar?». Casi todo el mundo contesta que sí, por cortesía: es el <b>sesgo de aquiescencia</b> (<i>acquiescence bias</i>), la tendencia a decir que sí. Otras trampas frecuentes:</p><ul><li>La <b>pregunta hipotética</b> (<i>hypothetical question</i>): «¿Usaría una app con un botón más grande?». Nadie sabe lo que haría; casi todos dicen que sí. Se reemplaza por lo que <i>hizo</i>: «¿Qué hizo la última vez que no encontró un botón?».</li><li>La <b>pregunta cerrada</b> (<i>closed question</i>, de sí o no): «¿Es fácil agendar?». Da una palabra donde se necesita una historia.</li><li>La <b>pregunta doble</b> (<i>double-barreled question</i>): «¿La app le parece lenta y confusa?». Si responde «sí», ¿a cuál de las dos?</li><li>La que <b>pide diseñar</b> a la persona entrevistada: «¿Cómo mejoraría la app?». Diseñar es trabajo del equipo; la persona aporta los hechos y las frustraciones, y de ahí salen las ideas.</li></ul><p>La regla del patrón de este capítulo, «pregunta por lo que hizo, no por lo que haría», se apoya en la <b>técnica del incidente crítico</b> (<i>critical incident technique</i>): pedir el último caso concreto. Un recuerdo reciente y específico es mucho más fiable que una opinión general, que es un promedio inventado en el momento. La versión para la calle del mismo consejo la popularizó Rob Fitzpatrick en <i>The Mom Test</i> (2013): hablar del pasado de la persona y no de tu idea.</p><p>Así suena una buena secuencia con la persona entrevistada 1 (E1, una madre de 31 años). Nota cómo cada pregunta nace de lo que ella acaba de decir:</p><blockquote><p><b>Entrevistadora:</b> Cuénteme de la última vez que pidió una cita para su hijo. <b>E1:</b> Fue el jueves, en el bus. Abrí la app, toqué «Agendar» y me pidió un montón de datos. <b>Entrevistadora:</b> ¿Y qué hizo entonces? <b>E1:</b> Empecé a llenarlos con una mano, que en la otra llevaba al niño. Me pidió hasta una dirección. A la mitad me bajé del bus y lo dejé. <b>Entrevistadora:</b> ¿Qué pasó después? <b>E1:</b> Llamé desde la oficina. Me atendió una señorita en un minuto.</p></blockquote><p>Esa conversación, sin una sola palabra sobre «registro» dicha por la entrevistadora, trajo tres hallazgos: el contexto (en el bus, con una mano), la causa del abandono (el registro largo, el problema 3 de la lista del curso: un registro de 12 campos antes de ver los horarios) y la salida que usa (llamar). Un cuestionario con «¿le parece largo el registro?» habría recogido un «sí» sin nada de esto.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reescribe preguntas de entrevista: el laboratorio marca las que inducen la respuesta y propone la versión abierta</h3></div><p class="hint">Primero clasifica las diez preguntas del guion de un estudiante (inductora, hipotética, cerrada, doble o buena) y revisa tu puntaje; cada error muestra la reescritura que pide un recuerdo concreto. Después escribe una pregunta tuya en el cuadro: el detector la marca con las trampas que encuentra (adjetivos que sugieren, «usaría», sí o no, dos preguntas en una) y la compara con una pregunta anclada en la última vez.</p><style>
+[id="05-lab-1"] .i05a-lista{display:grid;gap:8px}
+[id="05-lab-1"] .i05a-fila{display:grid;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card)}
+[id="05-lab-1"] .i05a-fila.ok{border-color:var(--good);background:var(--good-soft)}
+[id="05-lab-1"] .i05a-fila.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="05-lab-1"] .i05a-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,170px);gap:8px 12px;align-items:center}
+[id="05-lab-1"] .i05a-q{font:500 .95rem var(--f-body);color:var(--ink)}
+[id="05-lab-1"] .i05a-n{font:700 .75rem var(--f-display);color:var(--muted);margin-right:6px}
+[id="05-lab-1"] .i05a-fb{font:400 .88rem var(--f-body);color:var(--ink);display:grid;gap:2px}
+[id="05-lab-1"] .i05a-fb b{font-family:var(--f-display)}
+[id="05-lab-1"] .i05a-fb i{font-style:normal;color:var(--good);font-weight:600}
+[id="05-lab-1"] textarea{width:100%;box-sizing:border-box;min-height:64px;font:500 .95rem var(--f-body);padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);resize:vertical}
+[id="05-lab-1"] .i05a-sub{font:700 .78rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+[id="05-lab-1"] .i05a-barra{display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+[id="05-lab-1"] .i05a-barra i{display:block;height:100%;background:var(--good);transition:width .25s}
+@media (max-width:520px){[id="05-lab-1"] .i05a-top{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){[id="05-lab-1"] .i05a-barra i{transition:none}}
+</style>
+<div class="i05a-sub">1. Clasifica las diez preguntas del guion de un estudiante</div>
+<div class="i05a-lista" id="i05a-lista"></div>
+<div class="btns">
+  <button type="button" class="primary" id="i05a-rev">Revisar mis respuestas</button>
+  <button type="button" id="i05a-rei">Reiniciar</button>
+</div>
+<div class="i05a-barra" role="img" aria-label="Avance de aciertos"><i id="i05a-bar" style="width:0%"></i></div>
+<div class="i05a-sub">2. Escribe una pregunta tuya y mira qué trampas tiene</div>
+<textarea id="i05a-txt" aria-label="Tu pregunta de entrevista" placeholder="Por ejemplo: ¿Es fácil cancelar una cita en la app?"></textarea>
+<div class="btns">
+  <button type="button" class="primary" id="i05a-ana">Analizar mi pregunta</button>
+  <button type="button" id="i05a-ej">Probar con un ejemplo</button>
+</div>
+<div class="readout texto" id="i05a-out" aria-live="polite"></div>
+<p class="hint">El detector del paso 2 busca señales en el texto (adjetivos que sugieren, «usaría», preguntas de sí o no, dos preguntas en una) y no entiende el sentido: sirve para entrenar el ojo, no para reemplazar la lectura de un compañero. Una pregunta puede tener varias trampas a la vez.</p></div><div class="prose"><p>Una nota de método. ¿Cuántas entrevistas bastan? No hay un número mágico: nueve entrevistas son pocas para saber <i>cuántos</i> pacientes sufren un problema (eso lo da la encuesta o la analítica) y suficientes para descubrir que el problema <i>existe</i> y cómo se ve por dentro. Se entrevista hasta que las historias nuevas dejan de traer temas nuevos. Y se entrevista a personas distintas entre sí: el estudio mezcló madres que piden por sus hijos, adultos mayores con controles mensuales y a quienes atienden el teléfono, y no solo al público «promedio» de la clínica (edad media 41,6 años), que no existe en ningún mostrador.</p></div></section>
+<section><h2>Indagación contextual: observar el trabajo donde ocurre</h2><div class="prose"><p>La entrevista tiene un límite: la gente describe su trabajo con los pasos que <i>recuerda</i>, y recuerda lo explícito. Lo que se hace por costumbre (el atajo, el papel pegado en el monitor, la llamada a la prima que sabe usar la app) no se cuenta porque ya no se nota. La <b>indagación contextual</b> (<i>contextual inquiry</i>), de Hugh Beyer y Karen Holtzblatt (<i>Contextual Design</i>, 1998), va al lugar donde ocurre la tarea y mira mientras la persona la hace, con preguntas cortas en el momento.</p><p>Sus cuatro principios: <b>contexto</b> (en el lugar real, no en una sala), <b>asociación</b> (<i>partnership</i>: el investigador y la persona exploran juntos, como un aprendiz con su maestro), <b>interpretación</b> (se comparte lo que se entiende para que la persona lo corrija: «¿entonces la libreta es para anotar a quienes no pudieron cancelar?») y <b>enfoque</b> (se mira con una pregunta de investigación, no «a ver qué pasa»).</p><p>El estudio incluyó una sesión de dos horas detrás del mostrador con una de las recepcionistas. Lo que apareció no estaba en ninguna entrevista:</p><ul><li>Junto al teléfono hay una <b>libreta</b> donde anota, a lápiz, los llamados de quienes «no encontraron cómo cancelar» en la app. La cancelación escondida en el menú ⋮ de cada cita (problema 1) tiene un costo humano medible: cada línea de la libreta es una llamada.</li><li>Cuando un paciente llama a confirmar, ella abre la app <i>del lado del personal</i> y lee en voz alta la pantalla. Más de una vez el paciente le pidió que repitiera la fecha porque no entendió «03/04» (problema 2).</li><li>A mediodía, con la fila al mostrador, atiende el teléfono con una mano y teclea con la otra: la recepción también usa el sistema con una mano.</li></ul><p>Ninguna de esas observaciones aparece si solo se pregunta «¿tiene problemas con la app?». Observar es caro (toma horas por persona) y por eso se hace con pocas personas, pero es el método que más cambia las ideas del equipo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Observa a una persona pedir una cita (o reservar algo) sin ayudarla</h3></div><p>Pide permiso a una persona cercana (un familiar, un compañero) para mirar cómo reserva algo en línea: una cita, una mesa, una entrada de cine, un turno en una peluquería. Sirve cualquier sitio o app con reservas. No grabes audio ni video, no apuntes datos personales (nombre, documento, salud) y detente si la persona se incomoda. Necesitas lápiz, papel y 15 minutos. Dile: «Haz lo que harías normalmente; yo solo miro y no te voy a ayudar. Si quieres, puedes pensar en voz alta».</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Paso | Qué hizo | Qué dijo | Duda o error | Rodeo o atajo</span>
+<span class="ln">1    |          |          |              |</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Mira sin intervenir. Cuando se atasque, cuenta hasta diez antes de ayudar: anota el atasco, no lo arregles.</span></li><li><span>Al final haz tres preguntas de seguimiento sobre lo que <i>viste</i> («aquí tocaste dos veces, ¿qué esperabas que pasara?»), no sobre lo que opinas del sitio.</span></li><li><span>Subraya cada rodeo (una pestaña que abrió, algo que buscó afuera) y cada duda.</span></li></ol><p><b>Qué observar:</b> casi seguro verás algo que la persona no habría mencionado en una entrevista: un botón que tardó en encontrar, un dato que no sabía y fue a buscar, una pestaña auxiliar. Son los puntos donde el diseño le pide un esfuerzo que no es de la tarea. Compara tus notas con lo que dirías si le hubieras <i>preguntado</i> cómo reserva: normalmente la versión contada es más corta y más limpia.</p></div></section>
+<section><h2>Encuestas: preguntas bien hechas, escalas de Likert y sesgos de respuesta</h2><div class="prose"><p>La entrevista dice <i>por qué</i> con pocas personas; la <b>encuesta</b> (<i>survey</i>) pregunta lo mismo a muchas y dice <i>cuántas</i>. Su costo es la profundidad: nadie puede repreguntar una respuesta rara. Por eso se hace <i>después</i> de las entrevistas, con preguntas que las entrevistas ya mostraron relevantes («de las 12 cosas que se dijeron, ¿cuáles le pasan a usted y con qué frecuencia?»), y no antes.</p><p>La escala más usada es la de <b>Likert</b> (<i>Likert scale</i>, de Rensis Likert, 1932): se presenta una afirmación y la persona marca su grado de acuerdo, normalmente en 5 o en 7 puntos, desde «muy en desacuerdo» hasta «muy de acuerdo». Sirve para actitudes («la app me resulta fácil de usar») y es la base de cuestionarios estándar como el SUS (<i>System Usability Scale</i>, escala de usabilidad del sistema) del <a href="09-pruebas-de-usabilidad.html">capítulo 9</a>, pero se rompe con facilidad. Los sesgos de respuesta, que el diseño de las preguntas puede reducir:</p><ul><li><b>Aquiescencia</b>: marcar «de acuerdo» por inercia. Se mitiga alternando afirmaciones positivas y negativas (el SUS lo hace) y con preguntas de contenido en vez de acuerdo.</li><li><b>Deseabilidad social</b> (<i>social desirability bias</i>): contestar lo que quedaría bien. Pasa con temas como «¿cuántas veces olvida una cita?». Se baja con anonimato y con preguntas sin juicio («algunas personas faltan a veces, ¿le pasó en el último año?»).</li><li><b>Tendencia central</b>: marcar siempre el punto medio. Una escala par (sin punto medio) la evita, pero obliga a decidir a quien de verdad está neutral.</li><li><b>Efecto del orden</b>: las primeras opciones y las preguntas previas influyen en las siguientes. Se aleatoriza el orden cuando se puede.</li><li><b>Pregunta doble o cargada</b>: las mismas del apartado anterior, ahora sin posibilidad de repreguntar.</li></ul><p>Y un sesgo de quien responde, no de lo que se pregunta: <b>quienes contestan no son todos</b>. Si la encuesta se manda por la propia app, solo la verán quienes la usan: se pierden don Aurelio y quienes llaman por teléfono. Un 90 % de «satisfechos» de entre quienes contestan en la app no dice nada de quienes se rindieron en el registro.</p><p>¿Cuántas respuestas hacen falta? Para estimar una proporción <span class="math">p</span> con <b>margen de error</b> (<i>margin of error</i>) <span class="math">e</span> y nivel de confianza del 95 % (<span class="math">z = 1{,}96</span>) basta, en el caso más desfavorable (<span class="math">p = 0{,}5</span>):</p><div class="math-display">n = \frac{z^2\,p\,(1-p)}{e^2}</div><p>Con <span class="math">e = 0{,}05</span> (±5 puntos) salen 385 respuestas. Y como la clínica tiene 3.200 pacientes activos, la <b>población es finita</b> (<i>finite population</i>: el universo es pequeño y conocido, no millones) y se corrige con <span class="math">n' = n / (1 + (n-1)/N)</span>: bastan unas 344. Con 100 respuestas el margen sube a unos ±10 puntos (9,8). Cuenta <b>respuestas válidas</b>, no encuestas enviadas: si el 20 % contesta, para 344 hay que invitar a unas 1.700 personas. La estadística completa del muestreo está en <a href="https://aaramirez.github.io/mate-probabilidad/temario.html" target="_blank" rel="noopener">Probabilidad y estadística</a>.</p></div></section>
+<section><h2>Estudios de diario y analítica: lo que pasa cuando nadie mira</h2><div class="prose"><p>Algunas tareas ocurren una vez al mes, en el momento menos pensado y lejos del investigador. Don Aurelio saca cita para el control de la presión cada mes; no se puede esperar a que ocurra delante de alguien. El <b>estudio de diario</b> (<i>diary study</i>) pide a las personas que participan registrar durante días o semanas, cuando ocurre, lo que hicieron y sintieron: una nota de voz de 30 segundos, una foto de la pantalla (sin datos personales), una línea en un formulario de dos preguntas. El <b>muestreo de experiencias</b> (<i>experience sampling</i>) invierte el sentido: la app avisa en momentos al azar para que la persona anote lo que hace en ese instante. Dan el <i>cuándo</i> y el <i>dónde</i> reales (el bus, la fila del banco, la noche anterior) con menos olvido que una entrevista de semanas después, a cambio de pedirle trabajo extra a quien participa, por lo que dura poco y recompensa el esfuerzo.</p><p>La otra fuente de lo que pasa sin que nadie mire es la <b>analítica</b> (<i>analytics</i>): los eventos que la propia app registra. El resultado típico es un <b>embudo</b> (<i>funnel</i>): cuántas personas llegan a cada paso y cuántas se pierden. El de la app actual, de un mes:</p></div><figure class="fig fig-comparacion" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="El embudo de la app actual, versión A, en un mes. De 1.000 personas que abren Agendar, 640 terminan el registro, 560 eligen servicio, 470 eligen fecha y hora, 410 confirman y 380 quedan con una cita creada, que es el 38,0 por ciento. El mayor abandono es el registro de 12 campos: se van 360 de cada 1.000, el 36,0 por ciento. Los otros cuatro pasos pierden 80, 90, 60 y 30." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g5c-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="g5c-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="g5c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="g5c-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="g5c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="g5c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="g5c-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">EMBUDO DE «AGENDAR», APP ACTUAL (A), UN MES</text>
+<text x="243" y="82" class="t t-s" text-anchor="end">Abre «Agendar»</text>
+<rect x="255" y="64" width="460" height="30" rx="5" class="c-red"/>
+<text x="707" y="84" class="t t-b" text-anchor="end">1.000</text>
+<text x="243" y="134" class="t t-s t-b" text-anchor="end">Termina el registro (12 campos)</text>
+<rect x="255" y="116" width="294.4" height="30" rx="5" class="c-red"/>
+<text x="541.4" y="136" class="t t-b" text-anchor="end">640</text>
+<rect x="549.4" y="116" width="165.6" height="30" rx="5" class="c-apl" style="fill-opacity:.5;stroke-dasharray:3 3"/>
+<text x="632.2" y="136" class="t t-s t-b k-apl" text-anchor="end">−360</text>
+<text x="880" y="136" class="t t-s t-m" text-anchor="end">64,0 %</text>
+<text x="243" y="186" class="t t-s" text-anchor="end">Elige servicio</text>
+<rect x="255" y="168" width="257.6" height="30" rx="5" class="c-red"/>
+<text x="504.6" y="188" class="t t-b" text-anchor="end">560</text>
+<rect x="512.6" y="168" width="36.8" height="30" rx="5" class="c-apl" style="fill-opacity:.5;stroke-dasharray:3 3"/>
+<text x="557.4" y="188" class="t t-s t-b k-apl" text-anchor="start">−80</text>
+<text x="880" y="188" class="t t-s t-m" text-anchor="end">87,5 %</text>
+<text x="243" y="238" class="t t-s" text-anchor="end">Elige fecha y hora</text>
+<rect x="255" y="220" width="216.2" height="30" rx="5" class="c-red"/>
+<text x="463.2" y="240" class="t t-b" text-anchor="end">470</text>
+<rect x="471.2" y="220" width="41.4" height="30" rx="5" class="c-apl" style="fill-opacity:.5;stroke-dasharray:3 3"/>
+<text x="520.6" y="240" class="t t-s t-b k-apl" text-anchor="start">−90</text>
+<text x="880" y="240" class="t t-s t-m" text-anchor="end">83,9 %</text>
+<text x="243" y="290" class="t t-s" text-anchor="end">Confirma</text>
+<rect x="255" y="272" width="188.6" height="30" rx="5" class="c-red"/>
+<text x="435.6" y="292" class="t t-b" text-anchor="end">410</text>
+<rect x="443.6" y="272" width="27.6" height="30" rx="5" class="c-apl" style="fill-opacity:.5;stroke-dasharray:3 3"/>
+<text x="479.2" y="292" class="t t-s t-b k-apl" text-anchor="start">−60</text>
+<text x="880" y="292" class="t t-s t-m" text-anchor="end">87,2 %</text>
+<text x="243" y="342" class="t t-s" text-anchor="end">Cita creada</text>
+<rect x="255" y="324" width="174.8" height="30" rx="5" class="c-enl"/>
+<text x="421.8" y="344" class="t t-b" text-anchor="end">380</text>
+<rect x="429.8" y="324" width="13.8" height="30" rx="5" class="c-apl" style="fill-opacity:.5;stroke-dasharray:3 3"/>
+<text x="451.6" y="344" class="t t-s t-b k-apl" text-anchor="start">−30</text>
+<text x="880" y="344" class="t t-s t-m" text-anchor="end">92,7 %</text>
+<text x="880" y="52" class="t t-xs t-b t-m" text-anchor="end">% DEL PASO ANTERIOR</text>
+<path d="M700 154L669.4 134" class="ln" style="stroke-width:1.6;stroke:var(--warm)" marker-end="url(#g5c-w)"/>
+<text x="700" y="168" class="t t-s t-b k-warm" text-anchor="start">36,0 % de todos se van aquí</text>
+<rect x="20" y="384" width="860" height="42" rx="8" class="caja"/>
+<text x="34" y="402" class="t t-b" text-anchor="start">Conversión total: 380 de 1.000 = 38,0 %.</text>
+<text x="34" y="418" class="t t-s t-m" text-anchor="start">Se pierden 620; el registro, 360 (58,1 % de las pérdidas); los otros cuatro pasos juntos, 260.</text>
+</svg></div><figcaption><b>El embudo de la app actual (A), en un mes.</b> De 1.000 personas que abren «Agendar», 640 terminan el registro (64,0 % del paso anterior), 560 eligen servicio (87,5 %), 470 eligen fecha y hora (83,9 %), 410 confirman (87,2 %) y 380 quedan con una cita creada (92,7 %): 38,0 % del total. El mayor abandono es el registro: se van 360 de 1.000 (36,0 %). Los otros cuatro pasos juntos pierden 260. Una barra naranja marca la pérdida de cada paso.</figcaption></figure><div class="prose"><p>El embudo localiza el problema y no lo explica. Sabemos que el registro pierde 360 personas; no sabemos si es porque son doce campos, porque pide datos que la persona no tiene a mano o porque el teléfono se pone incómodo. Para eso son las entrevistas, que ya dieron la hipótesis (el problema 3). Las herramientas de <b>grabación de sesiones</b> (<i>session recording</i>, ver la pantalla de la persona como una película) y los <b>mapas de calor</b> (<i>heat maps</i>, dibujo de dónde toca o mira la gente con colores más intensos donde hay más toques) (Microsoft Clarity o Hotjar, como ejemplos del mercado, y también Google Analytics o Matomo para los eventos) agregan <i>dónde</i> tocan, pero tienen un riesgo propio: una clínica no puede grabar la pantalla de la app con nombres o motivos de consulta. Antes de instalar nada hay que decidir qué eventos se miden y que no incluyan datos de salud (más en la última sección).</p><p>La analítica tiene una trampa más, de interpretación: un 38 % de conversión <b>no es un 38 % de personas que querían una cita</b>. Entre quienes abren «Agendar» hay curiosos, quienes ya tenían cita y solo la revisan, quienes se equivocaron de botón. Por eso el capítulo 10 usa esta cifra como <b>línea base</b> (<i>baseline</i>, la medida de partida con la que se compara el rediseño) para comparar contra el rediseño y no como medida absoluta de éxito.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> Los equipos de producto mezclan los métodos en un solo repositorio de investigación: las notas y grabaciones de las entrevistas se etiquetan en herramientas como Dovetail, Condens, Notion o una hoja de cálculo; las encuestas salen con Google Forms, Typeform o LimeSurvey; los diarios se llevan con aplicaciones de mensajería o formularios móviles, y la analítica de producto con Mixpanel, Amplitude, Google Analytics o Matomo. En salud y en bancos, además, cada herramienta de analítica pasa por una revisión de privacidad. Son ejemplos del mercado: ninguno es necesario para aprender el método, que funciona con papel y una hoja de cálculo.</p></div></section>
+<section><h2>Análisis temático y diagramas de afinidad</h2><div class="prose"><p>Nueve entrevistas de 40 minutos son unas 6 horas de conversación y varias páginas de notas. El trabajo de convertirlas en conocimiento es el análisis, y no es «leer y sacar conclusiones»: es un proceso que se puede explicar y repetir. El <b>análisis temático</b> (<i>thematic analysis</i>), descrito por Virginia Braun y Victoria Clarke (2006), tiene seis fases.</p></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:760px" role="img" aria-label="El análisis temático en seis fases, con los datos del estudio del curso. Fase 1, familiarizarse: transcribir y releer las nueve entrevistas. Fase 2, codificar: 40 notas, cada una con su código y la persona entrevistada. Fase 3, buscar temas: agrupar por afinidad, salen seis grupos. Fase 4, revisar los temas: cada grupo es coherente y se distingue de los demás, y si no, se vuelve a los datos. Fase 5, definir y nombrar: una frase por tema. Fase 6, informar: de los temas a las tres personas del capítulo 6. Una flecha punteada devuelve de la fase 4 a la 2 y la 3." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g5d-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="g5d-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="g5d-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="g5d-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="g5d-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="g5d-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="g5d-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">ANÁLISIS TEMÁTICO (BRAUN Y CLARKE, 2006), CON LOS DATOS DEL ESTUDIO</text>
+<rect x="20" y="56" width="250" height="120" rx="10" class="c-tra" style="fill-opacity:.6"/>
+<circle cx="42" cy="80" r="12" class="caja"/>
+<text x="42" y="84.5" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="62" y="85" class="t t-b" text-anchor="start">Familiarizarse</text>
+<text x="34" y="112" class="t t-s" text-anchor="start">Transcribir y releer las 9</text>
+<text x="34" y="127" class="t t-s" text-anchor="start">entrevistas, unas 6 horas de</text>
+<text x="34" y="142" class="t t-s" text-anchor="start">conversación.</text>
+<rect x="325" y="56" width="250" height="120" rx="10" class="c-tra" style="fill-opacity:.6"/>
+<circle cx="347" cy="80" r="12" class="caja"/>
+<text x="347" y="84.5" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="367" y="85" class="t t-b" text-anchor="start">Codificar</text>
+<text x="339" y="112" class="t t-s" text-anchor="start">Sacar 40 notas; cada una con su</text>
+<text x="339" y="127" class="t t-s" text-anchor="start">código y el número de la persona</text>
+<text x="339" y="142" class="t t-s" text-anchor="start">entrevistada.</text>
+<rect x="630" y="56" width="250" height="120" rx="10" class="c-red" style="fill-opacity:.6"/>
+<circle cx="652" cy="80" r="12" class="caja"/>
+<text x="652" y="84.5" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="672" y="85" class="t t-b" text-anchor="start">Buscar temas</text>
+<text x="644" y="112" class="t t-s" text-anchor="start">Agrupar por afinidad, de lo concreto</text>
+<text x="644" y="127" class="t t-s" text-anchor="start">a lo general: salen 6 grupos.</text>
+<rect x="630" y="236" width="250" height="120" rx="10" class="c-red" style="fill-opacity:.6"/>
+<circle cx="652" cy="260" r="12" class="caja"/>
+<text x="652" y="264.5" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="672" y="265" class="t t-b" text-anchor="start">Revisar los temas</text>
+<text x="644" y="292" class="t t-s" text-anchor="start">¿Cada grupo es coherente por dentro</text>
+<text x="644" y="307" class="t t-s" text-anchor="start">y distinto de los demás? Si no,</text>
+<text x="644" y="322" class="t t-s" text-anchor="start">volver a los datos.</text>
+<rect x="325" y="236" width="250" height="120" rx="10" class="c-enl" style="fill-opacity:.6"/>
+<circle cx="347" cy="260" r="12" class="caja"/>
+<text x="347" y="264.5" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="367" y="265" class="t t-b" text-anchor="start">Definir y nombrar</text>
+<text x="339" y="292" class="t t-s" text-anchor="start">Una frase por tema: «Registro largo</text>
+<text x="339" y="307" class="t t-s" text-anchor="start">antes de ver horarios».</text>
+<rect x="20" y="236" width="250" height="120" rx="10" class="c-enl" style="fill-opacity:.6"/>
+<circle cx="42" cy="260" r="12" class="caja"/>
+<text x="42" y="264.5" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="62" y="265" class="t t-b" text-anchor="start">Informar</text>
+<text x="34" y="292" class="t t-s" text-anchor="start">De los temas a las 3 personas</text>
+<text x="34" y="307" class="t t-s" text-anchor="start">(capítulo 6), con citas y personas</text>
+<text x="34" y="322" class="t t-s" text-anchor="start">entrevistadas.</text>
+<path d="M270 116L321 116" class="ln" style="stroke-width:2" marker-end="url(#g5d-m)"/>
+<path d="M575 116L626 116" class="ln" style="stroke-width:2" marker-end="url(#g5d-m)"/>
+<path d="M755 176L755 232" class="ln" style="stroke-width:2" marker-end="url(#g5d-m)"/>
+<path d="M630 296L579 296" class="ln" style="stroke-width:2" marker-end="url(#g5d-m)"/>
+<path d="M325 296L274 296" class="ln" style="stroke-width:2" marker-end="url(#g5d-m)"/>
+<path d="M650 234L545 180" class="ln" style="stroke-width:1.8;stroke:var(--warm);stroke-dasharray:5 4" marker-end="url(#g5d-w)"/>
+<text x="305" y="212" class="t t-s t-b k-warm" text-anchor="start">si no encaja, otra vuelta a los datos</text>
+<text x="20" y="384" class="t t-s t-m" text-anchor="start">No es lineal: el análisis va y vuelve. Aquí se detiene cuando los temas se sostienen con citas y con varias personas entrevistadas.</text>
+</svg></div><figcaption><b>El análisis temático, en seis fases, con los datos del estudio.</b> ① Familiarizarse: transcribir y releer las nueve entrevistas. ② Codificar: extraer 40 notas y darle un código a cada una. ③ Buscar temas: agrupar las notas por afinidad, de lo concreto a lo general (seis grupos). ④ Revisar los temas: cada grupo tiene sentido por dentro y se distingue de los demás; volver a los datos. ⑤ Definir y nombrar: una frase por tema. ⑥ Informar: de los temas a las tres personas. Flechas de retorno entre ③ y ④: el análisis se repite.</figcaption></figure><div class="prose"><p>El <b>diagrama de afinidad</b> (<i>affinity diagram</i>) es la herramienta física de las fases ② a ⑤. Viene del método KJ (por Kawakita Jiro, el antropólogo japonés que lo creó en los años sesenta), y Beyer y Holtzblatt lo adaptaron al diseño. Cada observación va en una nota adhesiva; el equipo las pega en una pared y las <b>mueve en silencio</b> hasta que se agrupan por parecido. Dos reglas importan. La primera: los grupos <b>emergen de los datos</b>, no se decide primero la lista de categorías (si ya sabes los grupos, no analizas, clasificas). La segunda: cada nota recuerda de qué persona entrevistada viene, porque un tema que repiten tres personas es un patrón y uno que dice una sola es una anécdota.</p><p>El estudio produjo 40 notas, atribuidas con el número de la persona entrevistada (E1 a E9). Al agruparlas emergen <b>seis temas</b>; la tabla dice cuántas notas tiene cada uno y de cuántos participantes distintos vienen:</p><div class="tbl"><table><thead><tr><th>Tema</th><th>Notas</th><th>Personas entrevistadas distintas</th><th>Problema de la lista</th></tr></thead><tbody><tr><td>Registro largo antes de ver horarios</td><td>7</td><td>7</td><td>3</td></tr><tr><td>La fecha escrita a mano</td><td>6</td><td>6</td><td>2</td></tr><tr><td>Cancelar es difícil y da miedo</td><td>7</td><td>7</td><td>1 y 8</td></tr><tr><td>¿Quedó agendada mi cita?</td><td>6</td><td>6</td><td>4 y 10</td></tr><tr><td>Leer y tocar en el teléfono</td><td>7</td><td>7</td><td>5 y 6</td></tr><tr><td>Llamar a la clínica como plan B</td><td>7</td><td>5</td><td>7 y 9</td></tr></tbody></table></div><p>Los seis temas no están todos repartidos entre todos. Quienes piden por sus hijos (E1, E2 y E5) hablan de registro, bus y mano ocupada; los mayores (E3, E4 y E6) hablan de fecha, letra y llamar; las dos recepcionistas (E8 y E9) hablan de cancelaciones, equívocos y quejas. La persona entrevistada 7 (E7, 58 años) toca temas de los dos primeros grupos: es un caso intermedio que no se fuerza a una categoría. Esa lectura, qué temas pesan para quién, es el puente al próximo capítulo.</p></div><figure class="fig fig-flujo" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="De las entrevistas a las personas. Nueve entrevistas, siete de pacientes y dos de recepcionistas, producen 40 notas; las notas se agrupan en seis temas; los temas, leídos por quién los dice, dibujan tres grupos de personas que el capítulo 6 convierte en las protopersonas Paola, don Aurelio y Rebeca. Debajo, el control de cada etapa: una cita textual detrás de cada nota, más de una persona entrevistada detrás de cada tema, y datos de más de un grupo para cada persona. Los temas son registro largo, fecha escrita a mano, cancelar, si quedó agendada, leer y tocar en el teléfono, y llamar como plan B." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="g5e-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="g5e-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="g5e-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="g5e-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="g5e-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="g5e-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="g5e-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">DE NUEVE ENTREVISTAS A TRES PERSONAS</text>
+<rect x="20" y="54" width="170" height="84" rx="10" class="c-tra" style="fill-opacity:.6"/>
+<text x="105" y="98" class="t t-b" text-anchor="middle" style="font-size:30px">9</text>
+<text x="105" y="122" class="t" text-anchor="middle">entrevistas</text>
+<rect x="253" y="54" width="170" height="84" rx="10" class="c-red" style="fill-opacity:.6"/>
+<text x="338" y="98" class="t t-b" text-anchor="middle" style="font-size:30px">40</text>
+<text x="338" y="122" class="t" text-anchor="middle">notas</text>
+<path d="M194 102L249 102" class="ln" style="stroke-width:2" marker-end="url(#g5e-m)"/>
+<text x="221.5" y="84" class="t t-xs t-m" text-anchor="middle">extraer</text>
+<rect x="486" y="54" width="170" height="84" rx="10" class="c-enl" style="fill-opacity:.6"/>
+<text x="571" y="98" class="t t-b" text-anchor="middle" style="font-size:30px">6</text>
+<text x="571" y="122" class="t" text-anchor="middle">temas</text>
+<path d="M427 102L482 102" class="ln" style="stroke-width:2" marker-end="url(#g5e-m)"/>
+<text x="454.5" y="84" class="t t-xs t-m" text-anchor="middle">agrupar</text>
+<rect x="719" y="54" width="170" height="84" rx="10" class="c-apl" style="fill-opacity:.6"/>
+<text x="804" y="98" class="t t-b" text-anchor="middle" style="font-size:30px">3</text>
+<text x="804" y="122" class="t" text-anchor="middle">personas</text>
+<path d="M660 102L715 102" class="ln" style="stroke-width:2" marker-end="url(#g5e-m)"/>
+<text x="687.5" y="72" class="t t-xs t-m" text-anchor="middle">según quién</text>
+<text x="687.5" y="84" class="t t-xs t-m" text-anchor="middle">lo dice</text>
+<rect x="20" y="168" width="170" height="224" rx="10" class="caja"/>
+<text x="34" y="192" class="t t-b" text-anchor="start">Quiénes</text>
+<text x="34" y="216" class="t t-s t-m" text-anchor="start">7 pacientes de 31 a 75</text>
+<text x="34" y="231" class="t t-s t-m" text-anchor="start">años y 2</text>
+<text x="34" y="246" class="t t-s t-m" text-anchor="start">recepcionistas.</text>
+<text x="34" y="267" class="t t-s t-m" text-anchor="start">Unos 40 minutos cada</text>
+<text x="34" y="282" class="t t-s t-m" text-anchor="start">una, sin nombre: «la</text>
+<text x="34" y="297" class="t t-s t-m" text-anchor="start">persona entrevistada</text>
+<text x="34" y="312" class="t t-s t-m" text-anchor="start">3».</text>
+<text x="34" y="324" class="t t-s t-b" text-anchor="start">Control:</text>
+<text x="34" y="340" class="t t-s t-m" text-anchor="start">¿hay una cita textual</text>
+<text x="34" y="355" class="t t-s t-m" text-anchor="start">detrás de cada nota?</text>
+<rect x="253" y="168" width="170" height="224" rx="10" class="caja"/>
+<text x="267" y="192" class="t t-b" text-anchor="start">Las 40 notas</text>
+<text x="267" y="216" class="t t-s t-m" text-anchor="start">7 + 6 + 7 + 6 + 7 + 7,</text>
+<text x="267" y="231" class="t t-s t-m" text-anchor="start">repartidas entre los</text>
+<text x="267" y="246" class="t t-s t-m" text-anchor="start">nueve: 4 o 5 notas por</text>
+<text x="267" y="261" class="t t-s t-m" text-anchor="start">persona entrevistada.</text>
+<text x="267" y="324" class="t t-s t-b" text-anchor="start">Control:</text>
+<text x="267" y="340" class="t t-s t-m" text-anchor="start">¿cada nota dice qué</text>
+<text x="267" y="355" class="t t-s t-m" text-anchor="start">hizo, no qué haría?</text>
+<rect x="486" y="168" width="170" height="224" rx="10" class="caja"/>
+<text x="500" y="192" class="t t-b" text-anchor="start">Los 6 temas</text>
+<text x="500" y="214" class="t t-s t-m" text-anchor="start">· Registro largo (7)</text>
+<text x="500" y="230" class="t t-s t-m" text-anchor="start">· Fecha a mano (6)</text>
+<text x="500" y="246" class="t t-s t-m" text-anchor="start">· Cancelar (7)</text>
+<text x="500" y="262" class="t t-s t-m" text-anchor="start">· ¿Quedó agendada? (6)</text>
+<text x="500" y="278" class="t t-s t-m" text-anchor="start">· Leer y tocar (7)</text>
+<text x="500" y="294" class="t t-s t-m" text-anchor="start">· Llamar, plan B (7)</text>
+<text x="500" y="324" class="t t-s t-b" text-anchor="start">Control:</text>
+<text x="500" y="340" class="t t-s t-m" text-anchor="start">¿más de una persona por</text>
+<text x="500" y="355" class="t t-s t-m" text-anchor="start">tema?</text>
+<rect x="719" y="168" width="170" height="224" rx="10" class="caja"/>
+<text x="733" y="192" class="t t-b" text-anchor="start">Las 3 personas</text>
+<text x="733" y="216" class="t t-s t-b" text-anchor="start">Paola</text>
+<text x="733" y="231" class="t t-xs t-m" text-anchor="start">de E1, E2 y E5</text>
+<text x="733" y="250" class="t t-s t-b" text-anchor="start">Don Aurelio</text>
+<text x="733" y="265" class="t t-xs t-m" text-anchor="start">de E3, E4 y E6</text>
+<text x="733" y="284" class="t t-s t-b" text-anchor="start">Rebeca</text>
+<text x="733" y="299" class="t t-xs t-m" text-anchor="start">de E8 y E9</text>
+<text x="733" y="324" class="t t-xs t-m" text-anchor="start">E7 (58 años) queda como</text>
+<text x="733" y="338" class="t t-xs t-m" text-anchor="start">caso intermedio: no se</text>
+<text x="733" y="352" class="t t-xs t-m" text-anchor="start">fuerza.</text>
+<text x="733" y="374" class="t t-s t-b k-apl" text-anchor="start">Capítulo 6</text>
+<text x="20" y="420" class="t t-s t-m" text-anchor="start">Los números salen del análisis del capítulo; lo que cambia de una etapa a otra es el nivel de abstracción, no los datos.</text>
+</svg></div><figcaption><b>De las entrevistas a las personas.</b> De izquierda a derecha: 9 entrevistas (7 pacientes y 2 recepcionistas) producen 40 notas; las notas se agrupan en 6 temas; los temas, leídos por quién los dice, dibujan 3 grupos de personas, que el capítulo 6 convierte en las protopersonas (<i>proto-personas</i>: personas provisionales armadas con pocos datos, para ajustar luego) Paola, don Aurelio y Rebeca. Debajo de cada etapa, el control que se pasa antes de seguir: ¿hay una cita textual detrás de cada tema?, ¿cada tema viene de más de una persona entrevistada?</figcaption></figure><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diagrama de afinidad: agrupa 40 notas de entrevistas con pacientes y mira emerger los temas</h3></div><p class="hint">Elige una nota y después el grupo donde va (o usa «Agrupar solo» para ver una propuesta de la máquina). Puedes mover las notas cuantas veces quieras. La lectura dice, para cada grupo, qué tema domina, cuántas personas entrevistadas distintas hay detrás y qué fracción de tus notas coincide con el análisis del estudio. Tu agrupación puede ser distinta de la nuestra: lo que importa es que la puedas justificar con citas.</p><style>
+[id="05-lab-2"] .i05b-pila{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:6px;max-height:300px;overflow-y:auto;padding:6px;border:1px dashed var(--line);border-radius:8px;background:var(--paper)}
+[id="05-lab-2"] .i05b-nota{font:400 .82rem/1.3 var(--f-body);text-align:left;background:#fff6c9;color:#2a2410;border:1px solid #d9c870;border-left-width:5px;border-radius:5px;padding:6px 8px;display:grid;gap:2px;cursor:pointer;min-width:0}
+[id="05-lab-2"] .i05b-nota b{font:700 .68rem var(--f-display);letter-spacing:.06em;color:#6b5d1a}
+[id="05-lab-2"] .i05b-nota[aria-pressed="true"]{outline:3px solid var(--accent);background:#ffe97a;color:#2a2410;border-color:#d9c870}
+[id="05-lab-2"] .i05b-nota:hover{border-color:var(--accent)}
+[id="05-lab-2"] .i05b-grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}
+[id="05-lab-2"] .i05b-g{border:1.5px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;background:var(--card);align-content:start;min-width:0}
+[id="05-lab-2"] .i05b-g.on{border-color:var(--accent)}
+[id="05-lab-2"] .i05b-gh{display:grid;gap:4px}
+[id="05-lab-2"] .i05b-gh input{font:600 .85rem var(--f-display);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}
+[id="05-lab-2"] .i05b-et{font:700 .72rem var(--f-display);color:var(--accent);min-height:1.1em}
+[id="05-lab-2"] .i05b-et.l{color:var(--muted);font-weight:500}
+[id="05-lab-2"] .i05b-ct{display:grid;gap:5px}
+[id="05-lab-2"] .i05b-sub{font:700 .78rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+[id="05-lab-2"] .i05b-vacio{font:italic .8rem var(--f-body);color:var(--muted)}
+[id="05-lab-2"] .i05b-chk{display:flex;gap:6px;align-items:center;font:600 .82rem var(--f-display);color:var(--muted)}
+</style>
+<div class="i05b-sub">Notas sin grupo: <span id="i05b-cuenta">40</span> de 40</div>
+<div class="i05b-pila" id="i05b-pila"></div>
+<div class="btns">
+  <button type="button" id="i05b-auto" class="primary">Agrupar solo (propuesta del estudio)</button>
+  <button type="button" id="i05b-mez">Mezclar el montón</button>
+  <button type="button" id="i05b-rei">Reiniciar</button>
+  <label class="i05b-chk"><input type="checkbox" id="i05b-col"> Mostrar el color del tema del estudio</label>
+</div>
+<div class="i05b-sub">Tus grupos (elige una nota y pulsa «Mover aquí» en un grupo; ponle nombre cuando entiendas de qué trata)</div>
+<div class="i05b-grupos" id="i05b-grupos"></div>
+<div class="readout texto" id="i05b-out" aria-live="polite"></div>
+<p class="hint">Cada nota lleva el número de la persona entrevistada (E1 a E7 son pacientes; E8 y E9, las recepcionistas). Un tema respaldado por varias personas entrevistadas es un patrón; uno que viene de uno solo es una anécdota. El color del tema solo ayuda a revisar: ponlo cuando ya hayas agrupado.</p></div><div class="prose"><p>Dos analistas ven los mismos datos y no siempre agrupan igual. Para saber si la codificación es confiable, dos personas codifican <b>por separado</b> las mismas notas y se mide el acuerdo con el <b>coeficiente kappa de Cohen</b> (<i>Cohen's kappa</i>), que descuenta el acuerdo que habría por puro azar. Si <span class="math">p_o</span> es la proporción de notas en las que coinciden y <span class="math">p_e</span> la que coincidiría por azar dadas las frecuencias de cada código:</p><div class="math-display">\kappa = \frac{p_o - p_e}{1 - p_e}</div><p>Un <span class="math">\kappa</span> de 0 es azar puro; de 1, acuerdo total. Landis y Koch (1977) propusieron llamar «sustancial» al intervalo entre 0,61 y 0,80 y «casi perfecto» al de 0,81 en adelante; son convenciones, no leyes. En un análisis cualitativo no siempre se busca un kappa alto (hay estudios en que los analistas negocian cada discrepancia), pero medirlo muestra si los códigos están bien definidos.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula el acuerdo kappa entre dos personas que codificaron 20 notas</h3></div><p>Hace falta Python 3 (comprueba con <code>python --version</code>; en macOS y Linux suele ser <code>python3</code>). Guarda este programa de 6 líneas como <code>kappa.py</code>; usa solo la biblioteca estándar. Las listas son los códigos que dos analistas asignaron a las mismas 20 notas (reg = registro, fec = fecha, can = cancelar, con = confirmación, len = lectura y toque, lla = llamar).</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">a = "reg fec can con len lla reg fec can con len lla reg reg fec can con len lla lla".split()</span>
+<span class="ln">b = "reg fec can con len lla reg fec can con len lla reg fec fec can len len lla lla".split()</span>
+<span class="ln">n = len(a)</span>
+<span class="ln">po = sum(x == y for x, y in zip(a, b)) / n</span>
+<span class="ln">pe = sum((a.count(c) / n) * (b.count(c) / n) for c in set(a + b))</span>
+<span class="ln">print(n, round(po, 3), round(pe, 3), round((po - pe) / (1 - pe), 3))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python kappa.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 kappa.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota las cuatro cifras: notas, <span class="math">p_o</span>, <span class="math">p_e</span> y <span class="math">\kappa</span>.</span></li><li><span>Cambia tres códigos de <code>b</code> para que no coincidan con los de <code>a</code> y vuelve a correr el programa.</span></li><li><span>Reemplaza <code>b</code> por veinte <code>reg</code> (la estrategia de quien no leyó nada y marca siempre lo mismo) y mira qué pasa con <span class="math">p_o</span> y con <span class="math">\kappa</span>.</span></li></ol><p><b>Qué observar:</b> con las listas dadas salen 20 notas, <span class="math">p_o = 0{,}9</span> (coinciden en 18), <span class="math">p_e</span> cerca de 0,17 y <span class="math">\kappa</span> de 0,88: acuerdo casi perfecto. Al meter desacuerdos baja rápido. Con la estrategia «todo reg», <span class="math">p_o</span> es 0,2 (solo coincide donde <code>a</code> también dice <code>reg</code>) y <span class="math">\kappa</span> vale exactamente 0: marcar siempre lo mismo no es acordar. Es el motivo de descontar el azar.</p></div></section>
+<section><h2>Ética de la investigación: consentimiento informado y datos de salud (la ley está en Protección de datos)</h2><div class="prose"><p>Investigar con personas es pedirles tiempo, confianza y a veces cosas íntimas. Quien investiga carga con deberes que vienen de la ética de la investigación en seres humanos, cuyo texto fundacional en lo práctico es el Informe Belmont (EE. UU., 1979), que fija tres principios: <b>respeto por las personas</b> (autonomía, protección de quien es vulnerable), <b>beneficencia</b> (reducir los daños y aumentar los beneficios) y <b>justicia</b> (repartir con equidad los costos y los beneficios del estudio). El código de ética de la ACM (<i>Association for Computing Machinery</i>, asociación de maquinaria computacional, 2018) los lleva a la computación.</p><p>El primer deber concreto es el <b>consentimiento informado</b> (<i>informed consent</i>): antes de empezar, la persona recibe en lenguaje llano, y puede preguntar, lo siguiente:</p><ul><li>para qué es el estudio y quién lo hace;</li><li>qué se le va a pedir y cuánto dura;</li><li>qué se registrará (notas, audio, video, capturas) y por qué;</li><li>que <b>participar es voluntario</b>, que puede saltarse una pregunta y que puede retirarse cuando quiera, sin consecuencia alguna para su atención en la clínica;</li><li>quién tendrá acceso a lo que dijo, cuánto tiempo se guarda y cómo se borra;</li><li>a quién acudir con dudas.</li></ul><p>Hay tres situaciones del estudio que exigen cuidado extra. La primera es el <b>poder desigual</b>: un paciente entrevistado por su propia clínica puede temer que decir algo malo afecte su atención. Se le dice, y se cumple, que lo dicho no se usará para nada distinto a mejorar la app, y quien entrevista no es quien lo atiende. La segunda son las <b>poblaciones con mayor vulnerabilidad</b>: adultos mayores, menores (siempre con el permiso de su responsable) y personas con discapacidad (el <a href="12-accesibilidad-como-diseno.html">capítulo 12</a> retoma cómo investigar con ellas). La tercera son los <b>datos de salud</b>: el estudio de la app de citas necesita saber cómo pide la gente una cita y no por qué enfermedad. Se aplica el principio de <b>minimización</b> (<i>data minimization</i>, recoger solo lo indispensable): no se pregunta, no se anota y, si la persona lo cuenta, no se transcribe, el motivo de consulta, el diagnóstico ni la medicación. Si hace falta mostrar capturas, se usan pantallas con datos de ejemplo (<code>P-0042</code>, no el código de una paciente real).</p><p>Del lado del archivo, lo que se guarda se <b>pseudonimiza</b> (<i>pseudonymization</i>, se reemplaza el nombre por un código): por eso en este curso «la persona entrevistada 3» es un número y no un nombre. La tabla que une números con personas se guarda aparte y bajo llave, y se borra cuando termina el estudio. Las grabaciones solo existen con permiso expreso y se destruyen apenas se transcriben. Qué dice la ley sobre los datos de salud (bases legales, consentimiento frente a otras bases, plazos, derechos) está en el curso de Protección de datos, en <a href="https://aaramirez.github.io/proteccion-de-datos/09-principios-de-la-proteccion-de-datos.html" target="_blank" rel="noopener">Principios de la protección de datos</a> y <a href="https://aaramirez.github.io/proteccion-de-datos/12-privacidad-desde-el-diseno.html" target="_blank" rel="noopener">Privacidad desde el diseño</a>; aquí solo se necesita lo que cambia el diseño del estudio. Un último punto: cuando una universidad o una institución exige un <b>comité de ética</b> (<i>institutional review board</i>, IRB) para investigar con personas, el estudio se somete a él antes de empezar.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Lo que la gente dice y lo que la gente hace son dos fuentes distintas, y se necesitan las dos: las entrevistas y la observación dicen <i>por qué</i> con pocas personas; las encuestas y la analítica dicen <i>cuántas</i> con muchas. Se pregunta por el último caso concreto y no por opiniones ni por lo que haría, se mira el trabajo donde ocurre, se analiza con un proceso que se pueda repetir (notas, grupos que emergen de los datos, temas con su cita y su número de personas entrevistadas) y se cuida a quien participa desde el primer minuto. De nueve entrevistas salen seis temas y tres grupos de personas. Preguntar por lo que la gente hizo, no por lo que haría: el comportamiento pesa más que la opinión.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>La analítica dice que el registro de 12 campos pierde 360 de cada 1.000 personas. ¿Qué método agregas para saber <i>por qué</i>, y qué le preguntas?</summary><p>Entrevistas (y observación en contexto): se pide el último caso, «cuénteme de la última vez que empezó a pedir una cita y no la terminó», sin mencionar el registro. La analítica da el <i>cuánto</i> y la entrevista el <i>por qué</i>.</p></details><details><summary>Corrige «¿Usaría una versión de la app con un botón grande de “Pedir cita”?» y di qué trampa tiene.</summary><p>Es una pregunta hipotética: pide predecir una conducta futura, y de paso sugiere la solución. Se cambia por una anclada en el pasado: «Cuénteme de la última vez que quiso pedir una cita: ¿qué tocó primero?».</p></details><details><summary>Una encuesta enviada solo desde la app dice que el 90 % está satisfecho. ¿Por qué no se puede decir que 9 de cada 10 pacientes están satisfechos?</summary><p>Solo contestan quienes usan la app: se pierden quienes llaman por teléfono (como don Aurelio) y quienes abandonaron en el registro. Es un sesgo de quién responde.</p></details><details><summary>¿Cuántas respuestas hacen falta para estimar una proporción con ±5 puntos, 95 % de confianza y la clínica de 3.200 pacientes?</summary><p>Con <span class="math">n = z^2 p(1-p)/e^2</span> salen 385; con la corrección por población finita (<span class="math">N = 3.200</span>), unas 344.</p></details><details><summary>Un tema aparece en 6 notas, todas de la persona entrevistada 8 (E8). ¿Es un tema del estudio?</summary><p>No todavía: viene de una sola persona entrevistada, es una anécdota o un patrón de su puesto. Se busca si otros lo repiten o se anota como hipótesis para la encuesta.</p></details><details><summary>¿Qué es la técnica del incidente crítico y por qué la pregunta «cuénteme de la última vez» la aplica?</summary><p>Es pedir un caso concreto y reciente en lugar de una opinión general; el recuerdo específico es más fiable que un promedio inventado en el momento.</p></details><details><summary>Dos analistas coinciden en 18 de 20 notas. ¿Es un acuerdo de 0,9 o de 0,88?</summary><p>El acuerdo bruto es <span class="math">p_o = 0{,}9</span>; el kappa, que descuenta el azar, es 0,88 con los códigos del ejemplo.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la saturación de datos en investigación cualitativa y qué estudios han intentado fijar cuántas entrevistas se necesitan?<small>Pista: busca «data saturation how many interviews are enough Guest Bunce Johnson».</small></li><li>¿Qué es el sesgo de recuerdo y cuánto tiempo atrás puede una persona describir un hecho con fidelidad?<small>Pista: busca «recall bias telescoping effect diary study».</small></li><li>¿Cómo se diferencian la entrevista individual y el grupo focal en lo que cada una deja ver, y qué sesgos de grupo (por ejemplo, la persona que más habla) aparecen?<small>Pista: busca «focus group vs individual interview groupthink dominant participant».</small></li><li>¿Qué es el alfa de Krippendorff y cuándo se prefiere al kappa de Cohen?<small>Pista: busca «Krippendorff alpha vs Cohen kappa multiple coders».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.nngroup.com/articles/which-ux-research-methods/" target="_blank" rel="noopener">Rohrer, «When to Use Which User-Experience Research Methods» (Nielsen Norman Group) <small>el mapa de métodos de la primera sección, en inglés</small></a><a class="vid" href="https://www.nngroup.com/articles/first-rule-of-usability-dont-listen-to-users/" target="_blank" rel="noopener">Nielsen, «First Rule of Usability? Don't Listen to Users» <small>por qué lo que dicen y lo que hacen difieren, en inglés</small></a><a class="vid" href="https://www.nngroup.com/articles/contextual-inquiry/" target="_blank" rel="noopener">Nielsen Norman Group, «Contextual Inquiry» <small>la observación en el lugar y sus principios, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Belmont_Report" target="_blank" rel="noopener">Wikipedia, «Belmont Report» <small>los tres principios éticos de la investigación con personas, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="05-lab-1"]');
+  var $ = function (id) { return raiz.querySelector('#i05a-' + id); };
+  var TIPOS = {
+    inductora: ['Inductora', 'Trae la respuesta puesta (un adjetivo, «¿no le parece…?»): casi todos dan la razón por cortesía.'],
+    hipotetica: ['Hipotética', 'Pide predecir un futuro que nadie conoce: lo que alguien dice que haría no es lo que haría.'],
+    cerrada: ['Cerrada', 'Se contesta con sí, no o un juicio: no trae la historia.'],
+    doble: ['Doble', 'Son dos preguntas en una: no sabrás a cuál responde.'],
+    buena: ['Buena', 'Abierta, anclada en un caso real y reciente, sin sugerir la respuesta.']
+  };
+  var Q = [
+    ['¿No le parece que la app es demasiado complicada?', 'inductora', 'Cuénteme la última vez que usó la app para pedir una cita: ¿qué hizo primero?'],
+    ['¿Usaría una versión nueva de la app con un botón grande de «Pedir cita»?', 'hipotetica', 'Cuénteme la última vez que quiso pedir una cita y no encontró el botón: ¿qué hizo?'],
+    ['¿Es fácil agendar una cita?', 'cerrada', 'Muéstreme, paso a paso, cómo agendó la última cita.'],
+    ['¿La app le parece lenta y confusa?', 'doble', '¿Qué parte de agendar le tomó más tiempo la última vez? (y, aparte, ¿qué le costó entender?)'],
+    ['Cuénteme de la última vez que pidió una cita para usted o su familia.', 'buena', ''],
+    ['¿Verdad que cancelar desde el menú es cómodo?', 'inductora', 'La última vez que canceló una cita, ¿cómo lo hizo? ¿Qué tocó primero?'],
+    ['¿Cuánto pagaría por una app de citas que no falle?', 'hipotetica', '¿Qué hace hoy cuando la app falla o no le sirve?'],
+    ['¿Ha tenido problemas con la app?', 'cerrada', 'Cuénteme de la última vez que algo no le salió en la app.'],
+    ['¿Qué le gusta de la app y qué cambiaría?', 'doble', 'Cuénteme qué fue lo que más le costó la última vez que la usó.'],
+    ['¿Qué estaba haciendo y dónde estaba cuando pidió su última cita?', 'buena', '']
+  ];
+  var EJ = ['¿Es fácil cancelar una cita en la app?', '¿Usted usaría la app si fuera más rápida y más clara?', 'Cuénteme de la última vez que tuvo que cambiar una cita: ¿qué hizo?', '¿Cómo cancelaría usted una cita?'];
+  var iej = 0, revisado = false, ultimaRev = '', ultimaAna = '';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+
+  function construir() {
+    var lista = $('lista'); lista.innerHTML = '';
+    Q.forEach(function (q, i) {
+      var f = document.createElement('div'); f.className = 'i05a-fila'; f.id = 'i05a-f' + i;
+      var op = '<option value="">Elige el tipo…</option>';
+      Object.keys(TIPOS).forEach(function (k) { op += '<option value="' + k + '">' + TIPOS[k][0] + '</option>'; });
+      f.innerHTML = '<div class="i05a-top"><div class="i05a-q"><span class="i05a-n">' + (i + 1) + '</span>' + esc(q[0]) + '</div>' +
+        '<select aria-label="Tipo de la pregunta ' + (i + 1) + '" id="i05a-s' + i + '">' + op + '</select></div><div class="i05a-fb" id="i05a-b' + i + '" hidden></div>';
+      lista.appendChild(f);
+      f.querySelector('select').addEventListener('change', function () { revisado = false; limpiar(); ultimaRev = ''; pintar(); });
+    });
+  }
+  function limpiar() {
+    Q.forEach(function (q, i) { var f = $('f' + i); f.className = 'i05a-fila'; $('b' + i).hidden = true; });
+    $('bar').style.width = '0%';
+  }
+  function revisar() {
+    var ok = 0, resp = 0, confus = {};
+    Q.forEach(function (q, i) {
+      var v = $('s' + i).value, f = $('f' + i), b = $('b' + i);
+      b.hidden = false;
+      if (!v) { f.className = 'i05a-fila'; b.innerHTML = '<span>Sin clasificar. Era: <b>' + TIPOS[q[1]][0] + '</b>.</span>'; return; }
+      resp++;
+      var bien = v === q[1];
+      if (bien) ok++; else { var k = TIPOS[v][0] + ' por ' + TIPOS[q[1]][0].toLowerCase(); confus[k] = (confus[k] || 0) + 1; }
+      f.className = 'i05a-fila ' + (bien ? 'ok' : 'mal');
+      b.innerHTML = (bien ? '<span><i>Correcto:</i> ' : '<span><b>Era ' + TIPOS[q[1]][0] + '.</b> ') + esc(TIPOS[q[1]][1]) + '</span>' +
+        (q[2] ? '<span><b>Reescritura:</b> «' + esc(q[2]) + '»</span>' : '');
+    });
+    revisado = true;
+    $('bar').style.width = (ok * 10) + '%';
+    var faltan = Q.length - resp;
+    ultimaRev = 'Clasificación: ' + nf(ok) + ' de ' + nf(Q.length) + ' correctas' + (faltan ? ' (te faltan ' + nf(faltan) + ' por clasificar)' : '') + '. ' +
+      (ok === Q.length ? 'Todo en su lugar: el ojo ya distingue las cuatro trampas.' :
+        (resp === 0 ? 'Elige un tipo en cada pregunta antes de revisar y compara.' :
+          'Las preguntas hipotéticas y las inductoras se confunden a menudo (las dos sugieren algo); la diferencia es que la inductora empuja una opinión y la hipotética pide predecir una conducta.'));
+    pintar();
+  }
+  function analizar(txt) {
+    var t = (txt || '').trim().toLowerCase();
+    if (!t) return null;
+    var interr = /(qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|cu[aá]l(es)?|cu[aá]nt[oa]s?|por qu[eé]|para qu[eé]|qui[eé]n(es)?)/g;
+    var adj = /\b(f[aá]cil(es)?|dif[ií]cil(es)?|confus[oa]s?|complicad[oa]s?|lent[oa]s?|molest[oa]s?|c[oó]mod[oa]s?|inc[oó]mod[oa]s?|[uú]til(es)?|horrible|excelente|intuitiv[oa]s?|bonit[oa]s?|fe[oa]|r[aá]pid[oa]s?|simple|sencill[oa]s?)\b/g;
+    var nInt = (t.match(interr) || []).length, nAdj = (t.match(adj) || []).length;
+    var flags = [];
+    if (/(¿?no (le |te )?(parece|cree|crees|piensa|ha notado)|verdad que|no es cierto que)/.test(t) || nAdj > 0) flags.push(['Inductora o valorativa', 'trae un adjetivo o la respuesta puesta («' + (t.match(adj) || ['¿no le parece…?'])[0] + '»)']);
+    if (/(usar[ií]a|usar[ií]as|le gustar[ií]a|te gustar[ií]a|pagar[ií]a|comprar[ií]a|recomendar[ií]a|estar[ií]a dispuest|si pudiera|si tuviera|qu[eé] har[ií]a|har[ií]a usted|cancelar[ií]a|agendar[ií]a|en el futuro|alg[uú]n d[ií]a)/.test(t)) flags.push(['Hipotética', 'pide qué haría la persona y no qué hizo']);
+    var abre = /^¿?\s*(es|est[aá]|son|est[aá]n|fue|ha|han|has|hay|le|lo|la|se|tiene|tienen|usa|us[oó]|puede|pudo|sabe|cree|considera|prefiere|conoce|dir[ií]a|piensa|crees|usas|tienes|usted|te|el|los|las)\b/.test(t);
+    if (abre && nInt === 0) flags.push(['Cerrada', 'se contesta con sí o no']);
+    if (/ (y|o) /.test(t) && (nInt >= 2 || nAdj >= 2 || / (y|o) (qu[eé]|c[oó]mo|cu[aá]ndo|por qu[eé])/.test(t))) flags.push(['Doble', 'dos preguntas en una']);
+    var ancla = /(última vez|ultima vez|la vez que|ayer|esta semana|la semana pasada|el mes pasado|c[uú]ent[ae]|cu[eé]nteme|describa|mu[eé]streme|recuerd[ae]|hace poco)/.test(t);
+    var msg;
+    if (flags.length) {
+      msg = 'tiene ' + nf(flags.length) + (flags.length === 1 ? ' trampa' : ' trampas') + ': ' + flags.map(function (f) { return f[0].toLowerCase() + ' (' + f[1] + ')'; }).join('; ') + '. ' +
+        (ancla ? 'Aun así pide un caso reciente, que es lo valioso: quítale el adjetivo o la segunda pregunta.' : 'Prueba a anclarla: «Cuénteme la última vez que… ¿qué hizo primero?».');
+    } else if (ancla) {
+      msg = 'no tiene trampas a la vista: pide un caso concreto y reciente y no sugiere la respuesta. Sigue con un sondeo: «¿y entonces qué hizo?».';
+    } else {
+      msg = 'no tiene trampas evidentes, pero tampoco pide un caso concreto. Agrégale «la última vez que…» para obtener una historia en lugar de una opinión.';
+    }
+    return msg;
+  }
+  function pintar() {
+    var partes = [];
+    if (ultimaRev) partes.push(ultimaRev);
+    if (ultimaAna) partes.push(ultimaAna);
+    if (!partes.length) partes.push('Clasifica las preguntas y pulsa «Revisar»; después escribe una pregunta tuya y pulsa «Analizar».');
+    $('out').innerHTML = '<span>' + esc(partes.join(' ')) + '</span>';
+  }
+  $('rev').addEventListener('click', revisar);
+  $('rei').addEventListener('click', function () {
+    Q.forEach(function (q, i) { $('s' + i).value = ''; });
+    revisado = false; ultimaRev = ''; limpiar(); pintar();
+  });
+  $('ana').addEventListener('click', function () {
+    var r = analizar($('txt').value);
+    ultimaAna = r === null ? 'Escribe una pregunta en el cuadro para analizarla.' : 'Tu pregunta ' + r;
+    pintar();
+  });
+  $('ej').addEventListener('click', function () {
+    $('txt').value = EJ[iej % EJ.length]; iej++;
+    var r = analizar($('txt').value);
+    ultimaAna = 'El ejemplo «' + $('txt').value + '» ' + r; pintar();
+  });
+  construir(); pintar();
+})();
+</script>
+<script>
+(function () {
+  var raiz = document.querySelector('[id="05-lab-2"]');
+  var $ = function (id) { return raiz.querySelector('#i05b-' + id); };
+  var T = [
+    { id: 'A', n: 'Registro largo antes de ver horarios', c: 'var(--c-apl)' },
+    { id: 'B', n: 'La fecha escrita a mano', c: 'var(--c-tra)' },
+    { id: 'C', n: 'Cancelar es difícil y da miedo', c: 'var(--c-fis)' },
+    { id: 'D', n: '¿Quedó agendada mi cita?', c: 'var(--c-enl)' },
+    { id: 'E', n: 'Leer y tocar en el teléfono', c: 'var(--c-red)' },
+    { id: 'F', n: 'Llamar a la clínica como plan B', c: 'var(--d-casa)' }
+  ];
+  var N = [
+    [1, 1, 'A', 'Para ver horarios tuve que llenar doce campos. En el bus no lo termino.'],
+    [2, 2, 'A', 'Me pide el número de documento, la dirección, la ocupación… para una cita de control.'],
+    [3, 5, 'A', 'Dejé el registro a medias dos veces y terminé llamando.'],
+    [4, 3, 'A', 'Son tantos campos que no sé cuáles son obligatorios.'],
+    [5, 7, 'A', 'Quería ver primero si había hora el martes; me hizo registrarme antes.'],
+    [6, 8, 'A', 'Muchos me dicen «no me dejó seguir» y los agendo yo por teléfono.'],
+    [7, 6, 'A', 'Cuando me pidió un contacto de emergencia me detuve: ¿para qué?'],
+    [8, 3, 'B', 'Escribir la fecha a mano me confunde: ¿primero el día o el mes?'],
+    [9, 6, 'B', 'Vi 03/04 y leí 4 de marzo. Me presenté un día que no era.'],
+    [10, 4, 'B', 'Prefiero ver el día escrito: «martes 14».'],
+    [11, 1, 'B', 'Me equivoqué de mes al escribirla y la app no me avisó.'],
+    [12, 9, 'B', 'Cada semana llega alguien un día equivocado por la fecha de la confirmación.'],
+    [13, 2, 'B', 'Yo busco «el martes», no un número de día.'],
+    [14, 2, 'C', 'No encuentro cómo cancelar. Al final llamé.'],
+    [15, 1, 'C', 'El botón de cancelar lo descubrí por casualidad, en un menú de tres puntos.'],
+    [16, 4, 'C', 'Toqué cancelar sin querer y se borró la cita; no hubo cómo volver atrás.'],
+    [17, 5, 'C', 'No sé si cancelar hoy me cobra algo.'],
+    [18, 9, 'C', 'Me llaman para cancelar porque no lo encuentran en la app.'],
+    [19, 8, 'C', 'Cobramos la mitad si cancelan con menos de 24 horas y casi nadie lo sabe.'],
+    [20, 7, 'C', 'Para cambiar la cita tuve que cancelarla y pedir otra desde cero.'],
+    [21, 1, 'D', 'Toqué Confirmar y no pasó nada. La toqué otra vez.'],
+    [22, 4, 'D', 'No supe si la cita quedó. Esperé un mensaje que no llegó.'],
+    [23, 5, 'D', 'Se venció la sesión mientras buscaba el carnet del niño y se borró todo.'],
+    [24, 3, 'D', 'Llamé a la clínica solo para confirmar que tenía la cita.'],
+    [25, 8, 'D', 'Hay pacientes que llegan sin cita porque creyeron que la habían agendado.'],
+    [26, 7, 'D', 'El correo de confirmación llegó tarde; hasta entonces no sabía si había quedado.'],
+    [27, 1, 'E', 'Voy con el niño en un brazo; los botones son diminutos y están pegados.'],
+    [28, 2, 'E', 'Toco «Cancelar» queriendo tocar «Reprogramar»: están pegados.'],
+    [29, 6, 'E', 'Sin mis lentes no leo nada, y el texto gris es muy clarito.'],
+    [30, 3, 'E', 'Agrando la letra de la tableta y la pantalla se descuadra.'],
+    [31, 4, 'E', 'Con el sol de la ventana no veo el texto gris.'],
+    [32, 5, 'E', 'Voy de pie en el bus: tiene que poder hacerse con el pulgar.'],
+    [33, 7, 'E', 'Uso lentes de lectura y aun así la letra de la app me queda chica.'],
+    [34, 3, 'F', 'Si no me sale, llamo a la clínica; ahí me atienden bien.'],
+    [35, 6, 'F', 'Prefiero que la señorita me agende: se lo digo y ya.'],
+    [36, 8, 'F', 'Agendo por teléfono a quienes no usan la app y a muchos que sí la usan.'],
+    [37, 9, 'F', 'Las quejas de la app las recibo yo en el mostrador, y no puedo arreglarlas.'],
+    [38, 8, 'F', 'Un paciente me leyó «Error 409» y no entendía qué hacer: el horario ya se había tomado.'],
+    [39, 9, 'F', 'En la pantalla sale «servicio CG-30» y nadie sabe qué es.'],
+    [40, 2, 'F', 'Cuando falla algo, el teléfono de la clínica casi siempre está ocupado.']
+  ];
+  var NG = 6, grupo = [], orden = [], sel = -1;
+  function nf(x, d) { return Number(x).toLocaleString('es-ES', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var semilla = 20261209;
+  function mezclar() {
+    var rnd = mulberry(semilla++), a = N.map(function (_, i) { return i; });
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    orden = a;
+  }
+  function tema(id) { for (var i = 0; i < T.length; i++) if (T[i].id === id) return T[i]; return T[0]; }
+  function notaBtn(i) {
+    var n = N[i], b = document.createElement('button');
+    b.type = 'button'; b.className = 'i05b-nota'; b.setAttribute('aria-pressed', sel === i ? 'true' : 'false');
+    if ($('col').checked) b.style.borderLeftColor = tema(n[2]).c;
+    b.innerHTML = '<b>E' + n[1] + '</b><span>' + esc(n[3]) + '</span>';
+    b.addEventListener('click', function () { sel = sel === i ? -1 : i; pintar(); });
+    return b;
+  }
+  function construirGrupos() {
+    var cont = $('grupos'), nombres = [];
+    cont.querySelectorAll('input').forEach(function (inp) { nombres.push(inp.value); });
+    cont.innerHTML = '';
+    for (var g = 0; g < NG; g++) {
+      var d = document.createElement('div'); d.className = 'i05b-g'; d.id = 'i05b-g' + g;
+      d.innerHTML = '<div class="i05b-gh"><input type="text" aria-label="Nombre del grupo ' + (g + 1) + '" placeholder="Grupo ' + (g + 1) + ' (ponle nombre)" value="' + esc(nombres[g] || '') + '">' +
+        '<div class="i05b-et" id="i05b-e' + g + '"></div><button type="button" data-g="' + g + '">Mover aquí la nota elegida</button></div><div class="i05b-ct" id="i05b-c' + g + '"></div>';
+      cont.appendChild(d);
+    }
+    cont.querySelectorAll('button[data-g]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (sel < 0) { $('out').innerHTML = '<span>Primero elige una nota (del montón o de un grupo) y después pulsa «Mover aquí» en el grupo.</span>'; return; }
+        grupo[sel] = +b.getAttribute('data-g'); sel = -1; pintar();
+      });
+    });
+  }
+  function leer() {
+    var cuentas = [], tot = 0, i, g;
+    for (g = 0; g < NG; g++) cuentas.push({ n: 0, t: {}, p: {} });
+    for (i = 0; i < N.length; i++) {
+      g = grupo[i]; if (g < 0) continue;
+      tot++; cuentas[g].n++; cuentas[g].t[N[i][2]] = (cuentas[g].t[N[i][2]] || 0) + 1; cuentas[g].p[N[i][1]] = 1;
+    }
+    return { cuentas: cuentas, tot: tot };
+  }
+  function pintar() {
+    var pila = $('pila'); pila.innerHTML = ''; var enPila = 0;
+    orden.forEach(function (i) { if (grupo[i] < 0) { enPila++; pila.appendChild(notaBtn(i)); } });
+    if (!enPila) pila.innerHTML = '<span class="i05b-vacio">No quedan notas sin grupo.</span>';
+    $('cuenta').textContent = enPila;
+    var L = leer(), g, msgs = [], suma = 0, dom = {}, dupl = [], uno = [];
+    for (g = 0; g < NG; g++) {
+      var c = $('c' + g); c.innerHTML = '';
+      orden.forEach(function (i) { if (grupo[i] === g) c.appendChild(notaBtn(i)); });
+      var cu = L.cuentas[g], et = $('e' + g), caja = $('g' + g);
+      caja.className = 'i05b-g' + (cu.n ? ' on' : '');
+      if (!cu.n) { et.className = 'i05b-et l'; et.textContent = 'vacío'; continue; }
+      var mejor = null, k;
+      for (k in cu.t) if (mejor === null || cu.t[k] > cu.t[mejor]) mejor = k;
+      var pur = cu.t[mejor] / cu.n, np = Object.keys(cu.p).length;
+      suma += cu.t[mejor];
+      if (cu.n >= 3 && pur >= 0.6) {
+        et.className = 'i05b-et'; et.textContent = 'emerge: ' + tema(mejor).n + ' (' + nf(cu.n) + ' notas, ' + nf(np) + ' particip.)';
+        (dom[mejor] = dom[mejor] || []).push(g + 1);
+        if (np === 1) uno.push(g + 1);
+      } else { et.className = 'i05b-et l'; et.textContent = cu.n < 3 ? 'pocas notas' : 'mezcla de temas (' + nf(Math.round(pur * 100)) + ' % del más frecuente)'; }
+      msgs.push('G' + (g + 1) + ': ' + nf(cu.n) + (cu.n === 1 ? ' nota' : ' notas') + ', domina «' + tema(mejor).n + '» (' + nf(cu.t[mejor]) + ' de ' + nf(cu.n) + ')');
+    }
+    for (var kk in dom) if (dom[kk].length > 1) dupl.push('G' + dom[kk].join(' y G') + ' hablan del mismo tema («' + tema(kk).n + '»): ¿se pueden unir?');
+    var out;
+    if (!L.tot) out = 'Aún no has colocado ninguna nota. Elige una del montón, pulsa «Mover aquí» en un grupo y sigue con las que se parezcan; o pulsa «Agrupar solo» para ver la propuesta del estudio.';
+    else {
+      var pura = suma / L.tot, temas = Object.keys(dom).length;
+      out = 'Colocaste ' + nf(L.tot) + ' de ' + nf(N.length) + ' notas y emergen ' + nf(temas) + (temas === 1 ? ' tema' : ' temas') + '. ' + msgs.join('; ') + '. ' +
+        'Coincidencia con los temas del estudio: ' + nf(Math.round(pura * 100)) + ' %. ' +
+        (dupl.length ? dupl.join(' ') + ' ' : '') +
+        (uno.length ? 'Ojo: el grupo ' + uno.join(', ') + ' viene de una sola persona entrevistada: anécdota, no patrón. ' : '') +
+        (L.tot === N.length && pura > 0.9 ? 'Casi todo coincide: los seis temas del estudio aparecen. Ahora comprueba que cada uno tenga una cita textual y varias personas entrevistadas.' :
+          (L.tot === N.length ? 'Tu agrupación difiere del estudio: no es un error si puedes justificarla con citas; mira si algún grupo mezcla temas distintos.' : ''));
+    }
+    $('out').innerHTML = '<span>' + esc(out) + '</span>';
+  }
+  function reiniciar() { grupo = N.map(function () { return -1; }); sel = -1; mezclar(); construirGrupos(); pintar(); }
+  $('auto').addEventListener('click', function () {
+    var ids = T.map(function (t) { return t.id; });
+    grupo = N.map(function (n) { return ids.indexOf(n[2]); }); sel = -1;
+    var cont = $('grupos').querySelectorAll('input');
+    cont.forEach(function (inp, g) { if (!inp.value) inp.value = T[g].n; });
+    pintar();
+  });
+  $('mez').addEventListener('click', function () { mezclar(); pintar(); });
+  $('rei').addEventListener('click', function () { $('grupos').innerHTML = ''; reiniciar(); });
+  $('col').addEventListener('change', pintar);
+  reiniciar();
+})();
+</script>
+</body>
+</html>
