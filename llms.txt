@@ -1,0 +1,36 @@
+# Interacción humano-computador
+
+> Cómo perciben, piensan y se equivocan las personas frente a una interfaz, y cómo se investiga, prototipa, evalúa y mide un diseño: de la ley de Fitts y las heurísticas de Nielsen a los experimentos controlados y las interfaces con IA.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/interaccion-humano-computador/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/interaccion-humano-computador/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/interaccion-humano-computador/temario.md)
+
+## Parte 1 · La persona
+
+- [01. Qué es IHC](https://aaramirez.github.io/interaccion-humano-computador/01-que-es-ihc.md)
+- [02. Percepción](https://aaramirez.github.io/interaccion-humano-computador/02-percepcion.md)
+- [03. Cognición](https://aaramirez.github.io/interaccion-humano-computador/03-cognicion-y-modelos-predictivos.md)
+- [04. Modelos mentales](https://aaramirez.github.io/interaccion-humano-computador/04-modelos-mentales.md)
+
+## Parte 2 · Investigar y diseñar
+
+- [05. Investigación con usuarios](https://aaramirez.github.io/interaccion-humano-computador/05-investigacion-con-usuarios.md)
+- [06. Del problema al prototipo](https://aaramirez.github.io/interaccion-humano-computador/06-del-problema-al-prototipo.md)
+- [07. Diseño de interacción](https://aaramirez.github.io/interaccion-humano-computador/07-diseno-de-interaccion.md)
+
+## Parte 3 · Evaluar y medir
+
+- [08. Evaluación por inspección](https://aaramirez.github.io/interaccion-humano-computador/08-evaluacion-por-inspeccion.md)
+- [09. Pruebas de usabilidad](https://aaramirez.github.io/interaccion-humano-computador/09-pruebas-de-usabilidad.md)
+- [10. Experimentos controlados](https://aaramirez.github.io/interaccion-humano-computador/10-experimentos-controlados.md)
+
+## Parte 4 · Interfaces para todos y para lo que viene
+
+- [11. Visualización de información](https://aaramirez.github.io/interaccion-humano-computador/11-visualizacion-de-informacion.md)
+- [12. Accesibilidad como diseño](https://aaramirez.github.io/interaccion-humano-computador/12-accesibilidad-como-diseno.md)
+- [13. Voz, conversación e IA](https://aaramirez.github.io/interaccion-humano-computador/13-interfaces-de-voz-y-con-ia.md)
